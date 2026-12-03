@@ -1,0 +1,159 @@
+import "server-only";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Check, WorkspaceRole } from "@/lib/engine/types";
+import type { WorkspaceRepo } from "./repo";
+import type {
+  AgentDetail, AgentRow, ConnectionRow, IncidentView, RequestDetail, RequestRow, SetupItem, WorkspaceSummary,
+} from "./types";
+
+// Row shapes as returned by PostgREST (snake_case). Kept local: the DB is the contract, these are its projection.
+type Row = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+
+const must = <T,>(r: { data: T | null; error: { message: string } | null }): T => {
+  if (r.error) throw new Error(r.error.message);
+  return r.data as T;
+};
+
+const agentRow = (a: Row): AgentRow => ({
+  id: a.id, stableId: a.stable_id, name: a.name, origin: a.origin, identity: a.identity, posture: a.posture,
+  operator: a.operator, operatorVerified: a.operator_verified, lastObservedAt: a.last_observed_at, connection: a.connections?.name ?? null,
+});
+
+const requestRow = (r: Row): RequestRow => ({
+  id: r.id, ref: r.ref, decidedAt: r.decided_at, agentName: r.agent_label, action: r.action, resource: r.resource,
+  outcome: r.outcome, enforcement: r.enforcement, status: r.status, requiredApprovals: r.required_approvals,
+  approverRoles: r.approver_roles ?? [], approvals: (r.approval_votes ?? []).filter((v: Row) => v.decision === "approve").length,
+  expiresAt: r.expires_at,
+});
+
+const connRow = (c: Row): ConnectionRow => ({
+  id: c.id, name: c.name, kind: c.kind, capability: c.primary_capability ?? c.kind, discover: c.can_discover, verify: c.can_verify,
+  enforce: c.can_enforce, confirm: c.can_confirm, coverage: c.coverage, lastSeenAt: c.last_seen_at,
+});
+
+export function createSupabaseRepo(db: SupabaseClient, ws: WorkspaceSummary): WorkspaceRepo {
+  const W = ws.id;
+  const REQ_SELECT = "*, approval_votes(decision, slot_role, decided_at, approver_id)";
+
+  const detail = (r: Row): RequestDetail => ({
+    ...requestRow(r), sensitivity: r.sensitivity, destination: r.destination, recordCount: r.record_count, amount: r.amount,
+    bindingHash: r.binding_hash, checks: (r.checks ?? []) as Check[], reasons: r.reasons ?? [], policyVersion: r.policy_version,
+    votes: (r.approval_votes ?? []).map((v: Row) => ({ approver: String(v.approver_id).slice(0, 8), slotRole: v.slot_role, decision: v.decision, decidedAt: v.decided_at })),
+    outcomeAssurance: r.outcome_assurance,
+  });
+
+  const repo: WorkspaceRepo = {
+    workspace: ws,
+
+    async overview() {
+      const [agents, holds, conns, recent, incidents] = await Promise.all([
+        db.from("agents").select("origin").eq("workspace_id", W),
+        db.from("action_requests").select("required_approvals").eq("workspace_id", W).eq("status", "on_hold"),
+        db.from("connections").select("kind, coverage, can_enforce").eq("workspace_id", W),
+        db.from("action_requests").select(REQ_SELECT).eq("workspace_id", W).order("decided_at", { ascending: false }).limit(8),
+        db.from("incidents").select("id", { count: "exact", head: true }).eq("workspace_id", W).neq("status", "closed"),
+      ]);
+      const a = must(agents) as Row[], h = must(holds) as Row[], c = must(conns) as Row[];
+      return {
+        agents: { total: a.length, internal: a.filter((x) => x.origin === "internal").length, external: a.filter((x) => x.origin === "external").length, unknown: a.filter((x) => x.origin === "unknown").length },
+        awaitingReview: h.length, awaitingTwo: h.filter((x) => x.required_approvals >= 2).length,
+        protectedSystems: { enforced: c.filter((x) => x.can_enforce).length, total: c.filter((x) => x.kind !== "identity_issuer").length, monitorOnly: c.filter((x) => x.coverage === "monitor_only").length },
+        recent: (must(recent) as Row[]).map(requestRow), openIncidents: incidents.count ?? 0,
+      };
+    },
+
+    async setup() {
+      const [pol, conns, people, keys] = await Promise.all([
+        db.from("policies").select("version, name").eq("workspace_id", W).eq("status", "active").maybeSingle(),
+        db.from("connections").select("name, can_discover, can_enforce, last_seen_at").eq("workspace_id", W),
+        repo.people(),
+        db.from("api_keys").select("id", { count: "exact", head: true }).eq("workspace_id", W).is("revoked_at", null),
+      ]);
+      const p = pol.data as Row | null, c = (conns.data ?? []) as Row[];
+      const admins = people.filter((m) => m.roles.some((r) => r === "owner" || r === "security_admin"));
+      const routes = c.filter((x) => x.can_enforce), live = routes.filter((x) => x.last_seen_at);
+      const items: SetupItem[] = [
+        { key: "policy", requirement: "Select starter policy", evidence: p ? `${p.name} · v${p.version}` : "No active policy", status: p ? "Complete" : "Required" },
+        { key: "mfa", requirement: "Enroll administrator MFA", evidence: `${admins.filter((m) => m.mfaEnrolled).length} of ${admins.length} administrators enrolled`, status: admins.length && admins.every((m) => m.mfaEnrolled) ? "Complete" : "Required" },
+        { key: "telemetry", requirement: "Connect a telemetry source", evidence: c.filter((x) => x.can_discover).map((x) => x.name).join(", ") || "None connected", status: c.some((x) => x.can_discover) ? "Complete" : "Pending" },
+        { key: "enforce", requirement: "Validate the enforcement route", evidence: `Protected API checks: ${live.length} of ${routes.length} routes seen`, status: routes.length && live.length === routes.length ? "Complete" : "Pending" },
+        { key: "gateway", requirement: "Issue a gateway API key", evidence: keys.count ? `${keys.count} active key(s)` : "Create a key for your API gateway or agent runtime", status: keys.count ? "Complete" : "Pending" },
+      ];
+      return items;
+    },
+
+    async agents() {
+      return (must(await db.from("agents").select("*, connections(name)").eq("workspace_id", W).order("stable_id")) as Row[]).map(agentRow);
+    },
+
+    async agent(stableId) {
+      const a = (await db.from("agents").select("*, connections(name), delegations(*), agent_credentials(kind, scope, expires_at, revoked_at)").eq("workspace_id", W).eq("stable_id", stableId).maybeSingle()).data as Row | null;
+      if (!a) return null;
+      const now = Date.now(), active = (x: Row) => !x.revoked_at && (!x.expires_at || new Date(x.expires_at).getTime() > now);
+      const d: AgentDetail = {
+        ...agentRow(a), runtimeBinding: a.runtime_binding,
+        delegations: (a.delegations ?? []).map((x: Row) => ({ principal: x.principal, actions: x.actions, resources: x.resources, expiresAt: x.expires_at, active: active(x) })),
+        credentials: (a.agent_credentials ?? []).map((x: Row) => ({ kind: x.kind, scope: x.scope, expiresAt: x.expires_at, active: active(x) })),
+      };
+      return d;
+    },
+
+    async verification() {
+      const r = (await db.from("action_requests").select(REQ_SELECT + ", agents!inner(origin)").eq("workspace_id", W).eq("agents.origin", "external").order("decided_at", { ascending: false }).limit(1).maybeSingle()).data as Row | null;
+      return r ? detail(r) : null;
+    },
+
+    async policy() {
+      const p = (await db.from("policies").select("version, status, name, policy_rules(*)").eq("workspace_id", W).eq("status", "active").maybeSingle()).data as Row | null;
+      if (!p) return null;
+      return {
+        version: p.version, status: p.status, name: p.name,
+        rules: (p.policy_rules as Row[]).sort((a, b) => a.priority - b.priority).map((r) => ({ id: r.id, name: r.name, condition: r.condition, response: r.response, requiredApprovals: r.required_approvals, approverRoles: r.approver_roles as WorkspaceRole[] })),
+      };
+    },
+
+    async requests() {
+      return (must(await db.from("action_requests").select(REQ_SELECT).eq("workspace_id", W).order("decided_at", { ascending: false }).limit(100)) as Row[]).map(requestRow);
+    },
+
+    async request(ref) {
+      const r = (await db.from("action_requests").select(REQ_SELECT).eq("workspace_id", W).eq("ref", ref).maybeSingle()).data as Row | null;
+      return r ? detail(r) : null;
+    },
+
+    async activity() {
+      return (must(await db.from("events").select("id, occurred_at, type, summary, outcome").eq("workspace_id", W).order("occurred_at", { ascending: false }).limit(100)) as Row[])
+        .map((e) => ({ id: String(e.id), at: e.occurred_at, type: e.type, summary: e.summary, outcome: e.outcome ? labelize(e.outcome) : null }));
+    },
+
+    async incidents() {
+      return (must(await db.from("incidents").select("*, incident_steps(step, evidence, status)").eq("workspace_id", W).order("opened_at", { ascending: false }).limit(20)) as Row[]).map((i): IncidentView => ({
+        id: i.id, ref: i.ref, title: i.title, severity: i.severity, status: i.status, openedAt: i.opened_at,
+        facts: { localBlockAt: i.local_block_at, connectorAckAt: i.connector_ack_at, providerRevokedAt: i.provider_revoked_at, outcomeReconciledAt: i.outcome_reconciled_at },
+        steps: ORDER.map((s) => (i.incident_steps as Row[]).find((x) => x.step === s) ?? { step: s, evidence: "", status: "pending" }) as IncidentView["steps"],
+      }));
+    },
+
+    async notifications() {
+      return (must(await db.from("notifications").select("*").eq("workspace_id", W).order("created_at", { ascending: false }).limit(100)) as Row[])
+        .map((n) => ({ id: n.id, title: n.title, recipientRole: n.recipient_role, channel: n.channel, status: n.status, createdAt: n.created_at }));
+    },
+
+    async evidence() {
+      return (must(await db.from("evidence").select("id, subject, source, assurance, recorded_at, content_hash").eq("workspace_id", W).order("id", { ascending: false }).limit(200)) as Row[])
+        .map((e) => ({ id: String(e.id), subject: e.subject, source: e.source, assurance: e.assurance, recordedAt: e.recorded_at, contentHash: e.content_hash }));
+    },
+
+    async connections() {
+      return (must(await db.from("connections").select("*").eq("workspace_id", W).order("name")) as Row[]).map(connRow);
+    },
+
+    async people() {
+      return (must(await db.rpc("member_security", { p_workspace: W })) as Row[]).map((m) => ({ id: m.user_id, name: m.display_name ?? `Member ${String(m.user_id).slice(0, 6)}`, roles: m.roles, mfaEnrolled: m.mfa_enrolled }));
+    },
+  };
+  return repo;
+}
+
+const ORDER = ["intake", "containment", "partner_coordination", "recovery"] as const;
+const labelize = (s: string) => ({ allowed: "Allowed", blocked: "Blocked", review_required: "Review required", on_hold: "On hold", approved: "Approved", rejected: "Rejected", expired: "Expired", voided: "Voided", executed: "Verified", outcome_unknown: "Unknown", open: "Pending" } as Record<string, string>)[s] ?? s;

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cybergents · See which AI agent acted, what it was allowed to do, and what really happened</title>
+<meta name="description" content="Cybergents is an AI agent security and accountability layer for small and midsize businesses: verify agents, limit their authority, require the right human approvals, contain incidents, and keep evidence you can trust.">
+<script>try{var q=new URLSearchParams(location.search).get("persona"),v=q||localStorage.getItem("cg-persona");if(v)document.documentElement.dataset.persona=v}catch(e){}</script>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/personas.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="strip">Design prototype · every record on this site is sample data · early access is opening soon</div>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Cybergents home"><svg viewBox="0 0 34 20" aria-hidden="true"><rect x="3" y="6" width="8" height="8" fill="currentColor"/><line x1="15" y1="1" x2="15" y2="19" stroke="currentColor" stroke-width="2.5"/><rect x="20" y="6" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2"/></svg>Cybergents</a>
+  <details class="menu"><summary>Menu</summary></details>
+  <nav class="top" aria-label="Primary"><a href="#principle">Principle</a><a href="#handshake">Handshake</a><a href="#evidence">Evidence</a><a href="#roles">Roles</a><a href="#faq">FAQ</a><a href="workspace/index.html">Prototype</a><label class="pick-persona">View as <select data-persona-select aria-describedby="persona-note"></select></label><a class="btn primary" href="#early">Early access</a></nav>
+</div></header>
+
+<main id="main">
+<section class="wrap hero">
+  <div>
+    <div class="eyebrow">AI agent security and accountability</div>
+    <h1>Know which agent acted, what it was allowed to do, and what really happened.</h1>
+    <p class="lead">AI agents now read your records, move money, and call your systems. Cybergents sits between those agents and your business: it verifies who an agent is, limits what it may do, asks the right people before sensitive actions, and keeps evidence that does not depend on the agent's own word.</p>
+    <div class="btns"><a class="btn primary" href="#early">Request early access</a><a class="btn" href="workspace/security-overview.html">Explore the workspace prototype</a></div>
+  </div>
+  <div class="night" role="img" aria-label="Diagram: an agent action crosses an enforcement boundary where authority is checked; the outcome counts only when the system of record confirms it.">
+    <svg viewBox="0 0 460 280" aria-hidden="true">
+      <rect x="36" y="112" width="34" height="34" fill="#7FE6C3"/>
+      <line x1="76" y1="129" x2="224" y2="129" stroke="#7FE6C3" stroke-width="2"/>
+      <line class="pulse" x1="230" y1="20" x2="230" y2="250" stroke="#F0B46A" stroke-width="3"/>
+      <line x1="236" y1="129" x2="380" y2="129" stroke="#3b5878" stroke-width="2" stroke-dasharray="3 6"/>
+      <rect x="388" y="113" width="32" height="32" fill="none" stroke="#7FE6C3" stroke-width="3"/>
+      <g fill="#e7eff7" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13">
+        <text x="20" y="176">Agent requests</text><text x="20" y="194" fill="#9fb4c8" font-size="12">an exact action</text>
+        <text x="130" y="38" fill="#F0B46A">Authority checked here</text>
+        <text x="130" y="56" fill="#9fb4c8" font-size="12">identity · scope · approval · policy</text>
+        <text x="300" y="176">Outcome confirmed</text><text x="300" y="194" fill="#9fb4c8" font-size="12">by the system of record</text>
+        <text x="20" y="262" fill="#9fb4c8" font-size="12">No confirmation? It is shown as unknown, never as success.</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="block alt" id="problem"><div class="wrap">
+  <div class="eyebrow">The problem</div><h2>Agents act faster than most businesses can see.</h2>
+  <div class="grid">
+    <div class="card"><h3>Who is this?</h3><p class="sub">Agents arrive from partners, vendors, and your own tools. A name in a request proves nothing.</p></div>
+    <div class="card"><h3>Who allowed it?</h3><p class="sub">Delegations drift, permissions pile up, and dormant agents keep access nobody remembers granting.</p></div>
+    <div class="card"><h3>What actually happened?</h3><p class="sub">An agent saying "done" is a claim. Without independent evidence, you cannot investigate, dispute, or insure it.</p></div>
+    <div class="card"><h3>Can you stop it?</h3><p class="sub">Stopping new work is not the same as knowing what is already in flight. Both need an answer.</p></div>
+  </div>
+</div></section>
+
+<section class="block" id="principle"><div class="wrap">
+  <div class="eyebrow">The principle</div><h2>Identity is not authorization. Authorization is not safety.</h2>
+  <p class="lead">Cybergents keeps four judgments separate, and never lets a good score on one hide a gap in another.</p>
+  <div class="grid">
+    <div class="card"><h3>Identity assurance</h3><p><span class="chip ok"><span aria-hidden="true">&#10003;</span>Verified</span> <span class="chip warn"><span aria-hidden="true">&#9650;</span>Partial</span> <span class="chip unk">? Unverified</span></p><p class="sub">Is this really that agent, from that organization?</p></div>
+    <div class="card"><h3>Authorization</h3><p><span class="chip ok"><span aria-hidden="true">&#10003;</span>Authorized</span> <span class="chip warn"><span aria-hidden="true">&#9650;</span>Restricted</span> <span class="chip bad"><span aria-hidden="true">&#10005;</span>Revoked</span></p><p class="sub">Is it allowed to do this exact thing, for this principal, right now?</p></div>
+    <div class="card"><h3>Security posture</h3><p><span class="chip ok"><span aria-hidden="true">&#10003;</span>Normal</span> <span class="chip warn"><span aria-hidden="true">&#9650;</span>Elevated</span> <span class="chip mute"><span aria-hidden="true">&#9671;</span>Insufficient evidence</span></p><p class="sub">Does its behavior and exposure look safe? No evidence is never read as safe.</p></div>
+    <div class="card"><h3>Evidence confidence</h3><p><span class="chip ok"><span aria-hidden="true">&#10003;</span>Verified</span> <span class="chip mute"><span aria-hidden="true">&#9671;</span>Reported</span> <span class="chip unk">? Unknown</span></p><p class="sub">Where did each fact come from, and can it be independently confirmed?</p></div>
+  </div>
+</div></section>
+
+<section class="block alt" id="handshake"><div class="wrap">
+  <div class="eyebrow">Security handshake · interactive sample</div><h2>Pick a request and watch the decision form.</h2>
+  <p>Every protected request is checked before it runs, for internal and external agents alike. Unknown agents are not assumed malicious; they just do not get protected access without proof.</p>
+  <div class="demo">
+    <div class="pick" id="hs-pick" role="group" aria-label="Choose a sample request">
+      <button type="button" data-k="a" aria-pressed="false">Known internal agent<small>GUARDIAN reads inventory</small></button>
+      <button type="button" data-k="b" aria-pressed="true">Verified partner, out of scope<small>Assistant exports 37 invoices</small></button>
+      <button type="button" data-k="c" aria-pressed="false">Unattributed caller<small>Asks for customer records</small></button>
+    </div>
+    <div class="card" id="hs-result" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="block" id="lifecycle"><div class="wrap">
+  <div class="eyebrow">The lifecycle</div><h2>Register once. Recheck for every assignment and every consequential action.</h2>
+  <ol class="steps">
+    <li><b>Verify agent identity</b><span>Check deployment and version</span></li>
+    <li><b>Scope the assignment</b><span>Set purpose, tools, and limits</span></li>
+    <li class="gate"><b>Authorize the assignment</b><span>Check eligibility before dispatch</span></li>
+    <li><b>Propose the exact action</b><span>Pin the target and the change</span></li>
+    <li><b>Confirm consent and approval</b><span>Get each required decision</span></li>
+    <li class="gate"><b>Check and execute</b><span>Recheck authority at the tool</span></li>
+    <li><b>Verify the outcome</b><span>Confirm or reconcile before any retry</span></li>
+    <li><b>Close and review</b><span>Record evidence and findings</span></li>
+  </ol>
+  <p class="sub" style="margin-top:14px">Continuous oversight wraps the loop: live activity, reporting freshness, as-of history, decision evidence, and traceability from agent to assignment to action.</p>
+</div></section>
+
+<section class="block alt" id="approvals"><div class="wrap">
+  <div class="eyebrow">Human authorization</div><h2>The right people approve the exact action, not a vague intent.</h2>
+  <div class="grid">
+    <div class="card"><h3>Tied to the request</h3><p class="sub">An approval covers one exact action. Change the target, amount, or destination and the approval is void.</p></div>
+    <div class="card"><h3>Independent reviewers</h3><p class="sub">Single, dual, or multi-person thresholds. The same person cannot fill two slots, and an agent never approves itself.</p></div>
+    <div class="card"><h3>MFA that is fresh</h3><p class="sub">Sensitive decisions need a recent multifactor check, and the approver's authority is verified at the moment of deciding.</p></div>
+    <div class="card"><h3>Expiry and escalation</h3><p class="sub">Approvals expire. Emergency exceptions are time-limited, narrow, logged, and still bound by restrictions that cannot be overridden.</p></div>
+  </div>
+</div></section>
+
+<section class="block" id="evidence"><div class="wrap">
+  <div class="eyebrow">Evidence and honest coverage</div><h2>We show what each connection can see, and what it cannot.</h2>
+  <p>A system that only watches is never counted as protection. Every connection is labeled by what it can discover, verify, enforce, and confirm, so gaps are visible before they matter.</p>
+  <div class="tbl"><table class="stack"><thead><tr><th scope="col">Connection (illustrative)</th><th scope="col">Discover</th><th scope="col">Verify</th><th scope="col">Enforce</th><th scope="col">Confirm outcome</th><th scope="col">Coverage</th></tr></thead><tbody>
+    <tr><td data-label="Connection">Inventory API</td><td data-label="Discover">Yes</td><td data-label="Verify">Yes</td><td data-label="Enforce">Yes</td><td data-label="Confirm outcome">No</td><td data-label="Coverage"><span class="chip ok"><span aria-hidden="true">&#10003;</span>Enforced</span></td></tr>
+    <tr><td data-label="Connection">Customer records API</td><td data-label="Discover">Yes</td><td data-label="Verify">Yes</td><td data-label="Enforce">Yes</td><td data-label="Confirm outcome">Yes</td><td data-label="Coverage"><span class="chip ok"><span aria-hidden="true">&#10003;</span>Enforced</span></td></tr>
+    <tr><td data-label="Connection">CRM activity feed</td><td data-label="Discover">Yes</td><td data-label="Verify">No</td><td data-label="Enforce">No</td><td data-label="Confirm outcome">No</td><td data-label="Coverage"><span class="chip mute"><span aria-hidden="true">&#9671;</span>Monitor only</span></td></tr>
+    <tr><td data-label="Connection">Partner identity issuer</td><td data-label="Discover">No</td><td data-label="Verify">Yes</td><td data-label="Enforce">No</td><td data-label="Confirm outcome">No</td><td data-label="Coverage"><span class="chip ok"><span aria-hidden="true">&#10003;</span>Verified</span></td></tr>
+  </tbody></table></div>
+  <div class="grid" style="margin-top:16px">
+    <div class="card"><h3>Verified</h3><p class="sub">Confirmed by a protected route or an approval record.</p></div>
+    <div class="card"><h3>Reported</h3><p class="sub">Asserted by a provider or the agent. Labeled by source, never promoted to fact.</p></div>
+    <div class="card"><h3>Unknown</h3><p class="sub">No authoritative receipt. Shown as a visibility gap, not as success.</p></div>
+  </div>
+</div></section>
+
+<section class="block alt" id="containment"><div class="wrap">
+  <div class="eyebrow">Incident response</div><h2>When something looks wrong, stop it and account for what is in flight.</h2>
+  <ol class="steps">
+    <li><b>Contain scope</b><span>Block new work and invalidate grants</span></li>
+    <li><b>Reconcile in-flight work</b><span>Confirm downstream effects</span></li>
+    <li><b>Verify recovery</b><span>Check credentials and control state</span></li>
+    <li><b>Resume after review</b><span>Issue fresh grants for cleared scope only</span></li>
+  </ol>
+  <p style="margin-top:14px">Four things are tracked separately: the local block, the connector's acknowledgment, the provider's revocation, and the reconciled outcome. A local stop is never presented as provider confirmation.</p>
+</div></section>
+
+<section class="block" id="audit"><div class="wrap">
+  <div class="eyebrow">Audit and assurance</div><h2>An audit package built from evidence, with its limits stated.</h2>
+  <div class="grid">
+    <div class="card"><h3>What it contains</h3><p class="sub">Agent inventory, ownership, identity and authorization findings, approval effectiveness, incident history, policy changes, and visibility gaps.</p></div>
+    <div class="card"><h3>How it is shared</h3><p class="sub">Redacted, time-limited, revocable sharing for auditors and partners, with PDF and machine-readable export.</p></div>
+    <div class="card"><h3>What it does not claim</h3><p class="sub">Mapping to NIST CSF, NIST AI RMF, or OWASP guidance supports your review. It is not certification, and it does not decide legal liability.</p></div>
+  </div>
+  <div class="btns"><a class="btn" href="workspace/audit-evidence.html">See the evidence screen</a></div>
+</div></section>
+
+<section class="block alt" id="use-cases"><div class="wrap">
+  <div class="eyebrow">Who it is for</div><h2>Built for businesses without a security team.</h2>
+  <div class="grid">
+    <div class="card"><h3>E-commerce and retail</h3><p class="sub"><b>External agent handshake.</b> Decide which outside agents may touch orders, customers, and refunds.</p></div>
+    <div class="card"><h3>Accounting and professional services</h3><p class="sub"><b>Internal agent defense.</b> Stop unauthorized transactions, excess permissions, and compromised agents.</p></div>
+    <div class="card"><h3>Healthcare, finance, legal, logistics</h3><p class="sub"><b>Audit package.</b> Show clients and insurers what your agents can do and what they did.</p></div>
+  </div>
+  <p style="margin-top:16px">Roles in the workspace: owner, security operator, analyst, approver, integration admin, auditor, and an external case contact who sees only what you explicitly share.</p>
+</div></section>
+
+<section class="block" id="roles"><div class="wrap">
+  <div class="eyebrow">Choose your role</div><h2>The workspace takes on the color of the person using it.</h2>
+  <p>Each role has its own accent and its own short list of relevant screens. Pick yours to start there, or use "View as" in the header on any page. The choice is remembered on this device.</p>
+  <p class="sub" id="persona-note">Appearance only. Choosing a role never grants access: permissions are enforced by the server. Status colors (allowed, blocked, review required, unknown) stay the same for every role.</p>
+  <div class="grid roles" data-roles></div>
+</div></section>
+
+<section class="block alt" id="interop"><div class="wrap">
+  <div class="eyebrow">Interoperability</div><h2>A trust layer, not another registry to join.</h2>
+  <p>Cybergents is designed to work alongside your identity providers, agent platforms, API gateways, and agent protocols. Outside agents do not have to register first; open verification checks the credentials they present. Protocol metadata and self-declared names are treated as clues, never as proof.</p>
+  <p class="sub"><b>Status:</b> integrations are in design. None has been verified live yet, and this page will say so until they are.</p>
+</div></section>
+
+<section class="block" id="status"><div class="wrap">
+  <div class="eyebrow">Straight talk</div><h2>What this site is, and is not.</h2>
+  <div class="grid">
+    <div class="card"><h3>It is</h3><p class="sub">A design prototype with illustrative records and simulated actions, so you can judge the experience.</p></div>
+    <div class="card"><h3>It is not</h3><p class="sub">A shipping product, a security certification, a guarantee against attacks, or a legal opinion on responsibility.</p></div>
+    <div class="card"><h3>Our rule</h3><p class="sub">We will not describe a capability as working until it has been tested, and we will say what remains untested.</p></div>
+  </div>
+</div></section>
+
+<section class="block alt" id="faq"><div class="wrap">
+  <div class="eyebrow">Questions</div><h2>Frequently asked</h2>
+  <div style="max-width:780px">
+    <details class="faq"><summary>Does Cybergents replace my identity provider or agent platform?</summary><p>No. It is designed to work with them and to make its own decisions about authority and evidence.</p></details>
+    <details class="faq"><summary>Do outside agents have to register with Cybergents?</summary><p>No. Unknown agents can reach public resources. Protected actions require verifiable credentials and valid delegated authority.</p></details>
+    <details class="faq"><summary>If an agent's identity is verified, is it safe to let it act?</summary><p>No. Identity, authorization, and posture are judged separately, and trust is rechecked when conditions change.</p></details>
+    <details class="faq"><summary>What if a system can only be observed, not controlled?</summary><p>It is labeled monitor-only. Monitoring never counts as enforcement, and the gap shows in your coverage.</p></details>
+    <details class="faq"><summary>Can AI make the security decisions?</summary><p>Authorization and enforcement are deterministic rules. AI can help summarize and recommend, with human review, and the product works without it.</p></details>
+    <details class="faq"><summary>What does it cost?</summary><p>Pricing is not set. Early access partners help shape it.</p></details>
+  </div>
+</div></section>
+
+<section class="block alt" id="early"><div class="wrap">
+  <div class="eyebrow">Early access</div><h2>Help shape the first release.</h2>
+  <p>Tell us where your agents work today. The button opens your email app with your answers; this site does not store them.</p>
+  <form class="early" id="early">
+    <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+    <div><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div><label for="biz">Business and industry</label><input id="biz" name="biz" autocomplete="organization" required></div>
+    <div><label for="use">Where would you start?</label><select id="use" name="use"><option>Internal agent defense</option><option>External agent handshake</option><option>Audit package</option><option>Not sure yet</option></select></div>
+    <div><label for="notes">Anything else (optional)</label><textarea id="notes" name="notes" rows="3"></textarea></div>
+    <button class="btn primary" type="submit">Request early access</button>
+  </form>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <p><b>Cybergents</b> · <a href="workspace/index.html">Workspace prototype (14 screens)</a></p>
+  <p>All data and actions on this site are illustrative. Cybergents does not claim security certification or formal compliance, and it does not determine legal liability. Evidence it produces can support investigations, disputes, and reviews.</p>
+</div></footer>
+<script src="site.config.js"></script>
+<script src="assets/personas-data.js"></script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "cybergents-website",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Cybergents landing page and 14-screen interactive workspace prototype (static, sample data).",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node scripts/check.js",
+    "serve": "npx --yes serve . -l 4173",
+    "verify": "npm run build && npm run check && npm run test",
+    "test": "node --test tests/behavior.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}
