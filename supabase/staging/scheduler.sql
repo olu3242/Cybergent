@@ -3,7 +3,7 @@
 -- Applied to the staging project fnihmhirznwmvdvbmkbe on 2026-12-04.
 
 create extension if not exists pg_cron;
-create extension if not exists pg_net;
+create extension if not exists pg_net with schema extensions;  -- not public: keeps the Data API surface clean
 
 -- Bearer for POST /api/internal/reliability, generated inside the database so it never passes through a
 -- client. An operator copies it from Supabase Dashboard → Vault into CG_RELIABILITY_SECRET on the deployment.
