@@ -33,7 +33,8 @@ Agent ──request──▶ Enforcement point (customer API gateway / agent run
 - Tenant = `workspaces`. Membership = `memberships(workspace_id, user_id, role)`, one row per role.
 - Roles: `owner, security_admin, analyst, approver, integration_admin, auditor, external_contact`. Platform admins live in `platform_admins` and get **no** tenant evidence access.
 - `app.has_role()` / `app.is_staff()` (security definer) back every RLS policy. External contacts see only incidents with `shared_with_external` and notifications addressed to their role.
-- `anon` has no table grants. Leads are service-role only.
+- `anon` has no table grants and cannot execute any `public` function; default privileges strip anon from future objects too. Leads are service-role only (RLS on, no policies, by design).
+- Write policies are split per action (insert/update/delete) so each (role, action) has a single permissive policy; `auth.uid()` in policies is wrapped in `(select …)`.
 - Writes that carry invariants go only through functions: `record_decision`, `cast_vote`, `report_outcome`, `create_workspace`, `expire_requests`.
 
 ## 4. Invariants (all covered by `npm run test:db` or `npm test`)
@@ -65,7 +66,7 @@ Human routes (session cookie): `POST /api/v1/workspaces/:slug/requests/:ref/vote
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Engine, schema, RLS, sample workspace, landing, API contract | **This PR** |
-| 1 | Supabase project + env, MFA enrolment/challenge UI (TOTP), API key UI, agent/connection/delegation CRUD, policy draft editor + publish | Next |
+| 1 | ~~Supabase project~~ (applied: `core`, `hardening`) + env, MFA enrolment/challenge UI (TOTP), API key UI, agent/connection/delegation CRUD, policy draft editor + publish | Next |
 | 2 | Notification worker (Edge Function + `pg_cron`: claims `queued` rows with `for update skip locked`, exponential backoff, `failed` after N), `expire_requests` cron, email provider | Next |
 | 3 | Partner credential verification (JWKS/OIDC/SPIFFE), connector SDK for gateways, outcome reconciliation jobs | Later |
 | 4 | Audit share links (redacted, time-boxed, `audit_shares`), PDF package, AI summarization layer (advisory only, never authorizes) | Later |

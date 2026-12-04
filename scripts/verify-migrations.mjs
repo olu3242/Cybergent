@@ -52,6 +52,10 @@ ok((await as(U3, () => db.query(`select * from public.policies where workspace_i
 await rejects(as(null, () => db.query("select * from public.workspaces")), /permission denied/, "anon has no table access");
 await rejects(as(null, () => db.query("select * from public.early_access_leads")), /permission denied/, "anon cannot read leads");
 await rejects(db.query("insert into public.workspaces (slug, name) values ('demo', 'x')"), /check constraint/, "slug 'demo' is reserved");
+await rejects(as(null, () => db.query("select public.create_workspace('anonco', 'Anon')")), /permission denied/, "anon cannot create workspaces");
+await rejects(as(null, () => db.query("select * from public.member_security($1)", [ws1])), /permission denied/, "anon cannot read member security");
+await as(U1, () => db.query(`insert into public.agents (workspace_id, stable_id, name, origin) values ('${ws1}', 'AGT-T1', 'Write-policy probe', 'internal')`)).then(() => console.log("  ✓ owner can write agents (split policies)"));
+await rejects(as(U3, () => db.query(`insert into public.agents (workspace_id, stable_id, name, origin) values ('${ws1}', 'AGT-T2', 'x', 'internal')`)), /row-level security/, "other tenant cannot write agents");
 const rules = await as(U1, () => db.query(`select r.* from public.policy_rules r join public.policies p on p.id = r.policy_id where p.workspace_id = '${ws1}' and p.status = 'active'`));
 ok(rules.rows.length === 4, "starter policy v1 active with 4 rules");
 await rejects(as(U1, () => db.query(`update public.policy_rules set response = 'allow' where workspace_id = '${ws1}'`)), /immutable/, "active policy rules are immutable");
