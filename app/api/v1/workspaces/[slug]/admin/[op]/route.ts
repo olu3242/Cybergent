@@ -2,7 +2,7 @@ import { canManage } from "@/lib/admin/schemas";
 import { DEMO_SLUG } from "@/lib/nav";
 import { OPS, type OpName } from "@/lib/server/admin";
 import { fromPg, json, problem, sameOrigin } from "@/lib/server/http";
-import { rateLimit } from "@/lib/server/rate-limit";
+import { protectRateLimit } from "@/lib/server/protected-rate-limit";
 import { supabaseServer } from "@/lib/supabase/server";
 
 // POST /api/v1/workspaces/:slug/admin/:op — administrative mutations for the signed-in user's workspace.
@@ -17,7 +17,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   if (!db) return problem(503, "Live workspaces are not configured on this deployment");
   const { data: { user } } = await db.auth.getUser();
   if (!user) return problem(401, "Sign in required", { code: "UNAUTHENTICATED" });
-  if (!rateLimit("admin:" + user.id, 30, 1)) return problem(429, "Too many changes in a short time. Try again shortly.", { retryAfter: 2 });
+  const limited = await protectRateLimit("admin", user.id);
+  if (limited) return limited;
 
   const { data: ws } = await db.from("workspaces").select("id").eq("slug", slug).maybeSingle();
   if (!ws) return problem(404, "Workspace not found");

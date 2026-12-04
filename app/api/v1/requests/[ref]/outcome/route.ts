@@ -1,3 +1,4 @@
+import { protectRateLimit } from "@/lib/server/protected-rate-limit";
 import { z } from "zod";
 import { authenticateGateway } from "@/lib/server/gateway";
 import { fromPg, json, problem } from "@/lib/server/http";
@@ -9,6 +10,8 @@ const Body = z.object({ bindingHash: z.string().regex(/^[0-9a-f]{64}$/), confirm
 export async function POST(req: Request, { params }: { params: Promise<{ ref: string }> }) {
   const auth = await authenticateGateway(req, "outcomes:write");
   if (!auth.ok) return problem(auth.status, auth.error);
+  const limited = await protectRateLimit("outcome", auth.keyId, auth.admin);
+  if (limited) return limited;
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return problem(422, "Invalid request", { issues: parsed.error.issues });
   const { ref } = await params;

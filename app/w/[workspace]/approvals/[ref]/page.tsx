@@ -19,6 +19,8 @@ export default async function Review({ params }: { params: Promise<{ workspace: 
     <>
       <PageHeader k="approvals" mode={repo.workspace.mode} title={`Review ${r.ref}`} intro="Confirm the exact target and destination. Each approval is tied to this request and expires if the proposal changes."
         actions={<><ButtonLink href={`/api/v1/workspaces/${s}/evidence?ref=${encodeURIComponent(r.ref)}`} prefetch={false}>Export request evidence</ButtonLink><ButtonLink href={`/w/${s}/approvals`}>Back to inbox</ButtonLink></>} />
+      {(r.status === "expired" || (r.status === "on_hold" && !open)) &&
+        <p className="mt-5 text-sm text-ink-muted">The approval window ended. A new request is needed to continue.</p>}
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         <Stat label="Request" value={r.ref} hint={r.agentName} />
         <Stat label="Independent reviews" value={`${r.approvals} of ${r.requiredApprovals}`} hint={r.approverRoles.map((x) => ROLE_LABEL[x]).join(" and ") || "Standing policy"} data-stat="reviews" />

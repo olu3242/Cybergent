@@ -15,6 +15,5 @@ export async function authenticateGateway(req: Request, scope: GatewayScope) {
   const [{ data: key }, hash] = await Promise.all([admin.rpc("gateway_key", { p_prefix: parsed.prefix }), pepperedHash(parsed.key)]);
   if (!key || !sameDigest(hash, key.key_hash)) return { ok: false, error: "Invalid API key", status: 401 } as const;
   if (!(key.scopes as string[]).includes(scope)) return { ok: false, error: `This key lacks the ${scope} scope`, status: 403 } as const;
-  void admin.from("api_keys").update({ last_used_at: new Date().toISOString() }).eq("id", key.id).then(() => {});
   return { ok: true, admin, workspaceId: key.workspace_id as string, keyId: key.id as string } as const;
 }

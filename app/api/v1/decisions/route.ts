@@ -2,14 +2,15 @@ import { bindingHash, decide } from "@/lib/engine";
 import { assembleDecision, DecisionBody, decisionPayload, type GatewayContext } from "@/lib/gateway/assemble";
 import { authenticateGateway } from "@/lib/server/gateway";
 import { fromPg, json, problem } from "@/lib/server/http";
-import { rateLimit } from "@/lib/server/rate-limit";
+import { protectRateLimit } from "@/lib/server/protected-rate-limit";
 
 // POST /api/v1/decisions — called by an enforcement point BEFORE a protected action runs.
 // Headers: Authorization: Bearer cg_live_…, Idempotency-Key: <8-200 chars>
 export async function POST(req: Request) {
   const auth = await authenticateGateway(req, "decisions:write");
   if (!auth.ok) return problem(auth.status, auth.error);
-  if (!rateLimit("dec:" + auth.keyId, 120, 20)) return problem(429, "Rate limit exceeded", { retryAfter: 1 });
+  const limited = await protectRateLimit("decision", auth.keyId, auth.admin);
+  if (limited) return limited;
 
   const idem = req.headers.get("idempotency-key");
   if (!idem || idem.length < 8 || idem.length > 200) return problem(400, "Idempotency-Key header (8-200 chars) is required");

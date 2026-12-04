@@ -212,8 +212,18 @@ describe("5 · negative cases", () => {
     const g = generateApiKey();
     await rpc(OWNER, "admin_issue_api_key", [ws, "Second gateway", g.prefix, await hmacHex(PEPPER, g.key), null, null]);
     key = g.key;
-    const r = (await h.service(() => h.one("select public.report_outcome($1, $2, $3, true, '{}'::jsonb) as r", [ws, hold.id, "f".repeat(64)]))).r;
-    expect(r.status).toBe("voided");
+    const fixture = { ...hold, idempotency_key: "e2e-mismatched-outcome" };
+    const decision = await h.service(() => h.one(
+      "select public.record_decision($1,$2::jsonb) as r", [ws, JSON.stringify(fixture)],
+    ));
+    const { id, binding_hash } = decision.r.request;
+    await rpc(OWNER, "cast_vote", [id, "approve", binding_hash, "approver"], true);
+    await rpc(SECADMIN, "cast_vote", [id, "approve", binding_hash, "security_admin"], true);
+    const report = (requestId: string) => h.service(() => h.one(
+      "select public.report_outcome($1, $2, $3, true, '{}'::jsonb) as r", [ws, requestId, "f".repeat(64)],
+    ));
+    expect((await report(id)).r.status).toBe("voided");
+    await expect(report(hold.id)).rejects.toThrow(/not executable.*executed/);
   });
 
   it("refuses decisions on a disabled connection while keeping its history", async () => {
