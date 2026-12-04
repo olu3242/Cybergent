@@ -1,23 +1,19 @@
 import "server-only";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { parseApiKey, pepperedHash } from "./hash";
+import { parseApiKey, sameDigest, type GatewayScope } from "@/lib/keys";
+import { pepperedHash } from "./hash";
 
-/** Authenticate an enforcement point (API gateway / agent runtime) by workspace API key. */
-export async function authenticateGateway(req: Request) {
+/**
+ * Authenticate an enforcement point (API gateway / agent runtime) by workspace API key, and require a scope.
+ * Revoked and rotated-out keys never match: gateway_key() only returns keys with revoked_at null.
+ */
+export async function authenticateGateway(req: Request, scope: GatewayScope) {
   const admin = supabaseAdmin();
   if (!admin) return { ok: false, error: "Live API is not configured on this deployment", status: 503 } as const;
   const parsed = parseApiKey(req.headers.get("authorization"));
   if (!parsed) return { ok: false, error: "Missing or malformed API key", status: 401 } as const;
-  const { data: key } = await admin.from("api_keys").select("id, workspace_id, key_hash").eq("prefix", parsed.prefix).is("revoked_at", null).maybeSingle();
-  const hash = await pepperedHash(parsed.key);
-  if (!key || !timingSafeEqual(hash, key.key_hash)) return { ok: false, error: "Invalid API key", status: 401 } as const;
-  void admin.from("api_keys").update({ last_used_at: new Date().toISOString() }).eq("id", key.id).then(() => {});
+  const [{ data: key }, hash] = await Promise.all([admin.rpc("gateway_key", { p_prefix: parsed.prefix }), pepperedHash(parsed.key)]);
+  if (!key || !sameDigest(hash, key.key_hash)) return { ok: false, error: "Invalid API key", status: 401 } as const;
+  if (!(key.scopes as string[]).includes(scope)) return { ok: false, error: `This key lacks the ${scope} scope`, status: 403 } as const;
   return { ok: true, admin, workspaceId: key.workspace_id as string, keyId: key.id as string } as const;
-}
-
-function timingSafeEqual(a: string, b: string) {
-  if (a.length !== b.length) return false;
-  let r = 0;
-  for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return r === 0;
 }

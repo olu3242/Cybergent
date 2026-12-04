@@ -1,45 +1,18 @@
 // Applies supabase/migrations/*.sql to an in-process Postgres (PGlite) with a stubbed Supabase auth schema,
 // then exercises tenancy isolation, the decision → approval → outcome flow, and append-only guarantees.
 // Run: npm run test:db
-import { PGlite } from "@electric-sql/pglite";
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import assert from "node:assert/strict";
-
-const dir = join(import.meta.dirname, "..", "supabase", "migrations");
-const db = new PGlite();
-
-const AUTH_STUB = `
-create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls;
-create schema auth;
-create table auth.users (id uuid primary key, email text);
-create table auth.mfa_factors (id uuid primary key default gen_random_uuid(), user_id uuid references auth.users, status text);
-create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
-create function auth.uid() returns uuid language sql stable as $$ select nullif(auth.jwt()->>'sub', '')::uuid $$;
-grant usage on schema auth to anon, authenticated, service_role;
-grant execute on all functions in schema auth to anon, authenticated, service_role;
-`;
+import { createDb } from "./db-harness.mjs";
 
 const U1 = "11111111-1111-1111-1111-111111111111"; // owner + approver of ws1
 const U2 = "22222222-2222-2222-2222-222222222222"; // security_admin of ws1
 const U3 = "33333333-3333-3333-3333-333333333333"; // owner of ws2 (other tenant)
 
-async function as(user, fn, { aal2 = false } = {}) {
-  const now = Math.floor(Date.now() / 1000);
-  const claims = user ? { sub: user, role: "authenticated", aal: aal2 ? "aal2" : "aal1", amr: aal2 ? [{ method: "totp", timestamp: now - 30 }] : [{ method: "otp", timestamp: now }] } : {};
-  await db.exec(`set role ${user ? "authenticated" : "anon"}; select set_config('request.jwt.claims', '${JSON.stringify(claims)}', false);`);
-  try { return await fn(); } finally { await db.exec(`reset role; select set_config('request.jwt.claims', '', false);`); }
-}
-const one = async (sql, params) => (await db.query(sql, params)).rows[0];
 const rejects = async (p, re, label) => { await assert.rejects(p, re, label); console.log("  ✓", label); };
 const ok = (cond, label) => { assert.ok(cond, label); console.log("  ✓", label); };
 
 process.on("unhandledRejection", (e) => { console.error("\n✗", e.message, e.where ? `\n  at ${e.where}` : ""); process.exit(1); });
-await db.exec(AUTH_STUB);
-for (const f of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) {
-  await db.exec(readFileSync(join(dir, f), "utf8"));
-  console.log("applied", f);
-}
+const { db, as, one } = await createDb({ log: console.log });
 await db.exec(`insert into auth.users (id) values ('${U1}'), ('${U2}'), ('${U3}');
   insert into auth.mfa_factors (user_id, status) values ('${U1}', 'verified');`);
 
@@ -54,11 +27,10 @@ await rejects(as(null, () => db.query("select * from public.early_access_leads")
 await rejects(db.query("insert into public.workspaces (slug, name) values ('demo', 'x')"), /check constraint/, "slug 'demo' is reserved");
 await rejects(as(null, () => db.query("select public.create_workspace('anonco', 'Anon')")), /permission denied/, "anon cannot create workspaces");
 await rejects(as(null, () => db.query("select * from public.member_security($1)", [ws1])), /permission denied/, "anon cannot read member security");
-await as(U1, () => db.query(`insert into public.agents (workspace_id, stable_id, name, origin) values ('${ws1}', 'AGT-T1', 'Write-policy probe', 'internal')`)).then(() => console.log("  ✓ owner can write agents (split policies)"));
-await rejects(as(U3, () => db.query(`insert into public.agents (workspace_id, stable_id, name, origin) values ('${ws1}', 'AGT-T2', 'x', 'internal')`)), /row-level security/, "other tenant cannot write agents");
+await rejects(as(U1, () => db.query(`insert into public.agents (workspace_id, stable_id, name, origin) values ('${ws1}', 'AGT-T1', 'x', 'internal')`)), /permission denied/, "direct table writes are refused, even for owners (admin functions only)");
 const rules = await as(U1, () => db.query(`select r.* from public.policy_rules r join public.policies p on p.id = r.policy_id where p.workspace_id = '${ws1}' and p.status = 'active'`));
 ok(rules.rows.length === 4, "starter policy v1 active with 4 rules");
-await rejects(as(U1, () => db.query(`update public.policy_rules set response = 'allow' where workspace_id = '${ws1}'`)), /immutable/, "active policy rules are immutable");
+await rejects(db.query(`update public.policy_rules set response = 'allow' where workspace_id = '${ws1}'`), /immutable/, "active policy rules are immutable, even to the table owner");
 
 console.log("decision → approval → outcome");
 const binding = "a".repeat(64);
@@ -79,6 +51,7 @@ const reqId = d1.request.id;
 ok((await one(`select count(*)::int n from public.notifications where workspace_id = '${ws1}'`)).n === 2, "one notification per approver role");
 
 await rejects(as(U1, () => db.query("select public.cast_vote($1, 'approve', $2, 'approver')", [reqId, binding])), /multifactor/, "vote without fresh MFA is refused");
+await rejects(as(U1, () => db.query("select public.cast_vote($1, 'approve', $2, 'approver')", [reqId, binding]), { aal2: true, mfaAgeSeconds: 601 }), /multifactor/, "AAL2 with a stale TOTP check is refused");
 await rejects(as(U1, () => db.query("select public.cast_vote($1, 'approve', $2, 'approver')", [reqId, "b".repeat(64)]), { aal2: true }), /exact request/, "vote for a different binding is refused");
 await rejects(as(U3, () => db.query("select public.cast_vote($1, 'approve', $2, 'owner')", [reqId, binding]), { aal2: true }), /do not hold/, "other tenant cannot vote");
 const v1 = (await as(U1, () => one("select public.cast_vote($1, 'approve', $2, 'approver') as r", [reqId, binding]), { aal2: true })).r;
@@ -97,6 +70,27 @@ const d3 = (await one("select public.record_decision($1, $2::jsonb) as r", [ws1,
 await db.exec("reset role");
 const inc = await one(`select * from public.incidents where request_id = '${d3.request.id}'`);
 ok(inc && inc.local_block_at && !inc.provider_revoked_at, "blocked protected request opens incident; local block ≠ provider revocation");
+
+await db.exec("set role service_role");
+const approvedRequest = (await one("select public.record_decision($1, $2::jsonb) as r", [ws1, decisionPayload("key-reviewed-outcome")])).r.request;
+await db.exec("reset role");
+await as(U1, () => one("select public.cast_vote($1, 'approve', $2, 'approver')", [approvedRequest.id, binding]), { aal2: true });
+await as(U2, () => one("select public.cast_vote($1, 'approve', $2, 'security_admin')", [approvedRequest.id, binding]), { aal2: true });
+await db.exec("set role service_role");
+const confirmed = (await one("select public.report_outcome($1, $2, $3, true, $4::jsonb) as r", [
+  ws1, approvedRequest.id, binding, JSON.stringify({ receipt_id: "staging-example" }),
+])).r;
+await db.exec("reset role");
+ok(confirmed.status === "executed", "a confirmed outcome is recorded after two approvals");
+const receiptTrail = await as(U1, () => db.query(
+  "select source, payload from public.evidence where workspace_id = $1 and request_id = $2 order by id",
+  [ws1, approvedRequest.id],
+));
+assert.equal(receiptTrail.rows.length, 4);
+assert.deepEqual(receiptTrail.rows.slice(1, 3).map(({ payload }) => [payload.slot, payload.status]), [
+  ["approver", "on_hold"], ["security_admin", "approved"],
+]);
+ok(receiptTrail.rows[3].payload.receipt_id === "staging-example", "request evidence links the decision, two distinct approvals, and outcome receipt");
 
 console.log("evidence integrity");
 const chain = (await db.query(`select prev_hash, content_hash from public.evidence where workspace_id = '${ws1}' order by id`)).rows;

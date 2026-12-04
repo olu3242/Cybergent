@@ -6,6 +6,7 @@ import { DataPanel } from "@/components/workspace/data-panel";
 import { PageHeader } from "@/components/workspace/page-header";
 import { ReviewActions } from "@/components/workspace/review-actions";
 import { STATUS_LABEL } from "@/components/workspace/cells";
+import { RUN, WorkflowSteps } from "@/components/workspace/workflow-run";
 import { getRepo } from "@/lib/data";
 import { dateTime, ROLE_LABEL } from "@/lib/format";
 
@@ -18,7 +19,9 @@ export default async function Review({ params }: { params: Promise<{ workspace: 
   return (
     <>
       <PageHeader k="approvals" mode={repo.workspace.mode} title={`Review ${r.ref}`} intro="Confirm the exact target and destination. Each approval is tied to this request and expires if the proposal changes."
-        actions={<ButtonLink href={`/w/${s}/approvals`}>Back to inbox</ButtonLink>} />
+        actions={<><ButtonLink href={`/api/v1/workspaces/${s}/evidence?ref=${encodeURIComponent(r.ref)}`} prefetch={false}>Export request evidence</ButtonLink><ButtonLink href={`/w/${s}/approvals`}>Back to inbox</ButtonLink></>} />
+      {(r.status === "expired" || (r.status === "on_hold" && !open)) &&
+        <p className="mt-5 text-sm text-ink-muted">The approval window ended. A new request is needed to continue.</p>}
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         <Stat label="Request" value={r.ref} hint={r.agentName} />
         <Stat label="Independent reviews" value={`${r.approvals} of ${r.requiredApprovals}`} hint={r.approverRoles.map((x) => ROLE_LABEL[x]).join(" and ") || "Standing policy"} data-stat="reviews" />
@@ -36,6 +39,16 @@ export default async function Review({ params }: { params: Promise<{ workspace: 
         <ul className="mt-2 divide-y divide-line">{r.checks.map((c) => <li key={c.key} className="flex items-start justify-between gap-4 py-3"><span><span className="font-medium">{c.label}</span><small className="block text-sm text-ink-muted">{c.detail}</small></span><StatusChip label={c.result} tone={c.tone} /></li>)}</ul>
         {r.reasons.length > 0 && <p className="mt-3 text-sm text-ink-muted">{r.reasons.join(" ")}</p>}
       </section>
+      {r.escalation && (
+        <section className="glass mt-6 p-5" aria-labelledby="esc">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="esc" className="text-base font-semibold">Escalation schedule</h2>
+            <StatusChip label={RUN[r.escalation.status].label} tone={RUN[r.escalation.status].tone} />
+          </div>
+          <p className="mt-1 text-sm text-ink-muted">Reminders and escalation change who is told, never who may approve. The deadline stays {r.expiresAt ? dateTime(r.expiresAt) : "as set"}.</p>
+          <WorkflowSteps run={r.escalation} />
+        </section>
+      )}
       {r.outcome === "review_required" && <ReviewActions mode={repo.workspace.mode} slug={s} refId={r.ref} bindingHash={r.bindingHash} approverRoles={r.approverRoles} required={r.requiredApprovals} approvals={r.approvals} open={open} />}
     </>
   );

@@ -1,21 +1,29 @@
+import { ConnectionsAdmin } from "@/components/admin/connections-admin";
+import { ReadOnlyNote } from "@/components/admin/kit";
 import { ButtonLink } from "@/components/ui/button";
-import { DataPanel } from "@/components/workspace/data-panel";
 import { PageHeader } from "@/components/workspace/page-header";
-import { getRepo } from "@/lib/data";
-
-const yes = (b: boolean) => (b ? "Yes" : "No");
-const COV = { enforced: "Enforced", verified: "Verified", monitor_only: "Monitor only", none: "Unknown" } as const;
+import { canManage } from "@/lib/admin/schemas";
+import { getMyRoles, getRepo } from "@/lib/data";
+import { env } from "@/lib/env";
 
 type P = { params: Promise<{ workspace: string }> };
 export default async function Integrations({ params }: P) {
-  const repo = await getRepo((await params).workspace), s = repo.workspace.slug;
-  const list = await repo.connections();
+  const repo = await getRepo((await params).workspace), s = repo.workspace.slug, mode = repo.workspace.mode;
+  const [list, roles] = await Promise.all([repo.connections(), getMyRoles(repo.workspace.id)]);
+  const canEdit = mode === "live" && canManage(roles, "connections");
   return (
     <>
-      <PageHeader k="integrations" mode={repo.workspace.mode} actions={<><ButtonLink variant="primary" href={`/w/${s}/setup`}>Review setup</ButtonLink><ButtonLink href={`/w/${s}/overview`}>Open security overview</ButtonLink></>} />
-      <DataPanel title={repo.workspace.mode === "sample" ? "Connected systems · illustrative" : "Connected systems"} cols={["Connection", "Primary capability", "Discover", "Verify", "Enforce", "Confirm", "Coverage"]}
-        rows={list.map((c) => [c.name, c.capability, yes(c.discover), yes(c.verify), yes(c.enforce), yes(c.confirm), { chip: COV[c.coverage] }])} empty="No connections yet." />
-      <p className="mt-4 text-sm text-ink-faint">Integrations are in design. None has been verified live yet. A connection that can only observe is labeled monitor-only and never counted as enforcement.</p>
+      <PageHeader k="integrations" mode={mode} actions={<><ButtonLink variant="primary" href={`/w/${s}/keys`}>Gateway keys</ButtonLink><ButtonLink href={`/w/${s}/setup`}>Review setup</ButtonLink></>} />
+      {!canEdit && <ReadOnlyNote mode={mode} allowed="workspace owners and integration administrators" what="add, edit and disable connections" />}
+      <ConnectionsAdmin slug={s} connections={list} canEdit={canEdit} />
+      <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <div className="glass p-5"><h3 className="font-semibold">Monitor-only vs enforced</h3><p className="mt-1 text-sm text-ink-muted">Monitor-only connections observe and record. Their decisions are advisory and never counted as protection. Enforced connections can hold or block an action before it runs.</p></div>
+        <div className="glass p-5"><h3 className="font-semibold">Configured vs verified</h3><p className="mt-1 text-sm text-ink-muted">Checkboxes record what a connection is configured to do. Readiness comes from evidence: a passing gateway check, then decisions and confirmed receipts. Changing the type or Enforce resets readiness.</p></div>
+        <div className="glass p-5"><h3 className="font-semibold">Gateway check</h3><p className="mt-1 text-sm text-ink-muted">From your gateway, call the check with a key that has <code>decisions:write</code>:</p>
+          <pre className="mt-2 overflow-x-auto rounded-lg bg-black/40 p-3 font-mono text-[0.72rem] text-ink-muted">{`curl -X POST ${env.NEXT_PUBLIC_SITE_URL}/api/v1/connections/<connection-id>/check \\
+  -H "Authorization: Bearer $CYBERGENTS_KEY"`}</pre></div>
+      </div>
+      <p className="mt-4 text-sm text-ink-faint">Integrations are designed but none has been verified live in production. A passing check proves key scope and reachability, not that every route is protected.</p>
     </>
   );
 }
