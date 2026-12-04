@@ -18,10 +18,12 @@ export async function POST(req: Request) {
 
   const { data: expired, error: expiryError } = await db.rpc("expire_requests");
   if (expiryError) return problem(503, "Approval expiry is temporarily unavailable");
+  // Housekeeping only: a failed prune never blocks expiry or delivery.
+  const { data: pruned } = await db.rpc("prune_rate_buckets");
 
   const apiKey = process.env.RESEND_API_KEY;
   const sender = process.env.CG_NOTIFICATION_FROM;
-  if (!apiKey && !sender) return json({ expired, notifications: "disabled" });
+  if (!apiKey && !sender) return json({ expired, pruned, notifications: "disabled" });
   const site = new URL(env.NEXT_PUBLIC_SITE_URL);
   if (!apiKey || !sender || site.protocol !== "https:") {
     return problem(503, "Notification delivery is not fully configured", { expired });
@@ -51,5 +53,5 @@ export async function POST(req: Request) {
   const accepted = results.filter((result) => result.status === "fulfilled" && result.value === "accepted").length;
   const unsaved = results.filter((result) => result.status === "rejected").length;
   const pendingRetry = results.filter((result) => result.status === "fulfilled" && result.value === "retry").length;
-  return json({ expired, claimed: data.length, accepted, retryRequested: pendingRetry, unsaved }, unsaved ? 503 : 200);
+  return json({ expired, pruned, claimed: data.length, accepted, retryRequested: pendingRetry, unsaved }, unsaved ? 503 : 200);
 }

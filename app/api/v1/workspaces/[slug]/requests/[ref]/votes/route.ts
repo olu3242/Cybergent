@@ -40,5 +40,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
     return json({ error: "Rate limit exceeded", retryAfter }, 429, { "retry-after": String(retryAfter) });
   }
   if (error) return fromPg(error);
+  // The expiry transition is committed, but no vote was recorded: never report this as success.
+  if (data?.status === "expired") {
+    return problem(409, "This request expired. No vote was recorded.", { code: "EXPIRED", status: "expired" });
+  }
   return json(data);
 }

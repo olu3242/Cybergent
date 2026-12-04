@@ -46,9 +46,13 @@ export function ReviewActions({ mode, slug, refId, bindingHash, approverRoles, r
         setMsg("Verify your identity before voting.");
         return;
       }
+      if (res.status === 409 && j.code === "EXPIRED") {
+        setMsg("This request expired. No vote was recorded.");
+        router.refresh();
+        return;
+      }
       if (!res.ok) { setMsg(j.error ?? "Your vote was not recorded."); return; }
-      setMsg(j.status === "expired" ? "This request expired. No vote was recorded."
-        : `Recorded. Request is now ${String(j.status).replace("_", " ")} (${j.approvals} of ${j.required}).`);
+      setMsg(`Recorded. Request is now ${String(j.status).replace("_", " ")} (${j.approvals} of ${j.required}).`);
       router.refresh();
     } catch {
       setMsg("Could not confirm whether your vote was recorded. The request will refresh.");

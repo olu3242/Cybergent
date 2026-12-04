@@ -155,6 +155,37 @@ describe("shared rate limiter", () => {
   });
 });
 
+describe("follow-up gaps", () => {
+  it("prunes only rate buckets idle for more than a day", async () => {
+    await h.service(() => h.one("select public.consume_rate_limit('admin', $1) r", [reviewer]));
+    await h.db.query("insert into app.rate_buckets values ('admin', $1, 3, now() - interval '2 days')", [other]);
+    const pruned = await h.service(() => h.one("select public.prune_rate_buckets() n"));
+    expect(pruned.n).toBe(1);
+    const left = await h.one("select array_agg(principal::text order by principal) p from app.rate_buckets where operation = 'admin'");
+    expect(left.p).toContain(reviewer);
+    expect(left.p).not.toContain(other);
+    await expect(h.as(owner, () => h.one("select public.prune_rate_buckets()"))).rejects.toThrow(/permission denied/);
+  });
+
+  it("answers a vote on an expired request with 409, never success", async () => {
+    const chain = (data: unknown) => ({ select: () => ({ eq: () => ({ eq: () => ({ maybeSingle: async () => ({ data }) }), maybeSingle: async () => ({ data }) }) }) });
+    const userDb = {
+      auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: owner } } }) },
+      from: vi.fn((table: string) => chain(table === "workspaces" ? { id: workspace } : { id: "req-1" })),
+      rpc: vi.fn().mockResolvedValue({ data: { status: "expired" }, error: null }),
+    };
+    mocked.userClient.mockReturnValue(userDb);
+    mocked.admin.mockReturnValue({ rpc: vi.fn().mockResolvedValue({ data: { allowed: true, retry_after: 0 }, error: null }) });
+    const res = await vote(new Request("https://example.test", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ decision: "approve", bindingHash: binding, slotRole: "approver" }),
+    }), { params: Promise.resolve({ slug: "reliability", ref: "REQ-1" }) });
+    expect(res.status).toBe(409);
+    expect((await res.json()).code).toBe("EXPIRED");
+    expect(userDb.rpc).toHaveBeenCalledWith("cast_vote", expect.objectContaining({ p_decision: "approve" }));
+  });
+});
+
 it("authenticates the scheduled invocation and runs expiry with email disabled", async () => {
   vi.stubEnv("CG_RELIABILITY_SECRET", "synthetic-scheduler-secret");
   vi.stubEnv("RESEND_API_KEY", "");
@@ -169,8 +200,8 @@ it("authenticates the scheduled invocation and runs expiry with email disabled",
     expect(rpc).not.toHaveBeenCalled();
     const response = await post("Bearer synthetic-scheduler-secret");
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ expired: 2, notifications: "disabled" });
-    expect(rpc.mock.calls).toEqual([["expire_requests"]]);
+    expect(await response.json()).toEqual({ expired: 2, pruned: 2, notifications: "disabled" });
+    expect(rpc.mock.calls).toEqual([["expire_requests"], ["prune_rate_buckets"]]);
   } finally {
     vi.unstubAllEnvs();
   }
