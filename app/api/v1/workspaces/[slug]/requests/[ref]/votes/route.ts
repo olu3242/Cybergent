@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { supabaseServer } from "@/lib/supabase/server";
-import { fromPg, json, problem } from "@/lib/server/http";
+import { fromPg, json, problem, sameOrigin } from "@/lib/server/http";
 import { rateLimit } from "@/lib/server/rate-limit";
 
 // POST /api/v1/workspaces/:slug/requests/:ref/votes — a person approves or rejects one exact request.
@@ -13,6 +13,7 @@ const Body = z.object({
 });
 
 export async function POST(req: Request, { params }: { params: Promise<{ slug: string; ref: string }> }) {
+  if (!sameOrigin(req)) return problem(403, "Cross-origin request refused", { code: "ORIGIN" });
   const db = await supabaseServer();
   if (!db) return problem(503, "Live workspaces are not configured on this deployment");
   const { data: { user } } = await db.auth.getUser();

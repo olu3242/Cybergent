@@ -7,7 +7,7 @@ import { fromPg, json, problem } from "@/lib/server/http";
 const Body = z.object({ bindingHash: z.string().regex(/^[0-9a-f]{64}$/), confirmed: z.boolean(), receipt: z.record(z.string(), z.unknown()).optional() });
 
 export async function POST(req: Request, { params }: { params: Promise<{ ref: string }> }) {
-  const auth = await authenticateGateway(req);
+  const auth = await authenticateGateway(req, "outcomes:write");
   if (!auth.ok) return problem(auth.status, auth.error);
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return problem(422, "Invalid request", { issues: parsed.error.issues });

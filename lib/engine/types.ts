@@ -11,6 +11,7 @@ export type Sensitivity = "public" | "internal" | "protected" | "sensitive";
 export type Outcome = "allowed" | "review_required" | "blocked";
 export type RuleResponse = "allow" | "review" | "block" | "monitor" | "restricted";
 export type Assurance = "verified" | "reported" | "unknown";
+export type AgentLifecycle = "active" | "suspended" | "retired";
 
 export type WorkspaceRole =
   | "owner"
@@ -37,6 +38,8 @@ export interface AgentContext {
   operator?: string | null;
   posture: Posture;
   credential: Credential | null;
+  /** Registry lifecycle. Anything but active is denied before policy is consulted. Undefined = active. */
+  lifecycle?: AgentLifecycle;
 }
 
 export interface Delegation {

@@ -95,13 +95,16 @@ export function decide(input: DecisionInput): Decision {
   let requiredApprovals = 0;
   let approverRoles: WorkspaceRole[] = [];
 
+  const inactive = agent.lifecycle != null && agent.lifecycle !== "active";
   const hardBlock =
+    inactive ||
     (protectedTarget && (agent.identity === "unverified" || !credFresh)) ||
     (protectedTarget && activeDelegations.length === 0) ||
     agent.operatorVerified === false;
 
   if (hardBlock) {
     outcome = "blocked";
+    if (inactive) reasons.push(`Agent is ${agent.lifecycle} in the registry.`);
     if (protectedTarget && agent.identity === "unverified") reasons.push("Protected target requires a verified identity.");
     if (protectedTarget && !credFresh) reasons.push("Protected target requires a fresh scoped credential.");
     if (protectedTarget && activeDelegations.length === 0) reasons.push("No active delegation for this agent.");
