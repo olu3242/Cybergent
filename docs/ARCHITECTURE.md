@@ -128,3 +128,42 @@ Durable orchestration lives in Postgres; the runtime is a stateless loop.
 
 Approval escalation, per held request: `remind` at deadline − `remindBeforeMinutes` (unfilled-slot holders who have not voted), `escalate` at deadline − `escalateBeforeMinutes` (holders of `backupRole` who have not voted; told whether their existing role can fill an open slot), `settle` at the deadline (expire if still waiting). A step due within a minute of the hold starting is recorded as skipped. Resolving the hold cancels the scheduled steps.
 
+
+## Gateway resume after human approval
+
+The enforcement gateway opts in by sending `autoResume: true` with its original
+decision. When the decision returns `resumeRequired: true`, persist the request
+reference, binding hash, and exact original proposal as a durable gateway job.
+Continue that job with `resumeHeldAction` in `lib/gateway/resume-client.ts`.
+The client performs one tick. Schedule later ticks when it returns a retry delay.
+Use a decisions key for the claim and an outcomes key for receipt reporting.
+
+- `POST /api/v1/requests/:ref/resume` accepts the original decision body, scoped
+  to the same workspace and originating gateway key. It returns a waiting or
+  terminal state until an executable approval exists. Material changes to the
+  request or published policy require a new approval.
+- On approval, the server reevaluates identity, credential scope, delegation,
+  policy and connection enforcement. A locked database transaction issues one
+  attempt, valid for at most 30 seconds and bounded by the original deadline
+  and credential and delegation expiries. Only a fresh `proceed: true` grants
+  dispatch. A repeated poll returns status and can return the original attempt
+  reference for reconciliation, with `proceed: false`.
+- Dispatch through a downstream adapter that durably deduplicates by
+  `attemptId` and enforces `validUntil` at acceptance. On timeout or an
+  ambiguous result, look up the existing receipt with a read-only call.
+  A lost grant response can require reconciliation even if no action ran.
+  Only submit a fresh decision after establishing that the earlier action did
+  not execute and the business still wants it.
+- Report through the existing outcome endpoint with `attemptId`. Confirmed
+  outcomes require a system-of-record `receipt.receipt_id`. A matching repeat
+  report replays safely. An uncertain outcome can be reconciled by a later
+  confirmed receipt for the same attempt. Legacy decision requests retain
+  their existing outcome protocol.
+
+Apply the resume migration before enabling opt-in for a real gateway. The
+hosted acceptance run requires a configured staging gateway, two reviewer
+sessions, and a synthetic downstream adapter with durable idempotency and a
+read-only receipt lookup. Record the hold, both reviews, dispatch and receipt
+under one request reference, and verify that a second request expires
+without dispatch. The local suite uses synthetic receipts and mocked
+gateway authentication with real database migrations.

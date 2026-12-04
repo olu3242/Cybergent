@@ -1,7 +1,15 @@
 // End-to-end: the invoice-export workflow (REQ-104 analogue) on real migrations in PGlite.
 // Console → admin_* functions; gateway → gateway_key/gateway_context → assembleDecision → decide → record_decision;
 // reviewers → cast_vote (fresh MFA from JWT); gateway → report_outcome; auditor → evidence. Synthetic data only.
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
+import { resumeHeldAction } from "@/lib/gateway/resume-client";
+import { POST as resumePost } from "@/app/api/v1/requests/[ref]/resume/route";
+import { POST as outcomePost } from "@/app/api/v1/requests/[ref]/outcome/route";
+
+const gatewayMock = vi.hoisted(() => vi.fn());
+vi.mock("server-only", () => ({}));
+vi.mock("@/lib/server/gateway", () => ({ authenticateGateway: gatewayMock }));
+vi.mock("@/lib/server/protected-rate-limit", () => ({ protectRateLimit: async () => null }));
 import { createDb } from "../scripts/db-harness.mjs";
 import { bindingHash, decide, type Decision } from "@/lib/engine";
 import { assembleDecision, DecisionBody, decisionPayload, type GatewayContext } from "@/lib/gateway/assemble";
@@ -39,7 +47,10 @@ async function gatewayDecide(apiKey: string, body: Record<string, unknown>, idem
   if (!a.ok) return { status: a.status, code: a.code };
   const d = decide(a.input);
   const hash = await bindingHash(a.input.agent.id, a.input.proposal);
-  const r = (await h.service(() => h.one("select public.record_decision($1, $2::jsonb) as r", [k.workspace_id, JSON.stringify(decisionPayload(a, d, b, hash, idem))]))).r;
+  const payload = JSON.stringify(decisionPayload(a, d, b, hash, idem));
+  const r = (await h.service(() => b.autoResume
+    ? h.one("select public.record_gateway_decision($1, $2, $3::jsonb) as r", [k.workspace_id, k.id, payload])
+    : h.one("select public.record_decision($1, $2::jsonb) as r", [k.workspace_id, payload]))).r;
   return { status: r.replay ? 200 : 201, decision: d, request: r.request, proceed: r.request.outcome === "allowed" && r.request.enforcement === "enforced" };
 }
 const exportBody = (extra: Record<string, unknown> = {}) => ({
@@ -150,6 +161,136 @@ describe("2-4 · gateway submits, two independent reviewers approve, gateway rep
     expect(trail.rows[3]!.payload.receipt_id).toBe("SIM-0001");
     const votes = await h.as(SECADMIN, () => h.db.query("select approver_id from public.approval_votes where request_id = $1", [hold.id]));
     expect(new Set(votes.rows.map((v: any) => v.approver_id)).size).toBe(2); // eslint-disable-line @typescript-eslint/no-explicit-any
+  });
+});
+
+describe("gateway resume", () => {
+  function wireGateway() {
+    const admin = {
+      from: () => ({
+        select: () => {
+          const filters = new Map<string, string>();
+          const filter = {
+            eq: (column: string, value: string) => { filters.set(column, value); return filter; },
+            maybeSingle: async () => {
+              const row = await h.service(() => h.one(
+                "select to_jsonb(action_requests) as request from public.action_requests where workspace_id=$1 and ref=$2 and ($3::uuid is null or resume_gateway_id=$3)",
+                [filters.get("workspace_id"), filters.get("ref"), filters.get("resume_gateway_id") ?? null],
+              ));
+              return { data: row?.request };
+            },
+          };
+          return filter;
+        },
+      }),
+      rpc: async (name: string, args: Record<string, unknown>) => {
+        const params = Object.values(args).map((value) => typeof value === "object" && value !== null
+          ? JSON.stringify(value) : value);
+        // The route intentionally sends JSON false to represent a failed revalidation.
+        if (name === "claim_gateway_resume" && args.p_context === false) params[7] = "false";
+        const calls: Record<string, string> = {
+          gateway_context: "select public.gateway_context($1,$2,$3,$4) as data",
+          claim_gateway_resume: "select public.claim_gateway_resume($1,$2,$3,$4,$5,$6,$7,$8) as data",
+          report_gateway_resume_outcome: "select public.report_gateway_resume_outcome($1,$2,$3,$6,$4,$5) as data",
+        };
+        try {
+          return await h.service(() => h.one(calls[name]!, params));
+        } catch (error) {
+          return { error };
+        }
+      },
+    };
+    gatewayMock.mockImplementation(async (_req, scope) => ({
+      ok: true, workspaceId: ws, keyId, admin, scope,
+    }));
+  }
+
+  it("resumes automatically after two approvals and reconciles an uncertain outcome without executing again", async () => {
+    wireGateway();
+    const proposal = DecisionBody.parse(exportBody({ autoResume: true }));
+    const decision = await gatewayDecide(key, proposal, "e2e-auto-resume");
+    if (!decision.request) throw new Error("missing request");
+    const id = decision.request.id;
+    const hash: string = decision.request.binding_hash;
+    const job = { baseUrl: "https://staging.example.test", decisionsKey: key, outcomesKey: key,
+      ref: decision.request.ref, bindingHash: hash, proposal };
+    const transport: typeof fetch = async (url, options) => {
+      const request = new Request(url, options);
+      const params = Promise.resolve({ ref: job.ref });
+      return request.url.endsWith("/resume") ? resumePost(request, { params }) : outcomePost(request, { params });
+    };
+    const execute = vi.fn(async () => null);
+    const lookupReceipt = vi.fn(async () => ({ receipt_id: "SIM-RESUMED" }));
+    const adapter = { execute, lookupReceipt };
+    expect((await resumeHeldAction(job, adapter, transport)).state).toBe("on_hold");
+    await rpc(OWNER, "cast_vote", [id, "approve", hash, "approver"], true);
+    expect((await resumeHeldAction(job, adapter, transport)).state).toBe("on_hold");
+    expect(execute).not.toHaveBeenCalled();
+    await rpc(SECADMIN, "cast_vote", [id, "approve", hash, "security_admin"], true);
+    await expect(h.service(() => h.one("select public.report_outcome($1,$2,$3,true,'{}')", [ws, id, hash])))
+      .rejects.toThrow(/attempt is required/);
+    expect((await resumeHeldAction({ ...job, proposal: { ...proposal, recordCount: 38 } }, adapter, transport)).state)
+      .toBe("refused");
+    expect((await resumeHeldAction(job, adapter, transport)).state).toBe("reconciliation_required");
+    expect(execute).toHaveBeenCalledTimes(1);
+    expect((await resumeHeldAction(job, adapter, transport)).state).toBe("executed");
+    expect(execute).toHaveBeenCalledTimes(1);
+    expect(lookupReceipt).toHaveBeenCalledTimes(1);
+    const { rows } = await h.as(OWNER, () => h.db.query(
+      "select subject, assurance from public.evidence where request_id=$1 order by id", [id],
+    ));
+    expect(rows).toHaveLength(6);
+    expect(rows.at(-1)).toMatchObject({ assurance: "verified" });
+  });
+
+  it("never reissues a dispatch when a response was lost", async () => {
+    wireGateway();
+    const proposal = DecisionBody.parse(exportBody({ autoResume: true }));
+    const decision = await gatewayDecide(key, proposal, "e2e-auto-resume-lost");
+    if (!decision.request) throw new Error("missing request");
+    const { id, binding_hash: hash, ref } = decision.request;
+    await rpc(OWNER, "cast_vote", [id, "approve", hash, "approver"], true);
+    await rpc(SECADMIN, "cast_vote", [id, "approve", hash, "security_admin"], true);
+    const post = async () => resumePost(new Request("https://example.test/resume", {
+      method: "POST", body: JSON.stringify(proposal),
+    }), { params: Promise.resolve({ ref }) });
+    const first = await (await post()).json();
+    expect(first).toMatchObject({ status: "dispatch_granted", proceed: true });
+    expect(await (await post()).json()).toMatchObject({
+      status: "dispatch_claimed", proceed: false, attemptId: first.attemptId,
+    });
+    await h.db.query("update app.execution_attempts set valid_until=now()-interval '1 second' where request_id=$1", [id]);
+    expect(await (await post()).json()).toMatchObject({
+      status: "reconciliation_required", proceed: false, attemptId: first.attemptId,
+    });
+  });
+
+  it("refuses dispatch after the original approval deadline or a loss of enforcement", async () => {
+    wireGateway();
+    const proposal = DecisionBody.parse(exportBody({ autoResume: true }));
+    const makeApproved = async (idem: string) => {
+      const decision = await gatewayDecide(key, proposal, idem);
+      if (!decision.request) throw new Error("missing request");
+      const { id, binding_hash, ref } = decision.request;
+      await rpc(OWNER, "cast_vote", [id, "approve", binding_hash, "approver"], true);
+      await rpc(SECADMIN, "cast_vote", [id, "approve", binding_hash, "security_admin"], true);
+      return { id, ref };
+    };
+    const call = async (ref: string) => resumePost(new Request("https://example.test/resume", {
+      method: "POST", body: JSON.stringify(proposal),
+    }), { params: Promise.resolve({ ref }) });
+    const stale = await makeApproved("e2e-auto-resume-stale");
+    await h.db.query("update public.action_requests set expires_at=now()-interval '1 second' where id=$1", [stale.id]);
+    expect(await (await call(stale.ref)).json()).toMatchObject({ status: "approval_window_ended", proceed: false });
+    const disabled = await makeApproved("e2e-auto-resume-disabled");
+    await h.db.query("update public.connections set can_enforce=false where id=$1", [conn]);
+    try {
+      expect((await call(disabled.ref)).status).toBe(409);
+    } finally {
+      await h.db.query("update public.connections set can_enforce=true where id=$1", [conn]);
+    }
+    expect((await h.one("select count(*)::int n from app.execution_attempts where request_id in ($1,$2)",
+      [stale.id, disabled.id])).n).toBe(0);
   });
 });
 

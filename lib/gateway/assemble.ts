@@ -4,6 +4,7 @@ import { deriveIdentity } from "@/lib/engine/identity";
 import type { AgentContext, DecisionInput, PolicyRule } from "@/lib/engine/types";
 
 export const DecisionBody = z.object({
+  autoResume: z.boolean().optional(),
   agent: z.object({ id: z.string().min(1).max(100).nullable(), label: z.string().max(200).optional() }),
   credential: z.object({ fingerprint: z.string().min(8).max(200) }).nullable().optional(),
   connectionId: z.string().uuid(),
