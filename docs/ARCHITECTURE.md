@@ -54,6 +54,9 @@ Agent ──request──▶ Enforcement point (customer API gateway / agent run
 11. A disabled connection accepts no new decisions (409 `CONNECTION_DISABLED`, nothing recorded); history is kept.
 12. Rotation revokes the old key and inserts the new one in one transaction; a revoked key never authorizes.
 13. One draft and one active policy per workspace. Draft saves carry a revision (stale → 409). Publish locks the workspace, checks the expected active version (stale → 409) and stores a rules digest.
+14. Workflows never authorize. Escalation changes who is notified, never who may vote: `cast_vote` (slot role, binding hash, fresh MFA, distinct approvers) is unchanged, and a held request keeps its original deadline.
+15. One workflow run per (workspace, definition, subject). Each step is lease-claimed; a stale lease can neither do work nor record a result. Retries back off 30 s·2ⁿ⁻¹ (≤ 15 min) and fail at 5 attempts. A failed step never cancels the deadline step.
+16. Reminder and escalation notices are per user, deduplicated per step and user, and are dropped at expansion and again before dispatch once the request resolves or the recipient has voted.
 
 ## 5. Gateway API (v1)
 `POST /api/v1/decisions`, with headers `Authorization: Bearer cg_live_<prefix>_<secret>` and `Idempotency-Key`:
@@ -80,6 +83,7 @@ Human routes (session cookie): `POST /api/v1/workspaces/:slug/requests/:ref/vote
 | 0 | Engine, schema, RLS, sample workspace, landing, API contract | Done |
 | 1 | Supabase project (applied: `core`, `hardening`, `admin_console`, `admin_fk_indexes`), MFA enrolment/challenge UI (TOTP), admin console (connections, agents/delegations, gateway keys, policy drafts + publish) | **Built; hosted two-reviewer MFA scenario pending** (staging gate) |
 | 2 | Bounded approval expiry, notification worker with retry and provider idempotency, shared Postgres HTTP rate limits (applied: `operational_reliability`, `rate_bucket_pruning`) | Implemented and migrated to the hosted project. Staging scheduler, provider and deployment validation pending. |
+| 2b | Workflow OS (Postgres-native: versioned definitions, runs, lease-claimed steps, TS handler registry on the scheduler tick) and scenario 1, approval escalation (applied: `workflow_os`) | Implemented, applied to the hosted project and verified locally. Staging run pending the scheduler URL and deployment secrets. Next scenarios (credential and key hygiene, then incident containment) start after escalation passes in staging; moving protected-action review onto the engine is deferred. |
 | 3 | Partner credential verification (JWKS/OIDC/SPIFFE), connector SDK for gateways, outcome reconciliation jobs | Later |
 | 4 | Audit share links (redacted, time-boxed, `audit_shares`), PDF package, AI summarization layer (advisory only, never authorizes) | Later |
 | 5 | Billing (Stripe, seat + protected-route metering), platform admin console, SSO/SCIM | Later |
@@ -108,4 +112,19 @@ Human routes (session cookie): `POST /api/v1/workspaces/:slug/requests/:ref/vote
 
 One invocation expires up to 200 overdue holds and claims up to 10 email deliveries. The expiry transition appends an audit event, evidence record, and owner notification whether the transition was caused by a late vote or scheduled cleanup. A late vote gets HTTP 409 `EXPIRED`; it is never reported as success, and no vote row is written. For approval mail, the worker skips resolved or expired requests. It checks confirmed staff membership and email again before dispatch. Each email contains a generic sign-in link and no event or customer details.
 
+Workflow steps run in the same invocation, after pruning and before delivery, so a reminder queued by a step is sent in the same tick. A workflow failure is reported in the response (`workflows`) and never blocks expiry or delivery. The database-only expiry job still expires holds when the app is unreachable, so the escalation `settle` step is a second path to the same once-only expiry, not the only one.
+
 A delivery lease lasts two minutes, with exponential retry delays and at most five attempts. Interrupted workers are recovered after lease expiry. The request uses a stable provider idempotency key. Deliveries older than 12 hours are closed without further sends so retries remain within the provider's documented window. Keep the sender and link configuration stable while pending deliveries retry. A provider acceptance ID records acceptance, not inbox delivery. Notification summaries can show failure if some recipients were ineligible or a send could not be confirmed.
+
+## 9. Workflow OS
+
+Durable orchestration lives in Postgres; the runtime is a stateless loop.
+
+- **Definitions** (`workflow_definitions`, keyed by key + version) are seeded by migration: `approval_escalation` v1 is active; `credential_hygiene` and `incident_containment` are planned.
+- **Runs** (`workflow_runs`) are started by database triggers on the subject (here: a request entering `on_hold` under a review rule with escalation). The request copies that rule's `escalation` from the exact policy version that governed it.
+- **Steps** (`workflow_steps`) are scheduled with a due time. `claim_workflow_steps` recovers expired leases, then leases due steps (`for update skip locked`). A handler either does its work and finishes the step in one SQL transaction (`wf_approval_*`, fenced by step id and lease) or returns a result that `complete_workflow_step` records with the same fence.
+- **Runtime** (`lib/workflows`): a registry keyed `definition.step`. Unknown handler → failed (`no_handler`); a thrown error → retry with backoff. Called from `POST /api/internal/reliability` every minute.
+- **Visibility**: `workflow.started|completed|failed`, `approval.reminder`, `approval.escalated` events; escalation evidence records `vote_authority: unchanged`. Staff read runs and steps (RLS); only the service role can claim, complete or run steps.
+
+Approval escalation, per held request: `remind` at deadline − `remindBeforeMinutes` (unfilled-slot holders who have not voted), `escalate` at deadline − `escalateBeforeMinutes` (holders of `backupRole` who have not voted; told whether their existing role can fill an open slot), `settle` at the deadline (expire if still waiting). A step due within a minute of the hold starting is recorded as skipped. Resolving the hold cancels the scheduled steps.
+

@@ -2,13 +2,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Activity, AlertOctagon, Bell, BookCheck, Boxes, ChevronDown, Fingerprint, Gauge, Inbox, KeyRound, Plug, Settings2, ShieldCheck, Users } from "lucide-react";
+import { Activity, AlertOctagon, Bell, BookCheck, Boxes, ChevronDown, Fingerprint, Gauge, Inbox, KeyRound, Plug, Settings2, ShieldCheck, Users, Workflow } from "lucide-react";
 import { usePersona } from "@/components/persona";
 import { GROUPS, SCREENS, type ScreenKey } from "@/lib/nav";
 import { cn } from "@/lib/cn";
 
 const ICON: Record<ScreenKey, typeof Gauge> = {
-  overview: Gauge, setup: Settings2, agents: Boxes, verification: Fingerprint, policies: ShieldCheck, approvals: Inbox,
+  overview: Gauge, setup: Settings2, agents: Boxes, verification: Fingerprint, policies: ShieldCheck, approvals: Inbox, automations: Workflow,
   activity: Activity, incidents: AlertOctagon, notifications: Bell, evidence: BookCheck, integrations: Plug, keys: KeyRound, people: Users,
 };
 

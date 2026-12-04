@@ -28,7 +28,17 @@ export interface RequestDetail extends RequestRow {
   sensitivity: Sensitivity; destination: string | null; recordCount: number | null; amount: number | null;
   bindingHash: string; checks: Check[]; reasons: string[]; votes: Vote[];
   outcomeAssurance: Assurance | null;
+  escalation: WorkflowRunView | null;
 }
+
+export type WorkflowStepStatus = "scheduled" | "leased" | "done" | "skipped" | "cancelled" | "failed";
+export interface WorkflowStepView { key: string; status: WorkflowStepStatus; dueAt: string; attempts: number; output: Record<string, unknown>; }
+export interface WorkflowRunView {
+  id: string; definition: string; version: number; subjectRef: string | null; status: "running" | "completed" | "failed" | "cancelled";
+  outcome: string | null; startedAt: string; finishedAt: string | null; steps: WorkflowStepView[];
+}
+export interface WorkflowDefinitionView { key: string; version: number; name: string; description: string; trigger: string; steps: string[]; status: "active" | "planned" | "retired"; }
+export interface AutomationsView { definitions: WorkflowDefinitionView[]; runs: WorkflowRunView[]; }
 
 export interface PolicyRuleRow { id: string; name: string; condition: string; response: "allow" | "review" | "block" | "monitor" | "restricted"; requiredApprovals: number; approverRoles: WorkspaceRole[]; }
 export interface PolicyView { version: number; status: "draft" | "active" | "retired"; name: string; rules: PolicyRuleRow[]; }

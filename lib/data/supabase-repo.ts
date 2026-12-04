@@ -4,7 +4,7 @@ import { deriveIdentity } from "@/lib/engine/identity";
 import type { Check, WorkspaceRole } from "@/lib/engine/types";
 import type { WorkspaceRepo } from "./repo";
 import type {
-  AgentDetail, AgentRow, ConnectionRow, IncidentView, PolicyFull, RequestDetail, RequestRow, SetupItem, WorkspaceSummary,
+  AgentDetail, AgentRow, AutomationsView, ConnectionRow, WorkflowRunView, IncidentView, PolicyFull, RequestDetail, RequestRow, SetupItem, WorkspaceSummary,
 } from "./types";
 
 // Row shapes as returned by PostgREST (snake_case). Kept local: the DB is the contract, these are its projection.
@@ -28,7 +28,7 @@ const agentRow = (a: Row): AgentRow => ({
 const policyFull = (p: Row): PolicyFull => ({
   id: p.id, version: p.version, status: p.status, name: p.name, revision: p.revision ?? 0, publishedAt: p.published_at ?? null,
   rules: ((p.policy_rules ?? []) as Row[]).sort((a, b) => a.priority - b.priority || a.name.localeCompare(b.name)).map((r) => ({
-    id: r.id, name: r.name, condition: r.condition, priority: r.priority, response: r.response, match: r.match ?? {}, required_approvals: r.required_approvals, approver_roles: r.approver_roles ?? [],
+    id: r.id, name: r.name, condition: r.condition, priority: r.priority, response: r.response, match: r.match ?? {}, required_approvals: r.required_approvals, approver_roles: r.approver_roles ?? [], escalation: r.escalation ?? null,
   })),
 });
 
@@ -38,6 +38,14 @@ const requestRow = (r: Row): RequestRow => ({
   approverRoles: r.approver_roles ?? [], approvals: (r.approval_votes ?? []).filter((v: Row) => v.decision === "approve").length,
   expiresAt: r.expires_at, policyVersion: r.policy_version,
 });
+
+const byDue = (a: Row, b: Row) => a.due_at.localeCompare(b.due_at);
+const runView = (r: Row): WorkflowRunView => ({
+  id: r.id, definition: r.definition_key, version: r.definition_version, subjectRef: r.subject_ref, status: r.status, outcome: r.outcome,
+  startedAt: r.started_at, finishedAt: r.finished_at,
+  steps: ((r.workflow_steps ?? []) as Row[]).sort(byDue).map((s) => ({ key: s.step_key, status: s.status, dueAt: s.due_at, attempts: s.attempts, output: s.output ?? {} })),
+});
+const RUN_SELECT = "*, workflow_steps(step_key, status, due_at, attempts, output)";
 
 const connRow = (c: Row): ConnectionRow => ({
   id: c.id, name: c.name, kind: c.kind, capability: c.primary_capability ?? c.kind, primaryCapability: c.primary_capability ?? null,
@@ -53,7 +61,7 @@ export function createSupabaseRepo(db: SupabaseClient, ws: WorkspaceSummary): Wo
     ...requestRow(r), sensitivity: r.sensitivity, destination: r.destination, recordCount: r.record_count, amount: r.amount,
     bindingHash: r.binding_hash, checks: (r.checks ?? []) as Check[], reasons: r.reasons ?? [],
     votes: (r.approval_votes ?? []).map((v: Row) => ({ approver: String(v.approver_id).slice(0, 8), slotRole: v.slot_role, decision: v.decision, decidedAt: v.decided_at })),
-    outcomeAssurance: r.outcome_assurance,
+    outcomeAssurance: r.outcome_assurance, escalation: null,
   });
 
   const repo: WorkspaceRepo = {
@@ -114,7 +122,20 @@ export function createSupabaseRepo(db: SupabaseClient, ws: WorkspaceSummary): Wo
 
     async verification() {
       const r = (await db.from("action_requests").select(REQ_SELECT + ", agents!inner(origin)").eq("workspace_id", W).eq("agents.origin", "external").order("decided_at", { ascending: false }).limit(1).maybeSingle()).data as Row | null;
-      return r ? detail(r) : null;
+      if (!r) return null;
+      const run = (await db.from("workflow_runs").select(RUN_SELECT).eq("workspace_id", W).eq("definition_key", "approval_escalation").eq("subject_id", r.id).maybeSingle()).data as Row | null;
+      return { ...detail(r), escalation: run ? runView(run) : null };
+    },
+
+    async automations(): Promise<AutomationsView> {
+      const [defs, runs] = await Promise.all([
+        db.from("workflow_definitions").select("*").order("status").order("key"),
+        db.from("workflow_runs").select(RUN_SELECT).eq("workspace_id", W).order("started_at", { ascending: false }).limit(50),
+      ]);
+      return {
+        definitions: (must(defs) as Row[]).map((d) => ({ key: d.key, version: d.version, name: d.name, description: d.description, trigger: d.trigger, steps: d.steps, status: d.status })),
+        runs: (must(runs) as Row[]).map(runView),
+      };
     },
 
     async policy() {

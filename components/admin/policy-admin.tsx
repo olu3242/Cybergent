@@ -14,6 +14,7 @@ type Tri = "" | "yes" | "no";
 interface UiRule {
   key: string; name: string; condition: string; priority: number; response: RuleResponse; actions: string; resources: string; sensitivity: Sensitivity[];
   minAmount: string; minRecords: string; outsideDelegation: Tri; unverifiedIdentity: Tri; slots: WorkspaceRole[];
+  remind: string; backup: "" | WorkspaceRole; escalate: string;
 }
 const tri = (b: boolean | undefined): Tri => (b === undefined ? "" : b ? "yes" : "no");
 const fromTri = (t: Tri) => (t === "" ? undefined : t === "yes");
@@ -23,6 +24,7 @@ const fromRule = (r: RuleInput): UiRule => ({
   actions: (r.match.actions ?? []).join(", "), resources: (r.match.resources ?? []).join(", "), sensitivity: r.match.sensitivity ?? [],
   minAmount: r.match.minAmount?.toString() ?? "", minRecords: r.match.minRecords?.toString() ?? "",
   outsideDelegation: tri(r.match.outsideDelegation), unverifiedIdentity: tri(r.match.unverifiedIdentity), slots: r.approver_roles as WorkspaceRole[],
+  remind: r.escalation?.remindBeforeMinutes?.toString() ?? "", backup: r.escalation?.backupRole ?? "", escalate: r.escalation?.escalateBeforeMinutes?.toString() ?? "",
 });
 function toRule(u: UiRule): RuleInput {
   const match: RuleInput["match"] = {};
@@ -34,8 +36,12 @@ function toRule(u: UiRule): RuleInput {
   if (u.outsideDelegation) match.outsideDelegation = fromTri(u.outsideDelegation);
   if (u.unverifiedIdentity) match.unverifiedIdentity = fromTri(u.unverifiedIdentity);
   const review = u.response === "review";
+  const escalation: RuleInput["escalation"] = review && u.remind !== "" ? {
+    remindBeforeMinutes: Number(u.remind),
+    ...(u.backup ? { backupRole: u.backup as NonNullable<RuleInput["escalation"]>["backupRole"], escalateBeforeMinutes: Number(u.escalate) } : {}),
+  } : null;
   return { name: u.name, condition: u.condition, priority: Number(u.priority), response: u.response, match,
-    required_approvals: review ? u.slots.length : 0, approver_roles: (review ? u.slots : []) as RuleInput["approver_roles"] };
+    required_approvals: review ? u.slots.length : 0, approver_roles: (review ? u.slots : []) as RuleInput["approver_roles"], escalation };
 }
 const TEMPLATE: RuleInput = { name: "Invoice export", condition: "Sensitive export of 10 or more invoices", priority: 10, response: "review",
   match: { actions: ["*.export"], sensitivity: ["sensitive", "protected"], minRecords: 10 }, required_approvals: 2, approver_roles: ["approver", "security_admin"] };
@@ -47,7 +53,9 @@ function describe(r: RuleInput) {
     m.outsideDelegation != null && (m.outsideDelegation ? "outside delegation" : "inside delegation"), m.unverifiedIdentity != null && (m.unverifiedIdentity ? "unverified identity" : "verified identity"),
   ].filter(Boolean);
   const who = r.response === "review" ? ` → ${r.required_approvals === 2 ? "two people" : "one person"}: ${r.approver_roles.map((x) => ROLE_LABEL[x]).join(" + ")}` : "";
-  return `${parts.length ? "When " + parts.join(", ") : "Every request"}: ${RESP[r.response].toLowerCase()}${who}`;
+  const e = r.response === "review" ? r.escalation : null;
+  const esc = e ? `. Remind ${e.remindBeforeMinutes} min before expiry${e.backupRole ? `; tell ${ROLE_LABEL[e.backupRole]} ${e.escalateBeforeMinutes} min before (no vote granted)` : ""}` : "";
+  return `${parts.length ? "When " + parts.join(", ") : "Every request"}: ${RESP[r.response].toLowerCase()}${who}${esc}`;
 }
 
 export function PolicyAdmin({ slug, view, canEdit, agents }: { slug: string; view: PolicyAdminView; canEdit: boolean; agents: { stableId: string; name: string }[] }) {
@@ -144,6 +152,11 @@ function DraftEditor({ slug, draft, active, agents, onDone }: { slug: string; dr
                         <select id={id} className={inputCls} value={slot} onChange={(e) => edit(r.key, { slots: r.slots.map((x, k) => (k === j ? (e.currentTarget.value as WorkspaceRole) : x)) })}>
                           {APPROVING_ROLES.map((x) => <option key={x} value={x}>{ROLE_LABEL[x]}</option>)}</select>)}</Field>
                     ))}
+                    <Field label="Remind (min before expiry)" hint="Blank = no escalation" className="md:col-span-2">{(id, d) => <input id={id} aria-describedby={d} type="number" min={1} max={1440} className={inputCls} value={r.remind} onChange={(e) => edit(r.key, { remind: e.currentTarget.value, ...(e.currentTarget.value === "" ? { backup: "", escalate: "" } : {}) })} />}</Field>
+                    <Field label="Backup reviewer role" hint="Notified only; voting still needs a slot role" className="md:col-span-2">{(id, d) => (
+                      <select id={id} aria-describedby={d} className={inputCls} value={r.backup} disabled={r.remind === ""} onChange={(e) => edit(r.key, { backup: e.currentTarget.value as UiRule["backup"], escalate: e.currentTarget.value ? (r.escalate || "5") : "" })}>
+                        <option value="">None</option>{APPROVING_ROLES.map((x) => <option key={x} value={x}>{ROLE_LABEL[x]}</option>)}</select>)}</Field>
+                    <Field label="Escalate (min before expiry)" className="md:col-span-2">{(id) => <input id={id} type="number" min={1} max={1440} className={inputCls} value={r.escalate} disabled={!r.backup} onChange={(e) => edit(r.key, { escalate: e.currentTarget.value })} />}</Field>
                   </>}
                 </div>
                 {parsed.success && <p className="mt-3 text-sm text-ink-faint">{describe(parsed.data[i]!)}</p>}

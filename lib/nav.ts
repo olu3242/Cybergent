@@ -1,5 +1,5 @@
 export type ScreenKey =
-  | "overview" | "setup" | "agents" | "verification" | "policies" | "approvals"
+  | "overview" | "setup" | "agents" | "verification" | "policies" | "approvals" | "automations"
   | "activity" | "incidents" | "notifications" | "evidence" | "integrations" | "keys" | "people";
 
 export interface Screen { key: ScreenKey; title: string; group: "Workspace" | "Identity" | "Governance" | "Response" | "Assurance"; intro: string; }
@@ -11,6 +11,7 @@ export const SCREENS: Screen[] = [
   { key: "verification", group: "Identity", title: "External verification", intro: "Review a partner handshake before granting access to protected business operations." },
   { key: "policies", group: "Governance", title: "Policies and guardrails", intro: "Set limits per business, choose operating modes, and define when people must review an action." },
   { key: "approvals", group: "Governance", title: "Approval inbox", intro: "Review the exact action, reason, expiry, and required approvers before deciding." },
+  { key: "automations", group: "Governance", title: "Automations", intro: "Durable workflows that act on approvals and incidents. Each run records its steps, retries and evidence; none changes who may approve." },
   { key: "activity", group: "Response", title: "Activity timeline", intro: "Trace agent identity, request, policy decision, and downstream outcome with their evidence sources." },
   { key: "incidents", group: "Response", title: "Incidents and containment", intro: "Investigate alerts, contain affected access, and distinguish a local stop from provider confirmation." },
   { key: "notifications", group: "Response", title: "Notifications", intro: "Route approval, incident, and credential events to authorized people and verified external contacts." },

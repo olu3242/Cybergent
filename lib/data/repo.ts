@@ -1,5 +1,5 @@
 import type {
-  ActivityRow, AgentDetail, AgentRow, ConnectionRow, EvidenceRow, IncidentView, KeyRow, MemberRow, NotificationRow,
+  ActivityRow, AgentDetail, AutomationsView, AgentRow, ConnectionRow, EvidenceRow, IncidentView, KeyRow, MemberRow, NotificationRow,
   OverviewView, PolicyAdminView, PolicyView, RequestDetail, RequestRow, SetupItem, WorkspaceSummary,
 } from "./types";
 
@@ -22,4 +22,5 @@ export interface WorkspaceRepo {
   people(): Promise<MemberRow[]>;
   apiKeys(): Promise<KeyRow[]>;
   policyAdmin(): Promise<PolicyAdminView>;
+  automations(): Promise<AutomationsView>;
 }

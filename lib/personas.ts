@@ -15,7 +15,7 @@ export interface Persona {
 const RAW: Persona[] = [
   { key: "platform-admin", label: "Platform Administrator", base: "#475569", role: null, summary: "Tenants, integration health, platform security. No tenant evidence access by default.", screens: ["setup", "integrations", "people"] },
   { key: "owner", label: "Business Owner", base: "#1D4ED8", role: "owner", summary: "Organization posture, policies, approvals and audit packages.", screens: ["overview", "policies", "approvals", "evidence"] },
-  { key: "security-admin", label: "Security Administrator", base: "#0369A1", role: "security_admin", summary: "Agent inventory, policies, containment and incidents.", screens: ["agents", "policies", "incidents", "integrations"] },
+  { key: "security-admin", label: "Security Administrator", base: "#0369A1", role: "security_admin", summary: "Agent inventory, policies, automations, containment and incidents.", screens: ["agents", "policies", "automations", "incidents", "integrations"] },
   { key: "analyst", label: "Security Analyst", base: "#4F46E5", role: "analyst", summary: "Investigate events, analyze evidence, remediate incidents.", screens: ["activity", "incidents", "evidence", "overview"] },
   { key: "approver", label: "Business Approver", base: "#BE185D", role: "approver", summary: "Decide exact requests with MFA; see approval history.", screens: ["approvals", "notifications"] },
   { key: "integration-admin", label: "Integration Administrator", base: "#C2410C", role: "integration_admin", summary: "Connected systems, identity issuers, discovery sources and health.", screens: ["integrations", "keys", "setup", "verification"] },

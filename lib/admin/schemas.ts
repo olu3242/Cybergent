@@ -44,6 +44,21 @@ export const ById = z.object({ id: uuid });
 export const KeyIssue = z.object({ name: name(80), scopes: z.array(z.enum(["decisions:write", "outcomes:write"])).min(1).default(["decisions:write", "outcomes:write"]) });
 
 export const APPROVING_ROLES = ["owner", "security_admin", "approver", "analyst", "integration_admin"] as const;
+/** Approval escalation (Workflow OS): who is reminded or told, never who may vote. Minutes before the hold's original deadline. */
+const minutes = z.number().int().min(1).max(1440);
+export const Escalation = z.object({
+  remindBeforeMinutes: minutes,
+  backupRole: z.enum(APPROVING_ROLES).optional(),
+  escalateBeforeMinutes: minutes.optional(),
+}).strict().superRefine((e, ctx) => {
+  if ((e.backupRole === undefined) !== (e.escalateBeforeMinutes === undefined)) {
+    ctx.addIssue({ code: "custom", path: ["escalateBeforeMinutes"], message: "A backup reviewer needs an escalation time, and the reverse" });
+  }
+  if (e.escalateBeforeMinutes !== undefined && e.escalateBeforeMinutes >= e.remindBeforeMinutes) {
+    ctx.addIssue({ code: "custom", path: ["escalateBeforeMinutes"], message: "Escalate after the reminder: fewer minutes before the deadline" });
+  }
+});
+export type Escalation = z.infer<typeof Escalation>;
 export const RuleInput = z.object({
   name: name(80), condition: name(200), priority: z.number().int().min(0).max(1000),
   response: z.enum(["allow", "review", "block", "monitor", "restricted"]),
@@ -57,12 +72,16 @@ export const RuleInput = z.object({
   }).strict(),
   required_approvals: z.number().int().min(0).max(2),
   approver_roles: z.array(z.enum(APPROVING_ROLES)),
+  escalation: Escalation.nullable().optional(),
 }).superRefine((r, ctx) => {
   if (r.response === "review" && (r.required_approvals < 1 || r.approver_roles.length !== r.required_approvals)) {
     ctx.addIssue({ code: "custom", path: ["approver_roles"], message: "Review needs one or two reviewer slots, one role per slot" });
   }
   if (r.response !== "review" && (r.required_approvals !== 0 || r.approver_roles.length)) {
     ctx.addIssue({ code: "custom", path: ["approver_roles"], message: "Only review rules take reviewers" });
+  }
+  if (r.response !== "review" && r.escalation) {
+    ctx.addIssue({ code: "custom", path: ["escalation"], message: "Only review rules can escalate" });
   }
 });
 export type RuleInput = z.infer<typeof RuleInput>;

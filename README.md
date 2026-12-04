@@ -27,11 +27,12 @@ npm run verify         # typecheck, unit tests, DB migration tests, production b
 | Path | |
 |---|---|
 | `/` | Landing page, with a live handshake demo driven by the real engine |
-| `/w/demo/{overview,setup,agents,verification,policies,approvals,activity,incidents,notifications,evidence,integrations,keys,people}` | Sample workspace (admin controls are read-only here) |
+| `/w/demo/{overview,setup,agents,verification,policies,approvals,automations,activity,incidents,notifications,evidence,integrations,keys,people}` | Sample workspace (admin controls are read-only here) |
 | `/w/:slug/...` | Live workspace (RLS-scoped; non-members get a 404) |
 | `/login`, `/onboarding`, `/w` | Magic-link sign-in, workspace creation, switcher |
 | `/w/:slug/integrations` | Connections: create, edit, disable; configured coverage vs verified readiness. Owner, integration admin |
 | `/w/:slug/agents`, `/w/:slug/agents/:id` | Agent registry, lifecycle, credentials, narrow delegations with scope preview. Owner, security admin |
+| `/w/:slug/automations` | Workflow catalogue and recent runs (approval escalation). Staff read-only |
 | `/w/:slug/keys` | Gateway keys: issue (shown once), rotate, revoke. Owner, integration admin |
 | `/w/:slug/policies` | Policy drafts: edit, preview through the engine, publish. Owner, security admin |
 | `POST /api/v1/decisions` | Gateway decision (API key + Idempotency-Key) |
@@ -39,7 +40,7 @@ npm run verify         # typecheck, unit tests, DB migration tests, production b
 | `POST /api/v1/connections/:id/check` | Gateway readiness check: marks the connection verified |
 | `POST /api/v1/workspaces/:slug/admin/:op` | Admin mutations (same-origin JSON; role checked in the app and in the database function) |
 | `POST /api/v1/workspaces/:slug/requests/:ref/votes` | Human approval vote (409 `EXPIRED` once the window closes) |
-| `POST /api/internal/reliability` | Scheduled job: expiry, rate-bucket pruning, notification delivery (bearer `CG_RELIABILITY_SECRET`) |
+| `POST /api/internal/reliability` | Scheduled job: expiry, rate-bucket pruning, workflow steps, notification delivery (bearer `CG_RELIABILITY_SECRET`) |
 | `GET /api/v1/workspaces/:slug/evidence[?ref=REQ-n]` | Evidence package (JSON, includes the hash chain); `ref` narrows to one request with its votes |
 | `POST /api/early-access` | Lead capture (falls back to mailto without a backend) |
 | `GET /api/health` | Mode and configuration status |

@@ -190,7 +190,7 @@ it("authenticates the scheduled invocation and runs expiry with email disabled",
   vi.stubEnv("CG_RELIABILITY_SECRET", "synthetic-scheduler-secret");
   vi.stubEnv("RESEND_API_KEY", "");
   vi.stubEnv("CG_NOTIFICATION_FROM", "");
-  const rpc = vi.fn().mockResolvedValue({ data: 2, error: null });
+  const rpc = vi.fn(async (fn: string) => ({ data: fn === "claim_workflow_steps" ? [] : 2, error: null }));
   mocked.admin.mockReturnValue({ rpc });
   const post = (authorization: string) => runJobs(new Request("https://example.test/api/internal/reliability", {
     method: "POST", headers: { authorization },
@@ -200,8 +200,9 @@ it("authenticates the scheduled invocation and runs expiry with email disabled",
     expect(rpc).not.toHaveBeenCalled();
     const response = await post("Bearer synthetic-scheduler-secret");
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ expired: 2, pruned: 2, notifications: "disabled" });
-    expect(rpc.mock.calls).toEqual([["expire_requests"], ["prune_rate_buckets"]]);
+    expect(await response.json()).toEqual({ expired: 2, pruned: 2, notifications: "disabled",
+      workflows: { claimed: 0, completed: 0, retried: 0, failed: 0, fenced: 0, unrecorded: 0 } });
+    expect(rpc.mock.calls).toEqual([["expire_requests"], ["prune_rate_buckets"], ["claim_workflow_steps", { p_limit: 20 }]]);
   } finally {
     vi.unstubAllEnvs();
   }

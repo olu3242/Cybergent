@@ -3,6 +3,7 @@ import { env } from "@/lib/env";
 import { json, problem } from "@/lib/server/http";
 import { sendNotification } from "@/lib/server/notification-delivery";
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { runWorkflowSteps, WORKFLOWS, type RunSummary } from "@/lib/workflows";
 
 export const maxDuration = 60;
 
@@ -20,17 +21,21 @@ export async function POST(req: Request) {
   if (expiryError) return problem(503, "Approval expiry is temporarily unavailable");
   // Housekeeping only: a failed prune never blocks expiry or delivery.
   const { data: pruned } = await db.rpc("prune_rate_buckets");
+  // Workflow steps run before delivery so reminders they queue go out in the same tick.
+  // A workflow failure is reported but never blocks expiry or delivery; leases make the next tick retry it.
+  let workflows: RunSummary | "unavailable";
+  try { workflows = await runWorkflowSteps(db, WORKFLOWS, { limit: 20 }); } catch { workflows = "unavailable"; }
 
   const apiKey = process.env.RESEND_API_KEY;
   const sender = process.env.CG_NOTIFICATION_FROM;
-  if (!apiKey && !sender) return json({ expired, pruned, notifications: "disabled" });
+  if (!apiKey && !sender) return json({ expired, pruned, workflows, notifications: "disabled" });
   const site = new URL(env.NEXT_PUBLIC_SITE_URL);
   if (!apiKey || !sender || site.protocol !== "https:") {
-    return problem(503, "Notification delivery is not fully configured", { expired });
+    return problem(503, "Notification delivery is not fully configured", { expired, workflows });
   }
 
   const { data, error } = await db.rpc("claim_notifications", { p_limit: 10 });
-  if (error || !Array.isArray(data)) return problem(503, "Notification queue is temporarily unavailable", { expired });
+  if (error || !Array.isArray(data)) return problem(503, "Notification queue is temporarily unavailable", { expired, workflows });
 
   const config = { apiKey, sender, workspaceUrl: new URL("/w", site).href };
   const results = await Promise.allSettled(data.map(async (job) => {
@@ -53,5 +58,5 @@ export async function POST(req: Request) {
   const accepted = results.filter((result) => result.status === "fulfilled" && result.value === "accepted").length;
   const unsaved = results.filter((result) => result.status === "rejected").length;
   const pendingRetry = results.filter((result) => result.status === "fulfilled" && result.value === "retry").length;
-  return json({ expired, pruned, claimed: data.length, accepted, retryRequested: pendingRetry, unsaved }, unsaved ? 503 : 200);
+  return json({ expired, pruned, workflows, claimed: data.length, accepted, retryRequested: pendingRetry, unsaved }, unsaved ? 503 : 200);
 }

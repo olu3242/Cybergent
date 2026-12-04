@@ -3,7 +3,7 @@
 import { bindingHash, decide, type ActionProposal, type AgentContext, type Delegation, type PolicyRule } from "@/lib/engine";
 import type { WorkspaceRepo } from "./repo";
 import type {
-  ActivityRow, AgentDetail, ConnectionRow, EvidenceRow, IncidentView, KeyRow, MemberRow, NotificationRow, PolicyFull, RequestDetail, RequestRow, SetupItem,
+  ActivityRow, AgentDetail, ConnectionRow, EvidenceRow, IncidentView, KeyRow, MemberRow, NotificationRow, PolicyFull, RequestDetail, RequestRow, SetupItem, AutomationsView, WorkflowDefinitionView, WorkflowRunView,
 } from "./types";
 
 const MIN = 60_000;
@@ -20,6 +20,31 @@ export const SAMPLE_RULES: (PolicyRule & { condition: string })[] = [
   { id: "r-crm", name: "New connector", condition: "Telemetry available without enforcement", priority: 50, match: { resources: ["crm"] }, response: "monitor" },
   { id: "r-emergency", name: "Emergency exception", condition: "Validated urgency; restrictions still apply", priority: 60, match: { actions: ["emergency.*"] }, response: "restricted" },
 ];
+
+/** Escalation settings on sample review rules (Workflow OS). Same shape the policy editor saves. */
+export const SAMPLE_ESCALATION: Record<string, NonNullable<PolicyFull["rules"][number]["escalation"]>> = {
+  "r-export": { remindBeforeMinutes: 15, backupRole: "owner", escalateBeforeMinutes: 5 },
+};
+export const WORKFLOW_DEFINITIONS: WorkflowDefinitionView[] = [
+  { key: "approval_escalation", version: 1, name: "Approval escalation", status: "active", trigger: "A request is put on hold by a review rule with escalation settings", steps: ["remind", "escalate", "settle"],
+    description: "Reminds assigned reviewers before a hold expires, notifies an eligible backup reviewer when the policy allows it, and expires the hold at its original deadline. Never changes who may vote." },
+  { key: "credential_hygiene", version: 1, name: "Credential and key hygiene", status: "planned", trigger: "Scheduled sweep", steps: ["scan", "notify", "revoke"],
+    description: "Finds expiring or unused agent credentials and gateway keys, asks their owners to rotate, and revokes on schedule." },
+  { key: "incident_containment", version: 1, name: "Incident containment", status: "planned", trigger: "An incident is opened", steps: ["contain", "coordinate", "recover"],
+    description: "Coordinates containment steps for an incident opened by a blocked protected request." },
+];
+
+/** The run the database would start for a held request (same schedule as app.start_approval_escalation). */
+function sampleEscalationRun(ref: string, decidedAt: string, expiresAt: string, e: NonNullable<PolicyFull["rules"][number]["escalation"]>, now: Date): WorkflowRunView {
+  const exp = new Date(expiresAt).getTime(), floor = new Date(decidedAt).getTime() + MIN;
+  const step = (key: string, before: number) => {
+    const due = exp - before * MIN;
+    return { key, dueAt: new Date(due).toISOString(), attempts: due <= floor ? 0 : due <= now.getTime() ? 1 : 0, output: {},
+      status: (due <= floor ? "skipped" : due <= now.getTime() ? "done" : "scheduled") as WorkflowRunView["steps"][number]["status"] };
+  };
+  return { id: "run-" + ref, definition: "approval_escalation", version: 1, subjectRef: ref, status: "running", outcome: null, startedAt: decidedAt, finishedAt: null,
+    steps: [step("remind", e.remindBeforeMinutes), ...(e.backupRole ? [step("escalate", e.escalateBeforeMinutes!)] : []), step("settle", 0)] };
+}
 
 interface SampleAgent extends AgentContext { stableId: string; connection: string | null; runtimeBinding: string | null; lastObservedMin: number; }
 
@@ -85,13 +110,17 @@ export function createSampleRepo(now = new Date()): WorkspaceRepo {
       const agent = agentById(r.agentId);
       const d = decide({ agent, delegations: DELEGATIONS[r.agentId] ?? [], proposal: r.proposal, rules: SAMPLE_RULES, enforceable: r.enforceable, policyVersion: SAMPLE_POLICY_VERSION, now: new Date(now.getTime() - r.minutesAgo * MIN) });
       const status = r.status ?? (d.outcome === "review_required" ? "on_hold" : "decided");
+      const reviewRule = d.matchedRuleIds.find((id) => SAMPLE_RULES.find((x) => x.id === id)?.response === "review");
+      const esc = status === "on_hold" && reviewRule ? SAMPLE_ESCALATION[reviewRule] : undefined;
+      const expiresAt = d.outcome === "review_required" ? inMin(now, 30 - r.minutesAgo) : null;
       return {
         id: r.ref, ref: r.ref, decidedAt: at(now, r.minutesAgo), agentName: agent.name, action: r.proposal.action, resource: r.proposal.resource,
         outcome: d.outcome, enforcement: d.enforcement, status, requiredApprovals: d.requiredApprovals, approverRoles: d.approverRoles, approvals: 0,
-        expiresAt: d.outcome === "review_required" ? inMin(now, 30 - r.minutesAgo) : null, policyVersion: d.policyVersion,
+        expiresAt, policyVersion: d.policyVersion,
         sensitivity: r.proposal.sensitivity, destination: r.proposal.destination ?? null, recordCount: r.proposal.recordCount ?? null, amount: r.proposal.amount ?? null,
         bindingHash: await bindingHash(agent.id, r.proposal), checks: d.checks, reasons: d.reasons, votes: [],
         outcomeAssurance: status === "executed" ? "verified" : status === "outcome_unknown" ? "unknown" : null,
+        escalation: esc && expiresAt ? sampleEscalationRun(r.ref, at(now, r.minutesAgo), expiresAt, esc, now) : null,
       } satisfies RequestDetail;
     })))();
 
@@ -209,13 +238,24 @@ export function createSampleRepo(now = new Date()): WorkspaceRepo {
     async policyAdmin() {
       const active: PolicyFull = {
         id: "pol-3", version: SAMPLE_POLICY_VERSION, status: "active", name: "Small business baseline", revision: 0, publishedAt: at(now, 60 * 24 * 6),
-        rules: SAMPLE_RULES.map((r) => ({ id: r.id, name: r.name, condition: r.condition, priority: r.priority, response: r.response, match: r.match, required_approvals: r.requiredApprovals ?? 0, approver_roles: (r.approverRoles ?? []) as PolicyFull["rules"][number]["approver_roles"] })),
+        rules: SAMPLE_RULES.map((r) => ({ id: r.id, name: r.name, condition: r.condition, priority: r.priority, response: r.response, match: r.match, required_approvals: r.requiredApprovals ?? 0, approver_roles: (r.approverRoles ?? []) as PolicyFull["rules"][number]["approver_roles"], escalation: SAMPLE_ESCALATION[r.id] ?? null })),
       };
       return { active, draft: null, versions: [
         { version: 3, status: "active", name: active.name, publishedAt: active.publishedAt, retiredAt: null },
         { version: 2, status: "retired", name: active.name, publishedAt: at(now, 60 * 24 * 30), retiredAt: active.publishedAt },
         { version: 1, status: "retired", name: active.name, publishedAt: at(now, 60 * 24 * 60), retiredAt: at(now, 60 * 24 * 30) },
       ] };
+    },
+
+    async automations(): Promise<AutomationsView> {
+      const live = (await details).flatMap((r) => (r.escalation ? [r.escalation] : []));
+      const past: WorkflowRunView = { id: "run-REQ-099", definition: "approval_escalation", version: 1, subjectRef: "REQ-099", status: "completed", outcome: "approved",
+        startedAt: at(now, 60 * 5), finishedAt: at(now, 60 * 5 - 12), steps: [
+          { key: "remind", status: "done", dueAt: at(now, 60 * 5 - 15), attempts: 1, output: { reminded: 2 } },
+          { key: "escalate", status: "cancelled", dueAt: at(now, 60 * 5 - 25), attempts: 0, output: { reason: "request approved" } },
+          { key: "settle", status: "cancelled", dueAt: at(now, 60 * 5 - 30), attempts: 0, output: { reason: "request approved" } },
+        ] };
+      return { definitions: WORKFLOW_DEFINITIONS, runs: [...live, past] };
     },
 
     async people(): Promise<MemberRow[]> {
