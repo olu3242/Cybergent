@@ -3,7 +3,7 @@
 import { bindingHash, decide, type ActionProposal, type AgentContext, type Delegation, type PolicyRule } from "@/lib/engine";
 import type { WorkspaceRepo } from "./repo";
 import type {
-  ActivityRow, AgentDetail, ConnectionRow, EvidenceRow, IncidentView, MemberRow, NotificationRow, RequestDetail, RequestRow, SetupItem,
+  ActivityRow, AgentDetail, ConnectionRow, EvidenceRow, IncidentView, KeyRow, MemberRow, NotificationRow, PolicyFull, RequestDetail, RequestRow, SetupItem,
 } from "./types";
 
 const MIN = 60_000;
@@ -88,23 +88,24 @@ export function createSampleRepo(now = new Date()): WorkspaceRepo {
       return {
         id: r.ref, ref: r.ref, decidedAt: at(now, r.minutesAgo), agentName: agent.name, action: r.proposal.action, resource: r.proposal.resource,
         outcome: d.outcome, enforcement: d.enforcement, status, requiredApprovals: d.requiredApprovals, approverRoles: d.approverRoles, approvals: 0,
-        expiresAt: d.outcome === "review_required" ? inMin(now, 30 - r.minutesAgo) : null,
+        expiresAt: d.outcome === "review_required" ? inMin(now, 30 - r.minutesAgo) : null, policyVersion: d.policyVersion,
         sensitivity: r.proposal.sensitivity, destination: r.proposal.destination ?? null, recordCount: r.proposal.recordCount ?? null, amount: r.proposal.amount ?? null,
-        bindingHash: await bindingHash(agent.id, r.proposal), checks: d.checks, reasons: d.reasons, policyVersion: d.policyVersion, votes: [],
+        bindingHash: await bindingHash(agent.id, r.proposal), checks: d.checks, reasons: d.reasons, votes: [],
         outcomeAssurance: status === "executed" ? "verified" : status === "outcome_unknown" ? "unknown" : null,
       } satisfies RequestDetail;
     })))();
 
-  const connections: ConnectionRow[] = [
-    { id: "c1", name: "Inventory API", kind: "api_gateway", capability: "Identity and tool policy", discover: true, verify: true, enforce: true, confirm: false, coverage: "enforced", lastSeenAt: at(now, 1) },
-    { id: "c2", name: "Customer records API", kind: "api_gateway", capability: "Authorize and confirm outcome", discover: true, verify: true, enforce: true, confirm: true, coverage: "enforced", lastSeenAt: at(now, 2) },
-    { id: "c3", name: "CRM activity feed", kind: "activity_feed", capability: "Observe activity", discover: true, verify: false, enforce: false, confirm: false, coverage: "monitor_only", lastSeenAt: at(now, 6) },
-    { id: "c4", name: "Partner identity issuer", kind: "identity_issuer", capability: "External identity verification", discover: false, verify: true, enforce: false, confirm: false, coverage: "verified", lastSeenAt: at(now, 4) },
-  ];
+  const connections: ConnectionRow[] = ([
+    { id: "c1", name: "Inventory API", kind: "api_gateway", capability: "Identity and tool policy", discover: true, verify: true, enforce: true, confirm: false, coverage: "enforced", lastSeenAt: at(now, 1), verifiedAt: at(now, 60 * 20) },
+    { id: "c2", name: "Customer records API", kind: "api_gateway", capability: "Authorize and confirm outcome", discover: true, verify: true, enforce: true, confirm: true, coverage: "enforced", lastSeenAt: at(now, 2), verifiedAt: null },
+    { id: "c3", name: "CRM activity feed", kind: "activity_feed", capability: "Observe activity", discover: true, verify: false, enforce: false, confirm: false, coverage: "monitor_only", lastSeenAt: at(now, 6), verifiedAt: null },
+    { id: "c4", name: "Partner identity issuer", kind: "identity_issuer", capability: "External identity verification", discover: false, verify: true, enforce: false, confirm: false, coverage: "verified", lastSeenAt: at(now, 4), verifiedAt: null },
+  ] as Omit<ConnectionRow, "status" | "primaryCapability">[]).map((c) => ({ ...c, status: "active", primaryCapability: c.capability }));
 
   const toRow = (a: SampleAgent) => ({
     id: a.id, stableId: a.stableId, name: a.name, origin: a.origin, identity: a.identity, posture: a.posture,
     operator: a.operator ?? null, operatorVerified: a.operatorVerified, lastObservedAt: at(now, a.lastObservedMin), connection: a.connection,
+    status: (a.posture === "dormant" ? "suspended" : "active") as AgentDetail["status"], owner: a.operator ?? null,
   });
 
   return {
@@ -138,9 +139,9 @@ export function createSampleRepo(now = new Date()): WorkspaceRepo {
       const a = agents.find((x) => x.stableId === stableId);
       if (!a) return null;
       const d: AgentDetail = {
-        ...toRow(a), runtimeBinding: a.runtimeBinding,
-        delegations: (DELEGATIONS[a.id] ?? []).map((x) => ({ principal: x.principal, actions: x.actions, resources: x.resources, expiresAt: x.expiresAt ?? null, active: !x.expiresAt || new Date(x.expiresAt) > now })),
-        credentials: a.credential ? [{ kind: a.origin === "external" ? "Partner-issued token" : "Workload credential", scope: a.credential.scope, expiresAt: a.credential.expiresAt, active: new Date(a.credential.expiresAt) > now }] : [],
+        ...toRow(a), runtimeBinding: a.runtimeBinding, connectionId: connections.find((c) => c.name === a.connection)?.id ?? null,
+        delegations: (DELEGATIONS[a.id] ?? []).map((x) => ({ id: x.id, principal: x.principal, actions: x.actions, resources: x.resources, expiresAt: x.expiresAt ?? null, revokedAt: null, active: !x.expiresAt || new Date(x.expiresAt) > now })),
+        credentials: a.credential ? [{ id: "cred-" + a.id, kind: a.origin === "external" ? "Partner-issued token" : "workload_jwt", scope: a.credential.scope, expiresAt: a.credential.expiresAt, fingerprintTail: null, revokedAt: null, active: new Date(a.credential.expiresAt) > now }] : [],
       };
       return d;
     },
@@ -197,6 +198,25 @@ export function createSampleRepo(now = new Date()): WorkspaceRepo {
     },
 
     async connections() { return connections; },
+
+    async apiKeys(): Promise<KeyRow[]> {
+      return [
+        { id: "k2", name: "Edge gateway", prefix: "h7p2mq4x", scopes: ["decisions:write", "outcomes:write"], createdAt: at(now, 60 * 24 * 3), lastUsedAt: at(now, 1), revokedAt: null, rotatedFrom: "k1" },
+        { id: "k1", name: "Edge gateway", prefix: "a91kd03z", scopes: ["decisions:write", "outcomes:write"], createdAt: at(now, 60 * 24 * 40), lastUsedAt: at(now, 60 * 24 * 3), revokedAt: at(now, 60 * 24 * 3), rotatedFrom: null },
+      ];
+    },
+
+    async policyAdmin() {
+      const active: PolicyFull = {
+        id: "pol-3", version: SAMPLE_POLICY_VERSION, status: "active", name: "Small business baseline", revision: 0, publishedAt: at(now, 60 * 24 * 6),
+        rules: SAMPLE_RULES.map((r) => ({ id: r.id, name: r.name, condition: r.condition, priority: r.priority, response: r.response, match: r.match, required_approvals: r.requiredApprovals ?? 0, approver_roles: (r.approverRoles ?? []) as PolicyFull["rules"][number]["approver_roles"] })),
+      };
+      return { active, draft: null, versions: [
+        { version: 3, status: "active", name: active.name, publishedAt: active.publishedAt, retiredAt: null },
+        { version: 2, status: "retired", name: active.name, publishedAt: at(now, 60 * 24 * 30), retiredAt: active.publishedAt },
+        { version: 1, status: "retired", name: active.name, publishedAt: at(now, 60 * 24 * 60), retiredAt: at(now, 60 * 24 * 30) },
+      ] };
+    },
 
     async people(): Promise<MemberRow[]> {
       return [
