@@ -38,7 +38,8 @@ npm run verify         # typecheck, unit tests, DB migration tests, production b
 | `POST /api/v1/requests/:ref/outcome` | Gateway outcome report (scope `outcomes:write`) |
 | `POST /api/v1/connections/:id/check` | Gateway readiness check: marks the connection verified |
 | `POST /api/v1/workspaces/:slug/admin/:op` | Admin mutations (same-origin JSON; role checked in the app and in the database function) |
-| `POST /api/v1/workspaces/:slug/requests/:ref/votes` | Human approval vote |
+| `POST /api/v1/workspaces/:slug/requests/:ref/votes` | Human approval vote (409 `EXPIRED` once the window closes) |
+| `POST /api/internal/reliability` | Scheduled job: expiry, rate-bucket pruning, notification delivery (bearer `CG_RELIABILITY_SECRET`) |
 | `GET /api/v1/workspaces/:slug/evidence[?ref=REQ-n]` | Evidence package (JSON, includes the hash chain); `ref` narrows to one request with its votes |
 | `POST /api/early-access` | Lead capture (falls back to mailto without a backend) |
 | `GET /api/health` | Mode and configuration status |

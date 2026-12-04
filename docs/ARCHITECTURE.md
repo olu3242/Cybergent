@@ -79,13 +79,13 @@ Human routes (session cookie): `POST /api/v1/workspaces/:slug/requests/:ref/vote
 |---|---|---|
 | 0 | Engine, schema, RLS, sample workspace, landing, API contract | Done |
 | 1 | Supabase project (applied: `core`, `hardening`, `admin_console`, `admin_fk_indexes`), MFA enrolment/challenge UI (TOTP), admin console (connections, agents/delegations, gateway keys, policy drafts + publish) | **Built; hosted two-reviewer MFA scenario pending** (staging gate) |
-| 2 | Bounded approval expiry, notification worker with retry and provider idempotency, shared Postgres HTTP rate limits | Implemented locally. Staging scheduler and provider validation pending. |
+| 2 | Bounded approval expiry, notification worker with retry and provider idempotency, shared Postgres HTTP rate limits (applied: `operational_reliability`, `rate_bucket_pruning`) | Implemented and migrated to the hosted project. Staging scheduler, provider and deployment validation pending. |
 | 3 | Partner credential verification (JWKS/OIDC/SPIFFE), connector SDK for gateways, outcome reconciliation jobs | Later |
 | 4 | Audit share links (redacted, time-boxed, `audit_shares`), PDF package, AI summarization layer (advisory only, never authorizes) | Later |
 | 5 | Billing (Stripe, seat + protected-route metering), platform admin console, SSO/SCIM | Later |
 
 ## 7. Known debt and risks
-- **Rate limits:** authenticated decision, outcome, connection-check, admin and vote HTTP endpoints share Postgres token buckets by principal and operation. Exhaustion returns 429 with Retry-After. Store failures return retryable 503 before the protected operation. The anonymous early-access form uses a local limiter. The vote function also limits valid vote writes across both HTTP and direct authenticated Supabase RPC callers. Direct admin RPC calls keep their existing database role checks.
+- **Rate limits:** authenticated decision, outcome, connection-check, admin and vote HTTP endpoints share Postgres token buckets by principal and operation. Exhaustion returns 429 with Retry-After. Store failures return retryable 503 before the protected operation. The scheduled job prunes buckets idle for over a day (all buckets refill within a minute, so no state is lost). The anonymous early-access form uses a local limiter. The vote function also limits valid vote writes across both HTTP and direct authenticated Supabase RPC callers. Direct admin RPC calls keep their existing database role checks.
 - **Hosted staging gate pending**: the two-reviewer MFA invoice-export scenario has run locally (PGlite + engine) only. It needs a deployment with `SUPABASE_SERVICE_ROLE_KEY` and `CG_HASH_PEPPER`, Supabase Auth redirect URLs for that host, TOTP enabled, and two reviewer accounts.
 - **Operational configuration:** apply the reliability migration before deploying its API changes. Register the scheduled staging worker and configure a test sender before verifying hosted delivery. Vote-time expiry continues to apply when jobs are delayed. See the setup below.
 - **Direct external-agent credential verification** (JWKS/OIDC/SPIFFE) is out of scope; the console registers internal agents only (Phase 3).
@@ -98,7 +98,7 @@ Human routes (session cookie): `POST /api/v1/workspaces/:slug/requests/:ref/vote
 
 ## 8. Staging scheduler and notifications
 
-1. Apply the reliability migration to the staging Supabase project before deploying the matching app revision.
+1. Apply the reliability migrations to the staging Supabase project before deploying the matching app revision (done for `fnihmhirznwmvdvbmkbe`: `20261204013434_operational_reliability`, `20261204013443_rate_bucket_pruning`).
 2. Set a random, dedicated `CG_RELIABILITY_SECRET` in the app and store the same value in Supabase Vault as `cybergents_staging_scheduler_secret`. Store the full HTTPS staging URL to `/api/internal/reliability` in Vault as `cybergents_staging_scheduler_url`. Use the existing service-role and hash-pepper configuration.
 3. Enable Supabase Cron and pg_net for staging. Register the following SQL job as a database role with access to the Vault entries and the scheduler. Verify that the URL is reachable by the scheduler and that the endpoint requires its bearer secret.
 
@@ -123,6 +123,6 @@ $cron$);
 4. First verify expiry with email disabled. Then set both `RESEND_API_KEY` and `CG_NOTIFICATION_FROM` and set `NEXT_PUBLIC_SITE_URL` to the HTTPS staging origin. Use confirmed test staff addresses only. Verify scheduler invocations and app HTTP responses separately because a successful enqueue in pg_net does not prove the endpoint returned HTTP success. Keep scheduler and mail credentials out of job source.
 5. To stop future runs, use `select cron.unschedule('cybergents-staging-reliability');`. To disable mail while keeping expiry, remove both mail settings and redeploy.
 
-One invocation expires up to 200 overdue holds and claims up to 10 email deliveries. The expiry transition appends an audit event, evidence record, and owner notification whether the transition was caused by a late vote or scheduled cleanup. For approval mail, the worker skips resolved or expired requests. It checks confirmed staff membership and email again before dispatch. Each email contains a generic sign-in link and no event or customer details.
+One invocation expires up to 200 overdue holds and claims up to 10 email deliveries. The expiry transition appends an audit event, evidence record, and owner notification whether the transition was caused by a late vote or scheduled cleanup. A late vote gets HTTP 409 `EXPIRED`; it is never reported as success, and no vote row is written. For approval mail, the worker skips resolved or expired requests. It checks confirmed staff membership and email again before dispatch. Each email contains a generic sign-in link and no event or customer details.
 
 A delivery lease lasts two minutes, with exponential retry delays and at most five attempts. Interrupted workers are recovered after lease expiry. The request uses a stable provider idempotency key. Deliveries older than 12 hours are closed without further sends so retries remain within the provider's documented window. Keep the sender and link configuration stable while pending deliveries retry. A provider acceptance ID records acceptance, not inbox delivery. Notification summaries can show failure if some recipients were ineligible or a send could not be confirmed.
