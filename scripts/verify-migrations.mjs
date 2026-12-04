@@ -24,9 +24,9 @@ const U1 = "11111111-1111-1111-1111-111111111111"; // owner + approver of ws1
 const U2 = "22222222-2222-2222-2222-222222222222"; // security_admin of ws1
 const U3 = "33333333-3333-3333-3333-333333333333"; // owner of ws2 (other tenant)
 
-async function as(user, fn, { aal2 = false } = {}) {
+async function as(user, fn, { aal2 = false, mfaAgeSeconds = 30 } = {}) {
   const now = Math.floor(Date.now() / 1000);
-  const claims = user ? { sub: user, role: "authenticated", aal: aal2 ? "aal2" : "aal1", amr: aal2 ? [{ method: "totp", timestamp: now - 30 }] : [{ method: "otp", timestamp: now }] } : {};
+  const claims = user ? { sub: user, role: "authenticated", aal: aal2 ? "aal2" : "aal1", amr: aal2 ? [{ method: "totp", timestamp: now - mfaAgeSeconds }] : [{ method: "otp", timestamp: now }] } : {};
   await db.exec(`set role ${user ? "authenticated" : "anon"}; select set_config('request.jwt.claims', '${JSON.stringify(claims)}', false);`);
   try { return await fn(); } finally { await db.exec(`reset role; select set_config('request.jwt.claims', '', false);`); }
 }
@@ -79,6 +79,7 @@ const reqId = d1.request.id;
 ok((await one(`select count(*)::int n from public.notifications where workspace_id = '${ws1}'`)).n === 2, "one notification per approver role");
 
 await rejects(as(U1, () => db.query("select public.cast_vote($1, 'approve', $2, 'approver')", [reqId, binding])), /multifactor/, "vote without fresh MFA is refused");
+await rejects(as(U1, () => db.query("select public.cast_vote($1, 'approve', $2, 'approver')", [reqId, binding]), { aal2: true, mfaAgeSeconds: 601 }), /multifactor/, "AAL2 with a stale TOTP check is refused");
 await rejects(as(U1, () => db.query("select public.cast_vote($1, 'approve', $2, 'approver')", [reqId, "b".repeat(64)]), { aal2: true }), /exact request/, "vote for a different binding is refused");
 await rejects(as(U3, () => db.query("select public.cast_vote($1, 'approve', $2, 'owner')", [reqId, binding]), { aal2: true }), /do not hold/, "other tenant cannot vote");
 const v1 = (await as(U1, () => one("select public.cast_vote($1, 'approve', $2, 'approver') as r", [reqId, binding]), { aal2: true })).r;
@@ -97,6 +98,27 @@ const d3 = (await one("select public.record_decision($1, $2::jsonb) as r", [ws1,
 await db.exec("reset role");
 const inc = await one(`select * from public.incidents where request_id = '${d3.request.id}'`);
 ok(inc && inc.local_block_at && !inc.provider_revoked_at, "blocked protected request opens incident; local block ≠ provider revocation");
+
+await db.exec("set role service_role");
+const approvedRequest = (await one("select public.record_decision($1, $2::jsonb) as r", [ws1, decisionPayload("key-reviewed-outcome")])).r.request;
+await db.exec("reset role");
+await as(U1, () => one("select public.cast_vote($1, 'approve', $2, 'approver')", [approvedRequest.id, binding]), { aal2: true });
+await as(U2, () => one("select public.cast_vote($1, 'approve', $2, 'security_admin')", [approvedRequest.id, binding]), { aal2: true });
+await db.exec("set role service_role");
+const confirmed = (await one("select public.report_outcome($1, $2, $3, true, $4::jsonb) as r", [
+  ws1, approvedRequest.id, binding, JSON.stringify({ receipt_id: "staging-example" }),
+])).r;
+await db.exec("reset role");
+ok(confirmed.status === "executed", "a confirmed outcome is recorded after two approvals");
+const receiptTrail = await as(U1, () => db.query(
+  "select source, payload from public.evidence where workspace_id = $1 and request_id = $2 order by id",
+  [ws1, approvedRequest.id],
+));
+assert.equal(receiptTrail.rows.length, 4);
+assert.deepEqual(receiptTrail.rows.slice(1, 3).map(({ payload }) => [payload.slot, payload.status]), [
+  ["approver", "on_hold"], ["security_admin", "approved"],
+]);
+ok(receiptTrail.rows[3].payload.receipt_id === "staging-example", "request evidence links the decision, two distinct approvals, and outcome receipt");
 
 console.log("evidence integrity");
 const chain = (await db.query(`select prev_hash, content_hash from public.evidence where workspace_id = '${ws1}' order by id`)).rows;

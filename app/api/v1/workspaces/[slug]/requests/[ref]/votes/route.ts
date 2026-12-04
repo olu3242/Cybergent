@@ -29,6 +29,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
 
   const b = parsed.data;
   const { data, error } = await db.rpc("cast_vote", { p_request: r.id, p_decision: b.decision, p_binding: b.bindingHash, p_slot: b.slotRole, p_comment: b.comment ?? null });
+  if (error?.code === "42501" && error.message === "a fresh multifactor check is required") {
+    return problem(403, "A fresh multifactor check is required", { code: "MFA_REQUIRED" });
+  }
   if (error) return fromPg(error);
   return json(data);
 }
