@@ -99,27 +99,10 @@ Human routes (session cookie): `POST /api/v1/workspaces/:slug/requests/:ref/vote
 ## 8. Staging scheduler and notifications
 
 1. Apply the reliability migrations to the staging Supabase project before deploying the matching app revision (done for `fnihmhirznwmvdvbmkbe`: `20261204013434_operational_reliability`, `20261204013443_rate_bucket_pruning`).
-2. Set a random, dedicated `CG_RELIABILITY_SECRET` in the app and store the same value in Supabase Vault as `cybergents_staging_scheduler_secret`. Store the full HTTPS staging URL to `/api/internal/reliability` in Vault as `cybergents_staging_scheduler_url`. Use the existing service-role and hash-pepper configuration.
-3. Enable Supabase Cron and pg_net for staging. Register the following SQL job as a database role with access to the Vault entries and the scheduler. Verify that the URL is reachable by the scheduler and that the endpoint requires its bearer secret.
-
-```sql
-select cron.schedule('cybergents-staging-reliability', '* * * * *', $cron$
-  select net.http_post(
-    url := endpoint.decrypted_secret,
-    headers := jsonb_build_object(
-      'Authorization', 'Bearer ' || credential.decrypted_secret,
-      'Content-Type', 'application/json'
-    ),
-    body := '{}'::jsonb,
-    timeout_milliseconds := 55000
-  )
-  from vault.decrypted_secrets endpoint
-  cross join vault.decrypted_secrets credential
-  where endpoint.name = 'cybergents_staging_scheduler_url'
-    and credential.name = 'cybergents_staging_scheduler_secret';
-$cron$);
-```
-
+2. Run [`supabase/staging/scheduler.sql`](../supabase/staging/scheduler.sql) on the staging project (**done for `fnihmhirznwmvdvbmkbe`**). It enables pg_cron and pg_net and generates the scheduler bearer inside Vault as `cybergents_staging_scheduler_secret`, so the bearer never passes through a client. It registers two jobs:
+   - `cybergents-staging-expiry` runs every minute in the database: `expire_requests()` and `prune_rate_buckets()`. It needs no network and no secret, and works whether or not the app is deployed.
+   - `cybergents-staging-reliability` POSTs to `/api/internal/reliability` every minute for notification delivery. It stays idle until `cybergents_staging_scheduler_url` exists in Vault.
+3. Once a staging deployment exists, copy the Vault value of `cybergents_staging_scheduler_secret` (Dashboard → Vault) into `CG_RELIABILITY_SECRET` on that deployment. Then store its URL: `select vault.create_secret('https://<staging-host>/api/internal/reliability', 'cybergents_staging_scheduler_url');`.
 4. First verify expiry with email disabled. Then set both `RESEND_API_KEY` and `CG_NOTIFICATION_FROM` and set `NEXT_PUBLIC_SITE_URL` to the HTTPS staging origin. Use confirmed test staff addresses only. Verify scheduler invocations and app HTTP responses separately because a successful enqueue in pg_net does not prove the endpoint returned HTTP success. Keep scheduler and mail credentials out of job source.
 5. To stop future runs, use `select cron.unschedule('cybergents-staging-reliability');`. To disable mail while keeping expiry, remove both mail settings and redeploy.
 
