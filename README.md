@@ -20,19 +20,26 @@ npm run verify         # typecheck, unit tests, DB migration tests, production b
 | Script | What it checks |
 |---|---|
 | `npm test` | Engine decisions, approvals, binding hash, glob matcher, sample world, persona contrast (WCAG AA) |
-| `npm run test:db` | Applies migrations to in-process Postgres and checks tenancy isolation, decision → approval → outcome, MFA freshness, separation of duties, idempotency, voiding, hash chain, append-only |
+| `npm run test:db` | Applies migrations to in-process Postgres and checks tenancy isolation, decision → approval → outcome, MFA freshness, separation of duties, idempotency, voiding, hash chain, append-only, admin-only writes |
+| `tests/workflow.e2e.test.ts` (in `npm test`) | Invoice-export workflow on real migrations: console setup → gateway decision citing the policy version → two MFA reviewers → outcome → evidence, plus cross-tenant, role, monitor-only, delegation, key rotation, binding and publish-conflict negatives |
 
 ## Routes
 | Path | |
 |---|---|
 | `/` | Landing page, with a live handshake demo driven by the real engine |
-| `/w/demo/{overview,setup,agents,verification,policies,approvals,activity,incidents,notifications,evidence,integrations,people}` | Sample workspace |
+| `/w/demo/{overview,setup,agents,verification,policies,approvals,activity,incidents,notifications,evidence,integrations,keys,people}` | Sample workspace (admin controls are read-only here) |
 | `/w/:slug/...` | Live workspace (RLS-scoped; non-members get a 404) |
 | `/login`, `/onboarding`, `/w` | Magic-link sign-in, workspace creation, switcher |
+| `/w/:slug/integrations` | Connections: create, edit, disable; configured coverage vs verified readiness. Owner, integration admin |
+| `/w/:slug/agents`, `/w/:slug/agents/:id` | Agent registry, lifecycle, credentials, narrow delegations with scope preview. Owner, security admin |
+| `/w/:slug/keys` | Gateway keys: issue (shown once), rotate, revoke. Owner, integration admin |
+| `/w/:slug/policies` | Policy drafts: edit, preview through the engine, publish. Owner, security admin |
 | `POST /api/v1/decisions` | Gateway decision (API key + Idempotency-Key) |
-| `POST /api/v1/requests/:ref/outcome` | Gateway outcome report |
+| `POST /api/v1/requests/:ref/outcome` | Gateway outcome report (scope `outcomes:write`) |
+| `POST /api/v1/connections/:id/check` | Gateway readiness check: marks the connection verified |
+| `POST /api/v1/workspaces/:slug/admin/:op` | Admin mutations (same-origin JSON; role checked in the app and in the database function) |
 | `POST /api/v1/workspaces/:slug/requests/:ref/votes` | Human approval vote |
-| `GET /api/v1/workspaces/:slug/evidence` | Evidence package (JSON, includes the hash chain) |
+| `GET /api/v1/workspaces/:slug/evidence[?ref=REQ-n]` | Evidence package (JSON, includes the hash chain); `ref` narrows to one request with its votes |
 | `POST /api/early-access` | Lead capture (falls back to mailto without a backend) |
 | `GET /api/health` | Mode and configuration status |
 
@@ -49,7 +56,7 @@ npm run verify         # typecheck, unit tests, DB migration tests, production b
 | `CG_HASH_PEPPER` | **server only** | HMAC pepper for API keys and lead IPs (`openssl rand -base64 32`) |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | public | Early-access fallback address (default is a placeholder) |
 
-4. Sign in, create a workspace at `/onboarding`, then issue a gateway key with `node scripts/create-api-key.mjs <slug> "Gateway"`.
+4. Sign in, create a workspace at `/onboarding`, then issue a gateway key at `/w/:slug/keys` (or `node scripts/create-api-key.mjs <slug> "Gateway"`). Key issuance needs `CG_HASH_PEPPER` on the server.
 5. Deploy to Vercel. Security headers (HSTS, frame deny, nosniff) are set in `next.config.ts`.
 
 ## Honesty rules (kept from the prototype)

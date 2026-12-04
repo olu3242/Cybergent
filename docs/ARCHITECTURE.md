@@ -36,6 +36,9 @@ Agent ──request──▶ Enforcement point (customer API gateway / agent run
 - `anon` has no table grants and cannot execute any `public` function; default privileges strip anon from future objects too. Leads are service-role only (RLS on, no policies, by design).
 - Write policies are split per action (insert/update/delete) so each (role, action) has a single permissive policy; `auth.uid()` in policies is wrapped in `(select …)`.
 - Writes that carry invariants go only through functions: `record_decision`, `cast_vote`, `report_outcome`, `create_workspace`, `expire_requests`.
+- Configuration tables (`connections`, `agents`, `agent_credentials`, `delegations`, `policies`, `policy_rules`, `api_keys`) accept **no direct writes** from `authenticated`. Every change goes through a `security definer` `admin_*` function that calls `app.require_role`, validates input, runs in one transaction and writes an audit event (and, for security-relevant changes, a hash-chained evidence row) without secrets. `api_keys.key_hash` is not selectable by `authenticated`.
+- Admin role map (enforced in `lib/admin/schemas.ts` *and* in each function): connections and gateway keys → owner, integration_admin; agents, credentials, delegations and policies → owner, security_admin.
+- Composite FKs `(workspace_id, id)` keep agent ↔ connection, delegation/credential ↔ agent and rule ↔ policy references inside one workspace; a trigger checks the same for gateway requests.
 
 ## 4. Invariants (all covered by `npm run test:db` or `npm test`)
 1. Unknown identity or stale credential on a protected target → blocked. No delegation → blocked.
@@ -46,6 +49,11 @@ Agent ──request──▶ Enforcement point (customer API gateway / agent run
 6. Evidence rows are hash-chained per workspace (advisory lock serializes writers). Evidence, events and votes are append-only.
 7. Active policy rules are immutable. Changes create a new draft version, so every decision cites the exact policy version.
 8. Decision recording is idempotent on `(workspace, Idempotency-Key)`. Reusing a key for a different payload → 409.
+9. A non-active agent (suspended, retired) is blocked. Retiring revokes its delegations and credentials; retired is terminal.
+10. Delegations name explicit actions and resources (no wildcards) and always expire (≤ 366 days). Expired or revoked → outside delegation.
+11. A disabled connection accepts no new decisions (409 `CONNECTION_DISABLED`, nothing recorded); history is kept.
+12. Rotation revokes the old key and inserts the new one in one transaction; a revoked key never authorizes.
+13. One draft and one active policy per workspace. Draft saves carry a revision (stale → 409). Publish locks the workspace, checks the expected active version (stale → 409) and stores a rules digest.
 
 ## 5. Gateway API (v1)
 `POST /api/v1/decisions`, with headers `Authorization: Bearer cg_live_<prefix>_<secret>` and `Idempotency-Key`:
@@ -54,19 +62,23 @@ Agent ──request──▶ Enforcement point (customer API gateway / agent run
   "connectionId": "<uuid>", "action": "invoice.export", "resource": "invoices",
   "sensitivity": "sensitive", "destination": "partner-storage", "recordCount": 37 }
 ```
-→ `201 { ref, outcome, enforcement, status, bindingHash, requiredApprovals, approverRoles, expiresAt, checks, reasons, proceed }`. The gateway executes **only** when `proceed === true` (or, for held requests, after the status becomes `approved`).
+→ `201 { ref, outcome, enforcement, status, bindingHash, policyVersion, requiredApprovals, approverRoles, expiresAt, checks, reasons, proceed }`. Keys carry scopes (`decisions:write`, `outcomes:write`); a missing scope → 403. A disabled connection → 409. The gateway executes **only** when `proceed === true` (or, for held requests, after the status becomes `approved`).
 
 `POST /api/v1/requests/:ref/outcome` `{ bindingHash, confirmed, receipt }`. The gateway reports what happened downstream.
 
-Human routes (session cookie): `POST /api/v1/workspaces/:slug/requests/:ref/votes`, `GET /api/v1/workspaces/:slug/evidence`.
+`POST /api/v1/connections/:id/check`: scoped readiness check. Proves the gateway holds a valid key and reaches the connection; sets `verified_at`. The console shows configured coverage and verified readiness separately, and an edit to the enforcement configuration clears verification.
+
+Human routes (session cookie): `POST /api/v1/workspaces/:slug/requests/:ref/votes`, `GET /api/v1/workspaces/:slug/evidence[?ref=]`, `POST /api/v1/workspaces/:slug/admin/:op` (`connection.save|status`, `agent.save`, `credential.add|revoke`, `delegation.create|revoke`, `key.issue|rotate|revoke`, `policy.draft|save|discard|publish|preview`). Preview is read-only: it runs the production engine on the draft and active rules and writes nothing.
+
+**Identity labels** derive from the gateway trust model: a registered, unexpired credential presented by the gateway plus a runtime binding → verified; credential only → partial; otherwise unverified. Identity, authorization (delegation) and posture stay separate labels.
 
 **Trust assumption (MVP):** the enforcement point verifies the agent's credential (mTLS, JWT, workload identity) and passes its fingerprint. Cybergents matches it to a registered, unexpired, unrevoked credential. Direct verification of partner-issued credentials (JWKS, SPIFFE, OIDC) comes in Phase 3.
 
 ## 6. Rollout
 | Phase | Scope | Status |
 |---|---|---|
-| 0 | Engine, schema, RLS, sample workspace, landing, API contract | **This PR** |
-| 1 | ~~Supabase project~~ (applied: `core`, `hardening`) + env, MFA enrolment/challenge UI (TOTP), API key UI, agent/connection/delegation CRUD, policy draft editor + publish | Next |
+| 0 | Engine, schema, RLS, sample workspace, landing, API contract | Done |
+| 1 | Supabase project (applied: `core`, `hardening`, `admin_console`, `admin_fk_indexes`), MFA enrolment/challenge UI (TOTP), admin console (connections, agents/delegations, gateway keys, policy drafts + publish) | **Built; hosted two-reviewer MFA scenario pending** (staging gate) |
 | 2 | Notification worker (Edge Function + `pg_cron`: claims `queued` rows with `for update skip locked`, exponential backoff, `failed` after N), `expire_requests` cron, email provider | Next |
 | 3 | Partner credential verification (JWKS/OIDC/SPIFFE), connector SDK for gateways, outcome reconciliation jobs | Later |
 | 4 | Audit share links (redacted, time-boxed, `audit_shares`), PDF package, AI summarization layer (advisory only, never authorizes) | Later |
@@ -74,7 +86,11 @@ Human routes (session cookie): `POST /api/v1/workspaces/:slug/requests/:ref/vote
 
 ## 7. Known debt and risks
 - **Rate limiting is in-memory** (per instance). Move to Postgres or Upstash before multi-instance production.
-- **No MFA challenge UI yet**: live votes fail with 403 until a user completes a TOTP challenge (Supabase `auth.mfa`). The enforcement is in place; the UX is Phase 1.
+- **Hosted staging gate pending**: the two-reviewer MFA invoice-export scenario has run locally (PGlite + engine) only. It needs a deployment with `SUPABASE_SERVICE_ROLE_KEY` and `CG_HASH_PEPPER`, Supabase Auth redirect URLs for that host, TOTP enabled, and two reviewer accounts.
+- **Notification delivery** is not wired: rows are queued but nothing sends them (Phase 2).
+- **`expire_requests` has no scheduler**: the vote-time expiry check still refuses late votes (Phase 2).
+- **Direct external-agent credential verification** (JWKS/OIDC/SPIFFE) is out of scope; the console registers internal agents only (Phase 3).
+- Admin preview assumes an enforcing connection; it doesn't model monitor-only advisory output.
 - `request_ref_seq` / `incident_ref_seq` are global, so refs are unique but not contiguous per tenant. That is acceptable.
 - Evidence chain verification is exported (prev/content hashes) but there is no verifier UI yet.
 - Landing is dynamically rendered because the persona cookie is read in the root layout. If TTFB matters, move persona to a client-only attribute and make `/` static.
