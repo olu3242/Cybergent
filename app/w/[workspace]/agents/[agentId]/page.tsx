@@ -5,6 +5,7 @@ import { Stat } from "@/components/ui/primitives";
 import { PageHeader } from "@/components/workspace/page-header";
 import { canManage } from "@/lib/admin/schemas";
 import { getMyRoles, getRepo } from "@/lib/data";
+import { PassportExport } from "@/components/workspace/passport-export";
 
 export default async function AgentProfile({ params }: { params: Promise<{ workspace: string; agentId: string }> }) {
   const { workspace, agentId } = await params;
@@ -24,6 +25,7 @@ export default async function AgentProfile({ params }: { params: Promise<{ works
       </div>
       {mode === "live" && !canManage(roles, "agents") && <p className="mt-6 rounded-xl border border-dashed border-line px-4 py-3 text-sm text-ink-muted">You can view this agent. Only workspace owners and security administrators can change it.</p>}
       {mode === "live" && canManage(roles, "agents") && a.origin !== "internal" && <p className="mt-6 rounded-xl border border-dashed border-line px-4 py-3 text-sm text-ink-muted">External agents are verified through a partner issuer and are not edited here.</p>}
+      {mode === "live" && canManage(roles, "agents") && <PassportExport slug={s} stableId={a.stableId} />}
       <AgentAdmin slug={s} agent={a} connections={connections.map((c) => ({ id: c.id, name: c.name, status: c.status }))} canEdit={canEdit} />
     </>
   );

@@ -1,5 +1,5 @@
 import { anyMatch, matches } from "./match";
-import type { Check, Decision, DecisionInput, Delegation, PolicyRule, RuleResponse, WorkspaceRole } from "./types";
+import type { ActionProposal, Check, Decision, DecisionInput, Delegation, PolicyRule, RuleResponse, WorkspaceRole } from "./types";
 
 const SEVERITY: Record<RuleResponse, number> = { block: 4, review: 3, restricted: 2, monitor: 1, allow: 0 };
 const DEFAULT_REVIEW_APPROVALS = 2;
@@ -12,6 +12,16 @@ export function coveringDelegation(delegations: Delegation[], action: string, re
   return delegations.find(
     (d) => isActive(d, now) && d.actions.some((a) => matches(a, action)) && d.resources.some((r) => matches(r, resource)),
   );
+}
+
+export function delegationRestrictionsSatisfied(delegation: Delegation, proposal: ActionProposal, now: Date) {
+  if (!isActive(delegation, now)) return false;
+  if (delegation.financialLimit != null && (proposal.amount ?? 0) > delegation.financialLimit) return false;
+  if (delegation.destinationRestrictions?.length) {
+    if (!proposal.destination || !delegation.destinationRestrictions.some((pattern) => matches(pattern, proposal.destination ?? ""))) return false;
+  }
+  if (delegation.sensitivityRestrictions?.length && !delegation.sensitivityRestrictions.includes(proposal.sensitivity)) return false;
+  return true;
 }
 
 /**
@@ -63,6 +73,7 @@ export function decide(input: DecisionInput): Decision {
   // 4. Delegation (authorization is independent of identity)
   const activeDelegations = delegations.filter((d) => isActive(d, now));
   const covering = coveringDelegation(delegations, proposal.action, proposal.resource, now);
+  const restrictionBlocked = !!covering && !delegationRestrictionsSatisfied(covering, proposal, now);
   checks.push({
     key: "delegation",
     label: "Delegation",
@@ -109,6 +120,9 @@ export function decide(input: DecisionInput): Decision {
     if (protectedTarget && !credFresh) reasons.push("Protected target requires a fresh scoped credential.");
     if (protectedTarget && activeDelegations.length === 0) reasons.push("No active delegation for this agent.");
     if (agent.operatorVerified === false) reasons.push("Operator relationship is refuted.");
+  } else if (restrictionBlocked) {
+    outcome = "blocked";
+    reasons.push("The delegation does not permit this destination, sensitivity or financial limit.");
   } else if (worst?.response === "block") {
     outcome = "blocked";
     reasons.push(`Policy rule "${worst.name}" blocks this request.`);

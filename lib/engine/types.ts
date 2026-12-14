@@ -48,6 +48,11 @@ export interface Delegation {
   resources: string[]; // e.g. ["invoices"], supports "*"
   expiresAt?: string | null;
   revokedAt?: string | null;
+  financialLimit?: number | null;
+  destinationRestrictions?: string[];
+  sensitivityRestrictions?: Sensitivity[];
+  parentDelegationId?: string | null;
+  chainVerifiedAt?: string | null;
 }
 
 export interface ActionProposal {

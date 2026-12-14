@@ -34,6 +34,21 @@ describe("decide", () => {
     }
   });
 
+  it("blocks delegation restrictions for amount, destination and sensitivity", () => {
+    const restricted = {
+      id: "d-restricted",
+      actions: ["invoice.export"],
+      resources: ["invoices"],
+      financialLimit: 5000,
+      destinationRestrictions: ["approved-*"],
+      sensitivityRestrictions: ["protected" as const],
+    };
+    expect(decide({
+      ...base, delegations: [restricted], agent: verified,
+      proposal: { action: "invoice.export", resource: "invoices", sensitivity: "sensitive", amount: 6000, destination: "approved-storage" },
+    }).outcome).toBe("blocked");
+  });
+
   it("never treats identity as authorization: verified agent with no delegation is blocked on protected data", () => {
     const d = decide({ ...base, delegations: [], agent: verified, proposal: { action: "invoice.read", resource: "invoices", sensitivity: "protected" } });
     expect(d.outcome).toBe("blocked");

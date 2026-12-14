@@ -24,7 +24,12 @@ export interface GatewayContext {
   policy: { version: number; rules: Row[] } | null;
   agent: Row | null;
   credential: { scope: string[]; expires_at: string; revoked_at: string | null } | null;
-  delegations: { id: string; actions: string[]; resources: string[]; expires_at: string | null; revoked_at: string | null }[];
+  delegations: {
+    id: string; actions: string[]; resources: string[]; expires_at: string | null; revoked_at: string | null;
+    financial_limit?: number | null; destination_restrictions?: string[] | null;
+    sensitivity_restrictions?: import("@/lib/engine/types").Sensitivity[] | null;
+    parent_delegation_id?: string | null; chain_verified_at?: string | null;
+  }[];
 }
 
 export type Assembled =
@@ -56,7 +61,14 @@ export function assembleDecision(ctx: GatewayContext, b: DecisionBody, now: Date
     input: {
       agent, rules, now, policyVersion: ctx.policy.version, enforceable: ctx.connection.can_enforce,
       proposal: { action: b.action, resource: b.resource, sensitivity: b.sensitivity, destination: b.destination ?? null, amount: b.amount ?? null, recordCount: b.recordCount ?? null, params: b.params },
-      delegations: a ? ctx.delegations.map((x) => ({ id: x.id, actions: x.actions, resources: x.resources, expiresAt: x.expires_at, revokedAt: x.revoked_at })) : [],
+      delegations: a ? ctx.delegations.map((x) => ({
+        id: x.id, actions: x.actions, resources: x.resources, expiresAt: x.expires_at, revokedAt: x.revoked_at,
+        financialLimit: (x as Record<string, unknown>).financial_limit as number | null | undefined,
+        destinationRestrictions: ((x as Record<string, unknown>).destination_restrictions as string[] | null) ?? undefined,
+        sensitivityRestrictions: ((x as Record<string, unknown>).sensitivity_restrictions as import("@/lib/engine/types").Sensitivity[] | null) ?? undefined,
+        parentDelegationId: ((x as Record<string, unknown>).parent_delegation_id as string | null) ?? null,
+        chainVerifiedAt: ((x as Record<string, unknown>).chain_verified_at as string | null) ?? null,
+      })) : [],
     },
   };
 }
