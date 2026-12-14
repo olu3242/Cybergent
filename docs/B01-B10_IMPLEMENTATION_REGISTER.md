@@ -93,7 +93,7 @@ This is a controlled integration contract, not live I-WAY enforcement.
 | H01 | Controlled implementation; live blocked | I-WAY load:assign contract and denial tests; actual I-WAY execution remains unverified. |
 | H02 | Locally implemented | Discovery event migration, discovery API scope, replay deduplication, and security findings pass PGlite database checks. |
 | V01 — Discovery to Passport | Locally implemented | Discovery ingestion, passport assurance, restriction enforcement and signed passport export are implemented; live telemetry and independent verification remain blocked. |
-| H04 | Partial | Gateway API-key authentication exists; external OIDC/JWKS handshake remains incomplete. |
+| W02 — External handshake | Locally implemented | JOSE/JWKS verification route, trusted issuer persistence, replay protection and external-agent reconciliation pass build/migration checks; controlled issuer is not a commercial provider integration. |
 | H05 | Partial | Posture, credential and delegation checks exist; continuous supply-chain intelligence remains incomplete. |
 | H06 | Partial | Incident, escalation and workflow foundations exist; live containment remains blocked. |
 | H07 | Partial | MFA and independent approval foundations exist; emergency governance remains incomplete. |

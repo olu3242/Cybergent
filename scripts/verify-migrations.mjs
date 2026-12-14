@@ -80,6 +80,30 @@ const passportEvidence = (await as(U1, () => one(
 ok(passportOrg.assurance === "OV-2" && passportOrg.status === "verified", "evidence-backed organizational assurance is recorded");
 ok(passportEvidence.assurance === "verified", "organization evidence is classified separately");
 
+console.log("external handshake");
+const issuer = (await as(U1, () => one(`insert into public.trusted_identity_issuers
+  (workspace_id, name, issuer, audience, jwks_uri)
+  values ('${ws1}', 'Controlled issuer', 'https://issuer.illustrative.invalid', 'cybergents-controlled', 'https://issuer.illustrative.invalid/.well-known/jwks.json')
+  returning id`))).id;
+const handshakePayload = JSON.stringify({
+  principal: "Illustrative operator",
+  represented_principal: "Illustrative principal",
+  actions: ["load.assign"],
+  resources: ["loads"],
+});
+await db.exec("set role service_role");
+const handshakeOne = (await one(
+  "select public.record_external_handshake($1, $2, 'sub-1042', 'cybergents-controlled', 'jti-1042', $3, '2027-12-14T00:00:00Z', 'EXT-GUARDIAN-1', 'Controlled external agent', $4::jsonb) as r",
+  [ws1, issuer, "b".repeat(64), handshakePayload],
+)).r;
+const handshakeReplay = (await one(
+  "select public.record_external_handshake($1, $2, 'sub-1042', 'cybergents-controlled', 'jti-1042', $3, '2027-12-14T00:00:00Z', 'EXT-GUARDIAN-1', 'Controlled external agent', $4::jsonb) as r",
+  [ws1, issuer, "b".repeat(64), handshakePayload],
+)).r;
+await db.exec("reset role");
+ok(handshakeOne.replay === false && handshakeOne.identity === "verified" && handshakeOne.delegation_recorded === true, "verified external identity can carry explicit delegation");
+ok(handshakeReplay.replay === true, "replayed external credentials do not create duplicate handshake records");
+
 console.log("decision → approval → outcome");
 const binding = "a".repeat(64);
 const decisionPayload = (key, extra = {}) => JSON.stringify({
