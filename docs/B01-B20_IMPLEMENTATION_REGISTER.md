@@ -2,9 +2,9 @@
 
 Status date: 2026-12-14. Branch: `b01-consolidated`. Production **NO-GO**.
 
-Starting commit: `2b585a3c051f6b853344fa738c37cdd17c3088af`. Ending tested implementation commit: `PENDING_TESTED_IMPLEMENTATION_COMMIT`. I-WAY base: `1bb110c7a8caf8301702ce403b3ca430394e1389`; isolated branch `cybergents-w04-enforcement`; ending commit `9ed3a76bc3ee2226bd87c07657a22734f08cba00`.
+Starting commit: `2b585a3c051f6b853344fa738c37cdd17c3088af`. Ending tested implementation commit: `8382cdd99580c3654844780b60a0a58433426859`. I-WAY base: `1bb110c7a8caf8301702ce403b3ca430394e1389`; isolated branch `cybergents-w04-enforcement`; ending commit `9ed3a76bc3ee2226bd87c07657a22734f08cba00`.
 
-This is the authoritative status register; the requirements CSV and evidence-package index refer to it. Historical60/63/68-test reports are not current release claims. The starting68-test baseline was independently re-executed once and passed with TypeScript,12 migrations, database checks and build. Existing untracked user source/design/guidance files were preserved.
+This is the authoritative status register; the requirements CSV and evidence-package index refer to it. Historical 60/63/68-test reports are not current release claims. The starting 68-test baseline was independently re-executed once and passed with TypeScript, 12 migrations, database checks and build. Existing untracked user source/design/guidance files were preserved.
 
 ## Execution and evidence
 
@@ -51,7 +51,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 ## W01 — Source-attributed discovery, findings/remediation, independently verifiable Security Passport and reviewed organizational evidence
 
 - **Original batch/harmonized source:** B03 B05 B15 B16 / H02 H03 H04 / V01.
-- **Starting / ending SHA:** 2b585a3c051f6b853344fa738c37cdd17c3088af / PENDING_TESTED_IMPLEMENTATION_COMMIT.
+- **Starting / ending SHA:** 2b585a3c051f6b853344fa738c37cdd17c3088af / 8382cdd99580c3654844780b60a0a58433426859.
 - **Source files:** lib/identity/passport.ts; app/api/v1/discovery/events; components/workspace/security-inventory.tsx.
 - **Database migrations:** 20261214160000_w01_passport_discovery.sql; 175000 authenticated freshness.
 - **API endpoints:** /discovery/events; /workspaces/:slug/organizations; /passports/:stableId; public JWKS.
@@ -68,7 +68,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 ## W02 — Issuer administration, cryptographic identity, DPoP, signed scoped delegation and atomic replay/revocation
 
 - **Original batch/harmonized source:** B04 B05 B15 B16 / H03 H04.
-- **Starting / ending SHA:** 2b585a3c051f6b853344fa738c37cdd17c3088af / PENDING_TESTED_IMPLEMENTATION_COMMIT.
+- **Starting / ending SHA:** 2b585a3c051f6b853344fa738c37cdd17c3088af / 8382cdd99580c3654844780b60a0a58433426859.
 - **Source files:** lib/identity/handshake.ts; app/api/v1/handshake; components/admin/issuers-admin.tsx.
 - **Database migrations:** 20261214161000_handshake_hardening.sql; 174000 connection-bound keys.
 - **API endpoints:** /handshake; /workspaces/:slug/issuers.
@@ -85,7 +85,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 ## W03 — Versioned continuous evidence assessment, attributed inventory/advisory/provider evidence and dynamic restrictions
 
 - **Original batch/harmonized source:** B06 B13 B14 B16 / H05.
-- **Starting / ending SHA:** 2b585a3c051f6b853344fa738c37cdd17c3088af / PENDING_TESTED_IMPLEMENTATION_COMMIT.
+- **Starting / ending SHA:** 2b585a3c051f6b853344fa738c37cdd17c3088af / 8382cdd99580c3654844780b60a0a58433426859.
 - **Source files:** lib/engine/decide.ts; lib/gateway/assemble.ts; lib/security; components/workspace/security-posture.tsx.
 - **Database migrations:** 162000 continuous posture;165400 supply chain;175000 authenticated telemetry freshness.
 - **API endpoints:** /workspaces/:slug/security; /supply-chain.
@@ -102,7 +102,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 ## W04 — Actual I-WAY/independent business enforcement, fresh one-use claims, layered/emergency approvals, consent and anti-splitting
 
 - **Original batch/harmonized source:** B02 B11 B12 / H01 H07.
-- **Starting / ending SHA:** 2b585a3c051f6b853344fa738c37cdd17c3088af / PENDING_TESTED_IMPLEMENTATION_COMMIT.
+- **Starting / ending SHA:** 2b585a3c051f6b853344fa738c37cdd17c3088af / 8382cdd99580c3654844780b60a0a58433426859.
 - **Source files:** lib/integrations; sdk; lib/engine/approvals.ts; I-WAY Operations.perform; existing request authorization UI.
 - **Database migrations:** 163000 execution grants;163100 MFA;165300 layered;170000 aggregation;173000 consent; originating authority snapshot.
 - **API endpoints:** /decisions; /requests/:ref/resume; /outcome; /votes; /authorization; /consent.
@@ -119,7 +119,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 ## W05 — Event-driven incident creation, policy-authorized reversible containment, local revocation and recovery gating
 
 - **Original batch/harmonized source:** B06 B13 B14 / H06.
-- **Starting / ending SHA:** 2b585a3c051f6b853344fa738c37cdd17c3088af / PENDING_TESTED_IMPLEMENTATION_COMMIT.
+- **Starting / ending SHA:** 2b585a3c051f6b853344fa738c37cdd17c3088af / 8382cdd99580c3654844780b60a0a58433426859.
 - **Source files:** lib/workflows/security-operations.ts; existing Workflow OS/runtime and incidents UI.
 - **Database migrations:** 162000 continuous posture;172000 fair workflow admission.
 - **API endpoints:** /workspaces/:slug/security; existing incident/admin routes.
@@ -136,7 +136,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 ## W06 — Signed accountability/audit exports, PDF companion, redacted expiring/revoked shares, access logs, retention/holds
 
 - **Original batch/harmonized source:** B07 B17 / H08.
-- **Starting / ending SHA:** 2b585a3c051f6b853344fa738c37cdd17c3088af / PENDING_TESTED_IMPLEMENTATION_COMMIT.
+- **Starting / ending SHA:** 2b585a3c051f6b853344fa738c37cdd17c3088af / 8382cdd99580c3654844780b60a0a58433426859.
 - **Source files:** lib/audit; scripts/verify-audit.mjs; components/workspace/audit-operations.tsx.
 - **Database migrations:** 165000 accountability audits;171000 honest reported receipts.
 - **API endpoints:** /workspaces/:slug/audit; /audit-shares/:token; /evidence.
@@ -153,7 +153,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 ## W07 — Six persistent scoped security specialists, structured attributed recommendations and deterministic fallback
 
 - **Original batch/harmonized source:** B08 B14 / H09.
-- **Starting / ending SHA:** 2b585a3c051f6b853344fa738c37cdd17c3088af / PENDING_TESTED_IMPLEMENTATION_COMMIT.
+- **Starting / ending SHA:** 2b585a3c051f6b853344fa738c37cdd17c3088af / 8382cdd99580c3654844780b60a0a58433426859.
 - **Source files:** lib/workforce; lib/workflows/security-operations.ts; components/workspace/security-workforce.tsx.
 - **Database migrations:** 165100 governed workforce.
 - **API endpoints:** /workspaces/:slug/specialists.
@@ -170,7 +170,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 ## W08 — Installation diagnostics/telemetry SDK, safe service lifecycle, server entitlements, usage, trial, MSP/support and signed billing boundary
 
 - **Original batch/harmonized source:** B09 B18 / H10.
-- **Starting / ending SHA:** 2b585a3c051f6b853344fa738c37cdd17c3088af / PENDING_TESTED_IMPLEMENTATION_COMMIT.
+- **Starting / ending SHA:** 2b585a3c051f6b853344fa738c37cdd17c3088af / 8382cdd99580c3654844780b60a0a58433426859.
 - **Source files:** lib/integrations/installation.ts; lib/commercial; components/admin/service-operations.tsx.
 - **Database migrations:** 165200 installation commercial;174000 connector-bound keys.
 - **API endpoints:** /workspaces/:slug/installation; /service; /billing/events.
@@ -187,7 +187,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 ## W09 — Actual PostgreSQL tests, rate/size limits, circuit breaking, fair durable queues, recovery, source/target isolation and measurements
 
 - **Original batch/harmonized source:** B01 B19 / H10.
-- **Starting / ending SHA:** 2b585a3c051f6b853344fa738c37cdd17c3088af / PENDING_TESTED_IMPLEMENTATION_COMMIT.
+- **Starting / ending SHA:** 2b585a3c051f6b853344fa738c37cdd17c3088af / 8382cdd99580c3654844780b60a0a58433426859.
 - **Source files:** scripts/db-harness.mjs; verify-postgres.mjs; verify-backup-recovery.mjs; metadata.ts; SDK; existing reliability runtime.
 - **Database migrations:** 163200 ingestion budgets;172000 queue fairness;174000 key scope;175000 freshness.
 - **API endpoints:** /api/internal/reliability; health; existing scoped APIs.
@@ -204,7 +204,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 ## W10 — Integrated local internal/external agent and second independent application verification; consolidated evidence package
 
 - **Original batch/harmonized source:** B10 B20 / all H / requested V01–V07.
-- **Starting / ending SHA:** 2b585a3c051f6b853344fa738c37cdd17c3088af / PENDING_TESTED_IMPLEMENTATION_COMMIT.
+- **Starting / ending SHA:** 2b585a3c051f6b853344fa738c37cdd17c3088af / 8382cdd99580c3654844780b60a0a58433426859.
 - **Source files:** tests; docs/evidence; docs/W01-W10_RELEASE_EVIDENCE.md; REQUIREMENTS_TRACEABILITY.csv.
 - **Database migrations:** All final migrations applied in isolated PGlite and PostgreSQL.
 - **API endpoints:** Actual handler/DB boundary tests; existing application routes.
