@@ -47,6 +47,8 @@ export class CybergentsAdapter {
         redirect: "error",
         headers: {
           authorization: `Bearer ${this.decisionsKey}`,
+          "cg-adapter": "cybergents-adapter/1",
+          "cg-contract": "1",
           "content-type": "application/json",
           "idempotency-key": idempotencyKey,
         },
@@ -99,6 +101,8 @@ export class CybergentsAdapter {
         redirect: "error",
         headers: {
           authorization: `Bearer ${this.outcomesKey}`,
+          "cg-adapter": "cybergents-adapter/1",
+          "cg-contract": "1",
           "content-type": "application/json",
         },
         body: JSON.stringify({

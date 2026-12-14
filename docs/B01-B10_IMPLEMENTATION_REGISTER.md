@@ -54,3 +54,34 @@ The full verify suite was executed before the adapter tests. The adapter tests w
 ## Live-protection statement
 
 No hosted I-WAY mutation, external identity issuer, credential provider or customer system of record was changed or claimed verified. Existing Cybergents enforcement code is functional locally and must not be described as live customer protection without hosted and independent evidence.
+
+# Cybergents B01-B20 Harmonized Register
+
+This register extends the B01-B10 record rather than replacing the existing implementation.
+
+## Harmonized workstream status
+
+| Workstream | Batches | Status | Evidence |
+|---|---|---|---|
+| A — Core security gateway | B02, B11, B12 | In development | Existing gateway resume, binding, idempotency, and provider-neutral/I-WAY load-assignment contracts. |
+| B — Discovery, identity and federated trust | B03, B04, B05, B15, B16 | Partial | Agent, credential, delegation, connection and lifecycle foundations exist; external JWKS/SSRF controls and supply-chain inventory remain incomplete. |
+| C — Continuous threat defense | B06, B08, B13, B14 | Partial | Policies, approvals, incidents, escalation and workflow runtime exist; AI specialist workforce is not started. |
+| D — Audit and accountability | B07, B17 | Partial | Append-only and hash-chained evidence exists; accountability records, PDF reports and controlled sharing remain incomplete. |
+| E — SMB and commercial operations | B09, B18 | Partial | Workspace setup and integration diagnostics exist; commercial entitlements and billing are not implemented. |
+| F — Resilience and platform security | B19 | Partial | Retry, recovery, health and migration foundations exist; backup and production performance gates remain blocked. |
+| G — End-to-end validation | B10, B20 | Partial | 63-test baseline is retained and the I-WAY harness is locally verified; hosted, UAT and customer validation remain blocked. |
+
+## I-WAY load:assign baseline
+
+The I-WAY source identifies `/api/ops/commands` and `load:assign` as the protected operational mutation. I-WAY also has existing human role, eligibility, version and tenant checks.
+
+Cybergents now has a provider-neutral I-WAY load-assignment proposal contract, with:
+
+- Canonical load, driver, vehicle and version fields.
+- Protected action classification.
+- Fail-closed decision handling.
+- Execution callback gated by `proceed === true`.
+- Receipt reconciliation callback.
+- A test proving denied decisions invoke no I-WAY mutation.
+
+This is a controlled integration contract, not live I-WAY enforcement.
