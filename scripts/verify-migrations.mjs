@@ -68,6 +68,18 @@ ok(discoveryReplay.replay === true && discoveryReplay.agent === "GUARDIAN-1", "d
 ok((await one(`select count(*)::int n from public.discovery_events where workspace_id = '${ws1}' and stable_id = 'GUARDIAN-1'`)).n === 1, "discovery events are deduplicated");
 ok((await one(`select count(*)::int n from public.security_findings where workspace_id = '${ws1}' and stable_id = 'GUARDIAN-1'`)).n >= 2, "unmanaged and excessive-permission findings are recorded");
 
+console.log("security passport");
+const passportOrg = (await as(U1, () => one(
+  "select public.save_organization($1, null, 'Illustrative Holdings', 'illustrative.example', 'OV-2', 'verified', '2027-12-14T00:00:00Z') as r",
+  [ws1],
+))).r;
+const passportEvidence = (await as(U1, () => one(
+  "select public.add_organization_evidence($1, $2, 'business_registration', 'Controlled fixture', 'REG-1042', 'verified', '2027-12-14T00:00:00Z', '{}'::jsonb) as r",
+  [ws1, passportOrg.id],
+))).r;
+ok(passportOrg.assurance === "OV-2" && passportOrg.status === "verified", "evidence-backed organizational assurance is recorded");
+ok(passportEvidence.assurance === "verified", "organization evidence is classified separately");
+
 console.log("decision → approval → outcome");
 const binding = "a".repeat(64);
 const decisionPayload = (key, extra = {}) => JSON.stringify({

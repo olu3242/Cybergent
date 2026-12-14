@@ -39,9 +39,33 @@ export const CredentialAdd = z.object({
   scope: z.array(z.string().regex(ACTION)).max(20).default([]), expiresAt: future,
 });
 export const DelegationCreate = z.object({ agentId: uuid, principal: name(120), actions: explicitActions, resources: explicitResources, expiresAt: future });
+export const OrganizationSave = z.object({
+  id: uuid.optional(),
+  name: name(200),
+  domain: z.string().trim().max(253).optional(),
+  assurance: z.enum(["OV-0", "OV-1", "OV-2", "OV-3"]),
+  status: z.enum(["unverified", "verified", "expired", "revoked", "under_review"]),
+  expiresAt: z.string().datetime({ offset: true }).nullable().optional(),
+}).superRefine((o, ctx) => {
+  if (o.assurance !== "OV-0" && o.status !== "verified") {
+    ctx.addIssue({ code: "custom", path: ["status"], message: "OV-1 to OV-3 assurance requires verified status" });
+  }
+});
+export const OrganizationEvidence = z.object({
+  organizationId: uuid,
+  kind: z.enum(["domain_control", "business_registration", "representative_authority", "independent_review", "conflicting_evidence", "signature", "other"]),
+  source: name(200),
+  reference: name(200),
+  assurance: z.enum(["verified", "reported", "unknown"]),
+  expiresAt: z.string().datetime({ offset: true }).nullable().optional(),
+  payload: z.record(z.string(), z.unknown()).optional(),
+});
 export const ById = z.object({ id: uuid });
 
-export const KeyIssue = z.object({ name: name(80), scopes: z.array(z.enum(["decisions:write", "outcomes:write"])).min(1).default(["decisions:write", "outcomes:write"]) });
+export const KeyIssue = z.object({
+  name: name(80),
+  scopes: z.array(z.enum(["decisions:write", "outcomes:write", "discovery:write"])).min(1).default(["decisions:write", "outcomes:write"]),
+});
 
 export const APPROVING_ROLES = ["owner", "security_admin", "approver", "analyst", "integration_admin"] as const;
 /** Approval escalation (Workflow OS): who is reminded or told, never who may vote. Minutes before the hold's original deadline. */

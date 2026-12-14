@@ -92,7 +92,7 @@ This is a controlled integration contract, not live I-WAY enforcement.
 |---|---|---|
 | H01 | Controlled implementation; live blocked | I-WAY load:assign contract and denial tests; actual I-WAY execution remains unverified. |
 | H02 | Locally implemented | Discovery event migration, discovery API scope, replay deduplication, and security findings pass PGlite database checks. |
-| H03 | Partial | Agent, credential and delegation models exist; Security Passport and OV assurance review remain incomplete. |
+| H03 | Locally implemented foundation | Agent, organization, evidence, OV assurance and delegation-chain fields exist; UI/API review workflows remain to be exposed. |
 | H04 | Partial | Gateway API-key authentication exists; external OIDC/JWKS handshake remains incomplete. |
 | H05 | Partial | Posture, credential and delegation checks exist; continuous supply-chain intelligence remains incomplete. |
 | H06 | Partial | Incident, escalation and workflow foundations exist; live containment remains blocked. |
