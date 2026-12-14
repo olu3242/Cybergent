@@ -8,7 +8,7 @@ import { ago, dateTime } from "@/lib/format";
 import { Check, ConfirmButton, ErrorNote, Field, inputCls, useAdmin } from "./kit";
 
 type Issued = { key: string; prefix: string; name: string; revoked_prefix?: string | null };
-const SCOPE_LABEL: Record<string, string> = { "decisions:write": "Request decisions", "outcomes:write": "Report outcomes" };
+const SCOPE_LABEL: Record<string, string> = { "decisions:write": "Request decisions", "outcomes:write": "Report outcomes", "discovery:write": "Submit telemetry", "handshake:write": "Verify external identity" };
 
 /** The raw key lives only in this component's memory until dismissed. Never in a URL, storage, log or analytics event. */
 function RevealOnce({ issued, onDone }: { issued: Issued; onDone: () => void }) {
@@ -28,16 +28,16 @@ function RevealOnce({ issued, onDone }: { issued: Issued; onDone: () => void }) 
   );
 }
 
-export function KeysAdmin({ slug, keys, canEdit, issuable }: { slug: string; keys: KeyRow[]; canEdit: boolean; issuable: boolean }) {
+export function KeysAdmin({ slug, keys, connections = [], canEdit, issuable }: { slug: string; keys: KeyRow[]; connections?: { id: string; name: string; status: string }[]; canEdit: boolean; issuable: boolean }) {
   const a = useAdmin(slug);
   const [issued, setIssued] = useState<Issued | null>(null);
-  const [form, setForm] = useState<{ name: string; scopes: string[] } | null>(null);
+  const [form, setForm] = useState<{ name: string; scopes: string[]; connectionId: string; broadCompatibility: boolean } | null>(null);
   const prefixOf = (id: string | null) => keys.find((k) => k.id === id)?.prefix;
   const status = (k: KeyRow) => k.revokedAt ? (keys.some((x) => x.rotatedFrom === k.id) ? "Rotated" : "Revoked") : "Active";
 
   async function issue() {
     if (!form) return;
-    const r = await a.run<Issued>("key.issue", form);
+    const r = await a.run<Issued>("key.issue", { ...form, connectionId: form.connectionId || null });
     if (r) { setIssued(r); setForm(null); }
   }
 
@@ -50,7 +50,7 @@ export function KeysAdmin({ slug, keys, canEdit, issuable }: { slug: string; key
       <section className="glass overflow-hidden p-0" aria-labelledby="keys-h">
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
           <h2 id="keys-h" className="text-base font-semibold">Gateway keys</h2>
-          {canEdit && !form && <Button size="sm" variant="primary" disabled={!issuable || !!issued} onClick={() => { a.clear(); setForm({ name: "", scopes: [...GATEWAY_SCOPES] }); }}>Issue key</Button>}
+          {canEdit && !form && <Button size="sm" variant="primary" disabled={!issuable || !!issued} onClick={() => { a.clear(); setForm({ name: "", scopes: ["decisions:write", "outcomes:write"], connectionId: connections.find((c) => c.status === "active")?.id ?? "", broadCompatibility: false }); }}>Issue key</Button>}
         </header>
         {keys.length === 0 ? <p className="px-5 py-10 text-center text-ink-muted">No gateway keys yet.{canEdit ? " Issue one for the gateway in front of your protected systems." : ""}</p> : (
           <ul className="divide-y divide-line">
@@ -58,7 +58,7 @@ export function KeysAdmin({ slug, keys, canEdit, issuable }: { slug: string; key
               <li key={k.id} className="grid gap-3 px-5 py-4 md:grid-cols-[1.4fr_1fr_1fr_auto] md:items-center">
                 <div><div className="font-medium">{k.name}</div><code className="font-mono text-xs text-ink-faint">{maskedKey(k.prefix)}</code>
                   {k.rotatedFrom && <small className="block text-ink-faint">Replaces {prefixOf(k.rotatedFrom) ? maskedKey(prefixOf(k.rotatedFrom)!) : "an earlier key"}</small>}</div>
-                <div className="text-sm text-ink-muted">{k.scopes.map((sc) => SCOPE_LABEL[sc] ?? sc).join(" · ")}</div>
+                <div className="text-sm text-ink-muted">{k.scopes.map((sc) => SCOPE_LABEL[sc] ?? sc).join(" · ")}<small className="mt-1 block text-ink-faint">{k.connectionId ? `Bound connection: ${connections.find((c) => c.id === k.connectionId)?.name ?? k.connectionId}` : "Broad workspace compatibility key"}</small></div>
                 <div className="text-sm"><StatusChip label={status(k)} tone={status(k) === "Active" ? "ok" : "mute"} />
                   <small className="mt-1 block text-ink-faint">Created {dateTime(k.createdAt)} · {k.revokedAt ? `ended ${dateTime(k.revokedAt)}` : k.lastUsedAt ? `used ${ago(k.lastUsedAt)}` : "never used"}</small></div>
                 {canEdit && !k.revokedAt && (
@@ -81,12 +81,14 @@ export function KeysAdmin({ slug, keys, canEdit, issuable }: { slug: string; key
         <form className="glass space-y-4 p-5 md:p-6" onSubmit={(e) => { e.preventDefault(); void issue(); }} aria-labelledby="issue-h" autoComplete="off">
           <h2 id="issue-h" className="text-lg font-semibold">Issue a gateway key</h2>
           <Field label="Name" hint="Which gateway or runtime uses it.">{(id, d) => <input id={id} aria-describedby={d} className={inputCls} required maxLength={80} value={form.name} onChange={(e) => setForm({ ...form, name: e.currentTarget.value })} placeholder="Invoice API gateway" />}</Field>
+          <Field label="Bound connection" hint="Immutable for the lifetime of this key. Rotation retains this connection.">{(id, d) => <select id={id} aria-describedby={d} required={!form.broadCompatibility} disabled={form.broadCompatibility} className={inputCls} value={form.connectionId} onChange={(e) => setForm({ ...form, connectionId: e.currentTarget.value })}><option value="">Choose an active connection</option>{connections.filter((c) => c.status === "active").map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>}</Field>
+          <Check label="Broad workspace compatibility key" hint="Explicit legacy compatibility: this key can address every connection in this workspace. Prefer a separate bound key for each connector." checked={form.broadCompatibility} onChange={(broad) => setForm({ ...form, broadCompatibility: broad, connectionId: broad ? "" : connections.find((c) => c.status === "active")?.id ?? "" })} />
           <fieldset><legend className="mb-2 text-sm font-semibold">Scope</legend>
             <div className="grid gap-2 sm:grid-cols-2">
               {GATEWAY_SCOPES.map((sc) => <Check key={sc} label={SCOPE_LABEL[sc]!} hint={sc} checked={form.scopes.includes(sc)} onChange={(v) => setForm({ ...form, scopes: v ? [...form.scopes, sc] : form.scopes.filter((x) => x !== sc) })} />)}
             </div>
           </fieldset>
-          <div className="flex gap-2"><Button type="submit" variant="primary" disabled={!!a.busy || !form.scopes.length}>{a.busy ? "Issuing…" : "Issue key"}</Button><Button type="button" onClick={() => { setForm(null); a.clear(); }}>Cancel</Button></div>
+          <div className="flex gap-2"><Button type="submit" variant="primary" disabled={!!a.busy || !form.scopes.length || (!form.connectionId && !form.broadCompatibility)}>{a.busy ? "Issuing…" : "Issue key"}</Button><Button type="button" onClick={() => { setForm(null); a.clear(); }}>Cancel</Button></div>
         </form>
       )}
     </div>

@@ -28,7 +28,7 @@ beforeAll(async () => {
   workspace = (await h.as(owner, () => h.one("select public.create_workspace('reliability','Reliability') id"))).id;
   const otherWorkspace = (await h.as(other, () => h.one("select public.create_workspace('unrelated','Unrelated') id"))).id;
   await h.db.query("insert into public.memberships (workspace_id,user_id,role) values ($1,$2,'approver'), ($3,$4,'approver')", [workspace, reviewer, otherWorkspace, other]);
-});
+}, 60_000);
 afterAll(async () => { await h?.db.close(); });
 
 async function request(key: string) {
@@ -200,9 +200,9 @@ it("authenticates the scheduled invocation and runs expiry with email disabled",
     expect(rpc).not.toHaveBeenCalled();
     const response = await post("Bearer synthetic-scheduler-secret");
     expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ expired: 2, pruned: 2, notifications: "disabled",
+    expect(await response.json()).toEqual({ expired: 2, pruned: 2, assessmentsScheduled: 2, notifications: "disabled",
       workflows: { claimed: 0, completed: 0, retried: 0, failed: 0, fenced: 0, unrecorded: 0 } });
-    expect(rpc.mock.calls).toEqual([["expire_requests"], ["prune_rate_buckets"], ["claim_workflow_steps", { p_limit: 20 }]]);
+    expect(rpc.mock.calls).toEqual([["expire_requests"], ["prune_rate_buckets"], ["schedule_security_assessments", { p_limit: 50 }], ["claim_workflow_steps", { p_limit: 20 }]]);
   } finally {
     vi.unstubAllEnvs();
   }

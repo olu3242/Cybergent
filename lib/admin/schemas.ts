@@ -47,8 +47,9 @@ export const OrganizationSave = z.object({
   status: z.enum(["unverified", "verified", "expired", "revoked", "under_review"]),
   expiresAt: z.string().datetime({ offset: true }).nullable().optional(),
 }).superRefine((o, ctx) => {
-  if (o.assurance !== "OV-0" && o.status !== "verified") {
-    ctx.addIssue({ code: "custom", path: ["status"], message: "OV-1 to OV-3 assurance requires verified status" });
+  if (o.assurance === "OV-3") ctx.addIssue({ code: "custom", path: ["assurance"], message: "OV-3 is unavailable until an approved independent assurance process exists" });
+  if (o.assurance !== "OV-0" && !["verified", "expired", "revoked"].includes(o.status)) {
+    ctx.addIssue({ code: "custom", path: ["status"], message: "Organizational assurance requires verified, expired or revoked status" });
   }
 });
 export const OrganizationEvidence = z.object({
@@ -64,7 +65,10 @@ export const ById = z.object({ id: uuid });
 
 export const KeyIssue = z.object({
   name: name(80),
-  scopes: z.array(z.enum(["decisions:write", "outcomes:write", "discovery:write"])).min(1).default(["decisions:write", "outcomes:write"]),
+  scopes: z.array(z.enum(["decisions:write", "outcomes:write", "discovery:write", "handshake:write"])).min(1).default(["decisions:write", "outcomes:write"]),
+  connectionId: uuid.nullable().optional(), broadCompatibility: z.boolean().default(false),
+}).superRefine((key, ctx) => {
+  if (!key.connectionId && !key.broadCompatibility) ctx.addIssue({ code: "custom", path: ["connectionId"], message: "Select an active connection or explicitly request a broad compatibility key" });
 });
 
 export const APPROVING_ROLES = ["owner", "security_admin", "approver", "analyst", "integration_admin"] as const;
@@ -94,12 +98,12 @@ export const RuleInput = z.object({
     minAmount: z.number().nonnegative().optional(), minRecords: z.number().int().nonnegative().optional(),
     outsideDelegation: z.boolean().optional(), unverifiedIdentity: z.boolean().optional(),
   }).strict(),
-  required_approvals: z.number().int().min(0).max(2),
+  required_approvals: z.number().int().min(0).max(8),
   approver_roles: z.array(z.enum(APPROVING_ROLES)),
   escalation: Escalation.nullable().optional(),
 }).superRefine((r, ctx) => {
   if (r.response === "review" && (r.required_approvals < 1 || r.approver_roles.length !== r.required_approvals)) {
-    ctx.addIssue({ code: "custom", path: ["approver_roles"], message: "Review needs one or two reviewer slots, one role per slot" });
+    ctx.addIssue({ code: "custom", path: ["approver_roles"], message: "Review needs one to eight reviewer slots, one role per slot" });
   }
   if (r.response !== "review" && (r.required_approvals !== 0 || r.approver_roles.length)) {
     ctx.addIssue({ code: "custom", path: ["approver_roles"], message: "Only review rules take reviewers" });

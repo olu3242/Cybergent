@@ -3,13 +3,15 @@ import { StatusChip } from "@/components/ui/status-chip";
 import { DataPanel } from "@/components/workspace/data-panel";
 import { PageHeader } from "@/components/workspace/page-header";
 import { RUN, STEP } from "@/components/workspace/workflow-run";
-import { getRepo } from "@/lib/data";
+import { getMyRoles, getRepo } from "@/lib/data";
+import { SecurityWorkforce } from "@/components/workspace/security-workforce";
 import { ago } from "@/lib/format";
 
 type P = { params: Promise<{ workspace: string }> };
 export default async function Automations({ params }: P) {
   const repo = await getRepo((await params).workspace), s = repo.workspace.slug;
   const { definitions, runs } = await repo.automations();
+  const roles = await getMyRoles(repo.workspace.id);
   const nameOf = (k: string) => definitions.find((d) => d.key === k)?.name ?? k;
   return (
     <>
@@ -37,7 +39,8 @@ export default async function Automations({ params }: P) {
           ago(r.startedAt),
           { chip: RUN[r.status].label, tone: RUN[r.status].tone },
         ])} />
-      <p className="mt-4 text-sm text-ink-faint">Workflows notify and record. They never cast votes, widen reviewer roles, or extend an approval window.</p>
+      <p className="mt-4 text-sm text-ink-faint">Workflows follow scoped policy. They never cast votes, widen reviewer roles, or extend an approval window. Automatic quarantine requires explicit expiring authorization and fresh MFA.</p>
+      {repo.workspace.mode === "live" && <SecurityWorkforce slug={s} canManage={roles.some((role) => role === "owner" || role === "security_admin")} />}
     </>
   );
 }

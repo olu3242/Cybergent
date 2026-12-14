@@ -8,8 +8,9 @@ const U1 = "11111111-1111-1111-1111-111111111111"; // owner + approver of ws1
 const U2 = "22222222-2222-2222-2222-222222222222"; // security_admin of ws1
 const U3 = "33333333-3333-3333-3333-333333333333"; // owner of ws2 (other tenant)
 
-const rejects = async (p, re, label) => { await assert.rejects(p, re, label); console.log("  ✓", label); };
-const ok = (cond, label) => { assert.ok(cond, label); console.log("  ✓", label); };
+let namedChecks = 0;
+const rejects = async (p, re, label) => { await assert.rejects(p, re, label); namedChecks++; console.log("  ✓", label); };
+const ok = (cond, label) => { assert.ok(cond, label); namedChecks++; console.log("  ✓", label); };
 
 process.on("unhandledRejection", (e) => { console.error("\n✗", e.message, e.where ? `\n  at ${e.where}` : ""); process.exit(1); });
 const { db, as, one } = await createDb({ log: console.log });
@@ -70,21 +71,24 @@ ok((await one(`select count(*)::int n from public.security_findings where worksp
 
 console.log("security passport");
 const passportOrg = (await as(U1, () => one(
-  "select public.save_organization($1, null, 'Illustrative Holdings', 'illustrative.example', 'OV-2', 'verified', '2027-12-14T00:00:00Z') as r",
+  "select public.save_organization($1, null, 'Illustrative Holdings', 'illustrative.example', 'OV-0', 'under_review', null) as r",
   [ws1],
 ))).r;
 const passportEvidence = (await as(U1, () => one(
-  "select public.add_organization_evidence($1, $2, 'business_registration', 'Controlled fixture', 'REG-1042', 'verified', '2027-12-14T00:00:00Z', '{}'::jsonb) as r",
+  "select public.add_organization_evidence($1, $2, 'business_registration', 'Controlled fixture', 'REG-1042', 'reported', '2027-12-14T00:00:00Z', '{}'::jsonb) as r",
   [ws1, passportOrg.id],
 ))).r;
-ok(passportOrg.assurance === "OV-2" && passportOrg.status === "verified", "evidence-backed organizational assurance is recorded");
-ok(passportEvidence.assurance === "verified", "organization evidence is classified separately");
+ok(passportOrg.assurance === "OV-0" && passportOrg.status === "under_review", "unreviewed organization remains OV-0");
+ok(passportEvidence.assurance === "reported", "submitted organization evidence cannot assert verification");
+await rejects(as(U1, () => one("select public.review_organization_evidence($1,$2,true)", [ws1,passportEvidence.id])), /independent reviewer/, "organization evidence cannot be self-approved");
+await as(U2, () => one("select public.review_organization_evidence($1,$2,true)", [ws1,passportEvidence.id]));
+ok((await one("select assurance from organization_evidence where id=$1", [passportEvidence.id])).assurance === "verified", "a distinct authorized reviewer can verify organizational evidence");
 
 console.log("external handshake");
-const issuer = (await as(U1, () => one(`insert into public.trusted_identity_issuers
-  (workspace_id, name, issuer, audience, jwks_uri)
-  values ('${ws1}', 'Controlled issuer', 'https://issuer.illustrative.invalid', 'cybergents-controlled', 'https://issuer.illustrative.invalid/.well-known/jwks.json')
-  returning id`))).id;
+const issuer = (await as(U1, () => one("select public.admin_save_trusted_issuer($1,null,$2::jsonb) as r", [ws1,JSON.stringify({
+  name: "Controlled issuer", issuer: "https://issuer.illustrative.invalid", audience: "cybergents-controlled",
+  jwks_uri: "https://issuer.illustrative.invalid/.well-known/jwks.json", allowed_actions: ["load.assign"], allowed_resources: ["loads"], require_dpop: true,
+})]))).r.id;
 const handshakePayload = JSON.stringify({
   principal: "Illustrative operator",
   represented_principal: "Illustrative principal",
@@ -93,16 +97,16 @@ const handshakePayload = JSON.stringify({
 });
 await db.exec("set role service_role");
 const handshakeOne = (await one(
-  "select public.record_external_handshake($1, $2, 'sub-1042', 'cybergents-controlled', 'jti-1042', $3, '2027-12-14T00:00:00Z', 'EXT-GUARDIAN-1', 'Controlled external agent', $4::jsonb) as r",
+  "select public.record_external_handshake($1, $2, 'sub-1042', 'cybergents-controlled', 'jti-1042', $3, clock_timestamp()+interval '10 minutes', 'EXT-GUARDIAN-1', 'Controlled external agent', $4::jsonb, '{\"issuer_revision\":1,\"proof_jti\":\"proof-1042\",\"proof_jkt\":\"controlled-proof-key\"}'::jsonb) as r",
   [ws1, issuer, "b".repeat(64), handshakePayload],
 )).r;
-const handshakeReplay = (await one(
-  "select public.record_external_handshake($1, $2, 'sub-1042', 'cybergents-controlled', 'jti-1042', $3, '2027-12-14T00:00:00Z', 'EXT-GUARDIAN-1', 'Controlled external agent', $4::jsonb) as r",
+await rejects(one(
+  "select public.record_external_handshake($1, $2, 'sub-1042', 'cybergents-controlled', 'jti-1042', $3, clock_timestamp()+interval '10 minutes', 'EXT-GUARDIAN-1', 'Controlled external agent', $4::jsonb, '{\"issuer_revision\":1,\"proof_jti\":\"proof-1042\",\"proof_jkt\":\"controlled-proof-key\"}'::jsonb) as r",
   [ws1, issuer, "b".repeat(64), handshakePayload],
-)).r;
+), /duplicate key/, "replayed external credential and proof rejected atomically");
 await db.exec("reset role");
 ok(handshakeOne.replay === false && handshakeOne.identity === "verified" && handshakeOne.delegation_recorded === true, "verified external identity can carry explicit delegation");
-ok(handshakeReplay.replay === true, "replayed external credentials do not create duplicate handshake records");
+ok((await one("select count(*)::int n from public.external_handshakes where workspace_id=$1 and jti='jti-1042'",[ws1])).n === 1, "replay creates no duplicate identity or authority records");
 
 console.log("decision → approval → outcome");
 const binding = "a".repeat(64);
@@ -174,3 +178,5 @@ const sec = await as(U1, () => db.query("select * from public.member_security($1
 ok(sec.rows.find((r) => r.user_id === U1)?.mfa_enrolled === true && sec.rows.length === 2, "member security lists MFA readiness");
 
 console.log("\nAll database checks passed.");
+
+console.log(JSON.stringify({ namedDatabaseChecks: namedChecks, backend: process.env.CG_TEST_DATABASE_URL ? "PostgreSQL" : "PGlite" }));

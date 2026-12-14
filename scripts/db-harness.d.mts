@@ -1,6 +1,10 @@
-import type { PGlite } from "@electric-sql/pglite";
+export interface HarnessDatabase {
+  exec(sql:string):Promise<unknown>;
+  query<T = Record<string,any>>(sql:string,params?:unknown[]):Promise<{rows:T[];fields:{name:string}[]}>; // eslint-disable-line @typescript-eslint/no-explicit-any
+  close():Promise<void>;
+}
 export function createDb(opts?: { log?: (m: string) => void }): Promise<{
-  db: PGlite;
+  db: HarnessDatabase;
   as<T>(user: string | null, fn: () => Promise<T>, opts?: { aal2?: boolean; mfaAgeSeconds?: number }): Promise<T>;
   service<T>(fn: () => Promise<T>): Promise<T>;
   one<T = any>(sql: string, params?: unknown[]): Promise<T>; // eslint-disable-line @typescript-eslint/no-explicit-any

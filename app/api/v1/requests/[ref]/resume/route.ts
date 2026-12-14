@@ -1,8 +1,10 @@
+import { boundedJson } from "@/lib/security/metadata";
 import { bindingHash, decide } from "@/lib/engine";
 import { coveringDelegation } from "@/lib/engine/decide";
 import { matches } from "@/lib/engine/match";
 import { assembleDecision, DecisionBody, type GatewayContext } from "@/lib/gateway/assemble";
 import { authenticateGateway } from "@/lib/server/gateway";
+import { gatewayConnectionAllowed } from "@/lib/gateway/scope";
 import { fromPg, json, problem } from "@/lib/server/http";
 import { protectRateLimit } from "@/lib/server/protected-rate-limit";
 
@@ -11,13 +13,14 @@ export async function POST(req: Request, { params }: { params: Promise<{ ref: st
   if (!auth.ok) return problem(auth.status, auth.error);
   const limited = await protectRateLimit("decision", auth.keyId, auth.admin);
   if (limited) return limited;
-  const parsed = DecisionBody.safeParse(await req.json().catch(() => null));
+  const parsed = DecisionBody.safeParse(await boundedJson(req));
   if (!parsed.success) return problem(422, "Original action proposal required");
   const body = parsed.data;
+  if (!gatewayConnectionAllowed(auth, body.connectionId)) return problem(403, "Gateway key is bound to a different connection", { proceed: false });
   const { ref } = await params;
   const db = auth.admin;
   const { data: request, error: lookupError } = await db.from("action_requests")
-    .select("agent_id,connection_id,sensitivity,binding_hash,status,expires_at,policy_version,required_approvals,approver_roles")
+    .select("agent_id,connection_id,sensitivity,binding_hash,status,outcome,expires_at,policy_version,required_approvals,approver_roles")
     .eq("workspace_id", auth.workspaceId).eq("resume_gateway_id", auth.keyId).eq("ref", ref).maybeSingle();
   if (lookupError) return fromPg(lookupError);
   if (!request) return problem(404, "Unknown resumable request");
@@ -30,7 +33,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ ref: st
   let delegationId: string | null = null;
   // Look up current authorization only for an approved request with a live decision window.
   // The claim RPC locks the request and independently checks its actual state.
-  if (request.status === "approved" && new Date(request.expires_at).getTime() > Date.now()) {
+  if ((request.status === "approved" || (request.status === "decided" && request.outcome === "allowed")) && new Date(request.expires_at).getTime() > Date.now()) {
     const result = await db.rpc("gateway_context", {
       p_workspace: auth.workspaceId, p_connection: body.connectionId,
       p_agent_stable_id: body.agent.id ?? "", p_fingerprint: body.credential?.fingerprint ?? "",
@@ -50,7 +53,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ ref: st
         approvedRoles.splice(index, 1);
         return true;
       });
-      if (assembled.agentId === request.agent_id && input.agent.origin === "internal" && input.agent.identity === "verified"
+      if (assembled.agentId === request.agent_id && input.agent.identity === "verified"
         && input.agent.credential?.scope.some((pattern) => matches(pattern, body.action))
         && delegation && decision.outcome !== "blocked" && decision.enforcement === "enforced" && !decision.restricted
         && decision.policyVersion === request.policy_version && decision.requiredApprovals <= request.required_approvals

@@ -3,5 +3,8 @@ import path from "node:path";
 
 export default defineConfig({
   resolve: { alias: { "@": path.resolve(import.meta.dirname) } },
-  test: { include: ["tests/**/*.test.ts"], environment: "node" },
+  // Each database file creates an isolated migrated instance; bound file workers to avoid
+  // exhausting local memory/CPU. Explicit multi-session concurrency tests remain concurrent.
+  test: { include: ["tests/**/*.test.ts"], environment: "node", maxWorkers: 4,
+    testTimeout: 15_000, hookTimeout: 60_000 },
 });

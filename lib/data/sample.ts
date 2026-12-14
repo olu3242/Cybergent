@@ -52,7 +52,7 @@ function sampleAgents(now: Date): SampleAgent[] {
   const fresh = { expiresAt: inMin(now, 45), revokedAt: null };
   return [
     { id: "a-guardian", stableId: "AGT-104", name: "GUARDIAN", origin: "internal", identity: "verified", operatorVerified: true, operator: "I-WAY Ops", posture: "normal", credential: { scope: ["inventory.read"], ...fresh }, connection: "Inventory API", runtimeBinding: "Staging deployment · version 2", lastObservedMin: 3 },
-    { id: "a-invoice", stableId: "AGT-211", name: "Invoice intake assistant", origin: "external", identity: "verified", operatorVerified: true, operator: "Northwind Partner Co.", posture: "elevated", credential: { scope: ["invoice.read"], ...fresh }, connection: "Partner identity issuer", runtimeBinding: "Partner-hosted · signed workload", lastObservedMin: 8 },
+    { id: "a-invoice", stableId: "AGT-211", name: "Invoice intake assistant", origin: "external", identity: "verified", operatorVerified: true, operator: "Northwind Partner Co.", posture: "elevated", credential: { scope: ["invoice.read", "invoice.export"], ...fresh }, connection: "Partner identity issuer", runtimeBinding: "Partner-hosted · signed workload", lastObservedMin: 8 },
     { id: "a-unknown", stableId: "AGT-???", name: "Unattributed caller", origin: "unknown", identity: "unverified", operatorVerified: null, operator: null, posture: "insufficient_evidence", credential: null, connection: "Customer records API", runtimeBinding: null, lastObservedMin: 27 },
     { id: "a-legacy", stableId: "AGT-087", name: "Legacy reporting worker", origin: "internal", identity: "verified", operatorVerified: true, operator: "Finance Ops", posture: "dormant", credential: { scope: ["report.read"], expiresAt: at(now, 60 * 24 * 40), revokedAt: null }, connection: "Inventory API", runtimeBinding: "Cron host · version 1", lastObservedMin: 60 * 24 * 41 },
     { id: "a-support", stableId: "AGT-132", name: "Support triage bot", origin: "internal", identity: "verified", operatorVerified: true, operator: "Customer Care", posture: "normal", credential: { scope: ["ticket.*"], ...fresh }, connection: "Customer records API", runtimeBinding: "Production · version 7", lastObservedMin: 14 },
@@ -64,7 +64,7 @@ function sampleAgents(now: Date): SampleAgent[] {
 
 const DELEGATIONS: Record<string, (Delegation & { principal: string })[]> = {
   "a-guardian": [{ id: "d1", principal: "Operations lead", actions: ["inventory.read"], resources: ["inventory"] }],
-  "a-invoice": [{ id: "d2", principal: "Finance manager", actions: ["invoice.read"], resources: ["invoices"] }],
+  "a-invoice": [{ id: "d2", principal: "Finance manager", actions: ["invoice.read", "invoice.export"], resources: ["invoices"] }],
   "a-legacy": [{ id: "d3", principal: "Former finance lead", actions: ["report.read"], resources: ["reports"], expiresAt: "2026-01-31T00:00:00Z" }],
   "a-support": [{ id: "d4", principal: "Support manager", actions: ["ticket.*", "customer.read"], resources: ["tickets", "customers"] }],
   "a-marketing": [{ id: "d5", principal: "Growth lead", actions: ["crm.*"], resources: ["crm"] }],
@@ -91,7 +91,7 @@ export function handshakeScenarios(now = new Date()) {
   };
   return [
     pick("a-guardian", REQUESTS[0]!.proposal, "Known internal agent", "GUARDIAN reads inventory"),
-    pick("a-invoice", REQUESTS[1]!.proposal, "Verified partner, out of scope", "Assistant exports 37 invoices"),
+    pick("a-invoice", REQUESTS[1]!.proposal, "Delegated partner, review required", "Assistant proposes exporting 37 invoices"),
     pick("a-unknown", REQUESTS[3]!.proposal, "Unattributed caller", "Asks for customer records"),
   ];
 }

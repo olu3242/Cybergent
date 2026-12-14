@@ -1,0 +1,2 @@
+# Verification transcripts preserve the exact original bytes, including terminal spacing.
+docs/evidence/*.log -text -whitespace

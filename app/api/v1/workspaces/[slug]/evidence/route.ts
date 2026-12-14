@@ -22,6 +22,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
   if (!user) return problem(401, "Sign in required");
   const { data: ws } = await db.from("workspaces").select("id, slug, name").eq("slug", slug).maybeSingle();
   if (!ws) return problem(404, "Workspace not found");
+  const { data: memberships } = await db.from("memberships").select("role").eq("workspace_id", ws.id).eq("user_id", user.id);
+  if (!(memberships ?? []).some((m) => ["owner", "security_admin", "auditor"].includes(m.role))) return problem(403, "Authorized evidence reviewer required");
   let request: Record<string, unknown> | null = null;
   if (ref) {
     const { data: r } = await db.from("action_requests")
@@ -34,6 +36,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
   if (request) query = query.eq("request_id", request.id as string);
   const { data, error } = await query.order("id");
   if (error) return problem(500, "Could not read evidence");
+  const access = await db.rpc("record_evidence_access", { p_workspace: ws.id, p_report: null, p_action: "export" });
+  if (access.error) return problem(503, "Evidence access auditing is unavailable");
   return json({
     workspace: { slug: ws.slug, name: ws.name }, generatedAt, exportedBy: user.id,
     ...(request ? { request, scope: `Evidence rows for ${ref} only. The chain links to rows outside this scope; export without ref to verify the full chain.` } : {}),

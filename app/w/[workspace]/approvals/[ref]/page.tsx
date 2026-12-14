@@ -5,6 +5,7 @@ import { StatusChip } from "@/components/ui/status-chip";
 import { DataPanel } from "@/components/workspace/data-panel";
 import { PageHeader } from "@/components/workspace/page-header";
 import { ReviewActions } from "@/components/workspace/review-actions";
+import { AuthorizationControls } from "@/components/workspace/authorization-controls";
 import { STATUS_LABEL } from "@/components/workspace/cells";
 import { RUN, WorkflowSteps } from "@/components/workspace/workflow-run";
 import { getRepo } from "@/lib/data";
@@ -50,6 +51,7 @@ export default async function Review({ params }: { params: Promise<{ workspace: 
         </section>
       )}
       {r.outcome === "review_required" && <ReviewActions mode={repo.workspace.mode} slug={s} refId={r.ref} bindingHash={r.bindingHash} approverRoles={r.approverRoles} required={r.requiredApprovals} approvals={r.approvals} open={open} />}
+      {repo.workspace.mode==="live"&&<AuthorizationControls slug={s} refId={r.ref}/>}
     </>
   );
 }

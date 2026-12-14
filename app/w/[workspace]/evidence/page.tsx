@@ -5,6 +5,7 @@ import { DataPanel } from "@/components/workspace/data-panel";
 import { PageHeader } from "@/components/workspace/page-header";
 import { getRepo } from "@/lib/data";
 import { dateTime } from "@/lib/format";
+import { AuditOperations } from "@/components/workspace/audit-operations";
 
 const A = { verified: "Verified", reported: "Reported", unknown: "Unknown" } as const;
 
@@ -24,7 +25,8 @@ export default async function Evidence({ params }: P) {
       </div>
       <DataPanel title="Evidence register" cols={["Evidence", "Source", "Recorded", "Assurance"]}
         rows={rows.map((r) => [{ text: r.subject, sub: "sha256 " + r.contentHash.slice(0, 12) + "…" }, r.source, dateTime(r.recordedAt), { chip: A[r.assurance] }])} />
-      <p className="mt-4 text-sm text-ink-faint">Each record carries the hash of the one before it, so any edit or deletion breaks the chain. Mapping to NIST CSF, NIST AI RMF or OWASP guidance supports your review; it is not certification.</p>
+      <p className="mt-4 text-sm text-ink-faint">Each record links to the previous hash. This detects ordinary changes, but a privileged database operator could rewrite the chain. Independently retained signed exports extend integrity protection to each exported snapshot. Standards mappings support review and do not establish certification.</p>
+      {repo.workspace.mode === "live" && <AuditOperations slug={s} />}
     </>
   );
 }

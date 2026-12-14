@@ -52,7 +52,7 @@ function describe(r: RuleInput) {
     m.minAmount != null && `amount ≥ ${m.minAmount.toLocaleString()}`, m.minRecords != null && `${m.minRecords}+ records`,
     m.outsideDelegation != null && (m.outsideDelegation ? "outside delegation" : "inside delegation"), m.unverifiedIdentity != null && (m.unverifiedIdentity ? "unverified identity" : "verified identity"),
   ].filter(Boolean);
-  const who = r.response === "review" ? ` → ${r.required_approvals === 2 ? "two people" : "one person"}: ${r.approver_roles.map((x) => ROLE_LABEL[x]).join(" + ")}` : "";
+  const who = r.response === "review" ? ` → ${r.required_approvals} independent people: ${r.approver_roles.map((x) => ROLE_LABEL[x]).join(" + ")}` : "";
   const e = r.response === "review" ? r.escalation : null;
   const esc = e ? `. Remind ${e.remindBeforeMinutes} min before expiry${e.backupRole ? `; tell ${ROLE_LABEL[e.backupRole]} ${e.escalateBeforeMinutes} min before (no vote granted)` : ""}` : "";
   return `${parts.length ? "When " + parts.join(", ") : "Every request"}: ${RESP[r.response].toLowerCase()}${who}${esc}`;
@@ -145,8 +145,8 @@ function DraftEditor({ slug, draft, active, agents, onDone }: { slug: string; dr
                       {Object.entries(RESP).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>)}</Field>
                   {r.response === "review" && <>
                     <Field label="Reviewers" className="md:col-span-1">{(id) => (
-                      <select id={id} className={inputCls} value={r.slots.length} onChange={(e) => edit(r.key, { slots: e.currentTarget.value === "1" ? [r.slots[0] ?? "approver"] : [r.slots[0] ?? "approver", r.slots[1] ?? "security_admin"] })}>
-                        <option value={1}>One person</option><option value={2}>Two people</option></select>)}</Field>
+                      <select id={id} className={inputCls} value={r.slots.length} onChange={(e) => edit(r.key, { slots: Array.from({length:Number(e.currentTarget.value)},(_,index)=>r.slots[index]??(index===1?"security_admin":"approver")) })}>
+                        {Array.from({length:8},(_,index)=><option key={index+1} value={index+1}>{index+1} {index===0?"person":"people"}</option>)}</select>)}</Field>
                     {r.slots.map((slot, j) => (
                       <Field key={j} label={`Slot ${j + 1} role`} className="md:col-span-1">{(id) => (
                         <select id={id} className={inputCls} value={slot} onChange={(e) => edit(r.key, { slots: r.slots.map((x, k) => (k === j ? (e.currentTarget.value as WorkspaceRole) : x)) })}>
@@ -195,7 +195,7 @@ function DraftEditor({ slug, draft, active, agents, onDone }: { slug: string; dr
               <div key={which} className="rounded-xl border border-line p-4">
                 <div className="mb-2 font-mono text-[0.7rem] uppercase tracking-wider text-ink-faint">{label}</div>
                 {!d ? <p className="text-sm text-ink-muted">Nothing to compare.</p> : <>
-                  <StatusChip label={d.outcome === "review_required" ? (d.requiredApprovals >= 2 ? "Two approvals" : "Review required") : d.outcome === "allowed" ? "Allowed" : "Blocked"} />
+                  <StatusChip label={d.outcome === "review_required" ? `${d.requiredApprovals} approvals` : d.outcome === "allowed" ? "Allowed" : "Blocked"} />
                   {d.requiredApprovals > 0 && <p className="mt-2 text-sm text-ink-muted">Reviewers: {d.approverRoles.map((r) => ROLE_LABEL[r]).join(" + ")} (distinct people)</p>}
                   <p className="mt-1 text-sm text-ink-muted">Matched: {ruleName(d, which)}</p>
                   <ul className="mt-2 list-disc pl-5 text-sm text-ink-muted">{d.reasons.map((x) => <li key={x}>{x}</li>)}</ul>

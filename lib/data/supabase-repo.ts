@@ -185,8 +185,8 @@ export function createSupabaseRepo(db: SupabaseClient, ws: WorkspaceSummary): Wo
 
     async apiKeys() {
       // Explicit columns: key_hash is not readable by any signed-in user (column privilege), so never select *.
-      const r = await db.from("api_keys").select("id, name, prefix, scopes, created_at, last_used_at, revoked_at, rotated_from").eq("workspace_id", W).order("created_at", { ascending: false });
-      return (must(r) as Row[]).map((k) => ({ id: k.id, name: k.name, prefix: k.prefix, scopes: k.scopes, createdAt: k.created_at, lastUsedAt: k.last_used_at, revokedAt: k.revoked_at, rotatedFrom: k.rotated_from }));
+      const r = await db.from("api_keys").select("id, name, prefix, scopes, connection_id, created_at, last_used_at, revoked_at, rotated_from").eq("workspace_id", W).order("created_at", { ascending: false });
+      return (must(r) as Row[]).map((k) => ({ id: k.id, name: k.name, prefix: k.prefix, scopes: k.scopes, connectionId: k.connection_id, createdAt: k.created_at, lastUsedAt: k.last_used_at, revokedAt: k.revoked_at, rotatedFrom: k.rotated_from }));
     },
 
     async policyAdmin() {

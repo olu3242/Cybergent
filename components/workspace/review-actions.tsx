@@ -13,6 +13,7 @@ export function ReviewActions({ mode, slug, refId, bindingHash, approverRoles, r
   const router = useRouter();
   const [sim, setSim] = useState(approvals), [msg, setMsg] = useState(""), [busy, setBusy] = useState(false);
   const [needsMfa, setNeedsMfa] = useState(false);
+  const [comment,setComment]=useState("");
   const [slot, setSlot] = useState<WorkspaceRole>(approverRoles[0] ?? "approver");
 
   if (mode === "sample") {
@@ -38,7 +39,7 @@ export function ReviewActions({ mode, slug, refId, bindingHash, approverRoles, r
     setBusy(true); setMsg("");
     try {
       const res = await fetch(`/api/v1/workspaces/${encodeURIComponent(slug)}/requests/${encodeURIComponent(refId)}/votes`, {
-        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ decision, bindingHash, slotRole: slot }),
+        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ decision, bindingHash, slotRole: slot,comment:comment||undefined }),
       });
       const j = await res.json().catch(() => ({}));
       if (res.status === 403 && j.code === "MFA_REQUIRED") {
@@ -64,10 +65,11 @@ export function ReviewActions({ mode, slug, refId, bindingHash, approverRoles, r
 
   return (
     <div className="mt-6 space-y-4">
+      <label className="block text-sm text-ink-muted">Decision rationale (required to independently attest emergency necessity and exhausted normal procedures)<textarea className="mt-2 w-full rounded-lg border border-line bg-surface p-3 text-ink" maxLength={1000} value={comment} onChange={event=>setComment(event.target.value)}/></label>
       <div className="flex flex-wrap items-center gap-3">
         <label className="text-sm text-ink-muted">Deciding as
           <select value={slot} onChange={(e) => setSlot(e.target.value as WorkspaceRole)} className="ml-2 min-h-9 rounded-lg border border-line bg-surface px-2 text-ink">
-            {approverRoles.map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}
+            {Array.from(new Set(approverRoles)).map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}
           </select>
         </label>
         <Button variant="primary" onClick={() => vote("approve")} disabled={!open || busy || needsMfa}>Approve this exact request</Button>

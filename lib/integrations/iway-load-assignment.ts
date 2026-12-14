@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/engine/binding";
 import { CybergentsAdapter, type CybergentsProposal } from "./cybergents-adapter";
 
 export type IWayLoadAssignment = {
@@ -6,10 +7,11 @@ export type IWayLoadAssignment = {
   driverId: string;
   vehicleId: string;
   reason: string;
+  governance?: {assignmentId:string;assignmentRevision:number;assignmentRunId:string;deploymentId:string};
 };
 
 export type IWayCommandReceipt = {
-  receiptId: string;
+  receipt_id: string;
   loadId: string;
   status: "assigned";
   version: number;
@@ -40,12 +42,14 @@ export function iwayLoadAssignmentProposal(
     resource: "loads",
     sensitivity: "protected",
     destination: "iway-dispatch",
+    recordCount: 1,
     params: {
       loadId: assignment.loadId,
       expectedVersion: assignment.expectedVersion,
       driverId: assignment.driverId,
       vehicleId: assignment.vehicleId,
       reason: assignment.reason,
+      ...(assignment.governance??{}),
     },
   };
 }
@@ -57,11 +61,13 @@ export async function enforceIWayLoadAssignment(
   assignment: IWayLoadAssignment,
   executeCommand: IWayCommandClient,
 ) {
+  assignment=Object.freeze({...assignment,...(assignment.governance?{governance:Object.freeze({...assignment.governance})}:{})});
+  const expected = iwayLoadAssignmentProposal(proposal.connectionId, proposal.agent.id ?? "", proposal.credential?.fingerprint ?? "", assignment);
+  if (canonical(proposal) !== canonical(expected)) throw new Error("Assignment does not match the approved proposal");
   return adapter.enforce<IWayCommandReceipt>(
     proposal,
     idempotencyKey,
-    async (attemptId) => {
-      const validUntil = new Date(Date.now() + 30_000).toISOString();
+    async (attemptId, _proposal, validUntil) => {
       return executeCommand(attemptId, validUntil, {
         action: "load:assign",
         resourceId: assignment.loadId,

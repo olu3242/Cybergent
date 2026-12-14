@@ -40,6 +40,16 @@ export interface AgentContext {
   credential: Credential | null;
   /** Registry lifecycle. Anything but active is denied before policy is consulted. Undefined = active. */
   lifecycle?: AgentLifecycle;
+  /** A versioned assessment supplied by the authoritative registry, separate from identity and authority. */
+  assessment?: {
+    classification: "low_observed_risk" | "moderate_risk" | "high_risk" | "critical_risk" | "insufficient_evidence";
+    confidence: "verified" | "reported" | "inferred" | "insufficient";
+    assessedAt: string | null;
+    expiresAt: string | null;
+    revision: number;
+    assessedRevision: number | null;
+    policyVersion: number | null;
+  };
 }
 
 export interface Delegation {
@@ -88,7 +98,7 @@ export interface PolicyRule {
 }
 
 export interface Check {
-  key: "identity" | "organization" | "credential" | "delegation" | "posture" | "policy";
+  key: "identity" | "organization" | "credential" | "delegation" | "posture" | "policy" | "aggregation" | "consent" | "assignment";
   label: string;
   detail: string;
   tone: Tone;

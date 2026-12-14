@@ -6,6 +6,9 @@ import { PageHeader } from "@/components/workspace/page-header";
 import { canManage } from "@/lib/admin/schemas";
 import { getMyRoles, getRepo } from "@/lib/data";
 import { PassportExport } from "@/components/workspace/passport-export";
+import { SecurityPosture } from "@/components/workspace/security-posture";
+import {AssignmentControls} from "@/components/workspace/assignment-controls";
+import { SupplyChain } from "@/components/workspace/supply-chain";
 
 export default async function AgentProfile({ params }: { params: Promise<{ workspace: string; agentId: string }> }) {
   const { workspace, agentId } = await params;
@@ -26,6 +29,9 @@ export default async function AgentProfile({ params }: { params: Promise<{ works
       {mode === "live" && !canManage(roles, "agents") && <p className="mt-6 rounded-xl border border-dashed border-line px-4 py-3 text-sm text-ink-muted">You can view this agent. Only workspace owners and security administrators can change it.</p>}
       {mode === "live" && canManage(roles, "agents") && a.origin !== "internal" && <p className="mt-6 rounded-xl border border-dashed border-line px-4 py-3 text-sm text-ink-muted">External agents are verified through a partner issuer and are not edited here.</p>}
       {mode === "live" && canManage(roles, "agents") && <PassportExport slug={s} stableId={a.stableId} />}
+      {mode === "live" && <SecurityPosture slug={s} stableId={a.stableId} canManage={canManage(roles, "agents")} />}
+      {mode === "live" && <AssignmentControls slug={s} stableId={a.stableId}/>}
+      {mode === "live" && <SupplyChain slug={s} stableId={a.stableId} canManage={canManage(roles, "agents")} />}
       <AgentAdmin slug={s} agent={a} connections={connections.map((c) => ({ id: c.id, name: c.name, status: c.status }))} canEdit={canEdit} />
     </>
   );

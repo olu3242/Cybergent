@@ -17,11 +17,11 @@ const rpc = async (c: Ctx, fn: string, args: Record<string, unknown>): Promise<R
   return error ? { error } : { body: data };
 };
 
-async function issueKey(c: Ctx, name: string | null, scopes: string[] | null, rotateFrom: string | null): Promise<Result> {
+async function issueKey(c: Ctx, name: string | null, scopes: string[] | null, rotateFrom: string | null, connection: string | null = null, broadCompatibility = false): Promise<Result> {
   if (!env.CG_HASH_PEPPER) return { problem: { status: 503, error: "Key issuance needs CG_HASH_PEPPER configured on the server", code: "NOT_CONFIGURED" } };
   const { key, prefix } = generateApiKey();
   const hash = await hmacHex(env.CG_HASH_PEPPER, key);
-  const { data, error } = await c.db.rpc("admin_issue_api_key", { p_workspace: c.ws, p_name: name, p_prefix: prefix, p_hash: hash, p_scopes: scopes, p_rotate_from: rotateFrom });
+  const { data, error } = await c.db.rpc("admin_issue_api_key", { p_workspace: c.ws, p_name: name, p_prefix: prefix, p_hash: hash, p_scopes: scopes, p_rotate_from: rotateFrom, p_connection: connection, p_allow_broad: broadCompatibility });
   if (error) return { error };
   // The raw key exists only in this response. It is never stored, logged or returned again.
   return { status: 201, body: { ...data, key, masked: maskedKey(prefix) } };
@@ -51,7 +51,7 @@ export const OPS = {
   }) }),
   "delegation.revoke": op({ area: "agents", body: S.ById, run: (c, b) => rpc(c, "admin_revoke_delegation", { p_workspace: c.ws, p_id: b.id }) }),
 
-  "key.issue": op({ area: "keys", body: S.KeyIssue, run: (c, b) => issueKey(c, b.name, b.scopes, null) }),
+  "key.issue": op({ area: "keys", body: S.KeyIssue, run: (c, b) => issueKey(c, b.name, b.scopes, null, b.connectionId ?? null, b.broadCompatibility) }),
   "key.rotate": op({ area: "keys", body: S.ById, run: (c, b) => issueKey(c, null, null, b.id) }),
   "key.revoke": op({ area: "keys", body: S.ById, run: (c, b) => rpc(c, "admin_revoke_api_key", { p_workspace: c.ws, p_id: b.id }) }),
 

@@ -1,0 +1,25 @@
+// Summarize actual reporter receipts; repeated/backend runs are never added together as unique coverage.
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {basename} from 'node:path';
+const unit=new Set(['approval-freshness.test.ts','audit-classifications.test.ts','engine.test.ts','governance-ingress.test.ts','handshake.test.ts','handshake-fetch.test.ts','installation-billing.test.ts','integration-adapter.test.ts','metadata-security.test.ts','personas.test.ts','supply-chain.test.ts']);
+function category(file,test){
+ if(file==='iway-enforcement.e2e.test.ts')return 'crossApplication';
+ if(file==='performance.e2e.test.ts')return 'performance';
+ if(file==='workforce.test.ts')return 'controlledAiEvaluation';
+ if(unit.has(file)||file==='passport-discovery.test.ts'&&test.fullName.includes('independently verifiable Security Passport')||file==='audit-package.test.ts'&&test.fullName.includes('signed accountability packages'))return 'unit';
+ return 'databaseAndWorkflowIntegration';
+}
+async function summarize(path,backend){
+ const raw=JSON.parse(await readFile(path,'utf8')),groups={};
+ for(const suite of raw.testResults??[])for(const test of suite.assertionResults??[]){
+  const key=category(basename(suite.name),test),g=groups[key]??={passed:0,failed:0,skipped:0};
+  if(test.status==='passed')g.passed++;else if(test.status==='failed')g.failed++;else g.skipped++;
+ }
+ return {backend,reporter:path,success:raw.success,passed:raw.numPassedTests,failed:raw.numFailedTests,skipped:raw.numPendingTests,groups};
+}
+const runs=await Promise.all([summarize('.verification/regression-default.json','PGlite'),summarize('.verification/regression-postgresql.json','real local PostgreSQL18')]);
+const result={generatedAt:new Date().toISOString(),runs,limitations:['Backend runs overlap and must not be summed as unique tests. Original T01–T37 scenario statuses require their own case evidence.','Human Supabase Auth/MFA and issuer transport are controlled fixtures. AI evaluation uses controlled model-tool fixtures, not a live provider.','Hosted, customer UAT, external independent security review and willingness to pay are not established by these local test reports.']};
+await mkdir('docs/evidence',{recursive:true});
+await writeFile('docs/evidence/verification-summary.json',JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify(result,null,2));
+if(runs.some(r=>!r.success||r.failed))process.exitCode=1;

@@ -15,6 +15,8 @@ import { bindingHash, decide, type Decision } from "@/lib/engine";
 import { assembleDecision, DecisionBody, decisionPayload, type GatewayContext } from "@/lib/gateway/assemble";
 import { generateApiKey, hmacHex, parseApiKey, sameDigest } from "@/lib/keys";
 import { INVOICE_EXPORT_SCENARIO } from "@/lib/admin/schemas";
+import {createGovernedFixture} from "./governance-fixture";
+import { runWorkflowSteps, WORKFLOWS } from "@/lib/workflows";
 
 const PEPPER = "test-pepper-not-a-secret";
 const OWNER = "10000000-0000-4000-8000-000000000001";      // owner + approver + security_admin (holds both reviewer roles)
@@ -26,12 +28,14 @@ const inDays = (d: number, from = Date.now()) => new Date(from + d * 86_400_000)
 
 let h: Awaited<ReturnType<typeof createDb>>;
 let ws: string, ws2: string, conn: string, monitorConn: string, agentId: string, key: string, keyId: string;
+let assignmentParams:Record<string,unknown>={};
 const FINGERPRINT = "sha256:" + "ab".repeat(32);
 
 const q = <T = any>(user: string, sql: string, params: unknown[] = [], aal2 = false) => h.as(user, () => h.one<T>(sql, params), { aal2 }); // eslint-disable-line @typescript-eslint/no-explicit-any
 const rpc = async (user: string, fn: string, args: unknown[], aal2 = false) => {
   const ph = args.map((_, i) => `$${i + 1}`).join(", ");
-  return (await q(user, `select public.${fn}(${ph}) as r`, args, aal2)).r;
+  const result = (await q(user, `select public.${fn}(${ph}) as r`, args, aal2)).r;
+  return result;
 };
 
 /** What POST /api/v1/decisions does, minus HTTP. */
@@ -42,9 +46,21 @@ async function gatewayDecide(apiKey: string, body: Record<string, unknown>, idem
   const k = (await h.service(() => h.one("select public.gateway_key($1) as k", [parsed.prefix]))).k;
   if (!k || !sameDigest(await hmacHex(PEPPER, apiKey), k.key_hash)) return { status: 401 };
   const b = DecisionBody.parse(body);
+  // Exercise the real durable assessment workflow after fixture evidence changes.
+  // Fresh telemetry is ingested once during setup; reassessment never fabricates visibility.
+  await h.service(() => runWorkflowSteps({ rpc: async (fn, args = {}) => {
+    const vals = Object.values(args), names = Object.keys(args);
+    try { return { data: fn === "claim_workflow_steps"
+      ? (await h.db.query(`select * from public.${fn}(${names.map((n, i) => `${n} => $${i + 1}`).join(",")})`, vals)).rows
+      : (await h.one(`select public.${fn}(${names.map((n, i) => `${n} => $${i + 1}`).join(",")}) as r`, vals)).r, error: null }; }
+    catch (e) { throw e; }
+  } }, WORKFLOWS, { limit: 50 }));
   const ctx = (await h.service(() => h.one("select public.gateway_context($1, $2, $3, $4) as c", [k.workspace_id, b.connectionId, b.agent.id ?? "", b.credential?.fingerprint ?? ""]))).c as GatewayContext;
-  const a = assembleDecision(ctx, b, now);
+  const a = assembleDecision(ctx, b, new Date(Math.max(now.getTime(), Date.now())));
   if (!a.ok) return { status: a.status, code: a.code };
+  if (ctx.agent && ctx.agent.posture_assessed_revision !== ctx.agent.security_revision) {
+    throw new Error(JSON.stringify((await h.db.query("select step_key,last_error,output,status from public.workflow_steps where workspace_id=$1", [ws])).rows));
+  }
   const d = decide(a.input);
   const hash = await bindingHash(a.input.agent.id, a.input.proposal);
   const payload = JSON.stringify(decisionPayload(a, d, b, hash, idem));
@@ -54,7 +70,7 @@ async function gatewayDecide(apiKey: string, body: Record<string, unknown>, idem
   return { status: r.replay ? 200 : 201, decision: d, request: r.request, proceed: r.request.outcome === "allowed" && r.request.enforcement === "enforced" };
 }
 const exportBody = (extra: Record<string, unknown> = {}) => ({
-  agent: { id: "AGT-INV-01" }, credential: { fingerprint: FINGERPRINT }, connectionId: conn, ...INVOICE_EXPORT_SCENARIO, ...extra,
+  agent: { id: "AGT-INV-01" }, credential: { fingerprint: FINGERPRINT }, connectionId: conn, ...INVOICE_EXPORT_SCENARIO,params:assignmentParams, ...extra,
 });
 
 beforeAll(async () => {
@@ -62,6 +78,7 @@ beforeAll(async () => {
   await h.db.exec(`insert into auth.users (id) values ('${OWNER}'), ('${SECADMIN}'), ('${APPROVER}'), ('${INTEG}'), ('${OTHER}')`);
   ws = await rpc(OWNER, "create_workspace", ["acme-e2e", "Acme E2E"]);
   ws2 = await rpc(OTHER, "create_workspace", ["globex-e2e", "Globex"]);
+  for (const action of ["invoice.read","invoice.export"]) await rpc(OWNER,"configure_consent_applicability",[ws,null,JSON.stringify({action,resource:"invoices",destination_scope:"any",destination:null,applicability:"inapplicable",basis:"Controlled synthetic invoice records in this test suite contain no real personal data; the fixture owner explicitly reviews this basis.",accountable_owner:OWNER,purposes:[],data_scope:[],enabled:true})],true);
   await h.db.exec(`insert into public.memberships (workspace_id, user_id, role) values
     ('${ws}', '${OWNER}', 'approver'), ('${ws}', '${OWNER}', 'security_admin'), ('${ws}', '${SECADMIN}', 'security_admin'),
     ('${ws}', '${APPROVER}', 'approver'), ('${ws}', '${INTEG}', 'integration_admin')`);
@@ -76,7 +93,8 @@ describe("1 · owner configures the workflow through the console", () => {
     const m = await rpc(OWNER, "admin_save_connection", [ws, null, JSON.stringify({ name: "Invoice activity feed", kind: "activity_feed", can_discover: true })]);
     monitorConn = m.id;
     expect(m.coverage).toBe("monitor_only");
-    const chk = (await h.service(() => h.one("select public.gateway_check_connection($1, $2, $3) as r", [ws, conn, OWNER]))).r;
+    const readinessKey = await rpc(OWNER, "admin_issue_api_key", [ws, "Synthetic readiness key", "ready001", "a".repeat(64), "{decisions:write}", null, conn]);
+    const chk = (await h.service(() => h.one("select public.gateway_check_connection($1, $2, $3) as r", [ws, conn, readinessKey.id]))).r;
     expect(chk.verified_at).not.toBeNull();
   });
 
@@ -87,6 +105,10 @@ describe("1 · owner configures the workflow through the console", () => {
     await rpc(OWNER, "admin_add_credential", [ws, agentId, JSON.stringify({ kind: "workload_jwt", fingerprint: FINGERPRINT, scope: ["invoice.read", "invoice.export"], expires_at: inDays(30) })]);
     const d = await rpc(OWNER, "admin_create_delegation", [ws, agentId, JSON.stringify({ principal: "Finance manager", actions: ["invoice.read", "invoice.export"], resources: ["invoices"], expires_at: inDays(30) })]);
     expect(d.actions).toEqual(["invoice.read", "invoice.export"]);
+    const telemetryKey = (await h.one("insert into public.api_keys(workspace_id,name,prefix,key_hash,scopes) values($1,'Synthetic telemetry','e2etelemetry','fixture-only',array['discovery:write']) returning id", [ws])).id;
+    await h.service(() => h.one("select public.ingest_discovery_event($1,$2,$3,$4::jsonb) as r", [ws, conn, telemetryKey,
+      JSON.stringify({ idempotency_key: "e2e-agent-telemetry-01", stable_id: "AGT-INV-01", name: "Invoice export agent", origin: "internal", owner: "Finance ops", permissions: ["invoice.read", "invoice.export"], tools: ["invoice.read", "invoice.export"], confidence: "high", observed_at: new Date().toISOString() })]));
+    assignmentParams=(await createGovernedFixture(h,ws,OWNER,agentId,{actions:["invoice.read","invoice.export"],resources:["invoices"],destinations:["Approved partner storage"]})).params;
     await expect(rpc(OWNER, "admin_create_delegation", [ws, agentId, JSON.stringify({ principal: "x", actions: ["invoice.*"], resources: ["invoices"], expires_at: inDays(30) })])).rejects.toThrow(/no wildcards/);
     await expect(rpc(OWNER, "admin_create_delegation", [ws, agentId, JSON.stringify({ principal: "x", actions: ["invoice.read"], resources: ["invoices"] })])).rejects.toThrow(/expiry is required/);
   });
@@ -123,7 +145,7 @@ describe("2-4 · gateway submits, two independent reviewers approve, gateway rep
     const r = await gatewayDecide(key, exportBody(), "e2e-export-0001");
     expect(r.status).toBe(201);
     if (!r.decision) throw new Error("no request");
-    expect(r.decision.outcome).toBe("review_required");
+    expect(r.decision.outcome, JSON.stringify(r.decision)).toBe("review_required");
     expect(r.decision.checks.find((c) => c.key === "identity")?.result).toBe("Verified"); // registered credential + runtime binding
     expect(r.request).toMatchObject({ status: "on_hold", policy_version: 2, required_approvals: 2, approver_roles: ["approver", "security_admin"] });
     expect(r.proceed).toBe(false);
@@ -155,7 +177,7 @@ describe("2-4 · gateway submits, two independent reviewers approve, gateway rep
     const out = (await h.service(() => h.one("select public.report_outcome($1, $2, $3, true, $4::jsonb) as r", [ws, hold.id, hold.binding_hash, JSON.stringify({ synthetic: true, receipt_id: "SIM-0001", records: 37 })]))).r;
     expect(out.status).toBe("executed");
     const trail = await h.as(SECADMIN, () => h.db.query<{ source: string; payload: any }>("select source, payload from public.evidence where workspace_id = $1 and request_id = $2 order by id", [ws, hold.id])); // eslint-disable-line @typescript-eslint/no-explicit-any
-    expect(trail.rows.map((r) => r.source)).toEqual(["Protected route decision", "Approval record", "Approval record", "System of record receipt"]);
+    expect(trail.rows.map((r) => r.source)).toEqual(["Protected route decision", "Approval record", "Approval record", "Gateway-reported system of record receipt"]);
     expect(trail.rows[0]!.payload.policy_version).toBe(2);
     expect(trail.rows.slice(1, 3).map((r) => r.payload.slot)).toEqual(["approver", "security_admin"]);
     expect(trail.rows[3]!.payload.receipt_id).toBe("SIM-0001");
@@ -240,7 +262,7 @@ describe("gateway resume", () => {
       "select subject, assurance from public.evidence where request_id=$1 order by id", [id],
     ));
     expect(rows).toHaveLength(6);
-    expect(rows.at(-1)).toMatchObject({ assurance: "verified" });
+    expect(rows.at(-1)).toMatchObject({ assurance: "reported" });
   });
 
   it("never reissues a dispatch when a response was lost", async () => {
@@ -283,11 +305,11 @@ describe("gateway resume", () => {
     await h.db.query("update public.action_requests set expires_at=now()-interval '1 second' where id=$1", [stale.id]);
     expect(await (await call(stale.ref)).json()).toMatchObject({ status: "approval_window_ended", proceed: false });
     const disabled = await makeApproved("e2e-auto-resume-disabled");
-    await h.db.query("update public.connections set can_enforce=false where id=$1", [conn]);
+    await h.db.query("update public.connections set status='disabled' where id=$1", [conn]);
     try {
       expect((await call(disabled.ref)).status).toBe(409);
     } finally {
-      await h.db.query("update public.connections set can_enforce=true where id=$1", [conn]);
+      await h.db.query("update public.connections set status='active' where id=$1", [conn]);
     }
     expect((await h.one("select count(*)::int n from app.execution_attempts where request_id in ($1,$2)",
       [stale.id, disabled.id])).n).toBe(0);

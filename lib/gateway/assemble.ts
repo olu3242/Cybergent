@@ -1,7 +1,9 @@
 // Turns the one-round-trip gateway_context() row into an engine input. Pure: the API route and the e2e test share it.
 import { z } from "zod";
+import {safeOperationalMetadata} from "@/lib/security/metadata";
 import { deriveIdentity } from "@/lib/engine/identity";
 import type { AgentContext, DecisionInput, PolicyRule } from "@/lib/engine/types";
+import { coveringDelegation } from "@/lib/engine/decide";
 
 export const DecisionBody = z.object({
   autoResume: z.boolean().optional(),
@@ -14,7 +16,7 @@ export const DecisionBody = z.object({
   destination: z.string().max(300).nullable().optional(),
   amount: z.number().finite().nonnegative().nullable().optional(),
   recordCount: z.number().int().nonnegative().nullable().optional(),
-  params: z.record(z.string(), z.unknown()).optional(),
+  params: z.record(z.string(), z.unknown()).refine(safeOperationalMetadata,"Use bounded opaque references; raw credentials are not accepted in action metadata").optional(),
 });
 export type DecisionBody = z.infer<typeof DecisionBody>;
 
@@ -50,6 +52,13 @@ export function assembleDecision(ctx: GatewayContext, b: DecisionBody, now: Date
         // Internal agents: identity comes from the credential the gateway presented, never from a stored label.
         identity: a.origin === "internal" ? deriveIdentity({ credentialActive, runtimeBinding: a.runtime_binding }) : a.identity,
         credential: c ? { scope: c.scope, expiresAt: c.expires_at, revokedAt: c.revoked_at } : null,
+        assessment: a.security_revision == null ? undefined : {
+          classification: a.posture_classification ?? "insufficient_evidence",
+          confidence: a.posture_confidence ?? "insufficient",
+          assessedAt: a.posture_assessed_at ?? null, expiresAt: a.posture_valid_until ?? null,
+          revision: a.security_revision, assessedRevision: a.posture_assessed_revision ?? null,
+          policyVersion: a.posture_policy_version ?? null,
+        },
       }
     : { id: "unattributed", name: b.agent.label || "Unattributed caller", origin: "unknown", identity: "unverified", operatorVerified: null, posture: "insufficient_evidence", credential: null };
 
@@ -75,11 +84,20 @@ export function assembleDecision(ctx: GatewayContext, b: DecisionBody, now: Date
 
 /** The record_decision() payload for an engine decision. */
 export function decisionPayload(a: Extract<Assembled, { ok: true }>, d: import("@/lib/engine/types").Decision, b: DecisionBody, hash: string, idem: string) {
+  const source=coveringDelegation(a.input.delegations,b.action,b.resource,a.input.now);
   return {
     agent_id: a.agentId, agent_label: a.agentLabel, connection_id: b.connectionId, action: b.action, resource: b.resource, sensitivity: b.sensitivity,
     destination: b.destination ?? null, amount: b.amount ?? null, record_count: b.recordCount ?? null, params: b.params ?? {},
     binding_hash: hash, idempotency_key: idem, outcome: d.outcome, enforcement: d.enforcement, checks: d.checks, reasons: d.reasons,
     matched_rule_ids: d.matchedRuleIds, required_approvals: d.requiredApprovals, approver_roles: d.approverRoles, policy_version: d.policyVersion,
     open_incident: d.outcome === "blocked" && a.input.agent.identity === "unverified",
+    credential_fingerprint:b.credential?.fingerprint??null,
+    authorization_delegation_id:source?.id??null,
+    expected_authority:source&&a.input.agent.credential?{
+      credential:{scope:a.input.agent.credential.scope,expiresAt:a.input.agent.credential.expiresAt,revokedAt:a.input.agent.credential.revokedAt??null},
+      delegation:{id:source.id,actions:source.actions,resources:source.resources,expiresAt:source.expiresAt??null,revokedAt:source.revokedAt??null,
+        financialLimit:source.financialLimit??null,destinationRestrictions:source.destinationRestrictions??[],sensitivityRestrictions:source.sensitivityRestrictions??[],
+        parentDelegationId:source.parentDelegationId??null,chainVerifiedAt:source.chainVerifiedAt??null},
+    }:null,
   };
 }

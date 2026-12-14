@@ -104,6 +104,13 @@ describe("policy escalation settings", () => {
     const next = await rpcAs(OWNER, "admin_create_policy_draft", [ws]);
     expect((next.rules as { name: string; escalation: unknown }[]).find((r) => r.name === "Sensitive export")!.escalation).not.toBeNull();
     await rpcAs(OWNER, "admin_discard_policy_draft", [ws, next.id]);
+    // Workspace provisioning and policy changes also start security assessment jobs.
+    // Drain those actual jobs before measuring only approval reminder scheduling.
+    for (let tick=0;tick<6;tick++) {
+      const summary=await runWorkflowSteps(db,WORKFLOWS,{limit:50});
+      expect(summary.retried).toBe(0);
+      if (!summary.claimed) break;
+    }
   });
 });
 
@@ -230,10 +237,10 @@ describe("engine guarantees", () => {
 
   it("keeps runs inside the workspace and the runtime functions away from users", async () => {
     expect((await h.as(OWNER, () => h.db.query("select * from public.workflow_runs"))).rows.length).toBeGreaterThan(0);
-    expect((await h.as(OTHER, () => h.db.query("select * from public.workflow_runs"))).rows).toHaveLength(0);
-    expect((await h.as(OTHER, () => h.db.query("select * from public.workflow_steps"))).rows).toHaveLength(0);
+    expect((await h.as(OTHER, () => h.db.query("select * from public.workflow_runs where workspace_id=$1",[ws]))).rows).toHaveLength(0);
+    expect((await h.as(OTHER, () => h.db.query("select * from public.workflow_steps where workspace_id=$1",[ws]))).rows).toHaveLength(0);
     expect((await h.as(OTHER, () => h.db.query("select key from public.workflow_definitions order by key"))).rows.map((x) => (x as { key: string }).key))
-      .toEqual(["approval_escalation", "credential_hygiene", "incident_containment"]);
+      .toEqual(["approval_escalation", "credential_hygiene", "emergency_review", "incident_containment", "security_assessment", "specialist_analysis"]);
     await expect(h.as(OWNER, () => h.db.query("select * from public.claim_workflow_steps(1)"))).rejects.toThrow(/permission denied/);
     await expect(h.as(OWNER, () => h.db.query("select public.wf_approval_settle(gen_random_uuid(), gen_random_uuid())"))).rejects.toThrow(/permission denied/);
     await expect(h.as(OWNER, () => h.db.query(`insert into public.workflow_runs (workspace_id, definition_key, definition_version, subject_type, subject_id) values ('${ws}', 'approval_escalation', 1, 'request', gen_random_uuid())`))).rejects.toThrow(/permission denied/);

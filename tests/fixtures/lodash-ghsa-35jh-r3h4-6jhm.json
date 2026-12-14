@@ -1,0 +1,15 @@
+{
+  "source": "https://github.com/advisories/GHSA-35jh-r3h4-6jhm",
+  "sourceCheckedOn": "2026-12-14",
+  "scope": "Known advisory imported manually for a synthetic inventory. The vulnerable package is not installed or executed. No automatic threat feed or actual customer exposure is asserted.",
+  "advisories": [
+    {
+      "id": "GHSA-35jh-r3h4-6jhm",
+      "title": "Command injection affecting lodash template compilation",
+      "severity": "high",
+      "reference": "https://github.com/advisories/GHSA-35jh-r3h4-6jhm",
+      "affected": [{ "purl": "pkg:npm/lodash@4.17.20", "version": "4.17.20" }],
+      "withdrawn": false
+    }
+  ]
+}

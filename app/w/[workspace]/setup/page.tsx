@@ -1,12 +1,14 @@
 import { ButtonLink } from "@/components/ui/button";
 import { StatusChip } from "@/components/ui/status-chip";
 import { PageHeader } from "@/components/workspace/page-header";
-import { getRepo } from "@/lib/data";
+import { ServiceOperations } from "@/components/admin/service-operations";
+import { getMyRoles, getRepo } from "@/lib/data";
 
 type P = { params: Promise<{ workspace: string }> };
 export default async function Setup({ params }: P) {
   const repo = await getRepo((await params).workspace), s = repo.workspace.slug;
   const items = await repo.setup(), done = items.filter((i) => i.status === "Complete").length;
+  const roles = await getMyRoles(repo.workspace.id);
   return (
     <>
       <PageHeader k="setup" mode={repo.workspace.mode} actions={<><ButtonLink variant="primary" href={`/w/${s}/policies`}>Review policy modes</ButtonLink><ButtonLink href={`/w/${s}/integrations`}>Inspect connections</ButtonLink></>} />
@@ -31,6 +33,7 @@ export default async function Setup({ params }: P) {
         </ol>
         <p className="mt-4 text-sm text-ink-faint">Enforcement stays off until every route is validated. Until then, decisions on unvalidated routes are recorded as monitor-only.</p>
       </section>
+      <ServiceOperations slug={s} canManage={roles.includes("owner")} sample={repo.workspace.mode === "sample"} />
     </>
   );
 }

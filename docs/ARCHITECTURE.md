@@ -1,5 +1,7 @@
 # Cybergents architecture
 
+Current operational contract (2026-12-14): [W01–W10 control/threat/engine contracts](W01-W10_CONTROL_THREAT_ENGINE_CONTRACTS.md) and the [unified implementation register](B01-B20_IMPLEMENTATION_REGISTER.md) govern the new revision. Historical hosted rollout statements below describe earlier commits only; they have not been promoted to verification of the new migrations. Every API decision now requires a fresh one-use execution claim. Gateway receipt submissions are source-reported until independently reconciled.
+
 ## 1. What the system does
 Cybergents sits between AI agents and a business's protected systems. For each protected action it answers four questions separately: **identity assurance**, **authorization**, **security posture**, and **evidence confidence**. It enforces deterministic rules, gets the required human approvals, and keeps tamper-evident evidence.
 
@@ -23,7 +25,7 @@ Agent ──request──▶ Enforcement point (customer API gateway / agent run
 |---|---|---|
 | Decision engine | `lib/engine/` | Pure, no I/O, fails closed. The landing demo, sample workspace and live API all use it. |
 | Approvals logic | `lib/engine/approvals.ts` + `public.cast_vote` | TypeScript mirror for UI/tests; the database function is the authority. |
-| Binding hash | `lib/engine/binding.ts` | SHA-256 of canonical {agent, action, resource, destination, amount, records, params}. Any change voids approvals. |
+| Binding hash | `lib/engine/binding.ts` | SHA-256 of canonical {agent, action, resource, sensitivity, destination, amount, records, params}. Any change voids approvals. |
 | Data access | `lib/data/repo.ts` | One read model per screen. `sample.ts` (demo) and `supabase-repo.ts` (live, RLS). |
 | Schema | `supabase/migrations/` | RLS on every table, append-only evidence/events/votes, immutable active policies. |
 | API | `app/api/**` | Gateway routes use the service role after API-key auth; human routes use the user's JWT (RLS). |
@@ -42,7 +44,7 @@ Agent ──request──▶ Enforcement point (customer API gateway / agent run
 
 ## 4. Invariants (all covered by `npm run test:db` or `npm test`)
 1. Unknown identity or stale credential on a protected target → blocked. No delegation → blocked.
-2. Outside delegation, or a review rule → on hold until the required roles are filled by **distinct** people.
+2. Protected actions require a covering active delegation. Human reviews never expand originating authority. Applicable review rules require distinct current reviewers and exact scoped consent before a fresh claim.
 3. Votes require `aal2` with an MFA `amr` entry under 10 minutes old, **read from the JWT**, never from a parameter.
 4. A vote must carry the request's binding hash. Executing a different payload voids the request.
 5. An unconfirmed outcome is `unknown`, never success. A monitor-only connection marks the decision as advisory.

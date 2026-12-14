@@ -1,7 +1,6 @@
 import { canManage } from "@/lib/admin/schemas";
-import { canonical } from "@/lib/engine";
 import { env } from "@/lib/env";
-import { hmacHex } from "@/lib/keys";
+import { PASSPORT_AUDIENCE, passportKeys, signPassport } from "@/lib/identity/passport";
 import { json, problem, sameOrigin } from "@/lib/server/http";
 import { supabaseServer } from "@/lib/supabase/server";
 
@@ -11,7 +10,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   if (!db) return problem(503, "Live workspaces are not configured");
   const { data: { user } } = await db.auth.getUser();
   if (!user) return problem(401, "Sign in required");
-  if (!env.CG_HASH_PEPPER) return problem(503, "Passport signing needs CG_HASH_PEPPER");
+  if (!env.CG_PASSPORT_SIGNING_KEYS) return problem(503, "Independent passport signing keys are not configured");
   const { slug, stableId } = await params;
   const { data: ws } = await db.from("workspaces").select("id,name").eq("slug", slug).maybeSingle();
   if (!ws) return problem(404, "Workspace not found");
@@ -27,7 +26,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
 
   const payload = {
     type: "cybergents.agent-security-passport",
-    version: 1,
+    version: 2,
     workspace: { id: ws.id, name: ws.name },
     agent: {
       cybergentsId: agent.id,
@@ -37,7 +36,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
       owner: agent.owner,
       operator: agent.operator,
       representedPrincipal: agent.represented_principal,
-      organization: agent.organizations ?? null,
+      organization: agent.organizations ? { ...agent.organizations,
+        effectiveAssurance: agent.organizations.revoked_at || agent.organizations.status !== "verified" || !agent.organizations.expires_at || Date.parse(agent.organizations.expires_at) <= Date.now() ? "OV-0" : agent.organizations.assurance,
+        effectiveStatus: agent.organizations.revoked_at ? "revoked" : agent.organizations.expires_at && Date.parse(agent.organizations.expires_at) <= Date.now() ? "expired" : agent.organizations.status } : null,
       identity: agent.identity,
       posture: agent.posture,
       evidenceConfidence: agent.evidence_confidence,
@@ -46,6 +47,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
       lastObservedAt: agent.last_observed_at,
       assessedAt: agent.passport_assessed_at,
       expiresAt: agent.passport_expires_at,
+      inventory: { permissions: agent.observed_permissions ?? [], tools: agent.observed_tools ?? [], claimedOwner: agent.observed_owner, confidence: agent.discovery_confidence },
     },
     credentials: (agent.agent_credentials ?? []).map((c: Record<string, unknown>) => ({
       kind: c.kind, scope: c.scope, expiresAt: c.expires_at, revokedAt: c.revoked_at,
@@ -58,18 +60,31 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
       parentDelegationId: d.parent_delegation_id, chainVerifiedAt: d.chain_verified_at,
     })),
   };
-  const canonicalPayload = canonical(payload);
-  const payloadHash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(canonicalPayload));
-  const hashHex = [...new Uint8Array(payloadHash)].map((b) => b.toString(16).padStart(2, "0")).join("");
-  const signature = await hmacHex(env.CG_HASH_PEPPER, canonicalPayload);
-  const manifest = { ...payload, payloadHash: hashHex, signature, signatureAlgorithm: "HMAC-SHA256", signedAt: new Date().toISOString(), signedBy: user.id };
+  const exportId = crypto.randomUUID();
+  const now = new Date();
+  const expiry = Math.min(now.getTime() + 3_600_000, agent.passport_expires_at ? new Date(agent.passport_expires_at).getTime() : Infinity);
+  if (expiry <= now.getTime()) return problem(409, "Passport assessment has expired; reassessment is required");
+  let signed;
+  try {
+    signed = await signPassport(payload, { config: passportKeys(env.CG_PASSPORT_SIGNING_KEYS),
+      issuer: env.NEXT_PUBLIC_SITE_URL, exportId, signedBy: user.id, now, expiresAt: new Date(expiry) });
+  } catch { return problem(503, "Passport signing key configuration is unavailable"); }
+  const manifest = { ...payload, id: exportId, payloadHash: signed.payloadHash, signature: signed.token,
+    signatureAlgorithm: "ES256", signedAt: signed.signedAt, expiresAt: signed.expiresAt, signedBy: user.id,
+    verification: { kid: signed.kid, issuer: env.NEXT_PUBLIC_SITE_URL, audience: PASSPORT_AUDIENCE,
+      jwksUri: new URL("/.well-known/cybergents-passport-jwks.json", env.NEXT_PUBLIC_SITE_URL).href,
+      limitation: "Verify with independently trusted issuer keys. Signature authenticates the recorded claims, not their underlying truth. Offline verification cannot discover a later per-export revocation." } };
   const { error: insertError } = await db.from("passport_exports").insert({
+    id: exportId,
     workspace_id: ws.id,
     agent_id: agent.id,
-    version: 1,
+    version: 2,
     payload: manifest,
-    payload_hash: hashHex,
-    signature,
+    payload_hash: signed.payloadHash,
+    signature: signed.token,
+    signature_algorithm: "ES256",
+    kid: signed.kid,
+    expires_at: signed.expiresAt,
     signed_by: user.id,
   });
   if (insertError) return problem(500, "Unable to record passport export");

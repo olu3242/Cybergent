@@ -3,6 +3,7 @@ import { StatusChip } from "@/components/ui/status-chip";
 import { PageHeader } from "@/components/workspace/page-header";
 import { getRepo } from "@/lib/data";
 import { time } from "@/lib/format";
+import {TemporalActivity} from "@/components/workspace/temporal-activity";
 
 type P = { params: Promise<{ workspace: string }> };
 export default async function ActivityPage({ params }: P) {
@@ -11,6 +12,7 @@ export default async function ActivityPage({ params }: P) {
   return (
     <>
       <PageHeader k="activity" mode={repo.workspace.mode} actions={<><ButtonLink variant="primary" href={`/w/${s}/incidents`}>Investigate incident</ButtonLink><ButtonLink href={`/w/${s}/evidence`}>Open audit evidence</ButtonLink></>} />
+      <TemporalActivity slug={s} sample={repo.workspace.mode==="sample"}/>
       <section className="glass mt-8 p-6" aria-labelledby="tl">
         <h2 id="tl" className="text-base font-semibold">Latest activity</h2>
         {events.length === 0 ? <p className="py-8 text-center text-ink-muted">No activity yet.</p> : (

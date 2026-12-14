@@ -4,6 +4,7 @@ import { OPS, type OpName } from "@/lib/server/admin";
 import { fromPg, json, problem, sameOrigin } from "@/lib/server/http";
 import { protectRateLimit } from "@/lib/server/protected-rate-limit";
 import { supabaseServer } from "@/lib/supabase/server";
+import {boundedJson,safeOperationalMetadata} from "@/lib/security/metadata";
 
 // POST /api/v1/workspaces/:slug/admin/:op — administrative mutations for the signed-in user's workspace.
 // Authn (session) → workspace via RLS → role → schema → SECURITY DEFINER function (re-checks role + workspace).
@@ -26,7 +27,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   if (!canManage((mine ?? []).map((m) => m.role as string), def.area)) {
     return problem(403, "Your role does not allow this change.", { code: "FORBIDDEN" });
   }
-  const parsed = def.body.safeParse(await req.json().catch(() => null));
+  const input=await boundedJson(req);
+  if(input!==null&&!safeOperationalMetadata(input))return problem(422,"Use bounded opaque references; raw credentials do not belong in administrative evidence.",{code:"VALIDATION"});
+  const parsed = def.body.safeParse(input);
   if (!parsed.success) return problem(422, "Some fields need attention.", { code: "VALIDATION", issues: parsed.error.issues.map((i) => ({ path: i.path.join("."), message: i.message })) });
 
   const r = await def.run({ db, ws: ws.id, userId: user.id }, parsed.data as never);

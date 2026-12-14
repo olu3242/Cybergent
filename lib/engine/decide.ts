@@ -61,6 +61,7 @@ export function decide(input: DecisionInput): Decision {
   // 3. Credential freshness
   const cred = agent.credential;
   const credFresh = !!cred && isActive(cred, now);
+  const credentialCovers = !!cred && cred.scope.some((scope) => matches(scope, proposal.action));
   checks.push({
     key: "credential",
     label: "Credential",
@@ -85,13 +86,21 @@ export function decide(input: DecisionInput): Decision {
   });
 
   // 5. Posture (never read missing evidence as safe)
-  const postureTone = agent.posture === "normal" ? "ok" : agent.posture === "insufficient_evidence" ? "mute" : "warn";
+  const assessment = agent.assessment;
+  const assessmentFresh = !assessment || (!!assessment.assessedAt && !!assessment.expiresAt
+    && Number.isFinite(Date.parse(assessment.assessedAt)) && Date.parse(assessment.assessedAt) <= now.getTime()
+    && Date.parse(assessment.expiresAt) > now.getTime()
+    && assessment.assessedRevision === assessment.revision && assessment.policyVersion === input.policyVersion);
+  const unsafeAssessment = !!assessment && (!assessmentFresh
+    || ["critical_risk", "high_risk", "insufficient_evidence"].includes(assessment.classification));
+  const postureTone = unsafeAssessment ? "bad" : agent.posture === "normal" ? "ok" : agent.posture === "insufficient_evidence" ? "mute" : "warn";
   checks.push({
     key: "posture",
     label: "Security posture",
-    detail: agent.posture === "insufficient_evidence" ? "Insufficient evidence is not treated as safe" : `Posture is ${agent.posture}`,
+    detail: assessment ? `${assessment.classification} · ${assessment.confidence} evidence · ${assessmentFresh ? "current" : "reassessment required"}`
+      : agent.posture === "insufficient_evidence" ? "Insufficient evidence is not treated as safe" : `Posture is ${agent.posture}`,
     tone: postureTone,
-    result: { normal: "Normal", elevated: "Elevated", dormant: "Dormant", insufficient_evidence: "Insufficient evidence" }[agent.posture],
+    result: assessment ? assessment.classification.replaceAll("_", " ") : { normal: "Normal", elevated: "Elevated", dormant: "Dormant", insufficient_evidence: "Insufficient evidence" }[agent.posture],
   });
 
   // 6. Policy rules
@@ -109,16 +118,20 @@ export function decide(input: DecisionInput): Decision {
   const inactive = agent.lifecycle != null && agent.lifecycle !== "active";
   const hardBlock =
     inactive ||
-    (protectedTarget && (agent.identity === "unverified" || !credFresh)) ||
-    (protectedTarget && activeDelegations.length === 0) ||
+    (protectedTarget && (agent.identity !== "verified" || !credFresh || !credentialCovers)) ||
+    (protectedTarget && !covering) ||
+    (protectedTarget && (unsafeAssessment || agent.posture === "insufficient_evidence" || agent.posture === "dormant")) ||
     agent.operatorVerified === false;
 
   if (hardBlock) {
     outcome = "blocked";
     if (inactive) reasons.push(`Agent is ${agent.lifecycle} in the registry.`);
-    if (protectedTarget && agent.identity === "unverified") reasons.push("Protected target requires a verified identity.");
+    if (protectedTarget && agent.identity !== "verified") reasons.push("Protected target requires a verified identity.");
     if (protectedTarget && !credFresh) reasons.push("Protected target requires a fresh scoped credential.");
+    if (protectedTarget && credFresh && !credentialCovers) reasons.push("Credential scope does not cover the requested action.");
+    if (protectedTarget && !covering) reasons.push("No active delegation covers this action and resource; human review cannot expand originating authority.");
     if (protectedTarget && activeDelegations.length === 0) reasons.push("No active delegation for this agent.");
+    if (protectedTarget && (unsafeAssessment || agent.posture === "insufficient_evidence" || agent.posture === "dormant")) reasons.push("Protected execution requires current, sufficient security posture evidence without high or critical risk.");
     if (agent.operatorVerified === false) reasons.push("Operator relationship is refuted.");
   } else if (restrictionBlocked) {
     outcome = "blocked";
