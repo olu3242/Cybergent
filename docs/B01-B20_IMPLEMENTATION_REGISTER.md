@@ -8,6 +8,8 @@ This is the authoritative status register; the requirements CSV and evidence-pac
 
 ## Execution and evidence
 
+CI passed on the recorded source/workflow revision: [factual receipt](evidence/ci-verification.json), [successful run](https://github.com/olu3242/Cybergent/actions/runs/49423789218). A later evidence-packaging change includes hidden reporter JSONs in the selected upload paths; current follow-up checks are available from [draft PR2](https://github.com/olu3242/Cybergent/pull/2). Original scenario acceptance, hosted and UAT remain separate gates.
+
 Final controlled local verification passed on 2026-12-14. Machine receipts are preserved in [verification-summary.json](evidence/verification-summary.json), [default reporter](evidence/regression-default.json), [PostgreSQL reporter](evidence/regression-postgresql.json), [ordinary verify log](evidence/local-verification.log) and [PostgreSQL verify log](evidence/postgresql-verification.log). Backend runs overlap and are not summed as unique coverage.
 
 | Check | Actual result |
@@ -63,7 +65,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 - **Remaining defects/external blockers:** Owned-domain live validation and approved independent organizational assurance are unverified.
 - **Implementation status:** Operational local slices implemented; no blanket original-requirement completion claim.
 - **Local verification:** Final controlled local suites passed as recorded above; original case acceptance and external validation remain open.
-- **CI / hosted / UAT:** Ending-commit CI pending / current revision not hosted-verified / not signed off.
+- **CI / hosted / UAT:** Source/workflow CI passed for 51c6a8c via PR merge 9552c2f; see the CI receipt / current revision not hosted-verified / not signed off.
 
 ## W02 — Issuer administration, cryptographic identity, DPoP, signed scoped delegation and atomic replay/revocation
 
@@ -80,7 +82,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 - **Remaining defects/external blockers:** Commercial identity providers and hosted issuer/MFA verification unverified.
 - **Implementation status:** Operational local slices implemented; no blanket original-requirement completion claim.
 - **Local verification:** Final controlled local suites passed as recorded above; original case acceptance and external validation remain open.
-- **CI / hosted / UAT:** Ending-commit CI pending / current revision not hosted-verified / not signed off.
+- **CI / hosted / UAT:** Source/workflow CI passed for 51c6a8c via PR merge 9552c2f; see the CI receipt / current revision not hosted-verified / not signed off.
 
 ## W03 — Versioned continuous evidence assessment, attributed inventory/advisory/provider evidence and dynamic restrictions
 
@@ -97,7 +99,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 - **Remaining defects/external blockers:** No live threat feed/provider reputation claim; exact coordinate matching only.
 - **Implementation status:** Operational local slices implemented; no blanket original-requirement completion claim.
 - **Local verification:** Final controlled local suites passed as recorded above; original case acceptance and external validation remain open.
-- **CI / hosted / UAT:** Ending-commit CI pending / current revision not hosted-verified / not signed off.
+- **CI / hosted / UAT:** Source/workflow CI passed for 51c6a8c via PR merge 9552c2f; see the CI receipt / current revision not hosted-verified / not signed off.
 
 ## W04 — Actual I-WAY/independent business enforcement, fresh one-use claims, layered/emergency approvals, consent and anti-splitting
 
@@ -114,7 +116,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 - **Remaining defects/external blockers:** Hosted I-WAY path conformance, actual human MFA/UAT and customer business rules remain unverified.
 - **Implementation status:** Operational local slices implemented; no blanket original-requirement completion claim.
 - **Local verification:** Final controlled local suites passed as recorded above; original case acceptance and external validation remain open.
-- **CI / hosted / UAT:** Ending-commit CI pending / current revision not hosted-verified / not signed off.
+- **CI / hosted / UAT:** Source/workflow CI passed for 51c6a8c via PR merge 9552c2f; see the CI receipt / current revision not hosted-verified / not signed off.
 
 ## W05 — Event-driven incident creation, policy-authorized reversible containment, local revocation and recovery gating
 
@@ -131,7 +133,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 - **Remaining defects/external blockers:** Provider-side credential revocation and external email delivery not verified; sensitive irreversible actions remain human gated.
 - **Implementation status:** Operational local slices implemented; no blanket original-requirement completion claim.
 - **Local verification:** Final controlled local suites passed as recorded above; original case acceptance and external validation remain open.
-- **CI / hosted / UAT:** Ending-commit CI pending / current revision not hosted-verified / not signed off.
+- **CI / hosted / UAT:** Source/workflow CI passed for 51c6a8c via PR merge 9552c2f; see the CI receipt / current revision not hosted-verified / not signed off.
 
 ## W06 — Signed accountability/audit exports, PDF companion, redacted expiring/revoked shares, access logs, retention/holds
 
@@ -148,7 +150,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 - **Remaining defects/external blockers:** Independent pre-export anchoring and owner-approved physical archive/purge process not configured; no legal/certification claim.
 - **Implementation status:** Operational local slices implemented; no blanket original-requirement completion claim.
 - **Local verification:** Final controlled local suites passed as recorded above; original case acceptance and external validation remain open.
-- **CI / hosted / UAT:** Ending-commit CI pending / current revision not hosted-verified / not signed off.
+- **CI / hosted / UAT:** Source/workflow CI passed for 51c6a8c via PR merge 9552c2f; see the CI receipt / current revision not hosted-verified / not signed off.
 
 ## W07 — Six persistent scoped security specialists, structured attributed recommendations and deterministic fallback
 
@@ -165,7 +167,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 - **Remaining defects/external blockers:** Live AI evaluation/credentials and provider-specific evaluations unverified.
 - **Implementation status:** Operational local slices implemented; no blanket original-requirement completion claim.
 - **Local verification:** Final controlled local suites passed as recorded above; original case acceptance and external validation remain open.
-- **CI / hosted / UAT:** Ending-commit CI pending / current revision not hosted-verified / not signed off.
+- **CI / hosted / UAT:** Source/workflow CI passed for 51c6a8c via PR merge 9552c2f; see the CI receipt / current revision not hosted-verified / not signed off.
 
 ## W08 — Installation diagnostics/telemetry SDK, safe service lifecycle, server entitlements, usage, trial, MSP/support and signed billing boundary
 
@@ -182,7 +184,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 - **Remaining defects/external blockers:** No paid services activated; approved pricing, billing provider, customer installation/UAT and willingness-to-pay evidence absent.
 - **Implementation status:** Operational local slices implemented; no blanket original-requirement completion claim.
 - **Local verification:** Final controlled local suites passed as recorded above; original case acceptance and external validation remain open.
-- **CI / hosted / UAT:** Ending-commit CI pending / current revision not hosted-verified / not signed off.
+- **CI / hosted / UAT:** Source/workflow CI passed for 51c6a8c via PR merge 9552c2f; see the CI receipt / current revision not hosted-verified / not signed off.
 
 ## W09 — Actual PostgreSQL tests, rate/size limits, circuit breaking, fair durable queues, recovery, source/target isolation and measurements
 
@@ -199,7 +201,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 - **Remaining defects/external blockers:** No production SLO, geographical failover, external inbox delivery or hosted recovery assertion.
 - **Implementation status:** Operational local slices implemented; no blanket original-requirement completion claim.
 - **Local verification:** Final controlled local suites passed as recorded above; original case acceptance and external validation remain open.
-- **CI / hosted / UAT:** Ending-commit CI pending / current revision not hosted-verified / not signed off.
+- **CI / hosted / UAT:** Source/workflow CI passed for 51c6a8c via PR merge 9552c2f; see the CI receipt / current revision not hosted-verified / not signed off.
 
 ## W10 — Integrated local internal/external agent and second independent application verification; consolidated evidence package
 
@@ -216,7 +218,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 - **Remaining defects/external blockers:** Historical 26 total and GS-01–GS-18 remain unverified; all 12 BV and GS-19–GS-30 wordings are recovered. Numerical history is not an engineering blocker. Hosted/provider/customer review, UAT and owner release acceptance remain pending.
 - **Implementation status:** Operational local slices implemented; no blanket original-requirement completion claim.
 - **Local verification:** Final controlled local suites passed as recorded above; original case acceptance and external validation remain open.
-- **CI / hosted / UAT:** Ending-commit CI pending / current revision not hosted-verified / not signed off.
+- **CI / hosted / UAT:** Source/workflow CI passed for 51c6a8c via PR merge 9552c2f; see the CI receipt / current revision not hosted-verified / not signed off.
 
 ## Preserved B01–B20 identifiers
 
@@ -274,7 +276,7 @@ The authoritative baseline is 19 requirements (R01–R19), with P01–P11 and 37
 | Gate | Current decision |
 |---|---|
 | Local implementation | Controlled local operational scope implemented and verified; original case acceptance and UAT remain open |
-| CI verification | Pending ending-commit execution |
+| CI verification | Passed for source/workflow 51c6a8c and PR merge 9552c2f; latest checks are linked from PR2 |
 | Hosted staging | NOT VERIFIED for this revision; missing server configuration and accessible matching database |
 | Actual I-WAY enforcement | Locally verified synthetic actual mutation; hosted reference conformance pending |
 | Independent reference application | Local synthetic ledger verified through universal SDK |

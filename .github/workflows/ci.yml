@@ -54,6 +54,7 @@ jobs:
         if: always()
         with:
           name: local-verification-results
+          include-hidden-files: true
           path: |
             cybergents/.verification/*.json
             cybergents/docs/evidence/verification-summary.json
