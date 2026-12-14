@@ -85,3 +85,18 @@ Cybergents now has a provider-neutral I-WAY load-assignment proposal contract, w
 - A test proving denied decisions invoke no I-WAY mutation.
 
 This is a controlled integration contract, not live I-WAY enforcement.
+
+## H01-H10 harmonized checkpoint
+
+| Package | Status | Evidence |
+|---|---|---|
+| H01 | Controlled implementation; live blocked | I-WAY load:assign contract and denial tests; actual I-WAY execution remains unverified. |
+| H02 | Locally implemented | Discovery event migration, discovery API scope, replay deduplication, and security findings pass PGlite database checks. |
+| H03 | Partial | Agent, credential and delegation models exist; Security Passport and OV assurance review remain incomplete. |
+| H04 | Partial | Gateway API-key authentication exists; external OIDC/JWKS handshake remains incomplete. |
+| H05 | Partial | Posture, credential and delegation checks exist; continuous supply-chain intelligence remains incomplete. |
+| H06 | Partial | Incident, escalation and workflow foundations exist; live containment remains blocked. |
+| H07 | Partial | MFA and independent approval foundations exist; emergency governance remains incomplete. |
+| H08 | Partial | Append-only evidence and hash chain exist; PDF, redacted sharing and manifests remain incomplete. |
+| H09 | Not started | AI specialist identities and governed execution are not implemented. |
+| H10 | Partial | Workspace setup and reliability foundations exist; SMB commercial operations remain incomplete. |

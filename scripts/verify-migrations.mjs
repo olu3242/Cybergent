@@ -32,6 +32,42 @@ const rules = await as(U1, () => db.query(`select r.* from public.policy_rules r
 ok(rules.rows.length === 4, "starter policy v1 active with 4 rules");
 await rejects(db.query(`update public.policy_rules set response = 'allow' where workspace_id = '${ws1}'`), /immutable/, "active policy rules are immutable, even to the table owner");
 
+console.log("discovery ingestion");
+await db.exec("set role service_role");
+const discoveryConnection = (await one(`insert into public.connections
+  (workspace_id, name, kind, can_discover, can_verify, can_enforce)
+  values ('${ws1}', 'I-WAY telemetry', 'activity_feed', true, false, false)
+  returning id`)).id;
+const discoveryKey = (await one(`insert into public.api_keys
+  (workspace_id, name, prefix, key_hash, scopes)
+  values ('${ws1}', 'Discovery', 'disc0001', 'fixture-hash', array['discovery:write'])
+  returning id`)).id;
+const discoveryEvent = JSON.stringify({
+  idempotency_key: "discover-key-0001",
+  stable_id: "GUARDIAN-1",
+  name: "GUARDIAN",
+  origin: "internal",
+  owner: null,
+  permissions: Array.from({ length: 21 }, (_, i) => `tool:${i}`),
+  tools: ["load.read", "load.assign"],
+  confidence: "high",
+  observed_at: "2026-12-14T14:00:00Z",
+  payload: { source: "fixture" },
+});
+const discoveryOne = (await one(
+  "select public.ingest_discovery_event($1, $2, $3, $4::jsonb) as r",
+  [ws1, discoveryConnection, discoveryKey, discoveryEvent],
+)).r;
+const discoveryReplay = (await one(
+  "select public.ingest_discovery_event($1, $2, $3, $4::jsonb) as r",
+  [ws1, discoveryConnection, discoveryKey, discoveryEvent],
+)).r;
+await db.exec("reset role");
+ok(discoveryOne.replay === false && discoveryOne.findings >= 2, "authenticated discovery creates agent and security findings");
+ok(discoveryReplay.replay === true && discoveryReplay.agent === "GUARDIAN-1", "duplicate discovery ingestion is replayed");
+ok((await one(`select count(*)::int n from public.discovery_events where workspace_id = '${ws1}' and stable_id = 'GUARDIAN-1'`)).n === 1, "discovery events are deduplicated");
+ok((await one(`select count(*)::int n from public.security_findings where workspace_id = '${ws1}' and stable_id = 'GUARDIAN-1'`)).n >= 2, "unmanaged and excessive-permission findings are recorded");
+
 console.log("decision → approval → outcome");
 const binding = "a".repeat(64);
 const decisionPayload = (key, extra = {}) => JSON.stringify({

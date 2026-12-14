@@ -3,7 +3,7 @@
 const ALNUM = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 const LOWER = "abcdefghijklmnopqrstuvwxyz0123456789";
 
-export const GATEWAY_SCOPES = ["decisions:write", "outcomes:write"] as const;
+export const GATEWAY_SCOPES = ["decisions:write", "outcomes:write", "discovery:write"] as const;
 export type GatewayScope = (typeof GATEWAY_SCOPES)[number];
 
 function randomString(alphabet: string, length: number) {

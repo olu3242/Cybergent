@@ -2,7 +2,7 @@ import "server-only";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { json } from "./http";
 
-type Operation = "decision" | "outcome" | "connection_check" | "vote" | "admin";
+type Operation = "decision" | "outcome" | "connection_check" | "discovery_ingest" | "vote" | "admin";
 
 // Run as a separate transaction so a later, rejected write does not refund its budget.
 export async function protectRateLimit(operation: Operation, principal: string, db = supabaseAdmin()) {
