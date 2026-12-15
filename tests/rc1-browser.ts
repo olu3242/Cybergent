@@ -30,7 +30,8 @@ export async function captureActualBrowser(caseId:string,pages:{name:string;html
  const base=`http://127.0.0.1:${(server.address() as {port:number}).port}`;
  const browser=await chromium.launch({channel:"chrome",headless:true});
  try{
-  const page=await browser.newPage({viewport:{width:1440,height:1050},timezoneId:"UTC",colorScheme:"dark"}),results=[];
+  const context=await browser.newContext({viewport:{width:1440,height:1050},timezoneId:"UTC",colorScheme:"dark"});
+  const page=await context.newPage(),results=[];
   for(const item of pages){
    const response=await page.goto(`${base}/${encodeURIComponent(item.name)}`);if(response?.status()!==200)throw new Error("Actual application fixture response failed");
    for(const text of item.requiredText)if(!(await page.locator("main").innerText()).includes(text))throw new Error(`Actual browser did not render ${text}`);
