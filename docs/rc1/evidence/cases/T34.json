@@ -1,0 +1,176 @@
+{
+  "caseId": "T34",
+  "description": "Actual older downstream restore with opaque issued-claim replay",
+  "recordedAt": "2026-12-15T02:43:05.676Z",
+  "environment": "isolated loopback actual PostgreSQL gateway/roles plus actual I-WAY HTTP/SQLite; synthetic records only",
+  "backend": "real PostgreSQL",
+  "sourceRevision": "572a50ca3d80f2371165d9785782645bf1d07fdc",
+  "iwayRevision": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "actors": [
+    {
+      "id": "95000000-0000-4000-8000-000000000001",
+      "role": "synthetic owner/approver with fixture MFA"
+    },
+    {
+      "id": "95000000-0000-4000-8000-000000000002",
+      "role": "distinct synthetic security reviewer with fixture MFA"
+    }
+  ],
+  "steps": [
+    "Obtain real one-use gateway claim and persist its exact local grant",
+    "Back up installed authority before later credential revocation/hold",
+    "Restore older SQLite snapshot to a quarantined new target",
+    "Replay old issued grant and attempt same-binding installation",
+    "Compare unchanged independent Cybergents generation and restored business state"
+  ],
+  "expected": "Restored snapshot cannot clear hold or lower generation; action denied",
+  "actual": {
+    "requestRef": "REQ-110",
+    "claim": {
+      "attemptId": "7838d176-21f7-45a9-8d64-c2a6eb322fe3",
+      "validUntil": "2026-12-14T20:43:33.638167-06:00"
+    },
+    "backup": {
+      "status": "PASS",
+      "manifestSha256": "40577c7f95df8277ca799fee4fe86b39498ecbe808c2c82c607509269b11faa4",
+      "backupDurationMs": 90.02249999999913,
+      "databaseBytes": 311296,
+      "totalPages": 76,
+      "snapshotStartedAt": "2026-12-15T02:43:04.731Z",
+      "snapshotCompletedAt": "2026-12-15T02:43:04.810Z",
+      "auditSequence": 11,
+      "lastRecoverableAuditAt": "2026-12-15T02:43:03.320Z",
+      "integrity": "ok",
+      "hostedCertified": false
+    },
+    "report": {
+      "status": "PASS",
+      "restoreDurationMs": 745.6345000000001,
+      "restoredAt": "2026-12-15T02:43:05.581Z",
+      "sourceManifestSha256": "40577c7f95df8277ca799fee4fe86b39498ecbe808c2c82c607509269b11faa4",
+      "snapshotCompletedAt": "2026-12-15T02:43:04.810Z",
+      "lastRecoverableAuditAt": "2026-12-15T02:43:03.320Z",
+      "recoveredAuditSequence": 11,
+      "snapshotAgeMs": 771,
+      "sessionsRevoked": 1,
+      "enforcementTenantsSuspended": 1,
+      "executionGrantsFenced": 1,
+      "integrity": "ok",
+      "hostedCertified": false
+    },
+    "refusal": {
+      "code": "CYBERGENTS_SUSPENDED"
+    },
+    "snapshotGeneration": {
+      "security_revision": "8"
+    },
+    "trustedGeneration": {
+      "security_revision": "9"
+    },
+    "generationAfter": {
+      "security_revision": "9"
+    },
+    "before": {
+      "load": {
+        "reference": "ILL-f9393c",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "2cc78385-236b-43e7-b6d5-48411a73a723",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-15T02:43:03.309Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "5e2daa75-3e79-4c75-b5c6-072e4382f1be",
+        "tenantId": "5aea4488-50a6-46f4-8b03-1f77da10c4b5",
+        "version": 2
+      },
+      "assignments": 0,
+      "receipts": 0
+    },
+    "sourceAfter": {
+      "load": {
+        "reference": "ILL-f9393c",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "2cc78385-236b-43e7-b6d5-48411a73a723",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-15T02:43:03.309Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "5e2daa75-3e79-4c75-b5c6-072e4382f1be",
+        "tenantId": "5aea4488-50a6-46f4-8b03-1f77da10c4b5",
+        "version": 2
+      },
+      "assignments": 0,
+      "receipts": 0
+    }
+  },
+  "localVerification": "LOCAL_PASS",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Supabase transport and human Auth/MFA are controlled fixtures; no hosted/provider credential or actual human acceptance is claimed.",
+    "A passed characterization test is not original-case acceptance when localVerification is PARTIAL or UNMET.",
+    "This is actual I-WAY SQLite restoration; independent Cybergents state remains authoritative and is not restored by this case. I-WAY uses suspended mode rather than a numeric generation."
+  ]
+}

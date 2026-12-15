@@ -2,11 +2,56 @@
 
 Status date: 2026-12-14. Branch: `b01-consolidated`. Production **NO-GO**.
 
-Starting commit: `2b585a3c051f6b853344fa738c37cdd17c3088af`. Ending tested implementation commit: `8382cdd99580c3654844780b60a0a58433426859`. I-WAY base: `1bb110c7a8caf8301702ce403b3ca430394e1389`; isolated branch `cybergents-w04-enforcement`; ending commit `9ed3a76bc3ee2226bd87c07657a22734f08cba00`.
+Historical W01–W10 checkpoint (superseded by the current RC1 section): starting commit: `2b585a3c051f6b853344fa738c37cdd17c3088af`. Ending tested implementation commit: `8382cdd99580c3654844780b60a0a58433426859`. I-WAY base: `1bb110c7a8caf8301702ce403b3ca430394e1389`; isolated branch `cybergents-w04-enforcement`; ending commit `9ed3a76bc3ee2226bd87c07657a22734f08cba00`.
 
 This is the authoritative status register; the requirements CSV and evidence-package index refer to it. Historical 60/63/68-test reports are not current release claims. The starting 68-test baseline was independently re-executed once and passed with TypeScript, 12 migrations, database checks and build. Existing untracked user source/design/guidance files were preserved.
 
-## Execution and evidence
+## RC01–RC10 assurance checkpoint
+
+This is the **current** assurance section. The W01–W10 execution tables below remain the historical 8382cdd implementation checkpoint; their213/218 and789 counts are not current RC1 verification. The exact ending source pair, migration/source hashes and current CI are in [RC04_RELEASE_MANIFEST.json](rc1/RC04_RELEASE_MANIFEST.json). The published owner decision is [acknowledged downstream fencing](rc1/RC02_CLAIM_ADMISSION_DECISION.md); T32 remains unaccepted and an RC1 release blocker.
+
+| Workstream | Actual authorized outcome / remaining boundary |
+|---|---|
+| RC01 | Internal coordinated source review and reversible security fixes; [findings](rc1/RC01_FINDINGS_REGISTER.csv) and [review](rc1/RC01_SECURITY_REVIEW.md). Internal agents and automated tests are not an independent external assessment. |
+| RC02 | Contract 3 one-use final online admission, exact decimal epochs, scoped authenticated durable downstream holds, manual suspension, pending/acknowledged containment, immutable committed receipts and restore/legacy quarantine. Final paired reporters are authoritative; T32 acceptance is withheld. |
+| RC03 | Owner-approved24 active requirements; R22 preserved as an inactive R01/R16 cross-reference, all original R01–R19/T01–T37 retained. Case statuses require [actual receipts](rc1/evidence/cases/), [Evidence_Log](../kit/Evidence_Log.csv) and [case register](rc1/RC03_T_CASE_ACCEPTANCE.md). T04/T20 have actual unmet predicates. T24/T30 delivery applicability is pending; T28 requires real people and sign-off. |
+| RC04 | Existing isolated branches and draft PRs; exact compatible pair pinned for CI. No merge. External PR-description edits require approval after automatic review blocked the proposed I-WAY metadata change. Prepared text will be reviewable locally. |
+| RC05 | Dedicated Cybergents target remains unselected; historical fnihmhirznwmvdvbmkbe inaccessible. Complete names-only [configuration inventory](rc1/RC05_ENVIRONMENT_INVENTORY.csv), [held migration/rollback plan](rc1/RC05_STAGING_MIGRATION_ROLLBACK.md) and one [blocker register](rc1/EXTERNAL_BLOCKERS.md). I-WAY-UAT and every other application's Auth/data/credentials remain separate. No project creation/cost. |
+| RC06 | Hosted testing BLOCKED by explicit owner decision; no hosted I-WAY business mutation/enforcement evidence is claimed. [Held conformance runbook](rc1/RC06_HOSTED_VERIFICATION.md). |
+| RC07 | Actual identity/model provider validation NOT RUN; no other application's credentials reused, no model requests/charges, no fabricated latency/tokens/cost. [Provider record](rc1/RC07_PROVIDER_AI_VALIDATION.md). |
+| RC08 | Local performance, actual isolated backup/restore, failure/recovery and browser evidence, with final receipts below. Local block/notification timing does not measure successful downstream containment or production RTO/RPO. |
+| RC09 | Prepared14 human journeys/eight roles, independent-review handoff and dedicated monitor-only SMB pilot measurements. Actual tester/reviewer/customer participation, consent, installation acceptance and WTP remain unperformed. |
+| RC10 | [Consolidated30-deliverable evidence index](rc1/RC10_EVIDENCE_INDEX.md), [release notes](rc1/RC1_RELEASE_NOTES.md), [residual risks](rc1/RESIDUAL_RISKS.md) and the separate decisions below. |
+
+Implementation source **572a50ca3d80f2371165d9785782645bf1d07fdc** is paired with I-WAY **92a93a6c03c53384b2cdce429be16c1decacbcc3**. [Coordinated CI 49448869162](https://github.com/olu3242/Cybergent/actions/runs/49448869162) passed on the PR merge ref for that exact source/pin; [actual receipt](rc1/evidence/ci-verification.json) records job 152217017551 and artifact 16835633637 (five files,40,834 bytes). The later documentation/evidence commit does not change runtime source. Both PRs remain draft, unmerged and mergeable on the observed intended bases. No status is inferred from a schema/UI, request, component count or expired lease.
+
+| Final verification | Actual result / retained evidence |
+|---|---|
+| npm run verify | Passed baseline/SDK/typecheck, full default regression, all40 migrations/42 checks and production build; no deployment. [Raw log](rc1/evidence/local-verification.log). |
+| Default/PGlite | **305 passed,0 failed,5 real-PostgreSQL-only skips**;310 total/47 files. [Reporter](rc1/evidence/regression-default.json). |
+| Real PostgreSQL18 | **310 passed,0 failed,0 skipped**/47 files, all40 migrations and42 named checks. Includes independent-session replay/claim/budget/queue concurrency. [Reporter](rc1/evidence/regression-postgresql.json), [raw log](rc1/evidence/postgresql-verification.log). |
+| Unique test grouping |99 unit,188 database/workflow integration,15 actual cross-application,3 performance,5 controlled AI evaluations. Backend repeats/focused/capture runs overlap and are not summed. [Summary](rc1/evidence/verification-summary.json). |
+| Strengthened same-store isolation | Existing15-case cross-app group passed both backends; affected issued claim is denied after authenticated fenceACK, while a separate authorized issued claim reaches final admission afterward and mutates once on the same store/connection. No test count inflation. T32 remains unaccepted. |
+| Source-paired original capture | **42/42** assertions across five files;34 original IDs have hash-bound receipts/Evidence_Log rows: **31 LOCAL_PASS,1 PARTIAL(T32),2 UNMET(T04/T20),3 NOT RUN(T24/T28/T30)**. Controlled local outcomes are not hosted/human/external acceptance. [Case register](rc1/RC03_T_CASE_ACCEPTANCE.md), [summary](rc1/evidence/original-case-summary.json). |
+| I-WAY | **801/801** plus source/syntax/site/IP contracts, on92a93a6; exact SDK source/vendor check passed locally and pinned CI. [Receipt](rc1/evidence/iway-verification.json), [raw log](rc1/evidence/iway-verification.log). |
+| Lint/dependencies | Lint/typecheck passed; npm audit reported0 known vulnerabilities at this run, not a security certification. [Audit receipt](rc1/evidence/rc1-npm-audit.json). |
+| Browser |6 checks,5 axe scans,0 violations,4 incomplete-rule observations,0 page errors. Explicit Cybergents sample UI plus actual local I-WAY session/record and missing-fencing503 with unchanged business state. [Receipt](rc1/evidence/browser/browser-accessibility-report.json). |
+| Audit | Actual controlled workflow signed JSON and two-page PDF; public-key CLI verification passed; PDF first/last pages inspected for clipping/readability. [Workflow evidence](rc1/evidence/workflow/). No independent external security review claimed. |
+| Recovery | Actual pg_dump/restore recovered50/50 evidence rows with recomputed hashes, tenant isolation and sticky restored authority; measured restore-to-fenced-review6,049ms for a tiny synthetic snapshot, excluding setup/cleanup. The deliberate post-snapshot probe is absent. No production RTO/RPO claim. [Receipt](rc1/evidence/backup-recovery-report.json). |
+| Hosted/provider/UAT/customer | NOT RUN/BLOCKED as applicable; owner keeps hosted/live/production NO-GO. No actual customer consent/WTP, provider activation or external reviewer certification. |
+
+Requirements reconciliation: **24 active IDs** (original19 plus approved R20/R21/R23/R24/R25); R22 remains an inactive consolidated cross-reference retaining W02 controls. No unapproved requirement count is manufactured. All37 original T IDs/criteria are preserved;12 recovered business scenarios and12 recovered advanced golden scenarios remain distinct inventories. Original26 and originalGS01–18 historical completeness remain unverified. [Reconciliation](requirements/REQUIREMENTS_RECONCILIATION.md), [remaining applicability/human audit](rc1/RC03_REMAINING_APPLICABILITY.md).
+
+| Decision | Current assessment |
+|---|---|
+| Engineering continuation | GO for authorized coordinated local security remediation/assurance. |
+| MVP acceptance | Engineering candidate only; original functional/security predicates and actual human reproduction remain unresolved. |
+| RC1 acceptance | NO-GO; T32 remains unaccepted/release-blocking and other original-case gaps and applicable external gates remain open. |
+| Commercial readiness | NOT VALIDATED; no actual customer willingness-to-pay or accepted onboarding-effort evidence. |
+| Hosted testing / live enforcement | NO-GO / BLOCKED by owner; await dedicated isolated target and separate applicable authorization. |
+| Production | NO-GO. No merge, deployment or paid activation authorized. |
+
+## Historical W01–W10 execution and evidence (8382cdd)
 
 CI passed on the recorded source/workflow revision: [factual receipt](evidence/ci-verification.json), [successful run](https://github.com/olu3242/Cybergent/actions/runs/49423789218). A later evidence-packaging change includes hidden reporter JSONs in the selected upload paths; current follow-up checks are available from [draft PR2](https://github.com/olu3242/Cybergent/pull/2). Original scenario acceptance, hosted and UAT remain separate gates.
 
@@ -65,7 +110,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 - **Remaining defects/external blockers:** Owned-domain live validation and approved independent organizational assurance are unverified.
 - **Implementation status:** Operational local slices implemented; no blanket original-requirement completion claim.
 - **Local verification:** Final controlled local suites passed as recorded above; original case acceptance and external validation remain open.
-- **CI / hosted / UAT:** Source/workflow CI passed for 51c6a8c via PR merge 9552c2f; see the CI receipt / current revision not hosted-verified / not signed off.
+- **CI / hosted / UAT:** Historical W-checkpoint CI was51c6a8c via PR merge9552c2f. Current RC1 source 572a50c/pin 92a93a6 passed coordinated CI 49448869162 as recorded above; hosted owner-blocked; actual human UAT NOT RUN.
 
 ## W02 — Issuer administration, cryptographic identity, DPoP, signed scoped delegation and atomic replay/revocation
 
@@ -82,7 +127,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 - **Remaining defects/external blockers:** Commercial identity providers and hosted issuer/MFA verification unverified.
 - **Implementation status:** Operational local slices implemented; no blanket original-requirement completion claim.
 - **Local verification:** Final controlled local suites passed as recorded above; original case acceptance and external validation remain open.
-- **CI / hosted / UAT:** Source/workflow CI passed for 51c6a8c via PR merge 9552c2f; see the CI receipt / current revision not hosted-verified / not signed off.
+- **CI / hosted / UAT:** Historical W-checkpoint CI was51c6a8c via PR merge9552c2f. Current RC1 source 572a50c/pin 92a93a6 passed coordinated CI 49448869162 as recorded above; hosted owner-blocked; actual human UAT NOT RUN.
 
 ## W03 — Versioned continuous evidence assessment, attributed inventory/advisory/provider evidence and dynamic restrictions
 
@@ -99,7 +144,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 - **Remaining defects/external blockers:** No live threat feed/provider reputation claim; exact coordinate matching only.
 - **Implementation status:** Operational local slices implemented; no blanket original-requirement completion claim.
 - **Local verification:** Final controlled local suites passed as recorded above; original case acceptance and external validation remain open.
-- **CI / hosted / UAT:** Source/workflow CI passed for 51c6a8c via PR merge 9552c2f; see the CI receipt / current revision not hosted-verified / not signed off.
+- **CI / hosted / UAT:** Historical W-checkpoint CI was51c6a8c via PR merge9552c2f. Current RC1 source 572a50c/pin 92a93a6 passed coordinated CI 49448869162 as recorded above; hosted owner-blocked; actual human UAT NOT RUN.
 
 ## W04 — Actual I-WAY/independent business enforcement, fresh one-use claims, layered/emergency approvals, consent and anti-splitting
 
@@ -116,7 +161,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 - **Remaining defects/external blockers:** Hosted I-WAY path conformance, actual human MFA/UAT and customer business rules remain unverified.
 - **Implementation status:** Operational local slices implemented; no blanket original-requirement completion claim.
 - **Local verification:** Final controlled local suites passed as recorded above; original case acceptance and external validation remain open.
-- **CI / hosted / UAT:** Source/workflow CI passed for 51c6a8c via PR merge 9552c2f; see the CI receipt / current revision not hosted-verified / not signed off.
+- **CI / hosted / UAT:** Historical W-checkpoint CI was51c6a8c via PR merge9552c2f. Current RC1 source 572a50c/pin 92a93a6 passed coordinated CI 49448869162 as recorded above; hosted owner-blocked; actual human UAT NOT RUN.
 
 ## W05 — Event-driven incident creation, policy-authorized reversible containment, local revocation and recovery gating
 
@@ -133,7 +178,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 - **Remaining defects/external blockers:** Provider-side credential revocation and external email delivery not verified; sensitive irreversible actions remain human gated.
 - **Implementation status:** Operational local slices implemented; no blanket original-requirement completion claim.
 - **Local verification:** Final controlled local suites passed as recorded above; original case acceptance and external validation remain open.
-- **CI / hosted / UAT:** Source/workflow CI passed for 51c6a8c via PR merge 9552c2f; see the CI receipt / current revision not hosted-verified / not signed off.
+- **CI / hosted / UAT:** Historical W-checkpoint CI was51c6a8c via PR merge9552c2f. Current RC1 source 572a50c/pin 92a93a6 passed coordinated CI 49448869162 as recorded above; hosted owner-blocked; actual human UAT NOT RUN.
 
 ## W06 — Signed accountability/audit exports, PDF companion, redacted expiring/revoked shares, access logs, retention/holds
 
@@ -150,7 +195,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 - **Remaining defects/external blockers:** Independent pre-export anchoring and owner-approved physical archive/purge process not configured; no legal/certification claim.
 - **Implementation status:** Operational local slices implemented; no blanket original-requirement completion claim.
 - **Local verification:** Final controlled local suites passed as recorded above; original case acceptance and external validation remain open.
-- **CI / hosted / UAT:** Source/workflow CI passed for 51c6a8c via PR merge 9552c2f; see the CI receipt / current revision not hosted-verified / not signed off.
+- **CI / hosted / UAT:** Historical W-checkpoint CI was51c6a8c via PR merge9552c2f. Current RC1 source 572a50c/pin 92a93a6 passed coordinated CI 49448869162 as recorded above; hosted owner-blocked; actual human UAT NOT RUN.
 
 ## W07 — Six persistent scoped security specialists, structured attributed recommendations and deterministic fallback
 
@@ -167,7 +212,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 - **Remaining defects/external blockers:** Live AI evaluation/credentials and provider-specific evaluations unverified.
 - **Implementation status:** Operational local slices implemented; no blanket original-requirement completion claim.
 - **Local verification:** Final controlled local suites passed as recorded above; original case acceptance and external validation remain open.
-- **CI / hosted / UAT:** Source/workflow CI passed for 51c6a8c via PR merge 9552c2f; see the CI receipt / current revision not hosted-verified / not signed off.
+- **CI / hosted / UAT:** Historical W-checkpoint CI was51c6a8c via PR merge9552c2f. Current RC1 source 572a50c/pin 92a93a6 passed coordinated CI 49448869162 as recorded above; hosted owner-blocked; actual human UAT NOT RUN.
 
 ## W08 — Installation diagnostics/telemetry SDK, safe service lifecycle, server entitlements, usage, trial, MSP/support and signed billing boundary
 
@@ -184,7 +229,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 - **Remaining defects/external blockers:** No paid services activated; approved pricing, billing provider, customer installation/UAT and willingness-to-pay evidence absent.
 - **Implementation status:** Operational local slices implemented; no blanket original-requirement completion claim.
 - **Local verification:** Final controlled local suites passed as recorded above; original case acceptance and external validation remain open.
-- **CI / hosted / UAT:** Source/workflow CI passed for 51c6a8c via PR merge 9552c2f; see the CI receipt / current revision not hosted-verified / not signed off.
+- **CI / hosted / UAT:** Historical W-checkpoint CI was51c6a8c via PR merge9552c2f. Current RC1 source 572a50c/pin 92a93a6 passed coordinated CI 49448869162 as recorded above; hosted owner-blocked; actual human UAT NOT RUN.
 
 ## W09 — Actual PostgreSQL tests, rate/size limits, circuit breaking, fair durable queues, recovery, source/target isolation and measurements
 
@@ -201,7 +246,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 - **Remaining defects/external blockers:** No production SLO, geographical failover, external inbox delivery or hosted recovery assertion.
 - **Implementation status:** Operational local slices implemented; no blanket original-requirement completion claim.
 - **Local verification:** Final controlled local suites passed as recorded above; original case acceptance and external validation remain open.
-- **CI / hosted / UAT:** Source/workflow CI passed for 51c6a8c via PR merge 9552c2f; see the CI receipt / current revision not hosted-verified / not signed off.
+- **CI / hosted / UAT:** Historical W-checkpoint CI was51c6a8c via PR merge9552c2f. Current RC1 source 572a50c/pin 92a93a6 passed coordinated CI 49448869162 as recorded above; hosted owner-blocked; actual human UAT NOT RUN.
 
 ## W10 — Integrated local internal/external agent and second independent application verification; consolidated evidence package
 
@@ -218,7 +263,7 @@ Read-only remote check: existing draft PR1 remains on982a764 (not this new branc
 - **Remaining defects/external blockers:** Historical 26 total and GS-01–GS-18 remain unverified; all 12 BV and GS-19–GS-30 wordings are recovered. Numerical history is not an engineering blocker. Hosted/provider/customer review, UAT and owner release acceptance remain pending.
 - **Implementation status:** Operational local slices implemented; no blanket original-requirement completion claim.
 - **Local verification:** Final controlled local suites passed as recorded above; original case acceptance and external validation remain open.
-- **CI / hosted / UAT:** Source/workflow CI passed for 51c6a8c via PR merge 9552c2f; see the CI receipt / current revision not hosted-verified / not signed off.
+- **CI / hosted / UAT:** Historical W-checkpoint CI was51c6a8c via PR merge9552c2f. Current RC1 source 572a50c/pin 92a93a6 passed coordinated CI 49448869162 as recorded above; hosted owner-blocked; actual human UAT NOT RUN.
 
 ## Preserved B01–B20 identifiers
 
@@ -269,19 +314,14 @@ B01–B10 retain the supplied register descriptions: baseline reconciliation; en
 | V06 | Original wording unavailable | Historically unverified; no invented completion |
 | V07 | Original wording unavailable | Historically unverified; no invented completion |
 
-## Original baseline and release gates
+## Preserved original inventories and current reconciliation
 
-The authoritative baseline is 19 requirements (R01–R19), with P01–P11 and 37 original tests (T01–T37) preserved and traced in [REQUIREMENTS_TRACEABILITY.csv](REQUIREMENTS_TRACEABILITY.csv). Original scenario IDs are not automatically marked passed by component tests. The owner recovered all 12 BV scenarios and the 12 advanced golden scenarios GS-19–GS-30. GS-01–GS-18, the historical 26 total and complete CYB-REQ mapping remain historically unverified; numerical discrepancies do not block continued engineering. Six current R20–R25 proposals clarify approved W scope and await identifier adoption; they are not historical recovery. See [requirements reconciliation](requirements/REQUIREMENTS_RECONCILIATION.md). Original seven-layer/thirteen-threat/twenty-engine/fourteen-group/forty-three-area enumerations remain source-unverified without invented labels. R02/R06 assignment/child-assignment controls and R08 bounded dual-clock activity views are implemented and exercised by the final local suites. Original T01–T37 case acceptance still requires case receipts; no human UAT, transactionally consistent historical state reconstruction or hosted assurance is inferred. Optional R14 Ask Cybergents is not claimed delivered by specialist recommendations.
+The original R01–R19/P01–P11 and37 original T01–T37 identifiers/criteria remain preserved. The owner approved R20/R21/R23/R24/R25 adoption and R22 consolidation into R01/R16, preserving all W02 controls: the authoritative register now has **24 active requirements and one inactive R22 cross-reference**, not six pending proposals. [Traceability](REQUIREMENTS_TRACEABILITY.csv) and [reconciliation](requirements/REQUIREMENTS_RECONCILIATION.md) record their sources. No count is forced to26.
 
-| Gate | Current decision |
-|---|---|
-| Local implementation | Controlled local operational scope implemented and verified; original case acceptance and UAT remain open |
-| CI verification | Passed for source/workflow 51c6a8c and PR merge 9552c2f; latest checks are linked from PR2 |
-| Hosted staging | NOT VERIFIED for this revision; missing server configuration and accessible matching database |
-| Actual I-WAY enforcement | Locally verified synthetic actual mutation; hosted reference conformance pending |
-| Independent reference application | Local synthetic ledger verified through universal SDK |
-| SMB pilot | NO-GO |
-| Commercial readiness | NO-GO; no pricing/billing activation/customer WTP evidence fabricated |
-| Production enforcement | NO-GO; independent external security review, actual human UAT, residual-risk acceptance and explicit owner release approval absent |
+The owner recovered12 BV scenarios and12 advanced golden scenarios GS-19–GS-30. OriginalGS-01–GS-18, historical26 completeness and complete CYB-REQ mapping remain historically unverified. Original seven-layer/thirteen-threat/twenty-engine/fourteen-group/forty-three-area enumerations remain source-unverified without invented labels. Numerical historical discrepancies do not block independently executable engineering.
+
+Actual source-paired original-case receipts are now retained for34 IDs:31 controlled local passes,2 unmet (T04/T20),1 partial/unaccepted (T32); T24/T30 remain applicability pending and T28 requires actual humans. A passing characterization framework is not original acceptance. No human UAT, transactionally consistent reconstruction, delivered Ask/MCP product or hosted assurance is inferred. [Case register](rc1/RC03_T_CASE_ACCEPTANCE.md), [applicability audit](rc1/RC03_REMAINING_APPLICABILITY.md).
+
+**All current release decisions are in the RC01–RC10 assurance checkpoint at the top of this same authoritative register.** T32 remains unaccepted/release-blocking; MVP/RC1 acceptance, commercial validation, hosted/live and production gates remain open/NO-GO as specified there. The historical workstream section is not a second release decision.
 
 No force-push, production merge/deployment, paid-service activation, customer mutation or message to third parties is authorized by these local test results.

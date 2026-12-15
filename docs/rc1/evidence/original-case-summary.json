@@ -1,0 +1,34 @@
+{
+  "mode": "APPLIED",
+  "sourceRevision": "572a50ca3d80f2371165d9785782645bf1d07fdc",
+  "iwayRevision": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "originalCaseCount": 37,
+  "receiptFileCount": 34,
+  "originalIdsWithReceipts": 34,
+  "localStatusCounts": {
+    "LOCAL_PASS": 31,
+    "PARTIAL": 1,
+    "UNMET": 2,
+    "NOT RUN": 3
+  },
+  "unexecutedOriginalIds": [
+    "T24",
+    "T28",
+    "T30"
+  ],
+  "applicabilityPending": [
+    "T24",
+    "T30"
+  ],
+  "actualHumansPending": [
+    "T28"
+  ],
+  "t32Acceptance": "UNACCEPTED",
+  "newEvidenceLogRows": 34,
+  "externalAcceptance": "NOT RUN / PENDING",
+  "files": [
+    "kit/Test_Matrix.csv",
+    "kit/Evidence_Log.csv",
+    "docs/rc1/RC03_T_CASE_ACCEPTANCE.md"
+  ]
+}

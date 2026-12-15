@@ -1,0 +1,81 @@
+{
+  "measuredAt": "2026-12-15T02:12:05.171Z",
+  "browser": "headless installed Chrome through Playwright",
+  "checks": [
+    {
+      "name": "Cybergents sample agent registry navigation and honest sample label",
+      "result": "passed",
+      "dataMode": "sample"
+    },
+    {
+      "name": "Cybergents sample evidence mobile navigation and horizontal viewport",
+      "result": "passed",
+      "dataMode": "sample",
+      "horizontalOverflow": false
+    },
+    {
+      "name": "Cybergents rendered request status distinguishes runtime reporting from independent assurance",
+      "result": "passed",
+      "dataMode": "sample",
+      "request": "REQ-103",
+      "statusLabel": "Reported execution"
+    },
+    {
+      "name": "Cybergents sample incident distinguishes downstream acknowledgment, provider revocation and unresolved committed operations",
+      "result": "passed",
+      "dataMode": "sample"
+    },
+    {
+      "name": "I-WAY real local session login and SQLite synthetic assigned load row",
+      "result": "passed",
+      "dataMode": "local synthetic persistence",
+      "loadId": "58a0f399-83fd-4369-844f-c36728f3b87b"
+    },
+    {
+      "name": "I-WAY installed boundary refuses unavailable mandatory fencing in actual browser and leaves protected SQLite record unchanged",
+      "result": "passed",
+      "httpStatus": 503,
+      "versionBefore": 3,
+      "versionAfter": 3
+    }
+  ],
+  "accessibility": [
+    {
+      "scope": "Cybergents sample agent registry desktop",
+      "violations": [],
+      "passedRules": 26,
+      "incompleteRules": 2
+    },
+    {
+      "scope": "Cybergents sample evidence mobile",
+      "violations": [],
+      "passedRules": 26,
+      "incompleteRules": 1
+    },
+    {
+      "scope": "Cybergents sample incident containment facts mobile",
+      "violations": [],
+      "passedRules": 26,
+      "incompleteRules": 1
+    },
+    {
+      "scope": "I-WAY actual local synthetic operations overview",
+      "violations": [],
+      "passedRules": 21,
+      "incompleteRules": 0
+    },
+    {
+      "scope": "I-WAY actual denied protected assignment",
+      "violations": [],
+      "passedRules": 24,
+      "incompleteRules": 0
+    }
+  ],
+  "limitations": [
+    "Cybergents Next pages use explicitly labeled sample data; latest live UI and hosted authentication are not verified.",
+    "I-WAY screenshot uses actual local SQLite synthetic business rows. Initial assignment is seeded before installing the mandatory Cybergents boundary; it is not positive governed-enforcement evidence.",
+    "The browser mutation attempt is made after boundary installation with no Cybergents service, proving fail-closed behavior and an unchanged actual record.",
+    "Native CUA browser host was unavailable; a subsequent native app call stalled then failed with unknown/expired continuation. No native UI action succeeded."
+  ],
+  "pageErrors": []
+}
