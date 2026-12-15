@@ -9,7 +9,7 @@ export function OperationalStatePanel({view}:{view:OperationalState|null}){
   {view.agents.map(agent=><article key={agent.agent_id} className="mt-4 rounded border border-line p-4"><h3 className="break-words font-semibold">{agent.stable_id}</h3>
    <dl className="mt-3 grid gap-3 text-sm md:grid-cols-2">
     <div><dt className="text-ink-muted">Observation freshness</dt><dd className="font-medium">{agent.observation.status==="stale"?"Stale reporting":agent.observation.status.replaceAll("_"," ")}</dd></div>
-    <div><dt className="text-ink-muted">Last authenticated source observation (UTC)</dt><dd className="break-words">{agent.observation.last_authenticated_at??"Never"}</dd></div>
+    <div><dt className="text-ink-muted">Last authenticated source observation (ISO 8601)</dt><dd className="break-words">{agent.observation.last_authenticated_at??"Never"}</dd></div>
     <div><dt className="text-ink-muted">Freshness deadline</dt><dd>{agent.observation.threshold_seconds} seconds · {agent.observation.mandatory?"Mandatory":"Not mandatory"}</dd></div>
     <div><dt className="text-ink-muted">Connector health</dt><dd>{agent.connector.status} · Discovery {agent.connector.can_discover?"available":"unavailable"} · Enforcement {agent.connector.can_enforce?"available":"unavailable"}</dd></div>
     <div><dt className="text-ink-muted">Security posture</dt><dd>{agent.posture.classification} · Assessment {agent.posture.assessment_current?"current":"requires reassessment"}</dd></div>
