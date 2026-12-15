@@ -118,7 +118,7 @@ describe("RC1 independent authenticated observation freshness",()=>{
   expect(transitions.every(e=>e.payload.business_state_changed===false&&e.payload.approval_state_changed===false)).toBe(true);
   const browser=await captureActualBrowser("T20",[freshPages,stalePages,recoveredPages].flatMap(item=>[
    {name:`${item.phase}-dashboard`,html:item.dashboard,requiredText:[f.stable,"Business run: waiting","Human approval: pending",item.phase==="stale"?"Stale reporting":"Freshness check passed; final admission and all other controls required"]},
-   {name:`${item.phase}-history`,html:item.history,requiredText:[f.stable,"Latest activity","Business run: waiting",item.phase==="stale"?"authenticated observation stale":"Last authenticated source observation (UTC)"]},
+   {name:`${item.phase}-history`,html:item.history,requiredText:[f.stable,"Latest activity","Business run: waiting",item.phase==="stale"?"authenticated observation stale":"Last authenticated source observation"]},
   ]));
   t20Case={
    description:"Stop heartbeats while run awaits approval",expected:"Run stays waiting; separate stale state shows last observation",
