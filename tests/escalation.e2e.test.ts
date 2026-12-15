@@ -239,8 +239,36 @@ describe("engine guarantees", () => {
     expect((await h.as(OWNER, () => h.db.query("select * from public.workflow_runs"))).rows.length).toBeGreaterThan(0);
     expect((await h.as(OTHER, () => h.db.query("select * from public.workflow_runs where workspace_id=$1",[ws]))).rows).toHaveLength(0);
     expect((await h.as(OTHER, () => h.db.query("select * from public.workflow_steps where workspace_id=$1",[ws]))).rows).toHaveLength(0);
-    expect((await h.as(OTHER, () => h.db.query("select key from public.workflow_definitions order by key"))).rows.map((x) => (x as { key: string }).key))
-      .toEqual(["approval_escalation", "credential_hygiene", "emergency_review", "external_lifecycle_projection", "incident_containment", "observation_freshness", "security_assessment", "specialist_analysis"]);
+    const catalogue = (await h.as(OTHER, () => h.db.query<{key:string;status:string}>("select key,status from public.workflow_definitions order by key"))).rows;
+    expect(catalogue.map(row => row.key)).toEqual([
+      "agent_recovery", "agent_remediation_validation", "approval_escalation", "connector_conformance", "connector_sync", "credential_hygiene",
+      "customer_success", "domain_control_check", "emergency_review", "external_lifecycle_projection", "incident_containment", "observation_freshness",
+      "onboarding_audit", "organization_onboarding", "security_assessment", "specialist_analysis",
+    ]);
+    expect(catalogue.filter(row => row.status === "planned").map(row => row.key)).toEqual(["credential_hygiene"]);
+    // Knowing a definition or observing tenant queue state never permits direct
+    // worker execution, fabricated proof/export, or provider-budget receipts.
+    const serviceOnly: {name:string;types:string;tail:string}[] = [
+      ...["wf_sync_onboarding_sources","wf_evaluate_onboarding","onboarding_domain_execution_context","onboarding_audit_context","collect_onboarding_audit",
+        "connector_sync_context","connector_conformance_context","wf_customer_success_check","agent_recovery_context","agent_remediation_validation_context"]
+        .map(name => ({name,types:"uuid,uuid",tail:""})),
+      ...["complete_connector_sync","complete_connector_conformance","prepare_agent_recovery_release","complete_agent_recovery","complete_agent_remediation_validation"]
+        .map(name => ({name,types:"uuid,uuid,jsonb",tail:",'{}'::jsonb"})),
+      {name:"complete_onboarding_domain_check",types:"uuid,uuid,text",tail:",repeat('a',64)"},
+      {name:"complete_onboarding_audit",types:"uuid,uuid,uuid",tail:",gen_random_uuid()"},
+      {name:"store_onboarding_audit_report",types:"uuid,uuid,jsonb,text,text,text,timestamptz",tail:",'{}'::jsonb,repeat('a',64),'controlled-signature','controlled-kid',clock_timestamp()+interval '1 hour'"},
+      {name:"reserve_workforce_provider_call",types:"uuid,uuid,text,text,text,text",tail:",'fixture-provider','fixture-model','fixture-v1','controlled_fixture'"},
+      {name:"record_workforce_provider_result",types:"uuid,uuid,uuid,text,jsonb",tail:",gen_random_uuid(),'uncertain',null::jsonb"},
+      {name:"record_connector_conformance",types:"uuid,uuid,text,text,text,text,text,text,timestamptz,timestamptz,text,jsonb",tail:",repeat('a',64),repeat('b',64),repeat('c',64),'controlled_local','fixture-verifier','fixture-event',clock_timestamp(),clock_timestamp()+interval '1 hour',repeat('d',64),'{}'::jsonb"},
+    ];
+    for (const operation of serviceOnly) {
+      const signature = `public.${operation.name}(${operation.types})`;
+      expect(await h.as(OWNER, () => h.one("select has_function_privilege('authenticated',$1,'EXECUTE') authenticated,has_function_privilege('anon',$1,'EXECUTE') anonymous,has_function_privilege('service_role',$1,'EXECUTE') worker",[signature])),signature)
+        .toEqual({authenticated:false,anonymous:false,worker:true});
+      const call = `select public.${operation.name}(gen_random_uuid(),gen_random_uuid()${operation.tail})`;
+      await expect(h.as(OWNER, () => h.db.query(call), {aal2:true}),signature).rejects.toThrow(/permission denied/);
+      await expect(h.as(null, () => h.db.query(call)),signature).rejects.toThrow(/permission denied/);
+    }
     await expect(h.as(OWNER, () => h.db.query("select * from public.claim_workflow_steps(1)"))).rejects.toThrow(/permission denied/);
     await expect(h.as(OWNER, () => h.db.query("select public.wf_approval_settle(gen_random_uuid(), gen_random_uuid())"))).rejects.toThrow(/permission denied/);
     await expect(h.as(OWNER, () => h.db.query(`insert into public.workflow_runs (workspace_id, definition_key, definition_version, subject_type, subject_id) values ('${ws}', 'approval_escalation', 1, 'request', gen_random_uuid())`))).rejects.toThrow(/permission denied/);

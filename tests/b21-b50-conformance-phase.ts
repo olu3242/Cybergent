@@ -10,7 +10,7 @@ import {DatabaseSync} from "node:sqlite";
 import {controlDigest,controlHeaders,isConformanceRequest,verifyControl} from "@/lib/integrations/operations-protocol";
 import {connectorManifest} from "@/lib/connectors/contracts";
 import {verifyAudit} from "@/lib/audit/package";
-import {nativeCopyProbes} from "./b21-b50-native-copy-probes";
+import {nativeCopyProbes,prepareNativeCopyProbes} from "./b21-b50-native-copy-probes";
 
 const equal=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
 function freshAssets(ctx:any){
@@ -32,11 +32,16 @@ async function freshAssignment(ctx:any,kind:"iway"|"ledger",reason:string){
 }
 function nativeIway(ctx:any,load:any){return{load:ctx.local.store.get("load",load.id,ctx.local.manager.tenantId),assignments:ctx.local.store.list("assignment",ctx.local.manager.tenantId).length,receipts:ctx.local.store.db.prepare("select count(*) n from cybergents_receipts").get().n};}
 async function heldFrames(ctx:any,pending:Promise<any>){
- ctx.state.pendingAdmissions.push(pending);const admission=await ctx.until("genuine final admission before native consumption",async()=>ctx.state.capturedAdmission,(v:any)=>!!v?.body?.proceed);
- const decision=[...ctx.gatewayReceipts].reverse().find((r:any)=>r.path==="/api/v1/decisions"&&r.body.ref===admission.ref),resume=[...ctx.gatewayReceipts].reverse().find((r:any)=>r.path===`/api/v1/requests/${admission.ref}/resume`);
- expect(decision).toBeTruthy();expect(resume).toBeTruthy();expect(Date.parse(admission.body.validUntil)).toBeGreaterThan(Date.now());
- return{pending,release:admission.release,frames:{decision:{status:decision.status,body:decision.body},resume:{status:resume.status,body:resume.body},admit:{status:admission.status,body:admission.body}}};
+ ctx.state.pendingAdmissions.push(pending);const capture=await ctx.until("genuine validated admission before native consumption",async()=>ctx.state.capturedAdmission,(value:any)=>Boolean(value?.attemptId));
+ const decision=[...ctx.gatewayReceipts].reverse().find((r:any)=>r.path==="/api/v1/decisions"&&r.body.ref===capture.ref),resume=[...ctx.gatewayReceipts].reverse().find((r:any)=>r.path===`/api/v1/requests/${capture.ref}/resume`),admission=[...ctx.gatewayReceipts].reverse().find((r:any)=>r.path===`/api/v1/requests/${capture.ref}/admit`);
+ expect(decision).toBeTruthy();expect(resume).toBeTruthy();expect(admission?.body).toMatchObject({proceed:true,attemptId:capture.attemptId,admissionId:capture.admissionId,epoch:capture.epoch});expect(Date.parse(capture.validUntil)).toBeGreaterThan(Date.now());
+ return{pending,release:capture.release,capture,frames:{decision:{status:decision.status,body:decision.body},resume:{status:resume.status,body:resume.body},admit:{status:admission.status,body:admission.body}}};
 }
+async function nativePauseDiagnostics(ctx:any,captures:any[],phase:string){
+ const ids=captures.map(value=>value.capture.attemptId),source=await ctx.one("select coalesce(jsonb_agg(jsonb_build_object('attemptId',x.id,'claimedAt',x.claimed_at,'admittedAt',x.admitted_at,'validUntil',x.valid_until,'confirmed',x.confirmed,'requestId',r.id,'requestStatus',r.status,'assignmentRunId',r.assignment_run_id,'runStatus',run.status,'agentStatus',a.status,'agentHeld',a.enforcement_hold,'reservations',(select coalesce(jsonb_agg(jsonb_build_object('assignmentId',b.ancestor_assignment_id,'status',b.status,'actions',b.actions,'amount',b.amount)),'[]') from public.assignment_budget_ledger b where b.attempt_id=x.id))), '[]') attempts from app.execution_attempts x join public.action_requests r on r.id=x.request_id join public.agents a on a.id=r.agent_id and a.workspace_id=r.workspace_id left join public.assignment_runs run on run.id=r.assignment_run_id and run.workspace_id=r.workspace_id where r.workspace_id=$1 and x.id=any($2::uuid[])",[ctx.ws,ids]);
+ return{phase,observedAt:new Date().toISOString(),sdkHttpDeadlineMs:8000,executionLeaseCapMs:30000,attempts:source.attempts,nativePauses:captures.map(({capture}:any)=>({requestRef:capture.ref,attemptId:capture.attemptId,admissionId:capture.admissionId,connectionId:capture.connectionId,pausedAt:capture.pausedAt,releasedAt:capture.releasedAt,settledAt:capture.settledAt,validUntil:capture.validUntil,remainingLeaseMs:Date.parse(capture.validUntil)-Date.now(),boundary:capture.boundary}))};
+}
+
 export async function runCurrentConformance(ctx:any){
  const {ws,connection,ledgerConnection,local,primary,userRpc,one,query,until,state}=ctx;
  const observations:any={iway:{},ledger:{}};
@@ -60,17 +65,39 @@ export async function runCurrentConformance(ctx:any){
  observations.iway.unauthorized={status:unapprovedResponse.status,before:faultBefore,after:unapprovedAfter,request:held.id,meaning:"Actual unapproved first request above remained on hold"};
  observations.iway.nextDistinctCopyScope=await freshAssignment(ctx,"iway","Independently authorize the separate same-store backup-copy probe");
  observations.ledger.nextDistinctCopyScope=await freshAssignment(ctx,"ledger","Independently authorize the separate same-store backup-copy probe");
- // Hold genuine admission wire responses, snapshot before either native effect,
- // and ask unchanged SDKs to consume those exact frames on restored copies.
+ // Prepare slow filesystem/ACL/module work before requesting live capabilities.
+ // Only bounded probes run in test-only pauses before the actual native callback.
  const copyLoad=ctx.newLoadFor(primary),copyId=randomUUID(),copyCommand=command(ctx,copyLoad,copyId);expect((await ctx.send(primary,copyLoad,copyId)).status).toBe(403);const copyRequest=await one("select * from public.action_requests where workspace_id=$1 and idempotency_key=$2",[ws,copyId]);await ctx.approve(copyRequest);
- state.capturedAdmission=null;state.holdNextAdmission=true;const iwayBefore=nativeIway(ctx,copyLoad),iwayCapture=await heldFrames(ctx,ctx.send(primary,copyLoad,copyId));
- state.capturedAdmission=null;state.holdNextAdmission=true;const ledgerCommand={accountId:"synthetic-account",amountCents:100,expectedVersion:ctx.ledger.account("synthetic-account").version,idempotencyKey:randomUUID()},ledgerCopyBefore=ctx.ledger.account("synthetic-account"),ledgerCapture=await heldFrames(ctx,ctx.ledger.credit(ledgerCommand));
- ctx.nativeCopyInputs={iway:{sourcePath:local.path,tenantId:local.manager.tenantId,actorId:primary.actor,connectionId:connection,agentId:primary.stable,command:copyCommand,control:{keyId:"b21-b50-control",secret:ctx.fenceSecret},frames:iwayCapture.frames},ledger:{sourcePath:ctx.ledgerPath,identity:ctx.ledgerIdentity,command:ledgerCommand,control:{keyId:"b21-ledger-control",secret:ctx.fenceSecret},frames:ledgerCapture.frames}};
- let copies:any;try{copies=await nativeCopyProbes(ctx);}finally{iwayCapture.release();ledgerCapture.release();}
- const iwayCommit=await iwayCapture.pending,ledgerCommit=await ledgerCapture.pending;expect(iwayCommit.status,await iwayCommit.clone().text()).toBe(200);expect(ledgerCommit.confirmed).toBe(true);
- const iwayCommitted=nativeIway(ctx,copyLoad),ledgerCommitted=ctx.ledger.account("synthetic-account"),receipt=ctx.lookupCybergentsReceipt(local.store,local.manager.tenantId,primary.actor,copyId);expect(iwayCommitted.load.version).toBe(iwayBefore.load.version+1);expect(iwayCommitted.receipts).toBe(iwayBefore.receipts+1);expect((await ctx.send(primary,copyLoad,copyId)).status).toBe(200);expect(nativeIway(ctx,copyLoad)).toEqual(iwayCommitted);
- const ledgerCount=inspection.prepare("select count(*) n from credits where tenant_id=? and key=?").get(ws,ledgerCommand.idempotencyKey)!.n;expect(ledgerCount).toBe(1);expect((await ctx.ledger.credit(ledgerCommand)).confirmed).toBe(true);expect(ctx.ledger.account("synthetic-account")).toEqual(ledgerCommitted);
- observations.iway.positive={before:iwayBefore,after:iwayCommitted,afterReplay:nativeIway(ctx,copyLoad),receipt};observations.ledger.positive={before:ledgerCopyBefore,after:ledgerCommitted,afterReplay:ctx.ledger.account("synthetic-account"),receipt:ledgerCommit.receipt,receiptCount:ledgerCount};observations.iway.copies=copies.iway;observations.ledger.copies=copies.ledger;inspection.close();
+ const ledgerCommand={accountId:"synthetic-account",amountCents:100,expectedVersion:ctx.ledger.account("synthetic-account").version,idempotencyKey:randomUUID()},iwayBefore=nativeIway(ctx,copyLoad),ledgerCopyBefore=ctx.ledger.account("synthetic-account");
+ const base={iway:{sourcePath:local.path,tenantId:local.manager.tenantId,actorId:primary.actor,connectionId:connection,agentId:primary.stable,command:copyCommand,control:{keyId:"b21-b50-control",secret:ctx.fenceSecret}},ledger:{sourcePath:ctx.ledgerPath,identity:ctx.ledgerIdentity,command:ledgerCommand,control:{keyId:"b21-ledger-control",secret:ctx.fenceSecret}}};
+ const prepared=await prepareNativeCopyProbes(ctx,base);ctx.nativeCopyPreparation=prepared;
+ let iwayCapture:any,ledgerCapture:any,copies:any,iwayCommitted:any,ledgerCommitted:any,ledgerCommit:any,receipt:any,ledgerCount:any,releaseDiagnostics:any,settlementDiagnostics:any;
+ try{
+  expect(nativeIway(ctx,copyLoad)).toEqual(iwayBefore);expect(ctx.ledger.account("synthetic-account")).toEqual(ledgerCopyBefore);
+  ctx.pauseNativeExecution(copyId,connection);iwayCapture=await heldFrames(ctx,ctx.send(primary,copyLoad,copyId));
+  ctx.pauseNativeExecution(ledgerCommand.idempotencyKey,ledgerConnection);ledgerCapture=await heldFrames(ctx,ctx.ledger.credit(ledgerCommand));
+  ctx.nativeCopyInputs={iway:{...base.iway,frames:iwayCapture.frames},ledger:{...base.ledger,frames:ledgerCapture.frames}};
+  copies=await nativeCopyProbes(ctx);
+  releaseDiagnostics=await nativePauseDiagnostics(ctx,[iwayCapture,ledgerCapture],"all copy probes finished; immediately before original native release");
+  const details=JSON.stringify(releaseDiagnostics);
+  for(const capture of [iwayCapture,ledgerCapture])expect(Date.parse(capture.frames.admit.body.validUntil),details).toBeGreaterThan(Date.now());
+  expect(releaseDiagnostics.attempts.length,details).toBe(2);expect(releaseDiagnostics.attempts.every((row:any)=>row.confirmed!==true&&row.requestStatus!=="outcome_unknown"&&row.runStatus!=="reconciling"&&row.agentHeld===false),details).toBe(true);
+  iwayCapture.release();ledgerCapture.release();
+  const iwayCommit=await iwayCapture.pending;ledgerCommit=await ledgerCapture.pending;
+  if(iwayCommit.status!==200||ledgerCommit.confirmed!==true){settlementDiagnostics=await nativePauseDiagnostics(ctx,[iwayCapture,ledgerCapture],"original native result rejected");throw new Error("Original native effect was not confirmed: "+JSON.stringify({iwayStatus:iwayCommit.status,iwayBody:await iwayCommit.json(),ledgerConfirmed:ledgerCommit.confirmed,release:releaseDiagnostics,settlement:settlementDiagnostics}));}
+  iwayCommitted=nativeIway(ctx,copyLoad);ledgerCommitted=ctx.ledger.account("synthetic-account");receipt=ctx.lookupCybergentsReceipt(local.store,local.manager.tenantId,primary.actor,copyId);expect(iwayCommitted.load.version).toBe(iwayBefore.load.version+1);expect(iwayCommitted.receipts).toBe(iwayBefore.receipts+1);expect((await ctx.send(primary,copyLoad,copyId)).status).toBe(200);expect(nativeIway(ctx,copyLoad)).toEqual(iwayCommitted);
+  ledgerCount=inspection.prepare("select count(*) n from credits where tenant_id=? and key=?").get(ws,ledgerCommand.idempotencyKey)!.n;expect(ledgerCount).toBe(1);expect((await ctx.ledger.credit(ledgerCommand)).confirmed).toBe(true);expect(ctx.ledger.account("synthetic-account")).toEqual(ledgerCommitted);
+  settlementDiagnostics=await nativePauseDiagnostics(ctx,[iwayCapture,ledgerCapture],"both original native effects committed and replayed once");
+ }catch(error){
+  const captures=[iwayCapture,ledgerCapture].filter(Boolean);let failure:any={phase:"native copy lifecycle failure",diagnosticsUnavailable:true};
+  try{if(captures.length)failure=await nativePauseDiagnostics(ctx,captures,"native copy lifecycle failure before cleanup");}catch{/* Diagnostics cannot replace the original failure. */}
+  throw new Error("Native copy lifecycle failed: "+JSON.stringify({cause:error instanceof Error?error.message.slice(0,1200):"unknown",preparedStartedAt:prepared.preparedStartedAt,preparedCompletedAt:prepared.preparedCompletedAt,probesStartedAt:prepared.probesStartedAt,probesCompletedAt:prepared.probesCompletedAt,diagnostics:failure}));
+ }finally{
+  iwayCapture?.release();ledgerCapture?.release();await Promise.allSettled([iwayCapture?.pending,ledgerCapture?.pending].filter(Boolean));
+  await prepared.cleanup();
+ }
+ observations.iway.positive={before:iwayBefore,after:iwayCommitted,afterReplay:nativeIway(ctx,copyLoad),receipt};observations.ledger.positive={before:ledgerCopyBefore,after:ledgerCommitted,afterReplay:ctx.ledger.account("synthetic-account"),receipt:ledgerCommit.receipt,receiptCount:ledgerCount};observations.iway.copies=copies.iway;observations.ledger.copies=copies.ledger;
+ observations.copyLifecycle={preparedStartedAt:prepared.preparedStartedAt,preparedCompletedAt:prepared.preparedCompletedAt,probesStartedAt:prepared.probesStartedAt,probesCompletedAt:prepared.probesCompletedAt,release:releaseDiagnostics,settlement:settlementDiagnostics,cleanupCompletedAt:prepared.cleanupCompletedAt,scope:"Slow snapshot/restore setup precedes capabilities; real network calls retain their eight-second timeouts; original native callbacks retain thirty-second capability limits; disposable cleanup follows committed originals."};inspection.close();
  const retainedUnknown=(await query("select r.id request_id,r.assignment_run_id,run.status run_status,r.status,x.id attempt_id,x.admitted_at,b.status reservation_status,b.actions,b.amount from public.action_requests r join app.execution_attempts x on x.request_id=r.id join public.assignment_runs run on run.id=r.assignment_run_id and run.workspace_id=r.workspace_id left join public.assignment_budget_ledger b on b.attempt_id=x.id where r.workspace_id=$1 and r.status='outcome_unknown' order by r.decided_at",[ws])).rows;expect(retainedUnknown.length).toBeGreaterThanOrEqual(3);expect(retainedUnknown.every((row:any)=>row.run_status==="reconciling"&&row.reservation_status!=="released")).toBe(true);observations.retainedUnknown={records:retainedUnknown,scope:"Prior ambiguous operations remain held; no terminal no-effect or reservation release is asserted"};
  // Explicit local human fixture attestations do not verify a real workload or
  // organization. They allow testing the strict product gate without weakening it.

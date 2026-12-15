@@ -116,6 +116,9 @@ describe("Contract 3 SQL final admission and acknowledged containment",()=>{
   await expect(h.db.query("update public.agents set status='suspended' where id=$1",[s.agent])).rejects.toThrow(/out of range/);
   expect((await s.context()).agent.enforcement_epoch).toBe("9223372036854775807");
  });
+ // This case bootstraps all 51 migrations into another cold isolated database.
+ // Its allowance covers WASM bootstrap contention, not production grant/lease,
+ // approval/MFA, expiry, or any other test's deadline.
  it("quarantines actual pre-upgrade unconfirmed attempts without deleting completed receipt history",async()=>{
   const workspace=randomUUID(),pending=randomUUID(),expired=randomUUID(),completed=randomUUID(),receipts=new Map<string,string>();
   const upgraded=await createDb({beforeMigration:async({db,file}:{db:typeof h.db;file:string})=>{
@@ -135,7 +138,7 @@ describe("Contract 3 SQL final admission and acknowledged containment",()=>{
    expect((await upgraded.one("select count(*)::int n from app.execution_attempts")).n).toBe(3);
    expect((await upgraded.one("select count(*)::int n from public.events where workspace_id=$1 and type='execution.legacy_quarantined'",[workspace])).n).toBe(2);
   }finally{await upgraded.db.close();}
- });
+ },60_000);
  it("queues trusted manual suspension fencing after final admission without automatic response opt-in or false contained success",async()=>{
   const s=await scenario("manual"),r=await s.record(),grant=await s.claim(r);expect((await s.admit(r,grant)).proceed).toBe(true);
   expect((await h.one("select count(*)::int n from public.security_response_policies where workspace_id=$1 and automatic_quarantine",[s.ws])).n).toBe(0);
