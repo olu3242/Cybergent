@@ -10,10 +10,10 @@ Read-only inspection on December 14, 2026 (America/Chicago) found Node `v24.16.0
 
 No Auth service was started, no infrastructure was created, no hosted endpoint was contacted, no account was registered and no TOTP was enrolled or challenged. The PostgreSQL regression harness creates stub `auth.users`, `auth.jwt()` and `auth.uid()` and supplies synthetic `aal2`/`amr` claims ([harness](../../../scripts/db-harness.mjs)); it is not an authentication provider. Chromium SSR evidence also uses that controlled transport.
 
-Run the bounded, read-only [preflight](../../../scripts/t28-preflight.mjs) from the selected checkout:
+Run the bounded, read-only [preflight](../../../scripts/t28-preflight.mjs) from the **trusted current handoff/tooling checkout**, after its `npm ci`. Use its authoritative v3 manifest and pass that same tooling directory as `--workspace`; pass the exact I-WAY92 runtime directory as `--iway`. Exact e5 runtime checkouts do not contain this new helper and carry older release metadata. Keep the runtime e5 checkout separate for application execution and verify its exact HEAD/clean source and LF SQL bytes under the [single startup procedure](T28_LOCAL_SANDBOX.md#single-startup-procedure):
 
 ```powershell
-node scripts/t28-preflight.mjs --workspace='C:\Cdev\Cybergents TBD\cybergents' --iway='C:\Cdev\Cybergents TBD\iway-integration'
+node scripts/t28-preflight.mjs --workspace='<trusted-handoff-tooling-checkout>' --iway='C:\Cdev\Cybergents TBD\iway-integration'
 ```
 
 It checks enumerated source/migration digests, SDK provenance and loopback listeners, and reports current-process variable **presence only**. It never reads populated environment files or logs in. Exit 2 means the sandbox remains blocked for real-provider/human proof; exit 1 means an input/source/tool check failed; help exits 0. A listener is not verified Auth. An explicit `.gitattributes` packaging digest may differ from the frozen source digest; application, library and SQL digests have no packaging exemption.

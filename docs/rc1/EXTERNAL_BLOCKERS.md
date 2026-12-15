@@ -26,7 +26,7 @@ Known internal defects and remediation belong in the [security findings register
 
 ## Consolidated owner action center — final RC1 handoff
 
-This is the actionable view of the existing EXT records above, not a second blocker register or a request to repeat supplied decisions. Engineering has frozen Cybergents e30e611 / I-WAY92a93a6, retained the fd001fe evidence baseline, verified local predicates and prepared the review, human and staging packages. Actual access, participation, acceptance and release authority remain separate.
+This is the actionable view of the existing EXT records above, not a second blocker register or a request to repeat supplied decisions. Engineering has frozen corrected Cybergents e5e46ec / I-WAY92a93a6, retained e30/fd001fe as the starting evidence history, verified local predicates and prepared the review, human and staging packages. Actual access, participation, acceptance and release authority remain separate.
 
 | Owner decision / existing record | Why required and engineering already complete | What the owner must provide / required access | What remains blocked and gate | Verification after explicit authorization |
 |---|---|---|---|---|

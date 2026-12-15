@@ -1,3 +1,5 @@
+> Use the trusted current handoff/tooling checkout for the v3 manifest and read-only preflight, and the separately pinned e5/I-WAY92 runtime checkouts for execution. Exact e5 does not contain the new handoff helper. Follow the [single startup procedure](T28_LOCAL_SANDBOX.md#single-startup-procedure) and record all three actual HEADs; do not treat old checkout-local release metadata as current authority.
+
 # T28 business-owner instructions
 
 **All steps are NOT RUN by actual people.** Complete [local preflight](T28_LOCAL_SANDBOX.md) first. Use your own real local Auth account and authenticator; do not reuse fixture credentials or another reviewer's identity. Record results in the [sign-off form](T28_SIGNOFF_TEMPLATE.md). These steps support original T28/R15 and the existing [RC09 journeys](../RC09_HUMAN_UAT.md); they do not accept T32 or approve a release.

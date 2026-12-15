@@ -1,3 +1,5 @@
+> Use the trusted current handoff/tooling checkout for the v3 manifest and read-only preflight, and the separately pinned e5/I-WAY92 runtime checkouts for execution. Exact e5 does not contain the new handoff helper. Follow the [single startup procedure](T28_LOCAL_SANDBOX.md#single-startup-procedure) and record all three actual HEADs; do not treat old checkout-local release metadata as current authority.
+
 # T28 operator instructions
 
 **All human execution is NOT RUN.** Follow [local setup/preflight](T28_LOCAL_SANDBOX.md) and the [owner runbook](T28_BUSINESS_OWNER_RUNBOOK.md) at the exact selected pair. Use your actual assigned local dispatcher account and CG role. The facilitator may help installation but cannot cast your human decisions, manufacture Auth/MFA or fill results.
