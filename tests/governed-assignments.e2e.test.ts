@@ -18,6 +18,11 @@ async function record(index:number,fixture:Fixture,patch:Record<string,unknown>=
 async function claim(request:{id:string;ref:string;binding_hash:string},index=0,client?:Client){const context=(await h.service(()=>h.one("select public.gateway_context($1,$2,$3,$4) r",[ws,connection,`GOVERNED-${index}`,`sha256:governed-${index}`]))).r;
  const args=[ws,request.ref,key,connection,request.binding_hash,`sha256:governed-${index}`,delegations[index],JSON.stringify(context)];
  return client?(await client.query("select public.claim_gateway_resume($1,$2,$3,$4,$5,$6,$7,$8::jsonb) r",args)).rows[0].r:(await h.service(()=>h.one("select public.claim_gateway_resume($1,$2,$3,$4,$5,$6,$7,$8::jsonb) r",args))).r;}
+async function admit(request:{ref:string;binding_hash:string},grant:{attemptId:string;epoch:string},index=0){
+ const context=(await h.service(()=>h.one("select public.gateway_context($1,$2,$3,$4) r",[ws,connection,`GOVERNED-${index}`,`sha256:governed-${index}`]))).r;
+ const result=(await h.service(()=>h.one("select public.admit_gateway_execution($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10) r",[ws,request.ref,key,connection,request.binding_hash,grant.attemptId,`sha256:governed-${index}`,delegations[index],JSON.stringify(context),grant.epoch]))).r;
+ expect(result.status).toBe("admission_granted");return result;
+}
 beforeAll(async()=>{h=await createDb();await h.db.exec(`insert into auth.users(id) values('${OWNER}'),('${ACCOUNTABLE}'),('${OTHER}')`);ws=await rpc(OWNER,"create_workspace",["governed-assignments","Synthetic governance assignments"]);await rpc(OTHER,"create_workspace",["other-governance","Other synthetic tenant"]);
  await h.db.query("insert into public.memberships(workspace_id,user_id,role) values($1,$2,'approver')",[ws,ACCOUNTABLE]);
  await h.db.query("insert into public.memberships(workspace_id,user_id,role) values($1,$2,'security_admin')",[ws,ACCOUNTABLE]);
@@ -107,11 +112,21 @@ describe("R02/R06 governed assignments, immutable revisions and ancestor hard bu
   // not a point-in-time absence. No live production provider finality is claimed by this fixture.
   expect(await sendProof()).toMatchObject({released:true,replay:false});
   expect((await h.one("select status from public.assignment_budget_ledger where request_id=$1",[first.id])).status).toBe("released");
-  const secondGrant=await claim(second);expect(secondGrant.proceed).toBe(true);
+  const secondGrant=await claim(second);expect(secondGrant.proceed).toBe(true);await admit(second,secondGrant);
   await h.service(()=>h.one("select public.report_gateway_resume_outcome($1,$2,$3,$4,true,$5::jsonb)",[ws,second.id,second.binding_hash,secondGrant.attemptId,JSON.stringify({receipt_id:"controlled-reported-receipt:"+second.id})]));
   await h.db.query("update app.execution_attempts set valid_until=clock_timestamp()-interval '1 second' where id=$1",[secondGrant.attemptId]);
-  await expect(sendProof({request:second.id,attempt:secondGrant.attemptId,binding:second.binding_hash,operation:second.id})).rejects.toThrow(/reported execution remains charged/);
-  expect((await h.one("select status from public.assignment_budget_ledger where request_id=$1",[second.id])).status).toBe("accounted");
+  const accountedBefore=(await h.db.query("select * from public.assignment_budget_ledger where request_id=$1 order by id",[second.id])).rows;
+  const originalRuntime=await h.one("select confirmed,receipt from app.execution_attempts where id=$1",[secondGrant.attemptId]);
+  expect(await sendProof({request:second.id,attempt:secondGrant.attemptId,binding:second.binding_hash,operation:second.id})).toMatchObject({released:false,conflict:true,status:"outcome_unknown"});
+  expect((await h.db.query("select * from public.assignment_budget_ledger where request_id=$1 order by id",[second.id])).rows).toEqual(accountedBefore);
+  expect(accountedBefore.every(row=>row.status==="accounted")).toBe(true);
+  expect(await h.one("select confirmed,receipt from app.execution_attempts where id=$1",[secondGrant.attemptId])).toEqual(originalRuntime);
+  expect((await h.one("select status,outcome_assurance from public.action_requests where id=$1",[second.id]))).toEqual({status:"outcome_unknown",outcome_assurance:"unknown"});
+  expect((await h.one("select count(*)::int n from public.events where workspace_id=$1 and subject_id=$2 and type='outcome.conflict'",[ws,second.id])).n).toBe(1);
+  expect((await h.service(()=>h.one("select public.report_gateway_resume_outcome($1,$2,$3,$4,true,$5::jsonb) r",[ws,second.id,second.binding_hash,secondGrant.attemptId,JSON.stringify(originalRuntime.receipt)]))).r).toMatchObject({status:"outcome_unknown",replay:true});
+  const conflictedRun=(await h.one("select assignment_run_id from public.action_requests where id=$1",[second.id])).assignment_run_id;
+  expect((await h.one("select status from public.assignment_runs where id=$1",[conflictedRun])).status).toBe("reconciling");
+  await expect(rpc(OWNER,"set_assignment_run_status",[ws,conflictedRun,"completed","Actual contradictory finality remains unresolved"])).rejects.toThrow(/reconcile/);
  });
  it("bounds issued grants by ancestor deadlines and preserves parent lifecycle generations",async()=>{
   const parent=await createGovernedFixture(h,ws,OWNER,agents[0]!,{allow_delegation:true,expires_at:new Date(Date.now()+20000).toISOString()});

@@ -2,6 +2,8 @@
 
 Date: 2026-12-14. This is a requirements/source reconciliation, not a second implementation-status register. [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md) owns actual local, CI, hosted and UAT dispositions and ending commit evidence. [authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv) remains the single detailed requirement-to-code traceability table. Production remains NO-GO until functional release gates, independent external review, UAT and explicit owner approval are satisfied. Historical count discrepancies do not stop independently executable engineering.
 
+Owner documentation decision, 2026-12-14: **24 active requirement IDs** — original R01–R19 plus adopted R20, R21, R23, R24 and R25. R22 is an inactive consolidation cross-reference; its W02 criteria are normative under R01/R16 with R05/R06 links. See [session approval and governance](../rc1/RC03_OWNER_DECISIONS.md). This documentation approval does not close original T/BV/GS acceptance, hosted validation or UAT.
+
 ## Recovered source ledger
 
 Owner-supplied reconciliation instruction received 2026-12-14; exact recovered wording is preserved below. Local source transcription: `.verification/owner-recovered-inventory.md`.
@@ -14,8 +16,9 @@ Owner-supplied reconciliation instruction received 2026-12-14; exact recovered w
 | GS-19–GS-30 | Exact owner-supplied advanced wording recovered |12 recovered advanced golden scenarios |
 | GS-01–GS-18 | Original wording not recovered |18 historical slots, no invented reconstruction or pass status |
 | Historical 26 baseline total | Not established from sources |Not a reason to fabricate IDs or block continued engineering |
-| CYB-REQ labels through 024 | Owner recalls historical use; complete list/mapping not recovered |No automatic equivalence with R01–R19 or proposed IDs |
-| R20–R25 | Six present-day wording proposals for already approved W scope |Pending identifier adoption; not historical recovery |
+| CYB-REQ labels through 024 | Owner recalls historical use; complete list/mapping not recovered |No automatic equivalence with R01–R19 or current adopted IDs |
+| R20/R21/R23/R24/R25 | Owner-adopted current additions, 2026-12-14 |Five new active IDs; 24 active requirements total |
+| R22 | Owner-approved consolidation into R01/R16 with R05/R06 links |Stable inactive cross-reference; no control removed |
 | Seven layers/thirteen threats/twenty engines/fourteen MVP groups/forty-three feature areas | Complete original enumerations not recovered in this checkout |Retain existing architecture; do not invent historical labels or numerical closure |
 
 ## Repository-history search evidence
@@ -26,18 +29,18 @@ This is a bounded negative finding about available reachable local refs, not pro
 
 ## Thirty owner-supplied capability areas
 
-These 30 names are copied from the owner's clarification. The semantic class describes coverage by the **existing baseline wording**, independently of whether code/tests are complete. Proposed R20–R25 clarify approved scope but do not retroactively change that classification. Actual implementation, local, CI, hosted and UAT status resolves through [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md) and [authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv).
+These 30 names are copied from the owner's clarification. The semantic class describes coverage by the **existing baseline wording**, independently of whether code/tests are complete. The owner-adopted extensions and R22 consolidation address current approved scope but do not retroactively change this historical R01–R19 semantic classification. Actual implementation, local, CI, hosted and UAT status resolves through [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md) and [authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv).
 
-| # | Owner capability area | Semantic class | Existing R mapping | Proposed clarification | Reason / boundary |
+| # | Owner capability area | Semantic class | Existing R mapping | Current adopted/consolidated coverage | Reason / boundary |
 |---|---|---|---|---|---|
 |1|Agent discovery/inventory|Partially covered|R01 R08 R12|R20|Registry/activity/capability records do not explicitly require authenticated discovery or shadow-agent reconciliation.|
 |2|Agent identity/unique identifiers|Fully covered by existing requirement|R01|Acceptance detail under existing R|Stable identity, ownership, deployment/version references and lifecycle are explicit; implementation acceptance is separate.|
 |3|Internal agent defense|Fully covered by existing requirement|R05 R10 R16 R17|Acceptance detail under existing R|Current authority, credentials, stop and containment requirements apply to internal workloads.|
-|4|External agent security|Partially covered|R01 R05 R11 R16|R22|General identity/access controls exist; external open-issuer trust establishment is not explicit.|
+|4|External agent security|Partially covered|R01 R05 R11 R16|R01/R16 W02 criteria (R22 consolidated)|General identity/access controls exist; external open-issuer trust establishment is not explicit.|
 |5|Agent Security Passport|Missing requirement|R01 R09|R21|No baseline wording requires a portable independently verifiable passport/history.|
 |6|Organizational assurance|Missing requirement|R01 R09 R11|R21|Ownership/audit does not specify independent organization/representative review or OV classifications.|
 |7|Delegated authority|Fully covered by existing requirement|R06|Acceptance detail under existing R|Restrictions, budget, depth and revocation are explicit. R06 is implemented and controlled local verification is recorded in the canonical register; original T acceptance, hosted validation and UAT remain open.|
-|8|Open cryptographic verification|Partially covered|R01 R16|R22|Authenticated deployment/credential requirements do not enumerate governed external issuer/JWKS/PoP trust.|
+|8|Open cryptographic verification|Partially covered|R01 R16|R01/R16 W02 criteria (R22 consolidated)|Authenticated deployment/credential requirements do not enumerate governed external issuer/JWKS/PoP trust.|
 |9|Agent-to-agent authorization|Fully covered by existing requirement|R05 R06 R19|Acceptance detail under existing R|Parent/child delegation and untrusted-input restrictions supply the authority model, with original R06 acceptance still open despite controlled local verification.|
 |10|Continuous zero trust|Partially covered|R05 R10 R16|R23|Fresh authority/credential checks exist semantically; current cybersecurity posture and intelligence invalidation require explicit coverage.|
 |11|Security posture assessment|Missing requirement|R08|R23|Displaying activity/freshness is not a versioned evidence-based cybersecurity assessment requirement.|

@@ -2,13 +2,21 @@
 
 Date: 2026-12-14. This is a requirements/source reconciliation, not a second implementation-status register. [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md) owns actual local, CI, hosted and UAT dispositions and ending commit evidence. [authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv) remains the single detailed requirement-to-code traceability table. Production remains NO-GO until functional release gates, independent external review, UAT and explicit owner approval are satisfied. Historical count discrepancies do not stop independently executable engineering.
 
+Owner documentation decision, 2026-12-14: **24 active requirement IDs** — original R01–R19 plus adopted R20, R21, R23, R24 and R25. R22 is an inactive consolidation cross-reference; its W02 criteria are normative under R01/R16 with R05/R06 links. See [session approval and governance](../rc1/RC03_OWNER_DECISIONS.md). This documentation approval does not close original T/BV/GS acceptance, hosted validation or UAT.
+
 ## Source authority and counts
 
-There are **19 authoritative baseline requirement IDs (R01–R19)**. R01–R18 come from [the product specification](../../kit/Product_Specification.md); R19 comes from [the PRD](../PRD.md). Their wording and IDs remain unchanged. **37 original test/scenario IDs (T01–T37)** remain in [the original test matrix](../../kit/Test_Matrix.csv). This is not a unit-test count.
+There are **19 original authoritative baseline requirement IDs (R01–R19)** and **24 active IDs after the owner-approved RC1 governance decision**. R01–R18 come from [the product specification](../../kit/Product_Specification.md); R19 comes from [the PRD](../PRD.md). Their wording and IDs remain unchanged. **37 original test/scenario IDs (T01–T37)** remain in [the original test matrix](../../kit/Test_Matrix.csv). This is not a unit-test count.
 
-The separately reported historical total of 26 and a complete CYB-REQ-001…024 mapping were not recovered. Six proposed current extensions below use R20–R25 because they describe genuine approved W-scope wording gaps. Those proposed labels are not historical requirements, not owner-adopted IDs and not a device to reach 26. Their implementation scope is already authorized; proposed identifier adoption is a documentation decision.
+The separately reported historical total of 26 and complete CYB-REQ mapping remain historically unverified. The owner explicitly adopted R20/R21/R23/R24/R25 and consolidated R22 on 2026-12-14. These are current approved documentation additions, not recovered historical wording. R22 remains a stable inactive cross-reference, and no existing ID is renumbered.
 
 Semantic coverage and actual implementation are independent. R01/R02/R06/R08 are implemented and controlled local verification is recorded in the canonical register; original T acceptance, hosted validation and UAT remain open. Supporting engineering tests do not close original acceptance cases.
+
+## Cross-cutting execution contract 3
+
+The [owner-approved fencing decision](../rc1/RC02_CLAIM_ADMISSION_DECISION.md) retains the original wording/IDs of R05, R10 and R16–R18. A supported protected operation now requires `/api/v1/requests/:ref/resume` to reserve an attempt, followed by `/api/v1/requests/:ref/admit` for one fresh final admission under the current monotonic binding epoch. The connector atomically consumes that admission with its business effect/receipt and checks its local epoch/hold. A hold that wins the connector transaction fences the prior admission; an effect that already won is separately in flight and must reconcile.
+
+Containment requires an authenticated connector fence acknowledgment/readback. Local platform suspension alone does not establish connector or provider containment. Authorized manual suspension uses the same durable fencing workflow and keeps acknowledgment pending on failure; provider revocation remains a separate fact. See [the additive protocol migration](../../supabase/migrations/20261215013319_rc1_coordinated_execution_fencing.sql), [admission route](../../app/api/v1/requests/[ref]/admit/route.ts), [protocol/ACK validation](../../lib/integrations/fencing-protocol.ts) and the [single detailed API table](../REQUIREMENTS_TRACEABILITY.csv). **T32 remains UNACCEPTED per owner**; contract documentation or local proof does not accept its original clauses, hosted behavior, human UAT or release.
 
 ## R01
 
@@ -16,6 +24,7 @@ Semantic coverage and actual implementation are independent. R01/R02/R06/R08 are
 - Requirement (preserved): Stable agent ID with lifecycle, owner, immutable version references, authenticated deployment bindings, and suspension. Wrong identity or environment is denied.
 - Semantic coverage: this original requirement remains the authority; capability overlaps and wording gaps are analyzed in [reconciliation](REQUIREMENTS_RECONCILIATION.md#thirty-owner-supplied-capability-areas).
 - Approved implementation scope: W01 W02 W04.
+- Normative acceptance addition: Owner-approved W02 identity criteria (R22 consolidated): tenant owner/security-admin administration of trusted issuers; exact issuer/audience and restricted algorithms; signature/key/time validation; applicable proof of possession/DPoP; bounded DNS-pinned HTTPS JWKS retrieval with unsafe destinations, unexpected ports, redirects, compression and oversized responses refused; atomic issuer-scoped identity/proof replay refusal; tenant/source isolation; signed constrained delegation only. Cryptographic identity alone grants no execution authority (R05/R06).
 - Requirement mapping: R01. Detailed mappings: [authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv).
 - Threat: Identity impersonation; lifecycle bypass.
 - Control/source files: lib/engine/identity.ts; lib/identity/handshake.ts; app/api/v1/handshake/route.ts.
@@ -316,6 +325,7 @@ Semantic coverage and actual implementation are independent. R01/R02/R06/R08 are
 - Requirement (preserved): Bind connector credentials to the correct resource, identity, environment and permitted operation. Rotation or credential compromise can be scoped and tracked without recording secrets.
 - Semantic coverage: this original requirement remains the authority; capability overlaps and wording gaps are analyzed in [reconciliation](REQUIREMENTS_RECONCILIATION.md#thirty-owner-supplied-capability-areas).
 - Approved implementation scope: W02 W04 W08.
+- Normative acceptance addition: Owner-approved W02 credential criteria (R22 consolidated): immutable tenant/connection/issuer scope, explicit broad-compatibility labeling, key/credential rotation and revocation, no stale key-cache trust, replay-resistant possession proofs, fresh current issuer/credential state at acceptance and derived-authority invalidation on material trust changes. Preserve every issuer/JWKS/PoP/replay control in R01 and every current-authorization/delegation restriction in R05/R06; never accept unsigned or expanding delegated authority.
 - Requirement mapping: R16. Detailed mappings: [authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv).
 - Threat: Credential target mismatch/leak.
 - Control/source files: lib/server/gateway.ts; lib/integrations; supabase/migrations.
@@ -390,14 +400,14 @@ Semantic coverage and actual implementation are independent. R01/R02/R06/R08 are
 - Remaining gaps: Controlled injection evaluations; live AI unverified. Latest disposition resolves through [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md); this prose does not supersede it.
 - CI / hosted / UAT: CI: scenario-specific ending-revision verification is not asserted here; consult [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md). Hosted: NOT VERIFIED for the ending revision. UAT: NOT SIGNED OFF. Component/CI success never automatically closes the original scenario.
 
-## Proposed current extensions — not historical requirements
+## Owner-adopted current extensions
 
-The following labels propose clearer traceability for approved W01–W10 capabilities. They preserve the original baseline instead of rewriting it. Fresh MFA, bounded emergency review and autonomous containment details can extend acceptance criteria under R04/R17 without manufacturing extra baseline IDs.
+The following current extensions are owner-adopted for already approved W01–W10 scope. R22 is retained below only as an inactive consolidation cross-reference. Fresh MFA, bounded emergency review and autonomous containment remain acceptance detail under existing requirements; no extra feature scope or historical count is manufactured.
 
 ## R20
 
-- Classification/source: **NEWLY PROPOSED, pending owner identifier adoption**; approved W01/W05/W09 mandate.
-- Proposed requirement: Continuously ingest authenticated, deduplicated, source-attributed agent observations; identify unmanaged/shadow and dormant privileged agents, permission/tool exposure and credential hygiene; show confidence, freshness and coverage limitations. Discovery never grants identity assurance or authority.
+- Classification/source: **OWNER-ADOPTED ACTIVE REQUIREMENT, 2026-12-14**; already approved W scope. [Approval provenance](../rc1/RC03_OWNER_DECISIONS.md).
+- Owner-adopted requirement: Continuously ingest authenticated, deduplicated, source-attributed agent observations; identify unmanaged/shadow and dormant privileged agents, permission/tool exposure and credential hygiene; show confidence, freshness and coverage limitations. Discovery never grants identity assurance or authority.
 - Genuine wording gap: R01 defines registry identity/lifecycle; R08 covers activity and R12 connector capabilities. None explicitly requires authenticated agent discovery, shadow-AI detection or reconciled agent inventory.
 - Existing semantic overlap (not renumbered): R01, R08, R12.
 - Requirement mapping: R01, R08, R12. Detailed mappings: [authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv).
@@ -410,14 +420,14 @@ The following labels propose clearer traceability for approved W01–W10 capabil
 - Integration: Controlled local I-WAY and/or independent ledger as applicable; commercial providers and customer systems are not implied.
 - Supporting tests: [passport-discovery](../../tests/passport-discovery.test.ts), [connection-scope.e2e](../../tests/connection-scope.e2e.test.ts), [security-operations.e2e](../../tests/security-operations.e2e.test.ts).
 - Actual evidence: [controlled local evidence index](../W01-W10_RELEASE_EVIDENCE.md#actual-local-business-evidence); original case IDs remain NOT RUN until case-level receipts are recorded in `kit/Evidence_Log.csv`.
-- Local implementation/verification: approved W-scope implementation exists to the extent recorded in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md); proposed-ID adoption is not execution or historical evidence.
+- Local implementation/verification: approved W-scope implementation exists to the extent recorded in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md); owner adoption is documentation governance, not original case acceptance or historical recovery.
 - Remaining gaps: Actual local source telemetry exists; comprehensive customer-source discovery, hosted coverage and operator UAT remain unverified.
 - CI / hosted / UAT: CI: scenario-specific ending-revision verification is not asserted here; consult [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md). Hosted: NOT VERIFIED for the ending revision. UAT: NOT SIGNED OFF. Component/CI success never automatically closes the original scenario.
 
 ## R21
 
-- Classification/source: **NEWLY PROPOSED, pending owner identifier adoption**; approved W01/W06 mandate.
-- Proposed requirement: Maintain agent passport history with independently verifiable asymmetric signatures, public verification keys, expiration and rotation. Attribute identity, ownership, represented principal, delegated scope and limitations to reviewed evidence. Preserve OV-0–OV-3; OV-3 is unavailable until an approved independent process exists.
+- Classification/source: **OWNER-ADOPTED ACTIVE REQUIREMENT, 2026-12-14**; already approved W scope. [Approval provenance](../rc1/RC03_OWNER_DECISIONS.md).
+- Owner-adopted requirement: Maintain agent passport history with independently verifiable asymmetric signatures, public verification keys, expiration and rotation. Attribute identity, ownership, represented principal, delegated scope and limitations to reviewed evidence. Preserve OV-0–OV-3; OV-3 is unavailable until an approved independent process exists.
 - Genuine wording gap: R01 ownership and R09 evidence do not require a portable signed passport, independently reviewed organizational claims or assurance classifications. Passport and organizational evidence form one claims-verification workflow, not two invented count fillers.
 - Existing semantic overlap (not renumbered): R01, R09, R11.
 - Requirement mapping: R01, R09, R11. Detailed mappings: [authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv).
@@ -430,14 +440,14 @@ The following labels propose clearer traceability for approved W01–W10 capabil
 - Integration: Controlled local I-WAY and/or independent ledger as applicable; commercial providers and customer systems are not implied.
 - Supporting tests: [passport-discovery](../../tests/passport-discovery.test.ts), [handshake](../../tests/handshake.test.ts), [audit-package](../../tests/audit-package.test.ts).
 - Actual evidence: [controlled local evidence index](../W01-W10_RELEASE_EVIDENCE.md#actual-local-business-evidence); original case IDs remain NOT RUN until case-level receipts are recorded in `kit/Evidence_Log.csv`.
-- Local implementation/verification: approved W-scope implementation exists to the extent recorded in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md); proposed-ID adoption is not execution or historical evidence.
+- Local implementation/verification: approved W-scope implementation exists to the extent recorded in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md); owner adoption is documentation governance, not original case acceptance or historical recovery.
 - Remaining gaps: Controlled signatures/review exist; real domain/representative assurance and independent OV-3 review are not asserted.
 - CI / hosted / UAT: CI: scenario-specific ending-revision verification is not asserted here; consult [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md). Hosted: NOT VERIFIED for the ending revision. UAT: NOT SIGNED OFF. Component/CI success never automatically closes the original scenario.
 
 ## R22
 
-- Classification/source: **NEWLY PROPOSED, pending owner identifier adoption**; approved W02 mandate.
-- Proposed requirement: Administer tenant-isolated trusted external issuers and verify signed identity through bounded, pinned key retrieval, issuer/audience/algorithm/expiry restrictions and applicable proof of possession. Atomically reject replay, preserve revocation/rotation, and accept delegated authority only from constrained signed claims.
+- Classification/source: **CONSOLIDATED / INACTIVE IDENTIFIER, owner-approved 2026-12-14**. Not one of the 24 active requirements. Its complete W02 criteria now belong to [R01](#r01) and [R16](#r16), with [R05](#r05)/[R06](#r06) cross-references. [Approval provenance](../rc1/RC03_OWNER_DECISIONS.md).
+- Retained consolidated contract: Administer tenant-isolated trusted external issuers and verify signed identity through bounded, pinned key retrieval, issuer/audience/algorithm/expiry restrictions and applicable proof of possession. Atomically reject replay, preserve revocation/rotation, and accept delegated authority only from constrained signed claims.
 - Genuine wording gap: R01 authenticated deployments and R16 credential binding do not explicitly define external issuer administration, open key discovery, DPoP or signed external trust establishment.
 - Existing semantic overlap (not renumbered): R01, R05, R06, R16.
 - Requirement mapping: R01, R05, R06, R16. Detailed mappings: [authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv).
@@ -450,14 +460,14 @@ The following labels propose clearer traceability for approved W01–W10 capabil
 - Integration: Controlled local I-WAY and/or independent ledger as applicable; commercial providers and customer systems are not implied.
 - Supporting tests: [handshake](../../tests/handshake.test.ts), [handshake-fetch](../../tests/handshake-fetch.test.ts), [handshake-db.e2e](../../tests/handshake-db.e2e.test.ts), [handshake-route.e2e](../../tests/handshake-route.e2e.test.ts), [postgres-concurrency](../../tests/postgres-concurrency.test.ts).
 - Actual evidence: [controlled local evidence index](../W01-W10_RELEASE_EVIDENCE.md#actual-local-business-evidence); original case IDs remain NOT RUN until case-level receipts are recorded in `kit/Evidence_Log.csv`.
-- Local implementation/verification: approved W-scope implementation exists to the extent recorded in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md); proposed-ID adoption is not execution or historical evidence.
+- Local implementation/verification: approved W-scope implementation exists to the extent recorded in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md); the stable R22 anchor is retained for historical cross-reference only; all controls and tests remain mandatory under R01/R16.
 - Remaining gaps: Actual cryptography and database replay have controlled local evidence; commercial issuers, hosted trust and real organizational claims remain separate.
 - CI / hosted / UAT: CI: scenario-specific ending-revision verification is not asserted here; consult [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md). Hosted: NOT VERIFIED for the ending revision. UAT: NOT SIGNED OFF. Component/CI success never automatically closes the original scenario.
 
 ## R23
 
-- Classification/source: **NEWLY PROPOSED, pending owner identifier adoption**; approved W03/W05/W09 mandate.
-- Proposed requirement: Maintain separate identity assurance, authorization, cybersecurity posture and evidence confidence. Version assessments using current authenticated source, credential, delegation, permission, behavior, incident, provider and dependency evidence; expire/invalidate assessments and enforce policy restrictions on material changes. Missing evidence is not verified safety.
+- Classification/source: **OWNER-ADOPTED ACTIVE REQUIREMENT, 2026-12-14**; already approved W scope. [Approval provenance](../rc1/RC03_OWNER_DECISIONS.md).
+- Owner-adopted requirement: Maintain separate identity assurance, authorization, cybersecurity posture and evidence confidence. Version assessments using current authenticated source, credential, delegation, permission, behavior, incident, provider and dependency evidence; expire/invalidate assessments and enforce policy restrictions on material changes. Missing evidence is not verified safety.
 - Genuine wording gap: R05 checks execution authority and R08 displays activity; neither explicitly requires cybersecurity posture, threat intelligence, source-attributed provider risk or SBOM/advisory assessment.
 - Existing semantic overlap (not renumbered): R05, R08, R10, R13, R17.
 - Requirement mapping: R05, R08, R10, R13, R17. Detailed mappings: [authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv).
@@ -470,14 +480,14 @@ The following labels propose clearer traceability for approved W01–W10 capabil
 - Integration: Controlled local I-WAY and/or independent ledger as applicable; commercial providers and customer systems are not implied.
 - Supporting tests: [security-operations.e2e](../../tests/security-operations.e2e.test.ts), [supply-chain](../../tests/supply-chain.test.ts), [supply-chain.e2e](../../tests/supply-chain.e2e.test.ts), [connection-scope.e2e](../../tests/connection-scope.e2e.test.ts).
 - Actual evidence: [controlled local evidence index](../W01-W10_RELEASE_EVIDENCE.md#actual-local-business-evidence); original case IDs remain NOT RUN until case-level receipts are recorded in `kit/Evidence_Log.csv`.
-- Local implementation/verification: approved W-scope implementation exists to the extent recorded in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md); proposed-ID adoption is not execution or historical evidence.
+- Local implementation/verification: approved W-scope implementation exists to the extent recorded in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md); owner adoption is documentation governance, not original case acceptance or historical recovery.
 - Remaining gaps: Controlled manual advisory evidence and actual local restrictions exist; automatic external intelligence feed and independent reputation are not claimed.
 - CI / hosted / UAT: CI: scenario-specific ending-revision verification is not asserted here; consult [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md). Hosted: NOT VERIFIED for the ending revision. UAT: NOT SIGNED OFF. Component/CI success never automatically closes the original scenario.
 
 ## R24
 
-- Classification/source: **NEWLY PROPOSED, pending owner identifier adoption**; approved W07 mandate.
-- Proposed requirement: Operate SENTINEL, VERITAS, GUARDIAN, TRACE, AUDITOR and ORACLE as persistent tenant-isolated identities with fixed responsibilities, approved tools, structured evidence-linked outputs, execution limits, oversight and durable recovery. AI cannot verify identity, grant authority, approve itself, revoke credentials, enforce policy or perform protected execution.
+- Classification/source: **OWNER-ADOPTED ACTIVE REQUIREMENT, 2026-12-14**; already approved W scope. [Approval provenance](../rc1/RC03_OWNER_DECISIONS.md).
+- Owner-adopted requirement: Operate SENTINEL, VERITAS, GUARDIAN, TRACE, AUDITOR and ORACLE as persistent tenant-isolated identities with fixed responsibilities, approved tools, structured evidence-linked outputs, execution limits, oversight and durable recovery. AI cannot verify identity, grant authority, approve itself, revoke credentials, enforce policy or perform protected execution.
 - Genuine wording gap: R14 is an optional read-only user assistant and R19 prevents input-based authority expansion. Neither specifies the six persistent governed security specialists, their lifecycle or durable operation.
 - Existing semantic overlap (not renumbered): R14, R19, R11, R13.
 - Requirement mapping: R14, R19, R11, R13. Detailed mappings: [authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv).
@@ -490,14 +500,14 @@ The following labels propose clearer traceability for approved W01–W10 capabil
 - Integration: Controlled local I-WAY and/or independent ledger as applicable; commercial providers and customer systems are not implied.
 - Supporting tests: [workforce](../../tests/workforce.test.ts), [workforce.e2e](../../tests/workforce.e2e.test.ts).
 - Actual evidence: [controlled local evidence index](../W01-W10_RELEASE_EVIDENCE.md#actual-local-business-evidence); original case IDs remain NOT RUN until case-level receipts are recorded in `kit/Evidence_Log.csv`.
-- Local implementation/verification: approved W-scope implementation exists to the extent recorded in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md); proposed-ID adoption is not execution or historical evidence.
+- Local implementation/verification: approved W-scope implementation exists to the extent recorded in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md); owner adoption is documentation governance, not original case acceptance or historical recovery.
 - Remaining gaps: Deterministic fallback and controlled security evaluations exist; live AI evaluation, provider credentials and human specialist UAT remain unverified.
 - CI / hosted / UAT: CI: scenario-specific ending-revision verification is not asserted here; consult [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md). Hosted: NOT VERIFIED for the ending revision. UAT: NOT SIGNED OFF. Component/CI success never automatically closes the original scenario.
 
 ## R25
 
-- Classification/source: **NEWLY PROPOSED, pending owner identifier adoption**; approved W08/W09 mandate.
-- Proposed requirement: Support guided customer installation and service transitions with server-side plans, trial/usage/entitlement controls, scoped credentials, explicitly authorized billing and tenant-limited managed-provider access. Expiration/cancellation never silently disables mandatory protection; rollback/offboarding preserves evidence and fails protected operations safely.
+- Classification/source: **OWNER-ADOPTED ACTIVE REQUIREMENT, 2026-12-14**; already approved W scope. [Approval provenance](../rc1/RC03_OWNER_DECISIONS.md).
+- Owner-adopted requirement: Support guided customer installation and service transitions with server-side plans, trial/usage/entitlement controls, scoped credentials, explicitly authorized billing and tenant-limited managed-provider access. Expiration/cancellation never silently disables mandatory protection; rollback/offboarding preserves evidence and fails protected operations safely.
 - Genuine wording gap: R11/R12/R16 cover access and connector controls, but not customer service plans, billing authorization, trials, metering, renewal/cancellation, managed service entitlements or protection-preserving subscription transitions.
 - Existing semantic overlap (not renumbered): R11, R12, R16, R18.
 - Requirement mapping: R11, R12, R16, R18. Detailed mappings: [authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv).
@@ -510,6 +520,6 @@ The following labels propose clearer traceability for approved W01–W10 capabil
 - Integration: Controlled local I-WAY and/or independent ledger as applicable; commercial providers and customer systems are not implied.
 - Supporting tests: [commercial.e2e](../../tests/commercial.e2e.test.ts), [installation-billing](../../tests/installation-billing.test.ts), [connection-scope.e2e](../../tests/connection-scope.e2e.test.ts).
 - Actual evidence: [controlled local evidence index](../W01-W10_RELEASE_EVIDENCE.md#actual-local-business-evidence); original case IDs remain NOT RUN until case-level receipts are recorded in `kit/Evidence_Log.csv`.
-- Local implementation/verification: approved W-scope implementation exists to the extent recorded in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md); proposed-ID adoption is not execution or historical evidence.
+- Local implementation/verification: approved W-scope implementation exists to the extent recorded in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md); owner adoption is documentation governance, not original case acceptance or historical recovery.
 - Remaining gaps: Local installation/service controls exist; paid provider processing, acceptable SMB effort, real customer WTP and staffed support delivery remain externally unverified.
 - CI / hosted / UAT: CI: scenario-specific ending-revision verification is not asserted here; consult [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md). Hosted: NOT VERIFIED for the ending revision. UAT: NOT SIGNED OFF. Component/CI success never automatically closes the original scenario.

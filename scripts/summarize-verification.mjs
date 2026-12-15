@@ -1,7 +1,7 @@
 // Summarize actual reporter receipts; repeated/backend runs are never added together as unique coverage.
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
-import {basename} from 'node:path';
-const unit=new Set(['approval-freshness.test.ts','audit-classifications.test.ts','engine.test.ts','governance-ingress.test.ts','handshake.test.ts','handshake-fetch.test.ts','installation-billing.test.ts','integration-adapter.test.ts','metadata-security.test.ts','personas.test.ts','supply-chain.test.ts']);
+import {basename,dirname} from 'node:path';
+const unit=new Set(['approval-freshness.test.ts','audit-classifications.test.ts','audit-route.test.ts','auth-callback.test.ts','engine.test.ts','execution-contract.test.ts','fencing-protocol.test.ts','reported-outcome-label.test.ts','governance-ingress.test.ts','handshake.test.ts','handshake-fetch.test.ts','installation-billing.test.ts','integration-adapter.test.ts','metadata-security.test.ts','personas.test.ts','supply-chain.test.ts']);
 function category(file,test){
  if(file==='iway-enforcement.e2e.test.ts')return 'crossApplication';
  if(file==='performance.e2e.test.ts')return 'performance';
@@ -19,7 +19,8 @@ async function summarize(path,backend){
 }
 const runs=await Promise.all([summarize('.verification/regression-default.json','PGlite'),summarize('.verification/regression-postgresql.json','real local PostgreSQL18')]);
 const result={generatedAt:new Date().toISOString(),runs,limitations:['Backend runs overlap and must not be summed as unique tests. Original T01–T37 scenario statuses require their own case evidence.','Human Supabase Auth/MFA and issuer transport are controlled fixtures. AI evaluation uses controlled model-tool fixtures, not a live provider.','Hosted, customer UAT, external independent security review and willingness to pay are not established by these local test reports.']};
-await mkdir('docs/evidence',{recursive:true});
-await writeFile('docs/evidence/verification-summary.json',JSON.stringify(result,null,2)+'\n');
+const output=process.argv.find(argument=>argument.startsWith('--output='))?.slice(9)??'docs/evidence/verification-summary.json';
+await mkdir(dirname(output),{recursive:true});
+await writeFile(output,JSON.stringify(result,null,2)+'\n');
 console.log(JSON.stringify(result,null,2));
 if(runs.some(r=>!r.success||r.failed))process.exitCode=1;

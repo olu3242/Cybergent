@@ -7,7 +7,7 @@ import { dateTime } from "@/lib/format";
 
 const FACTS = [
   ["localBlockAt", "Local block", "Our enforcement point stopped new work"],
-  ["connectorAckAt", "Connector acknowledgment", "The connection confirmed the suspension"],
+  ["connectorAckAt", "Connector acknowledgment", "Authenticated downstream readback confirmed the execution hold"],
   ["providerRevokedAt", "Provider revocation", "The agent's provider revoked its credentials"],
   ["outcomeReconciledAt", "Reconciled outcome", "In-flight work confirmed downstream"],
 ] as const;
@@ -22,6 +22,7 @@ export function IncidentFacts({ incident, mode }: { incident: IncidentView; mode
   };
   return (
     <div>
+      <p className="mb-3 text-sm text-ink-muted" role="status">{facts.connectorAckAt ? "Downstream containment acknowledged. Previously committed operations still require reconciliation." : facts.localBlockAt ? "Local block active. Downstream containment is pending acknowledgment." : "Containment has not been acknowledged."}</p>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {FACTS.map(([k, label, hint]) => {
           const v = facts[k];

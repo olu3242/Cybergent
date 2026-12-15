@@ -2,6 +2,8 @@
 
 Date: 2026-12-14. This is a requirements/source reconciliation, not a second implementation-status register. [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md) owns actual local, CI, hosted and UAT dispositions and ending commit evidence. [authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv) remains the single detailed requirement-to-code traceability table. Production remains NO-GO until functional release gates, independent external review, UAT and explicit owner approval are satisfied. Historical count discrepancies do not stop independently executable engineering.
 
+Owner documentation decision, 2026-12-14: **24 active requirement IDs** — original R01–R19 plus adopted R20, R21, R23, R24 and R25. R22 is an inactive consolidation cross-reference; its W02 criteria are normative under R01/R16 with R05/R06 links. See [session approval and governance](../rc1/RC03_OWNER_DECISIONS.md). This documentation approval does not close original T/BV/GS acceptance, hosted validation or UAT.
+
 ## Canonical mandate wording
 
 The following 24 statements preserve the exact wording and numbering of the consolidated W01–W10 mandate §5. Any actual violation is release-blocking. Historical count reconciliation neither weakens these controls nor fabricates external assurance.
@@ -448,6 +450,18 @@ The following 24 statements preserve the exact wording and numbering of the cons
 - Existing control-matrix row: [existing control/threat/engine matrix](../W01-W10_CONTROL_THREAT_ENGINE_CONTRACTS.md#mandatory-control-matrix), invariant 23.
 - Local status/gaps: controlled supporting evidence only; application/customer route coverage, privileged-service assumptions and applicable provider/hosted verification remain scoped in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md). This invariant is not weakened by an implementation gap.
 - CI / hosted / UAT: CI: scenario-specific ending-revision verification is not asserted here; consult [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md). Hosted: NOT VERIFIED for the ending revision. UAT: NOT SIGNED OFF. Component/CI success never automatically closes the original scenario.
+
+## Invariant 25 — Acknowledged downstream fencing
+
+- Canonical wording: **Requesting containment is distinct from proving containment.** This invariant applies to every supported consequential integration.
+- Source: owner's December 14, 2026 [approved Option 1 decision](../rc1/RC02_CLAIM_ADMISSION_DECISION.md); R05/R10/R16–R18 and unchanged T26/T32 acceptance predicates. This is an explicit security clarification, not a recovered historical requirement.
+- Suspension prevents new claims immediately. Contract 3 claims reserve an attempt and require a fresh, one-use final admission. A downstream atomic transaction checks its binding epoch and sticky hold while consuming that admission.
+- A trusted containment worker advances a durable authorization epoch, suspends local admission and revokes local credentials, then requests a scoped authenticated downstream hold. Pending/lost/invalid acknowledgment remains pending; mandatory verification fails closed. The incident becomes contained only after a signed readback proves the intended installed binding is held. This does not prove provider credential revocation.
+- Downstream mutation and hold transactions have deterministic, auditable ordering. If mutation committed first, preserve its original receipt and reconcile it without repeating execution. A hold never represents reversal of an already committed operation.
+- Replays cannot lower epochs or clear holds. Restoration quarantines archived bindings and burns old admissions; a restored archive's historical counter is not knowledge of the current external counter. Resumption requires a separate reviewed coordinated procedure; this package provides no automatic unhold.
+- Authentication, scope, consent, independent current approvals, policy, budget reservations, posture and tenant isolation remain mandatory at final admission. Legacy claims cannot bypass the contract upgrade. Unresolved legacy attempts retain their reservations and force an upgrade hold until reconciliation.
+- Implementation: `lib/integrations/fencing-protocol.ts`, `fencing-dispatch.ts`, `lib/workflows/security-operations.ts`, final `/admit` route, additive coordinated-fencing migration, I-WAY control/store/atomic mutation boundary, and `examples/reference-ledger.ts`.
+- Local evidence: shared protocol, SQL, I-WAY independent-store and actual HTTP cross-application regression reporters in the RC1 evidence package. Passing component tests do not accept T32. T32 remains an RC1 release blocker pending complete coordinated proof and acceptance; hosted, live enforcement and production remain NO-GO.
 
 ## Invariant 24
 

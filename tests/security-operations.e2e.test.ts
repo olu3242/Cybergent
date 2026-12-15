@@ -11,7 +11,7 @@ let h: Awaited<ReturnType<typeof createDb>>;
 let ws: string, agent: string, connection: string;
 const fingerprint = "sha256:posture-synthetic";
 
-async function drain() {
+async function drain(allowPendingContainment=false) {
   for (let tick = 0; tick < 6; tick++) {
     const summary = await h.service(() => runWorkflowSteps({ rpc: async (fn, args = {}) => {
       const names = Object.keys(args), values = Object.values(args);
@@ -19,7 +19,7 @@ async function drain() {
       return { data: fn === "claim_workflow_steps" ? (await h.db.query(`select * from ${expression}`, values)).rows
         : (await h.one(`select ${expression} as r`, values)).r, error: null };
     } }, WORKFLOWS, { limit: 50 }));
-    expect(summary.retried).toBe(0);
+    if(!allowPendingContainment)expect(summary.retried).toBe(0);
     expect(summary.failed).toBe(0);
     if (!summary.claimed) return;
   }
@@ -81,18 +81,22 @@ describe("W03/W05 integrated security operations on PostgreSQL migrations", () =
     await expect(h.as(OWNER, call, { aal2: true, mfaAgeSeconds: -1000 })).rejects.toThrow(/multifactor/);
   });
 
-  it("authorized containment changes actual lifecycle and credentials, verifies local enforcement, and deduplicates recovery ticks", async () => {
+  it("authorized local containment stays pending without downstream acknowledgment and deduplicates recovery ticks", async () => {
     await h.as(OWNER, () => h.one("select public.configure_security_response($1,true,'critical',clock_timestamp()+interval '1 day')", [ws]), { aal2: true });
-    await drain();
+    await drain(true);
     expect((await h.one("select status from public.agents where id=$1", [agent])).status).toBe("suspended");
     expect((await h.one("select count(*)::int n from public.agent_credentials where agent_id=$1 and revoked_at is null", [agent])).n).toBe(0);
     expect((await decision()).outcome).toBe("blocked");
     const incident = await h.one("select * from public.incidents where workspace_id=$1 and agent_id=$2", [ws, agent]);
-    expect(incident.status).toBe("contained");
+    expect(incident.status).toBe("open");
+    expect(incident.fencing_state).toBe("pending");
+    expect(incident.connector_ack_at).toBeNull();
     expect(incident.local_block_at).not.toBeNull();
     expect(incident.provider_revoked_at).toBeNull();
-    await drain();
-    expect((await h.one("select count(*)::int n from public.evidence where incident_id=$1 and source='Workflow: incident containment'", [incident.id])).n).toBe(1);
+    await drain(true);
+    expect((await h.one("select count(*)::int n from public.evidence where incident_id=$1 and source='Workflow: incident containment'", [incident.id])).n).toBe(0);
+    expect((await h.one("select count(*)::int n from app.binding_fence_requests where incident_id=$1",[incident.id])).n).toBe(1);
+    expect((await h.one("select count(*)::int n from public.notifications where workspace_id=$1 and dedupe_key='fence-pending:'||$2::text",[ws,incident.id])).n).toBe(1);
   });
 
   it("refuses incident closure without verified remediation and recovery evidence", async () => {

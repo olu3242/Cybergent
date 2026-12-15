@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { CybergentsAdapter } from "@/lib/integrations/cybergents-adapter";
+import { CybergentsAdapter,executionEpoch } from "@/lib/integrations/cybergents-adapter";
 import { enforceIWayLoadAssignment, iwayLoadAssignmentProposal } from "@/lib/integrations/iway-load-assignment";
 
 const proposal = {
@@ -104,6 +104,7 @@ describe("Cybergents provider-neutral adapter", () => {
   });
 
   it("executes once and reports the system-of-record receipt only after an allowed decision", async () => {
+    const validUntil=new Date(Date.now()+30000).toISOString();
     const execute = vi.fn(async () => ({ receipt_id: "RX-1042", effectId: "LW-1042" }));
     const transport = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
@@ -119,7 +120,12 @@ describe("Cybergents provider-neutral adapter", () => {
         }), { status: 201, headers: { "content-type": "application/json" } });
       }
       if (url.endsWith("/resume")) {
-        return new Response(JSON.stringify({status:"dispatch_granted",proceed:true,attemptId:"10000000-0000-4000-8000-000000000001",validUntil:new Date(Date.now()+30000).toISOString()}), {status:200});
+        return new Response(JSON.stringify({status:"dispatch_granted",proceed:true,attemptId:"10000000-0000-4000-8000-000000000001",epoch:"1",validUntil}), {status:200});
+      }
+      if(url.endsWith("/admit")){
+        expect(new Headers(init?.headers).get("cg-contract")).toBe("3");
+        expect(JSON.parse(String(init?.body))).toEqual({proposal,attemptId:"10000000-0000-4000-8000-000000000001",epoch:"1"});
+        return new Response(JSON.stringify({status:"admission_granted",proceed:true,attemptId:"10000000-0000-4000-8000-000000000001",admissionId:"20000000-0000-4000-8000-000000000001",epoch:"1",validUntil}));
       }
       expect(url).toContain("/api/v1/requests/REQ-100/outcome");
       expect(JSON.parse(String(init?.body))).toMatchObject({
@@ -134,6 +140,8 @@ describe("Cybergents provider-neutral adapter", () => {
     const result = await adapter.enforce(proposal, "idem-1042", execute);
 
     expect(execute).toHaveBeenCalledTimes(1);
+    expect(execute.mock.calls[0]).toEqual(["10000000-0000-4000-8000-000000000001",proposal,validUntil,
+      {ref:"REQ-100",bindingHash:"a".repeat(64),epoch:"1",admissionId:"20000000-0000-4000-8000-000000000001"}]);
     expect(result.confirmed).toBe(true);
     expect(result.receipt).toEqual({ receipt_id: "RX-1042", effectId: "LW-1042" });
   });
@@ -149,7 +157,7 @@ describe("Cybergents provider-neutral adapter", () => {
     const execute=vi.fn();
     const transport=vi.fn(async (input:RequestInfo|URL)=>new Response(JSON.stringify(String(input).endsWith("/decisions")
       ? {requestId:"r",ref:"REQ-1",outcome:"allowed",enforcement:"enforced",bindingHash:"a".repeat(64),status:"decided",proceed:true}
-      : {status:"dispatch_granted",proceed:true,attemptId:"10000000-0000-4000-8000-000000000001",validUntil:new Date(Date.now()-1000).toISOString()})));
+      : {status:"dispatch_granted",proceed:true,attemptId:"10000000-0000-4000-8000-000000000001",epoch:"1",validUntil:new Date(Date.now()-1000).toISOString()})));
     const result=await new CybergentsAdapter("https://example.invalid","a","b",transport).enforce(proposal,"stale-key",execute);
     expect(result.confirmed).toBe(false);expect(execute).not.toHaveBeenCalled();
   });
@@ -160,11 +168,12 @@ describe("Cybergents provider-neutral adapter", () => {
   });
 
   it("snapshots the proposal across network waits and treats an undefined execution result as unknown",async()=>{
-    const mutable={...proposal,params:{loadId:"original"}};let reported:Record<string,unknown>|null=null;
+    const mutable={...proposal,params:{loadId:"original"}},validUntil=new Date(Date.now()+30000).toISOString();let reported:Record<string,unknown>|null=null;
     const transport=async(input:RequestInfo|URL,init?:RequestInit)=>{
       const path=new URL(String(input)).pathname;
       if(path.endsWith("/decisions")){mutable.params.loadId="changed-during-network";return new Response(JSON.stringify({requestId:"r",ref:"REQ-1",bindingHash:"a".repeat(64),outcome:"allowed",status:"decided",enforcement:"enforced",proceed:false}));}
-      if(path.endsWith("/resume")){expect(JSON.parse(String(init?.body)).params.loadId).toBe("original");return new Response(JSON.stringify({status:"dispatch_granted",proceed:true,attemptId:"10000000-0000-4000-8000-000000000001",validUntil:new Date(Date.now()+30000).toISOString()}));}
+      if(path.endsWith("/resume")){expect(JSON.parse(String(init?.body)).params.loadId).toBe("original");return new Response(JSON.stringify({status:"dispatch_granted",proceed:true,attemptId:"10000000-0000-4000-8000-000000000001",epoch:"1",validUntil}));}
+      if(path.endsWith("/admit")){expect(JSON.parse(String(init?.body)).proposal.params.loadId).toBe("original");return new Response(JSON.stringify({status:"admission_granted",proceed:true,attemptId:"10000000-0000-4000-8000-000000000001",admissionId:"20000000-0000-4000-8000-000000000001",epoch:"1",validUntil}));}
       reported=JSON.parse(String(init?.body));return new Response(JSON.stringify({status:"outcome_unknown"}));
     };
     const result=await new CybergentsAdapter("https://example.invalid","a","b",transport).enforce(mutable,"snapshot-key",async(_attempt,p)=>{expect(p.params?.loadId).toBe("original");return undefined as never;});
@@ -175,5 +184,43 @@ describe("Cybergents provider-neutral adapter", () => {
     const transport=vi.fn(async()=>{throw new Error("controlled outage");});const adapter=new CybergentsAdapter("https://example.invalid","a","b",transport);
     for(let i=0;i<4;i++)expect(await adapter.decide(proposal,"outage-key-"+i)).toBeNull();
     expect(transport).toHaveBeenCalledTimes(3);
+  });
+
+  it("rejects missing, noncanonical or overflowing claim epochs before final admission",async()=>{
+    const attemptId="10000000-0000-4000-8000-000000000001";
+    for(const epoch of [undefined,0,1,"0","01","1.0","-1","9223372036854775808"]){
+      const execute=vi.fn(),paths:string[]=[];
+      const transport=async(input:RequestInfo|URL)=>{const path=new URL(String(input)).pathname;paths.push(path);return new Response(JSON.stringify(path.endsWith("/decisions")
+        ?{requestId:"r",ref:"REQ-1",bindingHash:"a".repeat(64),outcome:"allowed",enforcement:"enforced",status:"decided",proceed:false}
+        :{status:"dispatch_granted",proceed:true,attemptId,epoch,validUntil:new Date(Date.now()+30000).toISOString()}));};
+      expect((await new CybergentsAdapter("https://example.invalid","a","b",transport).enforce(proposal,"bad-epoch",execute)).confirmed).toBe(false);
+      expect(execute).not.toHaveBeenCalled();expect(paths.some(path=>path.endsWith("/admit"))).toBe(false);
+    }
+    expect(executionEpoch("9223372036854775807")).toBe(true);
+  });
+
+  it("withholds execution after failed final admission and reports the existing attempt unknown without requesting another claim",async()=>{
+    const execute=vi.fn(),paths:string[]=[],validUntil=new Date(Date.now()+30000).toISOString();
+    const transport=async(input:RequestInfo|URL,init?:RequestInit)=>{
+      const path=new URL(String(input)).pathname;paths.push(path);
+      if(path.endsWith("/decisions"))return new Response(JSON.stringify({requestId:"r",ref:"REQ-1",bindingHash:"a".repeat(64),outcome:"allowed",enforcement:"enforced",status:"decided",proceed:false}));
+      if(path.endsWith("/resume"))return new Response(JSON.stringify({status:"dispatch_granted",proceed:true,attemptId:"10000000-0000-4000-8000-000000000001",epoch:"2",validUntil}));
+      if(path.endsWith("/admit"))throw new Error("Synthetic lost final admission response");
+      expect(JSON.parse(String(init?.body))).toMatchObject({attemptId:"10000000-0000-4000-8000-000000000001",confirmed:false});return new Response(JSON.stringify({status:"outcome_unknown"}));
+    };
+    const result=await new CybergentsAdapter("https://example.invalid","a","b",transport).enforce(proposal,"lost-admission",execute);
+    expect(result.confirmed).toBe(false);expect(result.reported).toBe(true);expect(execute).not.toHaveBeenCalled();expect(paths.filter(path=>path.endsWith("/resume"))).toHaveLength(1);
+  });
+
+  it("rejects modified, stale or unbound final admission permits",async()=>{
+    const validUntil=new Date(Date.now()+30000).toISOString(),attemptId="10000000-0000-4000-8000-000000000001",admissionId="20000000-0000-4000-8000-000000000001";
+    for(const patch of [{epoch:"3"},{attemptId:admissionId},{admissionId:null},{proceed:false},{status:"admission_consumed"},{validUntil:new Date(Date.now()-1).toISOString()},{validUntil:new Date(Date.parse(validUntil)+1).toISOString()}]){
+      const execute=vi.fn();
+      const transport=async(input:RequestInfo|URL)=>{const path=new URL(String(input)).pathname;
+        return new Response(JSON.stringify(path.endsWith("/decisions")?{requestId:"r",ref:"REQ-1",bindingHash:"a".repeat(64),outcome:"allowed",enforcement:"enforced",status:"decided",proceed:false}
+          :path.endsWith("/resume")?{status:"dispatch_granted",proceed:true,attemptId,epoch:"2",validUntil}
+          :path.endsWith("/admit")?{status:"admission_granted",proceed:true,attemptId,admissionId,epoch:"2",validUntil,...patch}:{status:"outcome_unknown"}));};
+      expect((await new CybergentsAdapter("https://example.invalid","a","b",transport).enforce(proposal,"invalid-admission",execute)).confirmed).toBe(false);expect(execute).not.toHaveBeenCalled();
+    }
   });
 });

@@ -1,5 +1,5 @@
 import { canonical } from "@/lib/engine/binding";
-import { CybergentsAdapter, type CybergentsProposal } from "./cybergents-adapter";
+import { CybergentsAdapter, type CybergentsProposal,type ExecutionAuthorization } from "./cybergents-adapter";
 
 export type IWayLoadAssignment = {
   loadId: string;
@@ -26,6 +26,7 @@ export type IWayCommandClient = (
     expectedVersion: number;
     payload: { driverId: string; vehicleId: string; reason: string };
   },
+  authorization:ExecutionAuthorization,
 ) => Promise<IWayCommandReceipt | null>;
 
 export function iwayLoadAssignmentProposal(
@@ -67,7 +68,7 @@ export async function enforceIWayLoadAssignment(
   return adapter.enforce<IWayCommandReceipt>(
     proposal,
     idempotencyKey,
-    async (attemptId, _proposal, validUntil) => {
+    async (attemptId, _proposal, validUntil,authorization) => {
       return executeCommand(attemptId, validUntil, {
         action: "load:assign",
         resourceId: assignment.loadId,
@@ -77,7 +78,7 @@ export async function enforceIWayLoadAssignment(
           vehicleId: assignment.vehicleId,
           reason: assignment.reason,
         },
-      });
+      },authorization);
     },
   );
 }

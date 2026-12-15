@@ -17,7 +17,7 @@ const OWNER = "78000000-0000-4000-8000-000000000001", OTHER = "78000000-0000-400
 let h: Awaited<ReturnType<typeof createDb>>, ws: string, otherWs: string, a: string, b: string, otherConnection: string, key: string, keyId: string, externalRequest: { id: string; ref: string };
 const scopes = "{decisions:write,outcomes:write,discovery:write,handshake:write}";
 const user = async (fn: string, args: unknown[], userId = OWNER) => (await h.as(userId, () => h.one(`select public.${fn}(${args.map((_, i) => `$${i + 1}`).join(",")}) r`, args))).r;
-const request = (body: unknown, headers: Record<string, string> = {}, apiKey = key) => new Request("https://local.invalid/api", { method: "POST", headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json", ...headers }, body: JSON.stringify(body) });
+const request = (body: unknown, headers: Record<string, string> = {}, apiKey = key) => new Request("https://local.invalid/api", { method: "POST", headers: { authorization: `Bearer ${apiKey}`, "cg-contract":"3","content-type": "application/json", ...headers }, body: JSON.stringify(body) });
 const proposal = (connection: string) => ({ connectionId: connection, agent: { id: "BOUND-AGENT" }, action: "load.assign", resource: "loads", sensitivity: "protected", credential: { fingerprint: "bound-synthetic-fingerprint" } });
 const observation = (date = new Date().toISOString()) => ({ stableId: "BOUND-AGENT", name: "Synthetic bound agent", origin: "internal", owner: "Synthetic operations", permissions: ["load.assign"], tools: ["load.assign"], confidence: "high", observedAt: date });
 async function sqlRpc(fn: string, args: Record<string, unknown> = {}) {

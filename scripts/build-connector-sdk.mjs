@@ -7,7 +7,7 @@ const checking=process.argv.includes('--check');
 const destinations=[resolve('sdk')];
 const iway=process.argv.find(x=>x.startsWith('--iway='));
 if(iway)destinations.push(join(resolve(iway.slice(7)),'server/vendor/cybergents'));
-const modules=[['lib/integrations/cybergents-adapter.ts','cybergents-adapter.mjs'],['lib/integrations/iway-load-assignment.ts','iway-load-assignment.mjs'],['lib/integrations/installation.ts','installation.mjs'],['lib/engine/binding.ts','binding.mjs']];
+const modules=[['lib/integrations/cybergents-adapter.ts','cybergents-adapter.mjs'],['lib/integrations/iway-load-assignment.ts','iway-load-assignment.mjs'],['lib/integrations/installation.ts','installation.mjs'],['lib/engine/binding.ts','binding.mjs'],['lib/integrations/fencing-protocol.ts','fencing-protocol.mjs']];
 const manifest={type:'generated-cybergents-sdk',version:1,sources:{}};
 for(const [source,name] of modules){
  const input=(await readFile(source,'utf8')).replaceAll('\r\n','\n');manifest.sources[source]=createHash('sha256').update(input).digest('hex');

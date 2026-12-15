@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { deriveIdentity } from "@/lib/engine/identity";
+import { recordedOutcomeLabel as labelize } from "./status-label";
 import type { Check, WorkspaceRole } from "@/lib/engine/types";
 import type { WorkspaceRepo } from "./repo";
 import type {
@@ -203,4 +204,3 @@ export function createSupabaseRepo(db: SupabaseClient, ws: WorkspaceSummary): Wo
 }
 
 const ORDER = ["intake", "containment", "partner_coordination", "recovery"] as const;
-const labelize = (s: string) => ({ allowed: "Allowed", blocked: "Blocked", review_required: "Review required", on_hold: "On hold", approved: "Approved", rejected: "Rejected", expired: "Expired", voided: "Voided", executed: "Verified", outcome_unknown: "Unknown", open: "Pending" } as Record<string, string>)[s] ?? s;

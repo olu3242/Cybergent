@@ -98,4 +98,21 @@ describe("W01 real migration controls in PGlite (synthetic records)", () => {
     await rpc(reviewer, "revoke_organization_evidence", [ws, evidence.id]);
     expect(await h.one("select assurance,status from organizations where id=$1", [org.id])).toEqual({ assurance: "OV-0", status: "under_review" });
   });
+
+  it("invalidates organizational assurance when a reviewer rejects previously verified supporting evidence", async () => {
+    const org = await rpc(owner, "save_organization", [ws, null, "Synthetic reassessment", "reassessment.example", "OV-0", "under_review", null]);
+    const expires = new Date(Date.now() + 86_400_000).toISOString();
+    const challenge = await rpc(owner, "begin_organization_domain_challenge", [ws, org.id]);
+    await h.service(() => h.one("select public.complete_organization_domain_challenge($1,$2,$3,$4)", [ws, challenge.id, owner, challenge.value]));
+    let businessEvidence: string | undefined;
+    for (const kind of ["business_registration", "representative_authority"]) {
+      const evidence = await rpc(owner, "add_organization_evidence", [ws, org.id, kind, "Controlled fixture", `SYNTHETIC-REASSESS-${kind}`, "reported", expires, "{}"]);
+      await rpc(reviewer, "review_organization_evidence", [ws, evidence.id, true]);
+      if (kind === "business_registration") businessEvidence = evidence.id;
+    }
+    await rpc(owner, "save_organization", [ws, org.id, "Synthetic reassessment", "reassessment.example", "OV-2", "verified", expires]);
+    await rpc(reviewer, "review_organization_evidence", [ws, businessEvidence, false]);
+    expect(await h.one("select assurance,status from organizations where id=$1", [org.id])).toEqual({ assurance: "OV-0", status: "under_review" });
+    await expect(rpc(owner, "save_organization", [ws, org.id, "Synthetic reassessment", "reassessment.example", "OV-2", "verified", expires])).rejects.toThrow(/independently reviewed/);
+  });
 });

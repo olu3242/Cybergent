@@ -23,10 +23,10 @@ async function tick() {
     } catch { return { data: null, error: { message: "controlled SQL workflow failure" } }; }
   } }, WORKFLOWS, { limit: 50 }));
 }
-async function drain() {
+async function drain(allowPendingContainment=false) {
   let completed = 0;
   for (let i = 0; i < 8; i++) {
-    const r = await tick(); expect(r.failed + r.retried + r.unrecorded).toBe(0); completed += r.completed;
+    const r = await tick(); expect(r.failed + r.unrecorded+(allowPendingContainment?0:r.retried)).toBe(0); completed += r.completed;
     if (!r.claimed) return completed;
   }
   throw new Error("Workflow queue did not settle in bounded ticks");
@@ -64,21 +64,22 @@ describe("W09/W10 controlled performance observations", () => {
     expect(allowed).toBe(5000); expect(blocked).toBe(5000);
     metrics.pureDecision = { ...percentiles(samples), allowed, blocked, warmupCallsExcluded: 500 };
   });
-  it("measures real workflow assessment, containment, revocation and durable notification creation", async () => {
+  it("measures real assessment, local suspension and pending-containment notification without claiming downstream success", async () => {
     const initial = performance.now(), initialCompleted = await drain();
     expect((await h.one("select count(*)::int n from security_assessments where agent_id=$1", [agent])).n).toBeGreaterThan(0);
     metrics.initialAssessment = { elapsedMs: performance.now() - initial, completedSteps: initialCompleted };
     const eventStart = performance.now();
     await h.db.query("insert into public.security_findings(workspace_id,agent_id,stable_id,kind,severity,evidence) values($1,$2,'PERF-SYNTHETIC','excessive_permissions','critical','{\"synthetic\":true}')", [ws, agent]);
     const eventCommitMs = performance.now() - eventStart;
-    const completed = await drain();
+    const completed = await drain(true);
     const state = await h.one("select status from agents where id=$1", [agent]);
     expect(state.status).toBe("suspended");
     expect((await h.one("select count(*)::int n from agent_credentials where agent_id=$1 and revoked_at is null", [agent])).n).toBe(0);
-    const notification = await h.one("select extract(epoch from (n.created_at-i.opened_at))*1000 delay_ms from notifications n join incidents i on n.dedupe_key='contained:'||i.id::text where i.workspace_id=$1", [ws]);
+    const notification = await h.one("select extract(epoch from (n.created_at-i.opened_at))*1000 delay_ms from notifications n join incidents i on n.dedupe_key='fence-pending:'||i.id::text where i.workspace_id=$1", [ws]);
     expect(notification).toBeDefined();
-    metrics.criticalFindingToVerifiedLocalContainment = { elapsedMs: performance.now() - eventStart, eventCommitMs, completedSteps: completed,
-      credentialsRevoked: true, agentSuspended: true, incidentToDurableNotificationMs: Number(notification.delay_ms), providerDelivery: "not measured" };
+    expect((await h.one("select fencing_state,status,connector_ack_at from public.incidents where workspace_id=$1 and agent_id=$2",[ws,agent]))).toMatchObject({fencing_state:"pending",status:"open",connector_ack_at:null});
+    metrics.criticalFindingToLocalBlockPendingAcknowledgement = { elapsedMs: performance.now() - eventStart, eventCommitMs, completedSteps: completed,
+      credentialsRevoked: true, agentSuspended: true, downstreamContainment:"pending: no control target configured",incidentToDurableNotificationMs: Number(notification.delay_ms), providerDelivery: "not measured" };
   });
   it("measures recovery after an interrupted workflow lease and rejects the stale lease", async () => {
     await h.as(owner, () => h.one("select public.request_security_assessment($1,$2)", [ws, agent]));

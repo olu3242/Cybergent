@@ -101,7 +101,7 @@ try {
   await restored.query("update public.assignment_runs set status='reconciling' where status in ('queued','running','waiting')");
   await restored.query("update public.governed_deployments set status='revoked' where status='active'");
   await restored.query("update public.action_requests set status='voided' where status in ('decided','on_hold','approved')");
-  await restored.query("update public.agents set status='suspended'");
+  await restored.query("update public.agents set status='suspended',enforcement_hold=true,enforcement_epoch=enforcement_epoch+1");
   await restored.query("update public.connections set status='disabled',verified_at=null");
   await restored.query("insert into public.events(workspace_id,type,actor_type,summary,outcome) values($1,'recovery.fenced','system','Restored authority fenced pending independent recovery review','blocked')", [ws]);
   await restored.query("commit");
@@ -109,6 +109,8 @@ try {
   assert.equal(key, null);
   const ctx = (await restored.query("select public.gateway_context($1,$2,'RECOVERY-SYNTHETIC','synthetic-recovery-credential') c", [ws, conn])).rows[0].c;
   assert.equal(ctx.connection.status, "disabled"); assert.equal(ctx.agent.status, "suspended"); assert.ok(ctx.credential.revoked_at);
+  const restoredFence=(await restored.query("select enforcement_hold,enforcement_epoch::text epoch from public.agents where id=$1",[agent])).rows[0];
+  assert.equal(restoredFence.enforcement_hold,true);assert.ok(BigInt(restoredFence.epoch)>1n);
   const restoredAssignment = (await restored.query("select status,authorization_generation from governance_assignments where id=$1", [assignment.id])).rows[0];
   assert.equal(restoredAssignment.status, "suspended");
   assert.equal((await restored.query("select status from assignment_runs where id=$1", [assignmentRun.id])).rows[0].status, "reconciling");
@@ -126,7 +128,8 @@ try {
     backup: { format: "pg_dump custom, exported repeatable-read snapshot", bytes: (await stat(dumpPath)).size, durationMs: dumpMs, snapshotObservedAt: snap.observed_at.toISOString(), archiveSha256: createHash("sha256").update(await readFile(dumpPath)).digest("hex") },
     recovery: { measuredRecoveryToFencedReviewMs: recoveryMs, evidenceRowsRecovered: recovered.length, hashChainAndRecomputedHashes: "passed", crossTenantRead: "denied", crossTenantEvidenceAccessLog: "denied", immutableEvidence: "passed", restoredAuthority: "fenced", assignmentStatus: "suspended", assignmentRunStatus: "reconciling", deploymentStatus: "revoked", assignmentAuthorizationGeneration: restoredAssignment.authorization_generation, oldCanonicalAssignmentIntentDeniedIndependentlyOfAgentHold: true, oldGatewayKeyDenied: true, originalArchivePreserved: true },
     recoveryPoint: { probeCommitObservedAt: postSnapshot.recorded_at.toISOString(), probeAbsentAfterRestore: true, observedSnapshotToProbeGapMs: postSnapshot.recorded_at.getTime() - snap.observed_at.getTime(), explanation: "Measured loss window for one deliberately post-snapshot commit. This is not a production RPO objective or a maximum loss guarantee." },
-    limitations: ["Single local run and tiny synthetic database; network, geographic failover and hosted key restoration not exercised.","External business systems and in-flight mutations require independent reconciliation before activation.","Restoration stays fenced; owner review and fresh identities, credentials, delegation, posture and connector verification are required.","No production service objectives are established by this rehearsal."] };
+    restoredFencing:{hold:restoredFence.enforcement_hold,archivedEpochAdvancedTo:restoredFence.epoch,currentExternalEpoch:"not inferred from archive",automaticUnhold:false},
+    limitations: ["Single local run and tiny synthetic database; network, geographic failover and hosted key restoration not exercised.","External business systems and in-flight mutations require independent reconciliation and current authenticated downstream hold readback before activation.","Restoration stays fenced; owner review and fresh identities, credentials, delegation, posture and connector verification are required.","No production service objectives are established by this rehearsal."] };
   await writeFile(join(output, "backup-recovery-report.json"), JSON.stringify(report, null, 2) + "\n");
   console.log(JSON.stringify(report, null, 2));
 } finally {

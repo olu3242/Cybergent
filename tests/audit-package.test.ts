@@ -70,7 +70,8 @@ describe("audit sharing, access and legal-hold database controls", () => {
     ws2 = await rpc(outsider, "create_workspace", ["audit-outside", "Outside"]);
     await h.db.exec(`insert into memberships(workspace_id,user_id,role) values('${ws}','${reviewer}','auditor')`);
     report = crypto.randomUUID(); internal = crypto.randomUUID();
-    for (const [id, redacted] of [[report, true], [internal, false]]) await h.as(owner, () => h.one("insert into public.audit_reports(id,workspace_id,redacted,payload,payload_hash,signature,kid,created_by,expires_at) values($1,$2,$3,$4,$5,'controlled-signature-fixture','fixture-key',$6,now()+interval '1 hour') returning id", [id, ws, redacted, JSON.stringify(redacted ? redactAudit(audit) : audit), "a".repeat(64), owner]));
+    // SQL access-control fixtures use an explicit non-cryptographic signature; signing is covered above.
+    for (const [id, redacted] of [[report, true], [internal, false]]) await h.service(() => h.one("select public.store_generated_audit_report($1,$2,$3,$4,$5,$6,'controlled-signature-fixture','fixture-key',now()+interval '1 hour')", [ws, owner, id, redacted, JSON.stringify(redacted ? redactAudit(audit) : audit), "a".repeat(64)]));
   }, 60_000);
   it("permits only owner-created redacted shares; rejects cross-tenant reports and expiry escalation", async () => {
     const expiry = new Date(Date.now() + 300_000).toISOString();

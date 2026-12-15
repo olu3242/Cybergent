@@ -29,7 +29,7 @@ grant usage on schema auth to anon, authenticated, service_role;
 grant execute on all functions in schema auth to anon, authenticated, service_role;
 `;
 
-export async function createDb({ log = () => {} } = {}) {
+export async function createDb({ log = () => {}, beforeMigration } = {}) {
   let db;
   if (process.env.CG_TEST_DATABASE_URL) {
     const { Client, Pool } = await import("pg");
@@ -53,6 +53,7 @@ export async function createDb({ log = () => {} } = {}) {
     await db.exec(AUTH_STUB);
   }
   for (const f of migrationFiles()) {
+    if (beforeMigration) await beforeMigration({ db, file: f });
     await db.exec(readFileSync(join(dir, f), "utf8"));
     log("applied " + f);
   }

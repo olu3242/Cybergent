@@ -4,6 +4,7 @@
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { resumeHeldAction } from "@/lib/gateway/resume-client";
 import { POST as resumePost } from "@/app/api/v1/requests/[ref]/resume/route";
+import { POST as admitPost } from "@/app/api/v1/requests/[ref]/admit/route";
 import { POST as outcomePost } from "@/app/api/v1/requests/[ref]/outcome/route";
 
 const gatewayMock = vi.hoisted(() => vi.fn());
@@ -188,6 +189,9 @@ describe("2-4 · gateway submits, two independent reviewers approve, gateway rep
 
 describe("gateway resume", () => {
   function wireGateway() {
+    // Approved synthetic control configuration only; actual HMAC/downstream proof
+    // is exercised by the separate cross-application suite.
+    process.env.CG_FENCING_CONNECTORS=JSON.stringify({[conn]:{endpoint:"https://synthetic-control.invalid/api/ops/security/fence",keyId:"fixture-control",secret:"synthetic-workflow-control-secret-at-least-32-bytes"}});
     const admin = {
       from: () => ({
         select: () => {
@@ -213,6 +217,7 @@ describe("gateway resume", () => {
         const calls: Record<string, string> = {
           gateway_context: "select public.gateway_context($1,$2,$3,$4) as data",
           claim_gateway_resume: "select public.claim_gateway_resume($1,$2,$3,$4,$5,$6,$7,$8) as data",
+          admit_gateway_execution:"select public.admit_gateway_execution($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10) as data",
           report_gateway_resume_outcome: "select public.report_gateway_resume_outcome($1,$2,$3,$6,$4,$5) as data",
         };
         try {
@@ -239,7 +244,7 @@ describe("gateway resume", () => {
     const transport: typeof fetch = async (url, options) => {
       const request = new Request(url, options);
       const params = Promise.resolve({ ref: job.ref });
-      return request.url.endsWith("/resume") ? resumePost(request, { params }) : outcomePost(request, { params });
+      return request.url.endsWith("/resume") ? resumePost(request, { params }) : request.url.endsWith("/admit")?admitPost(request,{params}):outcomePost(request, { params });
     };
     const execute = vi.fn(async () => null);
     const lookupReceipt = vi.fn(async () => ({ receipt_id: "SIM-RESUMED" }));
@@ -274,7 +279,7 @@ describe("gateway resume", () => {
     await rpc(OWNER, "cast_vote", [id, "approve", hash, "approver"], true);
     await rpc(SECADMIN, "cast_vote", [id, "approve", hash, "security_admin"], true);
     const post = async () => resumePost(new Request("https://example.test/resume", {
-      method: "POST", body: JSON.stringify(proposal),
+      method: "POST", headers:{"cg-contract":"3"},body: JSON.stringify(proposal),
     }), { params: Promise.resolve({ ref }) });
     const first = await (await post()).json();
     expect(first).toMatchObject({ status: "dispatch_granted", proceed: true });
@@ -299,7 +304,7 @@ describe("gateway resume", () => {
       return { id, ref };
     };
     const call = async (ref: string) => resumePost(new Request("https://example.test/resume", {
-      method: "POST", body: JSON.stringify(proposal),
+      method: "POST", headers:{"cg-contract":"3"},body: JSON.stringify(proposal),
     }), { params: Promise.resolve({ ref }) });
     const stale = await makeApproved("e2e-auto-resume-stale");
     await h.db.query("update public.action_requests set expires_at=now()-interval '1 second' where id=$1", [stale.id]);

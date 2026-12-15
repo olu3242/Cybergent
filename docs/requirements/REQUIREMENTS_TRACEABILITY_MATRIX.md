@@ -2,9 +2,13 @@
 
 Date: 2026-12-14. This is a requirements/source reconciliation, not a second implementation-status register. [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md) owns actual local, CI, hosted and UAT dispositions and ending commit evidence. [authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv) remains the single detailed requirement-to-code traceability table. Production remains NO-GO until functional release gates, independent external review, UAT and explicit owner approval are satisfied. Historical count discrepancies do not stop independently executable engineering.
 
+Owner documentation decision, 2026-12-14: **24 active requirement IDs** — original R01–R19 plus adopted R20, R21, R23, R24 and R25. R22 is an inactive consolidation cross-reference; its W02 criteria are normative under R01/R16 with R05/R06 links. See [session approval and governance](../rc1/RC03_OWNER_DECISIONS.md). This documentation approval does not close original T/BV/GS acceptance, hosted validation or UAT.
+
 ## One authoritative detail table
 
-Use [authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv) for Requirement → Threat → Control → Engine/source → Database → API → UI → Integration → Test → Evidence → Release status. This Markdown is a navigable index and scenario join, **not a duplicate status table**. Per-requirement interpretation and genuine proposed wording gaps are in [the requirements register](REQUIREMENTS_REGISTER.md). Existing architecture/control mapping remains in [existing control/threat/engine matrix](../W01-W10_CONTROL_THREAT_ENGINE_CONTRACTS.md#mandatory-control-matrix).
+Use [authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv) for Requirement → Threat → Control → Engine/source → Database → API → UI → Integration → Test → Evidence → Release status. This Markdown is a navigable index and scenario join, **not a duplicate status table**. Per-requirement interpretation and owner-approved extensions and consolidated criteria are in [the requirements register](REQUIREMENTS_REGISTER.md). Existing architecture/control mapping remains in [existing control/threat/engine matrix](../W01-W10_CONTROL_THREAT_ENGINE_CONTRACTS.md#mandatory-control-matrix).
+
+The [contract 3 implementation note](REQUIREMENTS_REGISTER.md#cross-cutting-execution-contract-3) records final `/admit` after `/resume`, monotonic epochs, authenticated connector fencing acknowledgment and the shared manual-suspension workflow. The CSV's API fields include the final admission endpoint. R05/R10/R16–R18 wording/IDs remain unchanged; T32 remains UNACCEPTED and no external acceptance is inferred.
 
 | Stable requirement | Original source | Original T scenarios | Approved W scope | Detailed trace/status |
 |---|---|---|---|---|
@@ -28,16 +32,16 @@ Use [authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv) for Requi
 |[R18](REQUIREMENTS_REGISTER.md#r18)|kit/Product_Specification.md|T34, T35, T36|W04 W05 W09|[authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv); [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md)|
 |[R19](REQUIREMENTS_REGISTER.md#r19)|docs/PRD.md|R19 is explicitly exercised by T29 under the PRD clarification; source T29 row preserves its original R05/R11 IDs|W04 W07|[authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv); [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md)|
 
-## Proposed extension joins
+## Owner-adopted and consolidated joins
 
 | Proposed ID | Approved source | Existing semantic overlap | Authority/status boundary |
 |---|---|---|---|
-|[R20](REQUIREMENTS_REGISTER.md#r20)|W01/W05/W09|R01, R08, R12|New proposal pending identifier adoption; existing W implementation/status remains in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md)|
-|[R21](REQUIREMENTS_REGISTER.md#r21)|W01/W06|R01, R09, R11|New proposal pending identifier adoption; existing W implementation/status remains in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md)|
-|[R22](REQUIREMENTS_REGISTER.md#r22)|W02|R01, R05, R06, R16|New proposal pending identifier adoption; existing W implementation/status remains in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md)|
-|[R23](REQUIREMENTS_REGISTER.md#r23)|W03/W05/W09|R05, R08, R10, R13, R17|New proposal pending identifier adoption; existing W implementation/status remains in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md)|
-|[R24](REQUIREMENTS_REGISTER.md#r24)|W07|R14, R19, R11, R13|New proposal pending identifier adoption; existing W implementation/status remains in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md)|
-|[R25](REQUIREMENTS_REGISTER.md#r25)|W08/W09|R11, R12, R16, R18|New proposal pending identifier adoption; existing W implementation/status remains in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md)|
+|[R20](REQUIREMENTS_REGISTER.md#r20)|W01/W05/W09|R01, R08, R12|Owner-adopted active requirement; actual W implementation/status remains in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md)|
+|[R21](REQUIREMENTS_REGISTER.md#r21)|W01/W06|R01, R09, R11|Owner-adopted active requirement; actual W implementation/status remains in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md)|
+|[R22](REQUIREMENTS_REGISTER.md#r22)|W02|R01, R05, R06, R16|Inactive consolidated cross-reference; normative criteria under R01/R16; actual W implementation/status remains in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md)|
+|[R23](REQUIREMENTS_REGISTER.md#r23)|W03/W05/W09|R05, R08, R10, R13, R17|Owner-adopted active requirement; actual W implementation/status remains in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md)|
+|[R24](REQUIREMENTS_REGISTER.md#r24)|W07|R14, R19, R11, R13|Owner-adopted active requirement; actual W implementation/status remains in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md)|
+|[R25](REQUIREMENTS_REGISTER.md#r25)|W08/W09|R11, R12, R16, R18|Owner-adopted active requirement; actual W implementation/status remains in [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md)|
 
 ## Scenario joins
 
