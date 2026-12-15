@@ -1,6 +1,37 @@
 # B01–B20 / H01–H10 / W01–W10 implementation and release register
 
-This is the single implementation and release authority. Owner-facing date: December 14, 2026, America/Chicago. The current mandate began at **1ae469a8d3e4140787bd1159d20dbf45324b7254**, retaining the prior contract-3 implementation572a50c and I-WAY92a93a6. The final compatible implementation pair is **Cybergents `e30e6114a66a3c6f88adffa13e4e43a504911042` / I-WAY `92a93a6c03c53384b2cdce429be16c1decacbcc3`**. Runtime/control code was frozen at `8815b5693c9b6e11b0b8bc38bd2fdc705075f789`; the two subsequent commits change a timestamp display label and its browser expected-text assertion only. The [manifest](rc1/RC04_RELEASE_MANIFEST.json) inventories exact source/migration/SDK hashes. The descendant documentation commit packages immutable evidence; its exact SHA is reported with delivery.
+## Current final assurance and release handoff
+
+The current compatible application pair is **Cybergents `e5e46ecbd239a9e6c14eda6f25802e31aca24a4f` / I-WAY `92a93a6c03c53384b2cdce429be16c1decacbcc3`**; starting evidence `fd001fe9cac22b224a62b9926d4100ec64019c08`. [Manifest](rc1/RC04_RELEASE_MANIFEST.json), [final local report](rc1/final-handoff/RC1_FINAL_LOCAL_ASSURANCE.md), [20-deliverable map](rc1/RC10_EVIDENCE_INDEX.md), [single owner action center](rc1/EXTERNAL_BLOCKERS.md#consolidated-owner-action-center--final-rc1-handoff). The exact descendant handoff packaging SHA is reported at delivery; its read-only tooling digest/verification is separate from frozen application CI.
+
+Confirmed clean-Windows SQL bootstrap defect fixed by enforcing LF checkout;42 migration blobs and control/application code unchanged. New isolated checkout:29/29 focused tests and42 migrations/42 database checks passed on each backend. Corrected-source CI49463941382 SUCCESS:315+5 default,320 PostgreSQL,801 I-WAY; type/lint/SDK/build passed. Existing composition99 unit/198 database-workflow/15 cross-application/3 performance/5 controlled AI remains320; overlapping runs never inflate it. [Reproduction](rc1/final-handoff/evidence/fd001fe9cac22b224a62b9926d4100ec64019c08/run-01/clean-reproduction.json), [CI receipt](rc1/final-handoff/evidence/fd001fe9cac22b224a62b9926d4100ec64019c08/run-01/source-ci.json).
+
+All251 prior raw artifacts,81 enumerated source hashes and42 migration hashes checked at start; no mismatch. All24 active requirements and37 original acceptance contracts preserved. Original dispositions remain **33 LOCAL_PASS /0 UNMET /1 PARTIAL /3 NOT RUN**. T04/T20 receipts remain at their actual e30 source. T24/T30 approved RC1 deferrals remain NOT RUN and preserve their requirements.
+
+| Separate release gate | Current decision |
+|---|---|
+| Local engineering | GO; final local assurance and confirmed portability remediation complete |
+| Coordinated application CI | VERIFIED SUCCESS at the corrected exact source pair; later handoff-head CI must be observed separately |
+| Original-case local verification |33 LOCAL_PASS,1 PARTIAL T32,3 NOT RUN; controlled local proof only |
+| T32 formal acceptance | PARTIAL / UNACCEPTED / RC1 release blocker; independent review and owner acceptance pending |
+| T28 actual human acceptance | NOT RUN; appointed real people, provider subjects, independent MFA and signatures required |
+| Real Auth/MFA | BLOCKED for actual local/hosted provider validation;15-item matrix and read-only preflight prepared |
+| Independent cybersecurity review | PENDING; reviewer kit and unsigned findings/acceptance forms prepared, no reviewer contacted |
+| PR merges | NOT AUTHORIZED; both PRs open/draft/unmerged, bases unchanged |
+| Hosted staging | BLOCKED; dedicated Cybergents project/account not selected, historical project inaccessible |
+| Hosted I-WAY enforcement | BLOCKED; approved persistent Operations runtime and actual mutation/fence conformance absent |
+| Live identity providers | NOT RUN; approved nonproduction issuer/account and authority required |
+| Live AI operations | NOT RUN; approved provider/budget and reviewed Analyzer wiring required; fallback alone is not live validation |
+| SMB monitor-only pilot | BLOCKED pending actual consenting business/scope/data authorization |
+| SMB active enforcement | NO-GO; separate explicit authorization and mandatory evidence required |
+| Commercial readiness | NOT VALIDATED / NO-GO; no accepted onboarding effort or actual willingness-to-pay evidence |
+| Production / formal RC1 release | NO-GO; independent/human/hosted/risk acceptance and explicit owner release authority remain open |
+
+No additional product scope, unapproved infrastructure, paid activation, external communications or production action was performed. Independently executable work ends at the consolidated external dependencies.
+
+## Historical fd001fe acceptance-gap checkpoint
+
+This section is the retained fd001fe acceptance-gap checkpoint; the final assurance disposition above supersedes its candidate/CI references. It preserves actual source-specific history. Owner-facing date: December 14, 2026, America/Chicago. The current mandate began at **1ae469a8d3e4140787bd1159d20dbf45324b7254**, retaining the prior contract-3 implementation572a50c and I-WAY92a93a6. The final compatible implementation pair is **Cybergents `e30e6114a66a3c6f88adffa13e4e43a504911042` / I-WAY `92a93a6c03c53384b2cdce429be16c1decacbcc3`**. Runtime/control code was frozen at `8815b5693c9b6e11b0b8bc38bd2fdc705075f789`; the two subsequent commits change a timestamp display label and its browser expected-text assertion only. The [manifest](rc1/RC04_RELEASE_MANIFEST.json) inventories exact source/migration/SDK hashes. The descendant documentation commit packages immutable evidence; its exact SHA is reported with delivery.
 
 T04 and T20 now have actual source-paired **LOCAL_PASS** receipts. All37 original IDs/wording remain intact: **33 LOCAL_PASS,1 PARTIAL (T32),0 UNMET,3 NOT RUN (T24/T28/T30)**. These are controlled local predicates, not human, hosted or independent acceptance. The [case register](rc1/RC03_T_CASE_ACCEPTANCE.md), [baseline-to-final provenance](rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/scenario-provenance.json) and [Evidence_Log](../kit/Evidence_Log.csv) retain starting dispositions, original contracts and all prior failed/partial receipts. The original70-artifact inventory remains byte-identical; intermediate captures and the failed old-label browser assertion are also retained.
 

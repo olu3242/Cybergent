@@ -1,20 +1,21 @@
 {
   "type": "cybergents-rc1-compatible-source-manifest",
-  "version": 2,
-  "recordedAt": "2026-12-15T03:55:22.241309Z",
+  "version": 3,
+  "recordedAt": "2026-12-15T04:44:15.013226Z",
   "ownerFacingDate": "2026-12-14",
   "timezone": "America/Chicago",
   "cybergents": {
     "repository": "olu3242/Cybergent",
     "branch": "b01-consolidated",
     "reviewedBaseline": "08d0c4f2b54e0f7f7d3c7d977d6f6b6704ed83cd",
-    "implementationCandidate": "e30e6114a66a3c6f88adffa13e4e43a504911042",
+    "implementationCandidate": "e5e46ecbd239a9e6c14eda6f25802e31aca24a4f",
     "baseBranch": "main",
     "observedBase": "a6ca14f7730633bbfa665bd15ae6e5d19c6eea2c",
     "pullRequest": "https://github.com/olu3242/Cybergent/pull/2",
-    "workingHeadAtManifestGeneration": "e30e6114a66a3c6f88adffa13e4e43a504911042",
+    "workingHeadAtManifestGeneration": "e5e46ecbd239a9e6c14eda6f25802e31aca24a4f",
     "runtimeControlImplementation": "8815b5693c9b6e11b0b8bc38bd2fdc705075f789",
-    "priorFrozenImplementation": "572a50ca3d80f2371165d9785782645bf1d07fdc"
+    "priorFrozenImplementation": "572a50ca3d80f2371165d9785782645bf1d07fdc",
+    "priorImplementationCandidate": "e30e6114a66a3c6f88adffa13e4e43a504911042"
   },
   "iway": {
     "repository": "olu3242/I-WAY",
@@ -241,7 +242,7 @@
     },
     {
       "file": ".gitattributes",
-      "normalizedLfSha256": "d7b297e9f68f8de5fbdf52b8972b6aadaba939f53f494ff4c013a888f395d2c5"
+      "normalizedLfSha256": "5a03701810167f9cc20cc5396844497018184a4f44ed3e967adf3b9256e59829"
     },
     {
       "file": ".github/workflows/ci.yml",
@@ -560,7 +561,7 @@
       "normalizedLfSha256": "a6ae8b08f424d20c8e60aeadf3dcd2ba3800ad90e882651299c82e633523ef6b"
     }
   ],
-  "changedSourceDigest": "325ae989596abf41878a7c601b8540a2b61e234cbf39ada2aecc4b3f377072e2",
+  "changedSourceDigest": "1fad5e66b6e711eacc80d49a250798305f08e9085b951e2694dbe10325f35652",
   "runtime": {
     "verifiedNode": "24.16.0 local; CI Node24",
     "iwayMinimum": "24.13.0",
@@ -587,6 +588,66 @@
   "verification": {
     "baselineCi": "https://github.com/olu3242/Cybergent/actions/runs/49424737634",
     "rc1Ci": {
+      "recordedAt": "2026-12-15T04:40:34.296Z",
+      "sourceHead": "e5e46ecbd239a9e6c14eda6f25802e31aca24a4f",
+      "pinnedIway": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+      "runId": 49463941382,
+      "jobId": 152267610556,
+      "url": "https://github.com/olu3242/Cybergent/actions/runs/49463941382",
+      "conclusion": "success",
+      "default": {
+        "passed": 315,
+        "skipped": 5,
+        "failed": 0
+      },
+      "postgresql": {
+        "passed": 320,
+        "skipped": 0,
+        "failed": 0
+      },
+      "iway": {
+        "passed": 801,
+        "failed": 0
+      },
+      "migrations": 42,
+      "namedDatabaseChecks": 42,
+      "uploadedFiles": 5,
+      "artifact": {
+        "id": 16843343659,
+        "name": "local-verification-results",
+        "size_in_bytes": 42253,
+        "url": "https://api.github.com/repos/olu3242/Cybergent/actions/artifacts/16843343659",
+        "archive_download_url": "https://api.github.com/repos/olu3242/Cybergent/actions/artifacts/16843343659/zip",
+        "expired": false,
+        "created_at": "2026-12-15T04:37:43Z",
+        "expires_at": "2027-03-15T04:33:10Z",
+        "updated_at": "2026-12-15T04:37:43Z",
+        "digest": "sha256:1b32a21043b570b18ef9f5d56cc4d5d6d80b2ab0c060112b960fe23fb8b86505",
+        "workflow_run": {
+          "id": 49463941382,
+          "repository_id": 1482695928,
+          "head_repository_id": 1482695928,
+          "head_branch": "b01-consolidated",
+          "head_sha": "e5e46ecbd239a9e6c14eda6f25802e31aca24a4f"
+        }
+      },
+      "jobLogRetention": "Selected verbatim verification lines; full authoritative log remains on GitHub. Artifact digest is GitHub-reported, not an independently downloaded archive verification.",
+      "independentAcceptance": "NOT RUN",
+      "humanUat": "NOT RUN",
+      "hosted": "BLOCKED",
+      "t32": "PARTIAL/UNACCEPTED"
+    },
+    "local": "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/local-verification-scope.json",
+    "reporters": [
+      "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/regression-default.json",
+      "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/regression-postgresql.json",
+      "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/case-capture-postgresql.json"
+    ],
+    "originalCases": "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/original-case-summary.json",
+    "hosted": "BLOCKED by owner",
+    "externalIndependent": "NOT PERFORMED",
+    "humanUat": "NOT RUN; real local Auth/MFA and actual people pending",
+    "priorRc1Ci": {
       "type": "source-paired-coordinated-ci",
       "recordedAt": "2026-12-15T03:53:27.643Z",
       "url": "https://github.com/olu3242/Cybergent/actions/runs/49457906521",
@@ -638,16 +699,8 @@
       "verificationBoundary": "Actual GitHub Actions source/workflow and exact pinned second checkout; fixture Auth/MFA/model transports remain controlled. No merge or hosted/human/security-certification acceptance inferred.",
       "rawJobLogSha256": "2e38ff5883a99428d6ec548958ce1e5c1d0f051004625a58680e12f11191ff1d"
     },
-    "local": "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/local-verification-scope.json",
-    "reporters": [
-      "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/regression-default.json",
-      "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/regression-postgresql.json",
-      "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/case-capture-postgresql.json"
-    ],
-    "originalCases": "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/original-case-summary.json",
-    "hosted": "BLOCKED by owner",
-    "externalIndependent": "NOT PERFORMED",
-    "humanUat": "NOT RUN; real local Auth/MFA and actual people pending"
+    "finalLocalHandoff": "final-handoff/evidence/fd001fe9cac22b224a62b9926d4100ec64019c08/run-01/clean-reproduction.json",
+    "realAuthMfa": "BLOCKED: no approved healthy local provider demonstrated; controlled fixtures and real I-WAY application login do not verify Cybergents provider/TOTP."
   },
   "production": "NO-GO",
   "mergeAuthorization": "NOT GRANTED",
@@ -663,11 +716,82 @@
   },
   "executionStartingHead": "1ae469a8d3e4140787bd1159d20dbf45324b7254",
   "evidenceRoot": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01",
-  "evidencePackagingRevision": "The descendant documentation commit containing this manifest; exact SHA reported in final task delivery. Source pair and immutable raw receipts are independently identified here.",
+  "evidencePackagingRevision": "The descendant handoff documentation/tooling commit containing this manifest; exact final SHA is reported at delivery. Never substitute it for retained receipt source IDs.",
   "digestEncoding": "SHA256 of UTF-8 canonical sorted-key compact JSON inventory; each source file normalizes CRLF to LF. Raw evidence inventory hashes original bytes.",
   "ownerApprovedScopeDeferrals": {
     "T24": "Optional Ask deferred from RC1; NOT RUN; requirement preserved; not N/A",
     "T30": "Governed MCP Option B deferred from RC1; NOT RUN; R05/R16 preserved; not N/A",
     "receipt": "gap-closure/OWNER_SCOPE_DECISIONS.json"
+  },
+  "finalHandoff": {
+    "startingEvidenceCommit": "fd001fe9cac22b224a62b9926d4100ec64019c08",
+    "priorApplicationCandidate": "e30e6114a66a3c6f88adffa13e4e43a504911042",
+    "candidate": "e5e46ecbd239a9e6c14eda6f25802e31aca24a4f",
+    "sourceChange": "Enforce supabase/migrations/*.sql text eol=lf for clean Windows bootstrap; SQL blobs, SDK and control code unchanged.",
+    "originalScenarioReceiptSource": "e30e6114a66a3c6f88adffa13e4e43a504911042",
+    "nonRuntimePackagingFiles": [],
+    "releaseTooling": [
+      {
+        "file": "scripts/t28-preflight.mjs",
+        "normalizedLfSha256": "9ccfbc75f1fa52af1acb770c901d808144c6e71c814d9247bab1df734bfc96d8",
+        "role": "Read-only source/config-presence/loopback preflight; no authentication, infrastructure or gate acceptance",
+        "verification": "Syntax and ESLint passed; help0/invalid1; actual valid-source preflight2 BLOCKED, no Auth or infrastructure action. Normalized digests do not replace the documented LF-byte checkout check."
+      }
+    ],
+    "externalAcceptance": "Independent reviewer, actual humans/Auth/MFA, hosted, providers, customer and release authorization remain pending/blocked.",
+    "evidenceRoot": "docs/rc1/final-handoff/evidence/fd001fe9cac22b224a62b9926d4100ec64019c08/run-01",
+    "cleanReproduction": "29/29 on PGlite and real PostgreSQL;42 migrations/42 named checks each; fresh explicit core.autocrlf=true checkout has42 LF SQL files; failed e30 bootstrap retained.",
+    "sourceCi": {
+      "recordedAt": "2026-12-15T04:40:34.296Z",
+      "sourceHead": "e5e46ecbd239a9e6c14eda6f25802e31aca24a4f",
+      "pinnedIway": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+      "runId": 49463941382,
+      "jobId": 152267610556,
+      "url": "https://github.com/olu3242/Cybergent/actions/runs/49463941382",
+      "conclusion": "success",
+      "default": {
+        "passed": 315,
+        "skipped": 5,
+        "failed": 0
+      },
+      "postgresql": {
+        "passed": 320,
+        "skipped": 0,
+        "failed": 0
+      },
+      "iway": {
+        "passed": 801,
+        "failed": 0
+      },
+      "migrations": 42,
+      "namedDatabaseChecks": 42,
+      "uploadedFiles": 5,
+      "artifact": {
+        "id": 16843343659,
+        "name": "local-verification-results",
+        "size_in_bytes": 42253,
+        "url": "https://api.github.com/repos/olu3242/Cybergent/actions/artifacts/16843343659",
+        "archive_download_url": "https://api.github.com/repos/olu3242/Cybergent/actions/artifacts/16843343659/zip",
+        "expired": false,
+        "created_at": "2026-12-15T04:37:43Z",
+        "expires_at": "2027-03-15T04:33:10Z",
+        "updated_at": "2026-12-15T04:37:43Z",
+        "digest": "sha256:1b32a21043b570b18ef9f5d56cc4d5d6d80b2ab0c060112b960fe23fb8b86505",
+        "workflow_run": {
+          "id": 49463941382,
+          "repository_id": 1482695928,
+          "head_repository_id": 1482695928,
+          "head_branch": "b01-consolidated",
+          "head_sha": "e5e46ecbd239a9e6c14eda6f25802e31aca24a4f"
+        }
+      },
+      "jobLogRetention": "Selected verbatim verification lines; full authoritative log remains on GitHub. Artifact digest is GitHub-reported, not an independently downloaded archive verification.",
+      "independentAcceptance": "NOT RUN",
+      "humanUat": "NOT RUN",
+      "hosted": "BLOCKED",
+      "t32": "PARTIAL/UNACCEPTED"
+    },
+    "toolingSource": "Exact helper digest below; new handoff-head CI is separate from application-source CI.",
+    "ownerActionCenter": "EXTERNAL_BLOCKERS.md#consolidated-owner-action-center--final-rc1-handoff"
   }
 }

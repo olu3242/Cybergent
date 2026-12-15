@@ -1,6 +1,28 @@
-# RC1 consolidated acceptance-gap evidence index
+# RC1 final assurance and release handoff index
 
-The [single authoritative release register](../B01-B20_IMPLEMENTATION_REGISTER.md) owns statuses. Current exact pair: Cybergents `e30e6114a66a3c6f88adffa13e4e43a504911042` / I-WAY `92a93a6c03c53384b2cdce429be16c1decacbcc3`; source/runtime/evidence boundaries are explicit in the [manifest](RC04_RELEASE_MANIFEST.json). All37 original case IDs/criteria remain unchanged:33 LOCAL_PASS,1 PARTIAL(T32),0 UNMET,3 NOT RUN(T24/T28/T30). T32 remains UNACCEPTED. Owner-approved T24/T30 deferrals preserve both original requirements and NOT RUN; T28 requires actual humans. Hosted validation BLOCKED; live/production/merges NO-GO.
+Current compatible pair: Cybergents `e5e46ecbd239a9e6c14eda6f25802e31aca24a4f` / I-WAY `92a93a6c03c53384b2cdce429be16c1decacbcc3`. Starting evidence `fd001fe9cac22b224a62b9926d4100ec64019c08`; the final descendant handoff SHA is reported at delivery. [Single release register](../B01-B20_IMPLEMENTATION_REGISTER.md) and [manifest](RC04_RELEASE_MANIFEST.json) own status/source. No controlled local/CI result is independent cybersecurity review or human acceptance.
+
+| Required deliverable | Concrete artifact / actual boundary |
+|---|---|
+| 1 Frozen candidate manifest | [Manifest](RC04_RELEASE_MANIFEST.json); corrected source/SDK/wire/42 migration hashes plus separate release-tooling digest |
+| 2–4 T32 reviewer kit, original matrix and reproduction | [Kit/matrix/diagrams](gap-closure/T32_PREDICATE_REVIEW.md), [reviewer handoff](RC09_INDEPENDENT_REVIEW_HANDOFF.md), [unsigned findings/acceptance forms](gap-closure/T32_REVIEW_AND_ACCEPTANCE_FORMS.md), [actual clean proof](final-handoff/evidence/fd001fe9cac22b224a62b9926d4100ec64019c08/run-01/clean-reproduction.json) |
+| 5–8 T28 sandbox, owner/operator runbooks and forms | [One startup procedure](gap-closure/T28_LOCAL_SANDBOX.md), [owner](gap-closure/T28_BUSINESS_OWNER_RUNBOOK.md), [operator](gap-closure/T28_OPERATOR_RUNBOOK.md), [unsigned forms](gap-closure/T28_SIGNOFF_TEMPLATE.md);17 human steps, actual T28 NOT RUN |
+| 9 Real Auth/MFA matrix | [15-item classified assurance matrix](gap-closure/AUTH_MFA_ASSURANCE.md), [read-only preflight](../../scripts/t28-preflight.mjs); actual provider/human verification blocked |
+| 10 Coordinated PR checklist | [Compatibility and reviewer checklist](RC04_COMPATIBILITY_AND_SEQUENCE.md); draft/unmerged, exact pair/bases and independent expertise/questions |
+| 11–13 Staging/configuration/migration/rollback | [Activation/rollback package](RC05_STAGING_MIGRATION_ROLLBACK.md), [names-only76-row inventory](RC05_ENVIRONMENT_INVENTORY.csv); no hosted writes/infrastructure creation |
+| 14 Evidence integrity report | [Final local report](final-handoff/RC1_FINAL_LOCAL_ASSURANCE.md), [start integrity](final-handoff/evidence/fd001fe9cac22b224a62b9926d4100ec64019c08/run-01/integrity-start.json), [new artifact inventory](final-handoff/evidence/fd001fe9cac22b224a62b9926d4100ec64019c08/run-01/artifact-inventory.json); all historical evidence retained |
+| 15 Consolidated owner action center | [Single existing blocker/action center](EXTERNAL_BLOCKERS.md#consolidated-owner-action-center--final-rc1-handoff); decisions A–I map to EXT records, supplied decisions not asked again |
+| 16–18 Findings/risks/blockers | [Findings CSV](RC01_FINDINGS_REGISTER.csv), [risks](RESIDUAL_RISKS.md), [single blockers](EXTERNAL_BLOCKERS.md) |
+| 19 Final local assurance report | [Actual work, defect, verification, ten controls and stop conditions](final-handoff/RC1_FINAL_LOCAL_ASSURANCE.md) |
+| 20 RC1 readiness assessment | [Single current release authority](../B01-B20_IMPLEMENTATION_REGISTER.md); sixteen separate gates, T32 unaccepted, T28 not run, hosted/live/production holds |
+
+The existing e30 source-paired34 receipts,52-case capture,nine screenshots, original T04/T20 UNMET history, intermediate failed runs and approved T24/T30 decisions remain immutable below. No original criterion or case status was manufactured.
+
+## Historical acceptance-gap evidence map (fd001fe)
+
+### Retained fd001fe acceptance-gap artifact map
+
+The [single authoritative release register](../B01-B20_IMPLEMENTATION_REGISTER.md) owns statuses. Historical source pair: Cybergents `e30e6114a66a3c6f88adffa13e4e43a504911042` / I-WAY `92a93a6c03c53384b2cdce429be16c1decacbcc3`; source/runtime/evidence boundaries are explicit in the [manifest](RC04_RELEASE_MANIFEST.json). All37 original case IDs/criteria remain unchanged:33 LOCAL_PASS,1 PARTIAL(T32),0 UNMET,3 NOT RUN(T24/T28/T30). T32 remains UNACCEPTED. Owner-approved T24/T30 deferrals preserve both original requirements and NOT RUN; T28 requires actual humans. Hosted validation BLOCKED; live/production/merges NO-GO.
 
 | Required final deliverables | Reviewable artifact / evidence boundary |
 |---|---|

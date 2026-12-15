@@ -1,0 +1,75 @@
+{
+  "recordedAt": "2026-12-15T04:35:09.982Z",
+  "ownerFacingDate": "2026-12-14",
+  "timezone": "America/Chicago",
+  "classification": "READ_ONLY_LOCAL_AVAILABILITY_INSPECTION",
+  "sourceInspectionHead": "e5e46ecbd239a9e6c14eda6f25802e31aca24a4f",
+  "node": "v24.16.0",
+  "configurationPresent": false,
+  "dockerContexts": {
+    "exitCode": 0,
+    "output": "default|npipe:////./pipe/docker_engine\ndesktop-linux|npipe:////./pipe/dockerDesktopLinuxEngine"
+  },
+  "localDockerReadOnlyProbes": [
+    {
+      "context": "default",
+      "exitCode": 1,
+      "output": "failed to connect to the docker API at npipe:////./pipe/docker_engine; check if the path is correct and if the daemon is running: open //./pipe/docker_engine: The system cannot find the file specified."
+    },
+    {
+      "context": "desktop-linux",
+      "exitCode": 1,
+      "output": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified."
+    }
+  ],
+  "loopbackPorts": [
+    {
+      "host": "127.0.0.1",
+      "port": 3000,
+      "listening": false
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 4180,
+      "listening": false
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 54321,
+      "listening": false
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 54322,
+      "listening": false
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 54323,
+      "listening": false
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 54324,
+      "listening": false
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 55439,
+      "listening": false
+    }
+  ],
+  "actualLocalProviderVerification": "NOT RUN",
+  "hostedProviderVerification": "BLOCKED",
+  "actualHumanUat": "NOT RUN",
+  "t28": "NOT RUN",
+  "infrastructureCreated": false,
+  "servicesStarted": false,
+  "providerAccountsCreated": false,
+  "mfaEnrolled": false,
+  "hostedAccessed": false,
+  "limitations": [
+    "Only enumerated Docker contexts and loopback ports inspected; alternative environment existence is not disproved.",
+    "TCP listener identity and Auth/MFA behavior are not verified."
+  ]
+}
