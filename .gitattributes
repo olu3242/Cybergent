@@ -6,3 +6,7 @@ docs/rc1/evidence/** -text
 docs/rc1/gap-closure/evidence/** -text
 docs/rc1/gap-closure/evidence/**/*.log -text -whitespace
 docs/rc1/gap-closure/history/** -text
+# Keep function-definition patch markers stable in clean Windows checkouts.
+supabase/migrations/*.sql text eol=lf
+docs/rc1/final-handoff/evidence/** -text
+docs/rc1/final-handoff/evidence/**/*.log -text -whitespace
