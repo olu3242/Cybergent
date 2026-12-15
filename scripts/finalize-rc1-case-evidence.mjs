@@ -2,7 +2,7 @@
 // Preview: node scripts/finalize-rc1-case-evidence.mjs --source=<40hex> --iway=<40hex>
 // Apply:   same command with --apply. No product, test, release, or manifest writes.
 import {readFileSync,readdirSync,writeFileSync,renameSync} from 'node:fs';
-import {resolve,relative,basename} from 'node:path';
+import {resolve,relative,basename,isAbsolute} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -10,15 +10,15 @@ import assert from 'node:assert/strict';
 const root=resolve(fileURLToPath(new URL('../',import.meta.url)));
 const paths={matrix:resolve(root,'kit/Test_Matrix.csv'),log:resolve(root,'kit/Evidence_Log.csv'),register:resolve(root,'docs/rc1/RC03_T_CASE_ACCEPTANCE.md')};
 const args=process.argv.slice(2),apply=args.includes('--apply');
-assert(args.every(a=>a==='--apply'||/^--(?:source|iway)=[a-f0-9]{40}$/.test(a)),'Use --source=<40hex> --iway=<40hex> [--apply]');
+assert(args.every(a=>a==='--apply'||/^--(?:source|iway)=[a-f0-9]{40}$/.test(a)||/^--evidence-root=docs\/rc1\/gap-closure\/evidence\/[a-zA-Z0-9_./-]+$/.test(a)),'Use --source=<40hex> --iway=<40hex> --evidence-root=docs/rc1/gap-closure/evidence/<version>/<run> [--apply]');
 const option=name=>args.find(a=>a.startsWith(`--${name}=`))?.slice(name.length+3);
 const source=option('source'),iway=option('iway');
 assert(source&&iway,'Explicit captured Cybergents and I-WAY revisions are required; current Git HEAD is never substituted.');
 const caseIds=Array.from({length:37},(_,i)=>`T${String(i+1).padStart(2,'0')}`);
 const special={
- T24:{disposition:'APPLICABILITY_PENDING',reason:'Conditional optional Ask delivery is not established; advisory security specialists do not substitute for the original assistant stimulus.'},
+ T24:{disposition:'OWNER_APPROVED_SCOPE_DEFERRAL',reason:'Owner approved deferring optional Ask from RC1; original requirement/conditional applicability preserved, NOT RUN and not N/A. Advisory specialists do not substitute for the original stimulus. See gap-closure/OWNER_SCOPE_DECISIONS.json.'},
  T28:{disposition:'BLOCKED_HUMANS',reason:'Actual business-owner/operator reproduction, human fallback and attributable sign-off remain unperformed; see EXT-07 and RC09 UAT.'},
- T30:{disposition:'APPLICABILITY_PENDING',reason:'No delivered governed MCP connector is established by the supported SDK/REST pair; original wrong-resource MCP-token stimulus remains unexecuted.'},
+ T30:{disposition:'OWNER_APPROVED_SCOPE_DEFERRAL',reason:'Owner approved Option B: defer governed MCP from RC1; original requirement and R05/R16 preserved, NOT RUN and not N/A. SDK/REST evidence is not MCP security coverage. See gap-closure/OWNER_SCOPE_DECISIONS.json.'},
 };
 
 function parseCsv(text){
@@ -37,7 +37,7 @@ function parseCsv(text){
 }
 function csv(table){const cell=value=>'"'+String(value??'').replaceAll('"','""')+'"';return [table.header,...table.rows.map(r=>table.header.map(k=>r[k]))].map(r=>r.map(cell).join(',')).join('\r\n')+'\r\n';}
 const read=p=>readFileSync(p,'utf8');
-const originals={matrix:read(paths.matrix),log:read(paths.log),register:read(paths.register)};
+const originals={matrix:read(paths.matrix),log:read(paths.log),register:read(paths.register).replaceAll('\r\n','\n')};
 const matrix=parseCsv(originals.matrix),log=parseCsv(originals.log);
 assert.deepEqual(matrix.rows.map(r=>r['Test ID']),caseIds,'Preserve exactly T01–T37 in original order');
 for(const column of ['Status','Actual result','Evidence IDs','Run date'])assert(matrix.header.includes(column),`Missing matrix column ${column}`);
@@ -47,7 +47,10 @@ const originalCells=matrix.rows.map(r=>Object.fromEntries(immutable.map(k=>[k,r[
 const originalWording=[...originals.register.matchAll(/^- \*\*(?:Original setup\/stimulus \(verbatim\)|Expected result \(verbatim\)|Required original evidence \(verbatim\)):\*\*.*$/gm)].map(m=>m[0]);
 assert.equal(originalWording.length,111,'Expected three preserved original wording fields per case');
 
-const directory=resolve(root,'docs/rc1/evidence/cases'),receipts=[];
+const requested=option('evidence-root');assert(requested,'Explicit versioned --evidence-root is required; historical raw receipts are immutable');
+const evidenceRoot=resolve(root,requested),captureRelative=relative(root,evidenceRoot).replaceAll('\\','/');
+assert(!isAbsolute(captureRelative)&&captureRelative.startsWith('docs/rc1/gap-closure/evidence/')&&!captureRelative.includes('..'),'Invalid evidence root');
+const directory=resolve(evidenceRoot,'cases'),receipts=[];
 for(const filename of readdirSync(directory).filter(f=>f.endsWith('.json')).sort()){
  const path=resolve(directory,filename),raw=read(path),r=JSON.parse(raw);
  assert(typeof r.caseId==='string'&&basename(filename,'.json')===r.caseId,`Receipt ID/filename mismatch: ${filename}`);
@@ -65,6 +68,7 @@ for(const filename of readdirSync(directory).filter(f=>f.endsWith('.json')).sort
  receipts.push({r,ids,path,hash:createHash('sha256').update(raw).digest('hex'),reference:relative(root,path).replaceAll('\\','/')});
 }
 assert(receipts.length,'No captured original-case receipts; no output generated');
+// Current status may cite a new receipt; all earlier receipts and Evidence_Log rows remain immutable.
 // A direct case receipt supersedes only the partial shared T26/T32 characterization.
 // Never pick an arbitrary timestamp or test title to resolve duplicate direct evidence.
 const selected=new Map();
@@ -122,7 +126,7 @@ for(const id of caseIds){
  section=section.replace(new RegExp(`\n<!-- RC03_RECEIPT_${id}_START -->[\\s\\S]*?<!-- RC03_RECEIPT_${id}_END -->\n?`),'');
  const originalRow=matrix.rows.find(r=>r['Test ID']===id);
  if(entry){
-  const {r,reference,hash}=entry.item,link=`[${r.caseId} receipt](evidence/cases/${basename(reference)})`,ownerLock=id==='T32'?' **UNACCEPTED per owner; no release acceptance is inferred.**':'';
+  const {r,hash}=entry.item,link=`[${r.caseId} receipt](${relative(resolve(root,'docs/rc1'),entry.item.path).replaceAll('\\','/')})`,ownerLock=id==='T32'?' **UNACCEPTED per owner; no release acceptance is inferred.**':'';
   section=bullet(section,'Environment / exact revision',`${md(r.environment)}; ${md(r.backend??'recorded backend')}; exact Cybergents \`${r.sourceRevision}\` / I-WAY \`${r.iwayRevision}\`; captured ${r.recordedAt}. No hosted or actual human run is inferred.`);
   section=bullet(section,'Actual executed supporting result',`${link} records **${status}**, with actual persisted-state/diagnostic values under \`actual\`. Inspect those observations against the preserved original criterion; test titles/counts are not acceptance evidence.${ownerLock}`);
   section=bullet(section,'Evidence classification',`CONTROLLED_LOCAL_${status.replaceAll(' ','_')}; ${md(r.evidenceClass??r.environment)}. External acceptance remains NOT RUN/PENDING.`);
@@ -144,7 +148,7 @@ for(const id of caseIds){
  register=register.replace(tablePattern,`|[${id}](#${id.toLowerCase()})|${entry?`CONTROLLED LOCAL ${status}`:special[id]?.disposition??'LOCAL NOT RUN'}|${status}${id==='T32'?'; UNACCEPTED per owner':''}; hosted/human acceptance NOT RUN|`);
 }
 const totals=Object.fromEntries(['LOCAL_PASS','PARTIAL','UNMET','NOT RUN'].map(status=>[status,[...statuses.values()].filter(s=>s===status).length]));
-const disposition=`## Remaining-work disposition audit\n\nThis register covers **37 original IDs**, not a unit-test count. At the explicit captured pair Cybergents \`${source}\` / I-WAY \`${iway}\`, controlled local receipt dispositions are **${totals.LOCAL_PASS} LOCAL_PASS, ${totals.PARTIAL} PARTIAL, ${totals.UNMET} UNMET and ${totals['NOT RUN']} NOT RUN**. ${selected.size} original IDs have retained receipts referenced in Evidence_Log. LOCAL_PASS describes captured local predicates only; no hosted, actual human UAT, independent external acceptance or release approval is inferred.\n\nT24 and T30 retain applicability pending; T28 requires actual human reproduction/sign-off. See [remaining applicability/human audit](RC03_REMAINING_APPLICABILITY.md). T32 remains **UNACCEPTED per owner**, even if local fencing proof passes. UNMET/PARTIAL cases keep their captured limitations and local findings; missing local work is not relabeled a credentials blocker. See [canonical status](../B01-B20_IMPLEMENTATION_REGISTER.md) and the [single external blocker register](EXTERNAL_BLOCKERS.md).\n\n`;
+const disposition=`## Remaining-work disposition audit\n\nThis register covers **37 original IDs**, not a unit-test count. At the explicit captured pair Cybergents \`${source}\` / I-WAY \`${iway}\`, controlled local receipt dispositions are **${totals.LOCAL_PASS} LOCAL_PASS, ${totals.PARTIAL} PARTIAL, ${totals.UNMET} UNMET and ${totals['NOT RUN']} NOT RUN**. ${selected.size} original IDs have retained receipts referenced in Evidence_Log. LOCAL_PASS describes captured local predicates only; no hosted, actual human UAT, independent external acceptance or release approval is inferred.\n\nT24 and T30 have owner-approved RC1 scope deferrals; both remain NOT RUN with original requirements preserved and no N/A or scenario acceptance. T28 requires actual human reproduction/sign-off. See [remaining applicability/human audit](RC03_REMAINING_APPLICABILITY.md). T32 remains **UNACCEPTED per owner**, even if local fencing proof passes. UNMET/PARTIAL cases keep their captured limitations and local findings; missing local work is not relabeled a credentials blocker. See [canonical status](../B01-B20_IMPLEMENTATION_REGISTER.md) and the [single external blocker register](EXTERNAL_BLOCKERS.md).\n\n`;
 assert(/## Remaining-work disposition audit\n[\s\S]*?(?=## T01\n)/.test(register),'Missing disposition section');
 register=register.replace(/## Remaining-work disposition audit\n[\s\S]*?(?=## T01\n)/,disposition);
 assert.deepEqual([...register.matchAll(/^- \*\*(?:Original setup\/stimulus \(verbatim\)|Expected result \(verbatim\)|Required original evidence \(verbatim\)):\*\*.*$/gm)].map(m=>m[0]),originalWording,'Original Markdown stimulus/criterion/evidence changed');
@@ -153,4 +157,4 @@ assert(statuses.get('T32')!=='LOCAL_PASS','T32 owner acceptance lock violated');
 const outputs={matrix:csv(matrix),log:csv(log),register};
 // All parsing/provenance/immutability checks finish before any destination changes.
 if(apply){for(const key of Object.keys(paths))writeFileSync(paths[key]+'.rc03.tmp',outputs[key]);for(const key of Object.keys(paths))renameSync(paths[key]+'.rc03.tmp',paths[key]);}
-console.log(JSON.stringify({mode:apply?'APPLIED':'PREVIEW_ONLY',sourceRevision:source,iwayRevision:iway,originalCaseCount:37,receiptFileCount:receipts.length,originalIdsWithReceipts:selected.size,localStatusCounts:totals,unexecutedOriginalIds:caseIds.filter(id=>!selected.has(id)),applicabilityPending:['T24','T30'],actualHumansPending:['T28'],t32Acceptance:'UNACCEPTED',newEvidenceLogRows:newLogRows.length,externalAcceptance:'NOT RUN / PENDING',files:Object.values(paths).map(p=>relative(root,p).replaceAll('\\','/'))},null,2));
+console.log(JSON.stringify({mode:apply?'APPLIED':'PREVIEW_ONLY',sourceRevision:source,iwayRevision:iway,originalCaseCount:37,receiptFileCount:receipts.length,originalIdsWithReceipts:selected.size,localStatusCounts:totals,unexecutedOriginalIds:caseIds.filter(id=>!selected.has(id)),ownerApprovedScopeDeferrals:['T24','T30'],applicabilityPending:[],actualHumansPending:['T28'],t32Acceptance:'UNACCEPTED',newEvidenceLogRows:newLogRows.length,externalAcceptance:'NOT RUN / PENDING',files:Object.values(paths).map(p=>relative(root,p).replaceAll('\\','/'))},null,2));

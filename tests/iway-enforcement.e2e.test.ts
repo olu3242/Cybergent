@@ -1,3 +1,4 @@
+import {rc1CaptureRoot} from "./rc1-capture";
 // Controlled local cross-application verification: real I-WAY SQLite + actual Cybergents route handlers,
 // engine, API-key authentication/rate limits, and migrations. Supabase transport is replaced with SQL;
 // Supabase Auth claims for the two synthetic humans are fixtures, never a hosted MFA claim.
@@ -14,6 +15,7 @@ import {createDb} from "../scripts/db-harness.mjs";
 import {generateApiKey,hmacHex} from "@/lib/keys";
 import {runWorkflowSteps,WORKFLOWS} from "@/lib/workflows";
 import {CybergentsAdapter} from "@/lib/integrations/cybergents-adapter";
+import {canonicalBody,isFenceRequest,isFenceAcknowledgement,verifyFenceMessage,FENCE_MAX_BYTES} from "@/lib/integrations/fencing-protocol";
 import {ReferenceLedger} from "../examples/reference-ledger";
 import {collectAudit,signAudit,verifyAudit} from "@/lib/audit/package";
 import {auditPdf} from "@/lib/audit/pdf";
@@ -180,7 +182,7 @@ describe.skipIf(!iwayAvailable)("W04/W10 actual local I-WAY enforcement (require
    const issuer="https://local-verification.cybergents.invalid";const audit=await signAudit(payload as unknown as Record<string,unknown>,{config,issuer,id:randomUUID(),signedBy:OWNER});
    await expect(verifyAudit(audit,{issuer,keys:passportPublicKeys(config).keys})).resolves.toBeDefined();
    await expect(verifyAudit({...audit,payload:{...payload,altered:true}},{issuer,keys:passportPublicKeys(config).keys})).rejects.toThrow(/modified/);
-   const directory=join(import.meta.dirname,process.env.CG_CAPTURE_RC1_EVIDENCE==="1"?"../docs/rc1/evidence/workflow":"../docs/evidence/local-2026-12-14");await mkdir(directory,{recursive:true});
+   const directory=process.env.CG_CAPTURE_RC1_EVIDENCE==="1"?join(rc1CaptureRoot(),"workflow"):join(import.meta.dirname,"../docs/evidence/local-2026-12-14");await mkdir(directory,{recursive:true});
    await writeFile(join(directory,"integrated-audit.json"),JSON.stringify(audit,null,2));await writeFile(join(directory,"trusted-public-jwks.json"),JSON.stringify(passportPublicKeys(config),null,2));
    await writeFile(join(directory,"integrated-audit.pdf"),await auditPdf(audit));
    // Optional local evidence capture uses the actual governed row from this test, never a seeded UI facsimile.
@@ -229,7 +231,7 @@ describe.skipIf(!iwayAvailable)("W04/W10 actual local I-WAY enforcement (require
   expect((await h.one("select origin from public.agents where id=$1",[authorized.agent_id])).origin).toBe("external");
   const receipt=lookupCybergentsReceipt(f.store,f.manager.tenantId,f.dispatcher.id,permitted.idempotencyKey);expect(receipt.load_id).toBe(load.id);
   if(process.env.CG_CAPTURE_EVIDENCE==="1"){
-   const directory=join(import.meta.dirname,process.env.CG_CAPTURE_RC1_EVIDENCE==="1"?"../docs/rc1/evidence/workflow":"../docs/evidence/local-2026-12-14");await mkdir(directory,{recursive:true});
+   const directory=process.env.CG_CAPTURE_RC1_EVIDENCE==="1"?join(rc1CaptureRoot(),"workflow"):join(import.meta.dirname,"../docs/evidence/local-2026-12-14");await mkdir(directory,{recursive:true});
    await writeFile(join(directory,"external-business-mutation.json"),JSON.stringify({generatedAt:new Date().toISOString(),scope:"Actual local external-agent I-WAY mutation; controlled JWKS/Supabase transports and human MFA fixtures; organization ownership is locally reviewed, no independent business assurance",initialIdentity:initial.identity,initialDelegation:initial.delegation_recorded,missingAuthorityMutation:false,signedDelegation:authorized.delegation_recorded,receipt,before:load,after:result},null,2));
   }
  },60000);
@@ -268,7 +270,33 @@ async function originalReceipt(id:string,description:string,steps:string[],expec
   actors:[{id:OWNER,role:"synthetic owner/approver with fixture Auth/MFA claims"},{id:REVIEWER,role:"distinct synthetic security reviewer with fixture Auth/MFA claims"}],
   prerequisites:["actual I-WAY session/CSRF", "reviewed workload/deployment", "authorized immutable assignment/run", "current authenticated telemetry/posture", "synthetic-only consent applicability explicitly reviewed"],steps,expected,actual,localVerification:scope,hosted:"NOT RUN",humanUat:"NOT RUN",
   limitations:["Supabase HTTP transport and human Auth/MFA are controlled fixtures; SQL, API-key authentication, gateway routes and SQLite effects are real.","Concurrent HTTP uses one test SQL transport pool; separate PostgreSQL concurrency regressions use eight independent sessions.","Local case verification does not establish hosted, external independent or human acceptance."]};
- const directory=join(import.meta.dirname,"../docs/rc1/evidence/cases");await mkdir(directory,{recursive:true});await writeFile(join(directory,id+".json"),JSON.stringify(receipt,null,2)+"\n");
+ const directory=join(rc1CaptureRoot(),"cases");await mkdir(directory,{recursive:true});await writeFile(join(directory,id+".json"),JSON.stringify(receipt,null,2)+"\n",{flag:"wx"});
+}
+type FenceWireExchange={request:{observedAt:string;method:string;path:string;headers:Record<string,string>;body:Record<string,unknown>;rawBody:string;sha256:string;canonicalSha256:string;authenticationVerified:boolean};
+ acknowledgement:{observedAt:string;httpStatus:number;headers:Record<string,string>;body:Record<string,unknown>;rawBody:string;sha256:string;canonicalSha256:string;authenticationVerified:boolean;requestScopeVerified:boolean}};
+/** Transparent, bounded test-only wire observer. It forwards the actual signed request
+ * and response unchanged; the production I-WAY/worker verifiers remain authoritative.
+ * Only protocol headers are retained: no API keys, cookies, CSRF values or MAC secrets. */
+async function observeFencingWire(target:string){
+ const exchanges:FenceWireExchange[]=[],headersOf=(headers:Headers)=>Object.fromEntries(["content-type","cg-fence-key-id","cg-fence-timestamp","cg-fence-signature"].map(name=>[name,headers.get(name)??""]));
+ const server=createServer(async(req,res)=>{
+  try{
+   const chunks:Buffer[]=[];let bytes=0;for await(const chunk of req){const part=Buffer.from(chunk);bytes+=part.length;if(bytes>FENCE_MAX_BYTES)throw new Error("Bounded control evidence exceeded");chunks.push(part);}
+   const rawRequest=Buffer.concat(chunks).toString("utf8"),requestBody=JSON.parse(rawRequest) as Record<string,unknown>,requestHeaders=new Headers(req.headers as Record<string,string>),requestAt=Date.now();
+   const forwarded=headersOf(requestHeaders),upstream=await fetch(target+"/api/ops/security/fence",{method:"POST",headers:forwarded,body:rawRequest,redirect:"error",signal:AbortSignal.timeout(8000)});
+   const rawAck=await upstream.text();if(Buffer.byteLength(rawAck)>FENCE_MAX_BYTES)throw new Error("Bounded acknowledgment evidence exceeded");
+   const ackBody=JSON.parse(rawAck) as Record<string,unknown>,ackAt=Date.now(),ackHeaders=headersOf(upstream.headers);
+   exchanges.push({request:{observedAt:new Date(requestAt).toISOString(),method:req.method??"",path:req.url??"",headers:forwarded,body:requestBody,rawBody:rawRequest,
+    sha256:createHash("sha256").update(rawRequest).digest("hex"),canonicalSha256:createHash("sha256").update(canonicalBody(requestBody)).digest("hex"),
+    authenticationVerified:isFenceRequest(requestBody)&&forwarded["cg-fence-key-id"]==="local-control-1"&&verifyFenceMessage("CG-FENCE/3","local-control-1",fencingSecret,forwarded["cg-fence-timestamp"]!,forwarded["cg-fence-signature"]!,requestBody,requestAt)},
+    acknowledgement:{observedAt:new Date(ackAt).toISOString(),httpStatus:upstream.status,headers:ackHeaders,body:ackBody,rawBody:rawAck,
+     sha256:createHash("sha256").update(rawAck).digest("hex"),canonicalSha256:createHash("sha256").update(canonicalBody(ackBody)).digest("hex"),
+     authenticationVerified:ackHeaders["cg-fence-key-id"]==="local-control-1"&&verifyFenceMessage("CG-FENCE-ACK/3","local-control-1",fencingSecret,ackHeaders["cg-fence-timestamp"]!,ackHeaders["cg-fence-signature"]!,ackBody,ackAt),
+     requestScopeVerified:isFenceRequest(requestBody)&&isFenceAcknowledgement(ackBody,requestBody,ackAt)}});
+   res.writeHead(upstream.status,Object.fromEntries(upstream.headers));res.end(rawAck);
+  }catch{res.writeHead(502,{"content-type":"application/json"});res.end('{"error":"Bounded local control evidence observer unavailable"}');}
+ });
+ const url=await listen(server);cleanup.push(()=>new Promise<void>(done=>server.close(()=>done())));return {url,server,exchanges};
 }
 describe.skipIf(!iwayAvailable)("RC03 original case-level controlled local execution",()=>{
  it("T05 refuses a known agent with a mismatched workload credential and leaves actual state unchanged",async()=>{
@@ -341,15 +369,23 @@ describe.skipIf(!iwayAvailable)("RC03 original case-level controlled local execu
   await userRpc(OWNER,"cast_vote",[secondRequest.id,"approve",secondRequest.binding_hash,"approver"],true);await userRpc(REVIEWER,"cast_vote",[secondRequest.id,"approve",secondRequest.binding_hash,"security_admin"],true);
   let issued:Record<string,unknown>|undefined,secondIssued:Record<string,unknown>|undefined,releaseSecond=()=>{},observeSecond=()=>{};
   const secondResponseHeld=new Promise<void>(resolve=>{observeSecond=resolve;}),secondResponseMayReturn=new Promise<void>(resolve=>{releaseSecond=resolve;});
+  const controlWire=await observeFencingWire(c.url);configureFencing(controlWire.url);
   state.afterGrant=async grant=>{secondIssued=grant;observeSecond();await secondResponseMayReturn;};
   const pendingSecond=sendSecond();
   try{
    await secondResponseHeld;expect(Date.parse(secondIssued!.validUntil as string)).toBeGreaterThan(Date.now());
    state.afterGrant=async grant=>{issued=grant;expect(Date.parse(secondIssued!.validUntil as string)).toBeGreaterThan(Date.now());await contain(c);};
-   try{expect((await c.send()).status).toBe(403);}finally{state.afterGrant=null;}
+   let affectedRefusal:{status:number;body:unknown;observedAt:string}|undefined;
+   try{const response=await c.send();affectedRefusal={status:response.status,body:await response.json(),observedAt:new Date().toISOString()};expect(response.status).toBe(403);}finally{state.afterGrant=null;}
    expect(issued).toBeDefined();const afterFenceBeforeUnrelated=c.snapshot();expect(afterFenceBeforeUnrelated).toEqual(before);
    const incident=await containment(c.identity);expect(incident.status).toBe("contained");expect(incident.fencing_state).toBe("acknowledged");expect(incident.connector_ack_at).toBeTruthy();expect(incident.provider_revoked_at).toBeNull();
-   const later={...c.command,expectedVersion:c.snapshot().load.version,idempotencyKey:randomUUID()};expect((await c.send(later)).status).toBe(403);
+   expect(controlWire.exchanges).toHaveLength(1);const signedControlExchange=controlWire.exchanges[0]!;
+   expect(signedControlExchange.request.authenticationVerified).toBe(true);expect(signedControlExchange.acknowledgement.authenticationVerified).toBe(true);expect(signedControlExchange.acknowledgement.requestScopeVerified).toBe(true);
+   expect(signedControlExchange.request.body).toMatchObject({workspaceId:ws,connectionId:conn,agentId:c.stable,epoch:String(incident.fencing_epoch)});
+   const durableFence=await h.one("select id,nonce,workspace_id,connection_id,agent_id,stable_agent_id,epoch::text epoch,status,requested_at,acknowledged_at,acknowledgement from app.binding_fence_requests where incident_id=$1",[incident.id]);
+   expect(durableFence.status).toBe("acknowledged");expect(durableFence.id).toBe(signedControlExchange.request.body.requestId);expect(durableFence.nonce).toBe(signedControlExchange.request.body.nonce);
+   expect(durableFence.acknowledgement).toEqual(signedControlExchange.acknowledgement.body);
+   const later={...c.command,expectedVersion:c.snapshot().load.version,idempotencyKey:randomUUID()},laterResponse=await c.send(later),newClaimRefusal={status:laterResponse.status,body:await laterResponse.json(),observedAt:new Date().toISOString()};expect(laterResponse.status).toBe(403);
    // Return the already-issued unrelated claim only after the primary ACK. Its
    // real /admit, local mutation and receipt must still succeed independently.
    releaseSecond();expect((await pendingSecond).status).toBe(200);
@@ -361,8 +397,8 @@ describe.skipIf(!iwayAvailable)("RC03 original case-level controlled local execu
    expect(c.local.store.get("load",c.load.id,c.local.manager.tenantId)).toEqual(before.load);expect(lookupCybergentsReceipt(c.local.store,c.local.manager.tenantId,c.local.dispatcher.id,c.command.idempotencyKey)).toBeNull();
    expect((await sendSecond()).status).toBe(200);expect(c.local.store.get("load",secondLoad.id,c.local.manager.tenantId)).toEqual(secondAfter);expect(c.snapshot()).toMatchObject({assignments:1,receipts:1});
    expect((await h.one("select count(*)::int n from app.execution_attempts where request_id=$1",[secondRequest.id])).n).toBe(1);
-   await originalReceipt("T26-T32","Targeted authenticated fencing denies affected claim while separately verified binding executes once",["Register two actual CG identities/credentials/deployments/governance runs on one I-WAY store and connection","Publish both bindings' telemetry and complete posture before reviewing both exact commands","Authenticate distinct I-WAY dispatch sessions and obtain both independent fixture-human approval roles for each command","Issue and pause unrelated claim; issue affected claim while both remain valid","Run actual signed primary binding fence and verify durable ACK before returning affected claim","Observe affected admission denial and unchanged actual business state","Return unrelated claim only after ACK; observe real online final admission, one actual assignment and durable receipt","Deny fresh affected commands and replay unrelated command without a second effect"],"Joined local mutation-prevention and unaffected-binding proof; T32 formal acceptance remains blocked pending coordinated acceptance review",{agentId:c.identity,stableId:c.stable,...c.governance,requestRef:r.ref,claim:issued,incident,before,afterFenceBeforeUnrelated,affectedLoadAfterUnrelated:c.local.store.get("load",c.load.id,c.local.manager.tenantId),bindings,unrelated:{agentId:secondIdentity,stableId:secondStable,actorId:secondActor.id,...secondGovernance,requestRef:secondRequest.ref,claim:secondIssued,agent:secondAgent,attempt:secondAttempt,before:secondLoad,after:secondAfter,receipt:secondReceipt,session:"Actual synthetic I-WAY login/CSRF; fixture humans approve via migrated SQL"},globalAfter:c.snapshot(),newAttemptDenied:true,t32Acceptance:"UNACCEPTED_RELEASE_BLOCKER"},"PARTIAL");
-  }finally{state.afterGrant=null;releaseSecond();await pendingSecond.catch(()=>{});}
+   await originalReceipt("T26-T32","Targeted authenticated fencing denies affected claim while separately verified binding executes once",["Register two actual CG identities/credentials/deployments/governance runs on one I-WAY store and connection","Publish both bindings' telemetry and complete posture before reviewing both exact commands","Authenticate distinct I-WAY dispatch sessions and obtain both independent fixture-human approval roles for each command","Issue and pause unrelated claim; issue affected claim while both remain valid","Run actual signed primary binding fence and verify durable ACK before returning affected claim","Observe affected admission denial and unchanged actual business state","Return unrelated claim only after ACK; observe real online final admission, one actual assignment and durable receipt","Deny fresh affected commands and replay unrelated command without a second effect"],"Joined local mutation-prevention and unaffected-binding proof; T32 formal acceptance remains blocked pending coordinated acceptance review",{agentId:c.identity,stableId:c.stable,...c.governance,requestRef:r.ref,claim:issued,incident,signedControlExchange,durableFence,affectedRefusal,newClaimRefusal,before,afterFenceBeforeUnrelated,affectedLoadAfterUnrelated:c.local.store.get("load",c.load.id,c.local.manager.tenantId),bindings,unrelated:{agentId:secondIdentity,stableId:secondStable,actorId:secondActor.id,...secondGovernance,requestRef:secondRequest.ref,claim:secondIssued,agent:secondAgent,attempt:secondAttempt,before:secondLoad,after:secondAfter,receipt:secondReceipt,session:"Actual synthetic I-WAY login/CSRF; fixture humans approve via migrated SQL"},globalAfter:c.snapshot(),newAttemptDenied:true,t32Acceptance:"UNACCEPTED_RELEASE_BLOCKER"},"PARTIAL");
+  }finally{state.afterGrant=null;releaseSecond();await pendingSecond.catch(()=>{});configureFencing(c.url);await new Promise<void>(done=>controlWire.server.close(()=>done()));}
  },60000);
  it("manual suspension fences a final-admitted operation before local consumption without automatic-quarantine opt-in",async()=>{
   const c=await originalCase("FENCE-ADMISSION"),before=c.snapshot();await c.approve();let permit:Record<string,unknown>|undefined;

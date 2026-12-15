@@ -1,3 +1,4 @@
+import {rc1CaptureRoot} from "./rc1-capture";
 import {afterAll,beforeAll,describe,expect,it} from "vitest";
 import {execFileSync} from "node:child_process";
 import {mkdir,writeFile} from "node:fs/promises";
@@ -103,8 +104,8 @@ async function receipt(id:string,description:string,steps:string[],expected:stri
     prerequisites:["Fresh fixture Auth/MFA claims for authorized user RPCs","Actual connection-bound key, registered business-agent credential/delegation and authenticated telemetry","Immutable reviewed deployment/assignment/run through existing public RPCs","Current assessment through existing Workflow OS","Original conditions and refusal traces asserted before capture"],
     steps,expected,actual,localVerification:"LOCAL_PASS",hosted:"NOT RUN",humanUat:"NOT RUN",
     limitations:["Auth/MFA identities are fixtures, not real human acceptance.","This case checks actual SQL authorization and persisted state; it does not claim an independently observed I-WAY business effect.","Expiration branches explicitly shift only isolated fixture deadlines and invoke the actual expiry checks; elapsed waiting time is not measured.","Capture is emitted only after all case predicates pass; original Evidence_Log review and release dispositions remain separate."]};
-  const directory=resolve(repository,"docs/rc1/evidence/cases");await mkdir(directory,{recursive:true});
-  await writeFile(join(directory,id+".json"),JSON.stringify(result,(_key,value)=>typeof value==="bigint"?value.toString():value,2)+"\n");
+  const directory=join(rc1CaptureRoot(),"cases");await mkdir(directory,{recursive:true});
+  await writeFile(join(directory,id+".json"),JSON.stringify(result,(_key,value)=>typeof value==="bigint"?value.toString():value,2)+"\n",{flag:"wx"});
 }
 
 beforeAll(async()=>{h=await createDb();await h.db.query("insert into auth.users(id) values($1),($2),($3),($4),($5),($6)",[OWNER,APPROVER,SECURITY,DELEGATE,SUBJECT,OTHER]);},60_000);

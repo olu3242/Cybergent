@@ -1,3 +1,4 @@
+import {rc1CaptureRoot} from "../rc1-capture";
 // Synthetic original-case fixture. It imports implementation modules, never another test module.
 import {createServer,type Server} from "node:http";
 import {randomUUID,createHash} from "node:crypto";
@@ -110,5 +111,5 @@ export async function caseReceipt(id:string,description:string,steps:string[],ex
  if(process.env.CG_CAPTURE_RC1_EVIDENCE!=="1")return;
  const repository=resolve(import.meta.dirname,"../.."),revision=(cwd:string)=>execFileSync("git",["rev-parse","HEAD"],{cwd,encoding:"utf8"}).trim();
  const result={caseId:id,description,recordedAt:new Date().toISOString(),environment:"isolated loopback actual "+(process.env.CG_TEST_DATABASE_URL?"PostgreSQL":"PGlite")+" gateway/roles plus actual I-WAY HTTP/SQLite; synthetic records only",backend:process.env.CG_TEST_DATABASE_URL?"real PostgreSQL":"PGlite",sourceRevision:revision(repository),iwayRevision:revision(iwayRoot),actors:[{id:OWNER,role:"synthetic owner/approver with fixture MFA"},{id:REVIEWER,role:"distinct synthetic security reviewer with fixture MFA"}],steps,expected,actual,localVerification:status,hosted:"NOT RUN",humanUat:"NOT RUN",limitations:["Supabase transport and human Auth/MFA are controlled fixtures; no hosted/provider credential or actual human acceptance is claimed.","A passed characterization test is not original-case acceptance when localVerification is PARTIAL or UNMET.",...limitations]};
- const directory=resolve(repository,"docs/rc1/evidence/cases");await mkdir(directory,{recursive:true});await writeFile(join(directory,id+".json"),JSON.stringify(result,(_key,value)=>typeof value==="bigint"?value.toString():value,2)+"\n");
+ const directory=join(rc1CaptureRoot(),"cases");await mkdir(directory,{recursive:true});await writeFile(join(directory,id+".json"),JSON.stringify(result,(_key,value)=>typeof value==="bigint"?value.toString():value,2)+"\n",{flag:"wx"});
 }

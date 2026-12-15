@@ -240,7 +240,7 @@ describe("engine guarantees", () => {
     expect((await h.as(OTHER, () => h.db.query("select * from public.workflow_runs where workspace_id=$1",[ws]))).rows).toHaveLength(0);
     expect((await h.as(OTHER, () => h.db.query("select * from public.workflow_steps where workspace_id=$1",[ws]))).rows).toHaveLength(0);
     expect((await h.as(OTHER, () => h.db.query("select key from public.workflow_definitions order by key"))).rows.map((x) => (x as { key: string }).key))
-      .toEqual(["approval_escalation", "credential_hygiene", "emergency_review", "incident_containment", "security_assessment", "specialist_analysis"]);
+      .toEqual(["approval_escalation", "credential_hygiene", "emergency_review", "external_lifecycle_projection", "incident_containment", "observation_freshness", "security_assessment", "specialist_analysis"]);
     await expect(h.as(OWNER, () => h.db.query("select * from public.claim_workflow_steps(1)"))).rejects.toThrow(/permission denied/);
     await expect(h.as(OWNER, () => h.db.query("select public.wf_approval_settle(gen_random_uuid(), gen_random_uuid())"))).rejects.toThrow(/permission denied/);
     await expect(h.as(OWNER, () => h.db.query(`insert into public.workflow_runs (workspace_id, definition_key, definition_version, subject_type, subject_id) values ('${ws}', 'approval_escalation', 1, 'request', gen_random_uuid())`))).rejects.toThrow(/permission denied/);

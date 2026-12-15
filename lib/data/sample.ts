@@ -184,6 +184,8 @@ export function createSampleRepo(now = new Date()): WorkspaceRepo {
     async requests() { return details; },
     async request(ref) { return (await details).find((r) => r.ref === ref) ?? null; },
 
+    async temporalActivity() { return null; },
+    async operationalState() { return null; },
     async activity(): Promise<ActivityRow[]> {
       const reqs = await details;
       const fromReqs = reqs.map((r) => ({ id: "e-" + r.ref, at: r.decidedAt, type: "decision.made", summary: `${r.agentName} requested ${r.action}`, outcome: r.status === "on_hold" ? "On hold" : r.enforcement === "monitor_only" ? "Monitor only" : { allowed: "Allowed", blocked: "Blocked", review_required: "Review required" }[r.outcome] }));

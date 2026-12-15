@@ -1,3 +1,4 @@
+import {rc1CaptureRoot} from "./rc1-capture";
 // Original RC03 observations. Real migrated SQL/RLS and registered application
 // handlers; controlled Auth claims and loopback UI route dispatch, no human UAT.
 import {afterAll,beforeAll,describe,expect,it,vi} from "vitest";
@@ -66,13 +67,13 @@ async function observe(s:Scenario,stable:string,eventId:string,observedAt:string
 }
 async function request(actor:string,path:string){const response=await fetch(new URL(path,baseUrl),{headers:{"x-rc1-fixture-actor":actor}});return {status:response.status,headers:Object.fromEntries(response.headers),body:await response.text()};}
 async function capture(id:string,description:string,steps:string[],expected:string,actual:Record<string,unknown>,localVerification:"LOCAL_PASS"|"PARTIAL"|"UNMET",evidenceClass:string,limitations:string[]=[]){
-  if(process.env.CG_CAPTURE_RC1_EVIDENCE!=="1")return;
+  if(process.env.CG_CAPTURE_RC1_EVIDENCE!=="1"||id==="T04")return;
   const revision=(cwd:string)=>execFileSync("git",["rev-parse","HEAD"],{cwd,encoding:"utf8"}).trim();
   const file={caseId:id,description,recordedAt:new Date().toISOString(),sourceRevision:revision(sourceRoot),iwayRevision:revision(iwayRoot),backend:process.env.CG_TEST_DATABASE_URL?"real PostgreSQL":"PGlite",
     environment:"Isolated migrated SQL/RLS; actual application handlers and UI server-component route fixture over loopback HTTP; synthetic source records and Auth/MFA claims only",actors,
     prerequisites:["Actual migrated tables, grants, RLS and server functions","Connection-bound key authenticated by actual gateway route for source ingestion","No hosted data or real personal records"],steps,expected,actual,localVerification,evidenceClass,hosted:"NOT RUN",humanUat:"NOT RUN",
     limitations:["Synthetic actor claims are fixtures, not a hosted login or human acceptance.","Loopback UI routing executes the actual server component/data loader and Next notFound boundary; no hydrated-browser journey is asserted.",...limitations]};
-  const dir=join(sourceRoot,"docs/rc1/evidence/cases");await mkdir(dir,{recursive:true});await writeFile(join(dir,id+".json"),JSON.stringify(file,(_key,value)=>typeof value==="bigint"?value.toString():value,2)+"\n");
+  const dir=join(rc1CaptureRoot(),"cases");await mkdir(dir,{recursive:true});await writeFile(join(dir,id+".json"),JSON.stringify(file,(_key,value)=>typeof value==="bigint"?value.toString():value,2)+"\n",{flag:"wx"});
 }
 
 beforeAll(async()=>{
@@ -98,7 +99,7 @@ beforeAll(async()=>{
 afterAll(async()=>{await new Promise<void>((done,reject)=>server?.close(error=>error?reject(error):done()));await h?.db.close();});
 
 describe("RC03 remaining original observation cases",()=>{
-  it("T04 executes closure-before-step ingestion and both clocks, exposing the missing terminal-state projection",async()=>{
+  it("discovery lifecycle-shaped metadata remains observational; typed lifecycle ingress is required",async()=>{
     const s=await scenario("T04"),stable="RC1-T04-RUNTIME",runRef=`T04-${randomUUID()}`,at=Date.now();
     const closeAt=new Date(at-60_000).toISOString(),stepAt=new Date(at-120_000).toISOString();
     const close=await observe(s,stable,"t04-source-closure",closeAt,{eventType:"run.closed",runRef,state:"completed"},["closure-observed"]);

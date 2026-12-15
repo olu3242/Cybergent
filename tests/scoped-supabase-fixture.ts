@@ -25,7 +25,12 @@ export function createScopedSupabaseFixture(h:SqlHarness,actor:string){
         return {data:JSON.parse(JSON.stringify(rows)),count,error:null};
       });}catch(error){const e=error as Error&{code?:string};return {data:null,count:null,error:{message:e.message,code:e.code}};}
     };
-    const builder={select:(selected:string,options?:{count?:string})=>{if(selected!=="*"&&!/^[a-z_, ]+$/.test(selected))throw new Error("Unsupported fixture select");columns=selected;wantCount=options?.count==="exact";return builder;},
+    const builder={select:(selected:string,options?:{count?:string})=>{
+      if(table==="agents"&&selected==="*, connections(name), agent_credentials(expires_at, revoked_at)"){
+        // Match the real reader's bounded PostgREST relation projection using actual RLS SQL.
+        columns="agents.*, (select json_build_object('name',c.name) from public.connections c where c.id=agents.connection_id and c.workspace_id=agents.workspace_id) connections, (select coalesce(json_agg(json_build_object('expires_at',cr.expires_at,'revoked_at',cr.revoked_at)),'[]') from public.agent_credentials cr where cr.agent_id=agents.id and cr.workspace_id=agents.workspace_id) agent_credentials";
+      }else{if(selected!=="*"&&!/^[a-z_, ]+$/.test(selected))throw new Error("Unsupported fixture select");columns=selected;}
+      wantCount=options?.count==="exact";return builder;},
       eq:(column:string,value:unknown)=>{if(!/^[a-z_]+$/.test(column))throw new Error("Unexpected fixture column");filters.push([column,value]);return builder;},
       order:(column:string,options?:{ascending?:boolean})=>{if(!/^[a-z_]+$/.test(column))throw new Error("Unexpected fixture order");order=column;ascending=options?.ascending!==false;return builder;},
       limit:(value:number)=>{if(!Number.isInteger(value)||value<1||value>1000)throw new Error("Unexpected fixture limit");limit=value;return builder;},

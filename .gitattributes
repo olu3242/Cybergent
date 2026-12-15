@@ -3,3 +3,5 @@ docs/evidence/*.log -text -whitespace
 docs/rc1/evidence/*.log -text -whitespace
 # Hash-bound receipts must retain their original bytes across operating systems.
 docs/rc1/evidence/** -text
+docs/rc1/gap-closure/evidence/** -text
+docs/rc1/gap-closure/evidence/**/*.log -text -whitespace

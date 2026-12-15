@@ -4,6 +4,7 @@ import { deriveIdentity } from "@/lib/engine/identity";
 import { recordedOutcomeLabel as labelize } from "./status-label";
 import type { Check, WorkspaceRole } from "@/lib/engine/types";
 import type { WorkspaceRepo } from "./repo";
+import {readTemporalActivity,type OperationalState} from "./operational";
 import type {
   AgentDetail, AgentRow, AutomationsView, ConnectionRow, WorkflowRunView, IncidentView, PolicyFull, RequestDetail, RequestRow, SetupItem, WorkspaceSummary,
 } from "./types";
@@ -67,6 +68,8 @@ export function createSupabaseRepo(db: SupabaseClient, ws: WorkspaceSummary): Wo
 
   const repo: WorkspaceRepo = {
     workspace: ws,
+    async temporalActivity(occurred=null,known=null) { return readTemporalActivity(db,W,occurred,known); },
+    async operationalState() { return must(await db.rpc("agent_operational_state",{p_workspace:W})) as OperationalState; },
 
     async overview() {
       const [agents, holds, conns, recent, incidents] = await Promise.all([
