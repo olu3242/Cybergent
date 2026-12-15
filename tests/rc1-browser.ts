@@ -24,8 +24,10 @@ export async function captureActualBrowser(caseId:string,pages:{name:string;html
  const cssDirectory=resolve(root,".next/static/css"),cssFiles=(await readdir(cssDirectory)).filter(name=>name.endsWith(".css"));
  if(!cssFiles.length)throw new Error("Build the actual application CSS before browser evidence capture");
  const css=(await Promise.all(cssFiles.map(name=>readFile(resolve(cssDirectory,name),"utf8")))).join("\n");
+ const fontUrls=[...new Set([...css.matchAll(/url\((\/_next\/static\/media\/[a-zA-Z0-9_.-]+\.woff2)\)/g)].map(match=>match[1]!))];
+ const fontAssets=new Map(await Promise.all(fontUrls.map(async url=>[url,await readFile(resolve(root,".next/static/media",url.split("/").at(-1)!))] as const)));
  const document=(html:string)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cybergents operational evidence</title><style>${css}</style></head><body class="bg-void text-ink"><aside class="border-b border-line p-4 text-sm">Controlled local evidence: actual application server components and SQL readers; fixture Auth/MFA; static SSR transport. No hosted, hydrated login or human acceptance.</aside><main class="mx-auto max-w-6xl p-8">${html}</main></body></html>`;
- const server=createServer((req,res)=>{const page=pages.find(p=>req.url===`/${encodeURIComponent(p.name)}`);res.writeHead(page?200:404,{"content-type":"text/html; charset=utf-8","cache-control":"no-store"});res.end(page?document(page.html):"Missing fixture view");});
+ const server=createServer((req,res)=>{const font=fontAssets.get(req.url??"");if(font){res.writeHead(200,{"content-type":"font/woff2","cache-control":"no-store"});res.end(font);return;}const page=pages.find(p=>req.url===`/${encodeURIComponent(p.name)}`);res.writeHead(page?200:404,{"content-type":"text/html; charset=utf-8","cache-control":"no-store"});res.end(page?document(page.html):"Missing fixture view");});
  await new Promise<void>(done=>server.listen(0,"127.0.0.1",done));
  const base=`http://127.0.0.1:${(server.address() as {port:number}).port}`;
  const browser=await chromium.launch({channel:"chrome",headless:true});
@@ -34,6 +36,13 @@ export async function captureActualBrowser(caseId:string,pages:{name:string;html
   const page=await context.newPage(),results=[];
   for(const item of pages){
    const response=await page.goto(`${base}/${encodeURIComponent(item.name)}`);if(response?.status()!==200)throw new Error("Actual application fixture response failed");
+   const fontsLoaded=options?await page.evaluate(async()=>{
+    const families=["Instrument Sans Variable","Bricolage Grotesque Variable"];
+    for(const family of families)await globalThis.document.fonts.load(`16px "${family}"`);
+    await globalThis.document.fonts.ready;
+    return families.map(family=>({family,loaded:[...globalThis.document.fonts].some(face=>face.family.replaceAll('"','')===family&&face.status==="loaded")}));
+   }):[];
+   if(options&&fontsLoaded.some(font=>!font.loaded))throw new Error("Approved bundled typography was not loaded");
    for(const text of item.requiredText)if(!(await page.locator("main").innerText()).includes(text))throw new Error(`Actual browser did not render ${text}`);
    const htmlPath=resolve(directory,item.name+".html"),pngPath=resolve(directory,item.name+".png");
    await writeFile(htmlPath,document(item.html),{flag:"wx"});
@@ -51,7 +60,7 @@ export async function captureActualBrowser(caseId:string,pages:{name:string;html
     responsive={viewport:{width:390,height:844},horizontalOverflow:overflow,screenshot:relative(root,mobile).replaceAll("\\","/"),sha256:createHash("sha256").update(await readFile(mobile)).digest("hex"),axeViolations:axe.violations.length,axePasses:axe.passes.length,tags:["wcag2a","wcag2aa","wcag21a","wcag21aa"]};
     await page.setViewportSize({width:1440,height:1050});
    }
-   results.push({name:item.name,urlPath:`/${item.name}`,html:relative(root,htmlPath).replaceAll("\\","/"),screenshot:relative(root,pngPath).replaceAll("\\","/"),sha256:createHash("sha256").update(await readFile(pngPath)).digest("hex"),assertedText:item.requiredText,...(options?{responsive}:{}),transport:"real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"});
+   results.push({name:item.name,urlPath:`/${item.name}`,html:relative(root,htmlPath).replaceAll("\\","/"),screenshot:relative(root,pngPath).replaceAll("\\","/"),sha256:createHash("sha256").update(await readFile(pngPath)).digest("hex"),assertedText:item.requiredText,...(options?{responsive,fontsLoaded,fontAssets:[...fontAssets].map(([url,bytes])=>({url,sha256:createHash("sha256").update(bytes).digest("hex")}))}:{}),transport:"real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"});
   }
   return results;
  }finally{await browser.close();await new Promise<void>((done,reject)=>server.close(error=>error?reject(error):done()));}
