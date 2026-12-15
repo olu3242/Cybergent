@@ -1,5 +1,1473 @@
 # B01–B20 / H01–H10 / W01–W10 implementation and release register
 
+<!-- THREE_OS_CURRENT_START -->
+## Current OS01–OS10 architecture, feature and automation assessment
+
+This is the current single feature, automation and release register for the three-OS mandate. It supersedes the **current-status interpretation** of all older checkpoints below; their headings, source-specific results and evidence remain preserved history. Existing R01–R21/R23–R25 wording, inactive consolidated R22 and T01–T37 acceptance contracts remain authoritative. Catalogue identifiers below identify existing implementation surfaces and do not add or renumber requirements.
+
+**Final local capture and exact-source coordinated CI passed.** Runtime/UI/SQL freeze `4d2d349fbf62b600fde89d2bc00b69b9ba896895`; exact capture-compatible source `807621f376164b2bf61c737dd5b3625edd43f321`. Complete local suites and native restore ran at `623df3dca4d277e55dd841f0bcb7ebdb270f72f7`. Exact `807621f376164b2bf61c737dd5b3625edd43f321` reran the focused flagship/font capture and full coordinated CI. Only capture-helper font delivery/load assertions changed after623; runtime/UI/SQL/SDK remain at `4d2d349fbf62b600fde89d2bc00b69b9ba896895`. Repeated suites overlap and actual customer/onboarding acceptance remains NOT RUN. These results preserve every external release gate. Refer to the [release manifest](rc1/RC04_RELEASE_MANIFEST.json), [RC10 evidence index](rc1/RC10_EVIDENCE_INDEX.md), [architecture and responsibility contracts](ARCHITECTURE.md#unified-three-os-ownership-and-contracts) and [one external-blocker/owner action center](rc1/EXTERNAL_BLOCKERS.md). Versioned evidence: [807621f raw artifacts](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/artifact-inventory.json); includes the retained failed4d2d349 browser-context capture and diagnostic runs. A descendant documentation-only handoff commit packages these receipts; its SHA is reported at delivery.
+
+| Current evidence boundary | Exact status |
+|---|---|
+| Cybergents implementation / compatible I-WAY pin | `807621f376164b2bf61c737dd5b3625edd43f321` / I-WAY `92a93a6c03c53384b2cdce429be16c1decacbcc3`; preserve the previously verified e5e46ec /92a93a6 history below |
+| Full local regression at623 / full exact807 CI | 353 default passes +6 PG-only skips;359/359 PostgreSQL;801/801 I-WAY;44 migrations/42 named DB checks; type/lint/SDK/build pass; focused and full overlapping suites are not summed |
+| Migration/database checks, SDK, lint, typecheck, build | 353 default passes +6 PG-only skips;359/359 PostgreSQL;801/801 I-WAY;44 migrations/42 named DB checks; type/lint/SDK/build pass and exact source receipts |
+| Coordinated source CI / packaging CI | [source CI SUCCESS](https://github.com/olu3242/Cybergent/actions/runs/49586895087); descendant packaging CI is reported separately at delivery; a source success is not an observed packaging success |
+| Unattended HTTP scheduler, timings, faults, source-paired mutation and browser captures | [source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json); deliberate synthetic identities, clock/barrier/transport injections must be retained |
+| Existing original-case dispositions | Preserve 33 LOCAL_PASS / 0 UNMET / 1 PARTIAL / 3 NOT RUN unless new actual original-contract evidence changes an authorized disposition |
+| T32 | PARTIAL / UNACCEPTED / RC1 release blocker; no internal code review, scheduler test, signed ACK or new screenshot formally accepts it |
+| T28 | NOT RUN; actual distinct people, real independent Auth/MFA and signed acceptance remain required |
+| T24/T30 | Approved RC1 scope deferrals; NOT RUN, never N/A or accepted; original requirements preserved |
+| Hosted / PRs / live / production | Hosted BLOCKED; PR2/PR28 draft and unmerged; no merge authority; live enforcement and production NO-GO |
+
+### Separate coverage dimensions and three-OS capability matrices
+
+Implementation means a named existing code/control path is present. Configuration is a current tenant/environment setting. Enabled means its explicit configuration and validity permit the trigger; a global active definition or active specialist identity alone does not establish it. Trigger verified requires a persisted actual trigger/run observation. Local E2E requires a source-bound trace of dependencies, business effects and recovery. Hosted operation and human acceptance require their own actual external evidence. No combined percentage or production-readiness average is calculated.
+
+| Dimension | Current assessment / authority for final evidence |
+|---|---|
+| Feature implementation | 31 mapped capabilities below; existing code paths and meaningful gaps identified, no blanket full-scope completion claim |
+| Workflow OS implementation | Existing versioned definitions/instances/steps and separate business/approval/freshness history; fixed lineage/dependency metadata and atomic final-completion guards added |
+| Runtime OS implementation | One existing PostgreSQL queue, bounded claims/concurrency/fairness, current invocation/worker leases, explicit acknowledgments, secret-safe errors and retained dead letters |
+| Flow Orchestration OS implementation | Fixed trusted material-evidence → assessment → authorized containment/advisory routing; no general programmable DAG or new infrastructure |
+| Automation configuration / activation | Per-tenant policy/source/provider state, not inferred from definition status; actual SQL-backed controlled fixture values [source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json); hosted inactive/blocked |
+| Trigger verification | Per-workspace persisted run and actual authenticated HTTP tick receipts [source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json); a run observation is not independent outcome verification |
+| Local source-paired E2E | [source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json) and 353 default passes +6 PG-only skips;359/359 PostgreSQL;801/801 I-WAY;44 migrations/42 named DB checks; type/lint/SDK/build pass in separately indexed component regressions; one integrated flagship exercises the bounded local composition with deliberate C/D handoffs; J actual customer/onboarding acceptance NOT RUN |
+| Hosted operation | BLOCKED; historical Cybergents project inaccessible; no replacement selected or other application repurposed |
+| Human / independent acceptance | T28 NOT RUN; T32 UNACCEPTED; actual provider/customer willingness-to-pay and review evidence absent |
+
+| OS package | Capability / shared implementation | Concrete verification references | Current limit |
+|---|---|---|---|
+| OS01 | Unified ownership/IDs/events/version/authority/error/evidence contract in [architecture](ARCHITECTURE.md); one state/queue | `security-orchestration.e2e`, `runtime-operations.e2e`, source review | Exact final source/CI verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged; architectural naming does not create a new service |
+| OS02 | Durable definition/run/step lifecycle; cancellation/expiry, exact human pause, current-authority resume; separate terminal/freshness projections | `workflow.e2e`, `escalation.e2e`, `external-lifecycle.e2e`, `observation-freshness.e2e`, `three-os-service.e2e` | No new human approval from workflow progress; T04/T20 original contracts unchanged |
+| OS03 | Current invocation/worker identity, bounded work/lease/budget/concurrency, fairness, retries/dead letters, stale fencing, idempotency | `runtime-worker`, `runtime-operations.e2e`, `workflow-fairness.e2e`, `postgres-concurrency` | Cooperative budget stops new dispatch and awaits started work; no hard SQL cancellation or production-capacity claim |
+| OS04 | Canonical-event causation, parent/correlation/predecessor, fixed branching/fan-out and recovery; completed predecessor eligibility | `security-orchestration.e2e`, `three-os-service.e2e` | No generic designer or unrestricted compensation; consequential effects retain exact separate authority |
+| OS05 | Authenticated HTTP scheduler, durable tick/stage receipts, expiry/prune/assessment/work/notification stages | `reliability`, `runtime-operations.e2e`, `three-os-service.e2e` | Prepared one-minute cron is not hosted activation; direct worker tests alone do not prove scheduler operation |
+| OS06 | A–J circular service flows below, composed over existing handlers and exact I-WAY integration | Per-flow matrix plus `three-os-service.e2e` | Human, issuer/model/mail/customer/operator boundaries retained; no fabricated unattended authorization |
+| OS07 | Six persistent tenant specialists, fixed tools, evidence, quotas, current scope, attribution and fallback; bounded opt-in event routing | `workforce`, `workforce.e2e`, `security-orchestration.e2e`, `three-os-service.e2e` | Default deterministic fallback; no live model wiring/paid activation or AI-controlled security authority |
+| OS08 | Staff-only own-workspace operational RPC; tick freshness, queue lag/leases/retries/dead letters, holds/notifications/duration | `runtime-operations.e2e`, `runtime-worker`, `performance.e2e`, `three-os-service.e2e`; backup script | Exact measured local timings [source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json); HTTP availability does not establish readiness |
+| OS09 | Existing Automations workspace; registration/configuration/enablement/observations, typed subject links, lineage, failure and unknown states | `automation-operations`; SQL-backed actual component Chrome captures [source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json) | No new public monitoring HTTP route, critical-control toggle or automatic scenario acceptance; native monochrome status text and existing tokens |
+| OS10 | Repeated authenticated local HTTP harness with actual persisted transitions/I-WAY mutation/fence/receipt/audit/fault recovery | `three-os-service.e2e` plus source-paired regression and capture | Final results/source/CI verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged; fixtures/clock/transport faults are explicit, not provider/human/hosted proof |
+
+### Workflow, Runtime and Flow Orchestration capability details
+
+These are bounded capabilities of the existing implementation, not new generic engine promises. Source presence is distinct from final exact-source test execution; actual final new results are recorded in the indexed source-paired receipts.
+
+| Layer | Capability | Current implementation / limit | Exact verification references |
+|---|---|---|---|
+| Workflow | Definition version and durable instance identity | Existing key/version definitions; tenant/definition/subject deduplication; original state model preserved | `tests/workflow.e2e.test.ts`; `tests/escalation.e2e.test.ts` |
+| Workflow | Event, due-time and authorized manual starts | Existing canonical source/approval/incident triggers, scheduled assessment/freshness due times and role-bound manual specialist/emergency requests | `tests/security-orchestration.e2e.test.ts`; `tests/security-operations.e2e.test.ts`; `tests/workforce.e2e.test.ts` |
+| Workflow | Business transitions, cancellation and expiry | SQL domain transitions own business state; resolved requests cancel obsolete scheduled work; original deadlines never extended by reminders | `tests/escalation.e2e.test.ts`; `tests/rc1-original-sql-cases.e2e.test.ts` |
+| Workflow | Approval pause and fresh resume | Exact proposal, distinct eligible roles/people, consent applicability and original scope/budgets; new current admission required after review | `tests/layered-authorization.e2e.test.ts`; `tests/approval-freshness.test.ts`; `tests/iway-enforcement.e2e.test.ts` |
+| Workflow | Terminal external lifecycle/history | Immutable authenticated observations and occurred/known projection; late observations cannot reopen terminal runs | `tests/external-lifecycle.e2e.test.ts`; `tests/temporal-activity.e2e.test.ts` |
+| Workflow | Independent observation freshness | Source activation/expiry changes observation dimension; business waiting and review remain separate | `tests/observation-freshness.e2e.test.ts`; `tests/three-os-service.e2e.test.ts` |
+| Workflow | Checkpoints/history/configuration | Existing durable run/step evidence and scoped tenant policy/source settings; no client-programmable transition graph | `tests/workflow.e2e.test.ts`; `tests/security-orchestration.e2e.test.ts`; `tests/automation-operations.test.ts` |
+| Runtime | Authenticated invocation and worker identity | Server-generated IDs and durable current invocation receipt precede dispatch; IDs are attribution, not action authority | `tests/runtime-operations.e2e.test.ts`; `tests/runtime-worker.test.ts` |
+| Runtime | Durable claims/lease expiry/stale fencing | Existing queue and current step/invocation leases; expired worker cannot publish stale completion | `tests/runtime-worker.test.ts`; `tests/runtime-operations.e2e.test.ts`; `tests/workflow.e2e.test.ts` |
+| Runtime | Atomic completion | Explicit completed/rescheduled/fenced acknowledgment; failed final lease check rolls back database effects in the same transaction | `tests/security-orchestration.e2e.test.ts`; `tests/observation-freshness.e2e.test.ts`; `tests/runtime-worker.test.ts` |
+| Runtime | Concurrency, tenant fairness and limits | Existing bounded claim selection, route batch20/concurrency5, per-tenant fairness and specialist quotas; no production throughput extrapolation | `tests/workflow-fairness.e2e.test.ts`; `tests/postgres-concurrency.test.ts`; `tests/runtime-worker.test.ts` |
+| Runtime | Budgets, timeouts and safe completion | Cooperative45s workflow dispatch budget within60s route limit; stop new dispatch and await started work; no hard SQL cancellation claimed | `tests/runtime-worker.test.ts`; `tests/reliability.test.ts` |
+| Runtime | Retry/dead letter/recovery | Existing bounded attempts/backoff, current lease recovery and failed steps retained in the original queue | `tests/workflow.e2e.test.ts`; `tests/runtime-worker.test.ts`; `tests/three-os-service.e2e.test.ts` |
+| Runtime | Idempotency and ambiguous effects | Exact one-use admission and downstream atomic receipt; lost response uses read-only receipt reconciliation before redispatch | `tests/iway-enforcement.e2e.test.ts`; `tests/rc1-coordinated-fencing-sql.e2e.test.ts`; `tests/postgres-concurrency.test.ts` |
+| Runtime | Health, queue lag and secret-safe errors | Staff-only workspace aggregates plus shared tick status/timestamps; provider errors/tokens/other tenants' workloads are not exposed | `tests/runtime-operations.e2e.test.ts`; `tests/runtime-worker.test.ts`; `tests/automation-operations.test.ts` |
+| Runtime | Restoration and stale authority | Existing trusted external recovery floor/restore quarantine and evidence checks; old database state cannot clear current containment | `tests/rc1-coordinated-fencing-sql.e2e.test.ts`; `tests/reference-fencing.test.ts`; `scripts/verify-backup-recovery.mjs` |
+| Orchestration | Trusted routing and workflow selection | Whitelisted canonical security source events and domain transitions choose fixed existing workflows; caller-supplied JSON cannot select arbitrary authority | `tests/security-orchestration.e2e.test.ts`; `tests/three-os-service.e2e.test.ts` |
+| Orchestration | Parent/correlation/cause identity | Trusted same-workspace lineage and canonical event/assessment/incident source IDs; legacy runs retain honest missing cause metadata | `tests/security-orchestration.e2e.test.ts`; `tests/automation-operations.test.ts` |
+| Orchestration | Actual predecessor dependency | Fixed containment/advisory children depend on the actual completed deterministic assessment; dependencies never confer authority | `tests/security-orchestration.e2e.test.ts`; `tests/three-os-service.e2e.test.ts` |
+| Orchestration | Conditional branches | Current policy expiry/authorizer, active specialist/tool scope, source materiality and quota branches persist explicit outcomes | `tests/security-orchestration.e2e.test.ts`; `tests/workforce.e2e.test.ts` |
+| Orchestration | Bounded fan-out/result collection | At most six fixed advisory children within shared quotas; individual structured results persisted and traceable. No general fan-in, arbitrary DAG or AI-authored aggregate authorization | `tests/security-orchestration.e2e.test.ts`; `tests/three-os-service.e2e.test.ts` |
+| Orchestration | Sequential/parallel and handoff | Same queue executes eligible independent jobs in bounded parallel workers; human review/actual provider callbacks remain explicit C/D handoffs | `tests/runtime-worker.test.ts`; `tests/layered-authorization.e2e.test.ts`; `tests/three-os-service.e2e.test.ts` |
+| Orchestration | Cross-application ordering | Contract3 current online admission and synchronous downstream mutation/receipt transaction; durable authenticated hold/ACK establishes stop ordering | `tests/rc1-coordinated-fencing-sql.e2e.test.ts`; `tests/iway-enforcement.e2e.test.ts`; `tests/three-os-service.e2e.test.ts` |
+| Orchestration | Timeout/failure propagation and recovery | Failed parent is ineligible as a completed predecessor; interrupted work retries under current authority; uncertainty is retained, not hidden by success | `tests/security-orchestration.e2e.test.ts`; `tests/runtime-operations.e2e.test.ts`; `tests/three-os-service.e2e.test.ts` |
+| Orchestration | Compensation and irreversible effects | No unrestricted automatic compensation; current explicit authority required. Already committed operations reconcile without duplicated execution or claims of reversal | `tests/rc1-coordinated-fencing-sql.e2e.test.ts`; `tests/iway-enforcement.e2e.test.ts` |
+
+### Unified circular operational flow and authority boundaries
+
+```mermaid
+flowchart LR
+  Setup["C/D: authorize isolated setup + scoped sources"] --> Ingest["A: authenticated telemetry + inventory"]
+  Ingest --> Identify["A/C: identity evidence + authorized Passport"]
+  Identify --> Assess["A: durable deterministic assessment"]
+  Assess --> Decide["A: current policy decision"]
+  Decide --> Human["C: independent exact approval/MFA when required"]
+  Human --> Gate["A: fresh final online admission"]
+  Gate --> Effect["A: one downstream mutation + immutable receipt"]
+  Decide --> Incident["A: finding / incident"]
+  Incident --> Contain["B: explicit expiring containment authority"]
+  Contain --> ACK["D/A: authenticated durable downstream fence ACK"]
+  ACK --> Deny["A: affected deny / unrelated authorized availability"]
+  Assess --> Advice["A: configured read-only specialists; no authority"]
+  Effect --> Evidence["A: attributable evidence + notification outbox"]
+  Deny --> Evidence
+  Advice --> Evidence
+  Evidence --> Audit["C/A: signed audit + controlled sharing"]
+  Audit --> Reassess["A: new attributable evidence / reassess"]
+  Reassess --> Assess
+  Tick["A: authenticated existing scheduler"] --> Queue["Existing PostgreSQL queue / leases / recovery"]
+  Queue --> Assess
+  Queue --> Contain
+  Queue --> Advice
+```
+
+A is deterministic automation within approved policy. B is reversible containment under explicit current expiring authority. C is independent human authorization and applicable fresh MFA. D is an actual external provider/operator step. The feedback arrow accepts new attributable evidence; advisory output cannot recursively grant scope, approve actions or clear containment. Previously committed irreversible operations remain completed and reconcile without duplicate execution.
+
+### Integrated A–J trigger, effect and recovery matrix
+
+All test references below are existing exact files. They define meaningful coverage; actual final execution results are in the indexed source-bound receipts. Component tests and the flagship overlap; do not sum them as unique scenarios. The flagship uses actual scheduled authenticated HTTP dispatch, with explicit setup/human/export/fault-injection boundaries; it does not manually drain each workflow.
+
+| Flow | Actual trigger → persisted state/dependencies → business effect | Existing tests | Authority / unresolved acceptance |
+|---|---|---|---|
+| A | Authenticated discovery → inventory/findings and assessment revision/job → canonical Passport read/export + persisted assessment | [passport-discovery](../tests/passport-discovery.test.ts); [security-operations](../tests/security-operations.e2e.test.ts); [flagship](../tests/three-os-service.e2e.test.ts) | A ingest/assess; C configured signer/export; D actual installed telemetry breadth |
+| B | Material evidence/scheduled expiry → current assessment → policy restriction + evidence | [security-operations](../tests/security-operations.e2e.test.ts); [supply-chain](../tests/supply-chain.e2e.test.ts); [runtime receipts](../tests/runtime-operations.e2e.test.ts); [flagship](../tests/three-os-service.e2e.test.ts) | Immediate current-authority gate does not wait for a poll; live threat feed remains D |
+| C | Protected proposal → durable exact hold → distinct fixture approvals → fresh resume/final admission → actual I-WAY mutation/receipt | [layered authorization](../tests/layered-authorization.e2e.test.ts); [approval freshness](../tests/approval-freshness.test.ts); [I-WAY](../tests/iway-enforcement.e2e.test.ts); [flagship](../tests/three-os-service.e2e.test.ts) | Actual humans/Auth/MFA T28 NOT RUN; fixture identities are deliberate C injections, never human acceptance |
+| D | Finding/incident → current authorized response → completed assessment dependency → local stop/epoch → authenticated downstream ACK → affected deny/unaffected authorized one-time mutation + notice | [coordinated fencing](../tests/rc1-coordinated-fencing-sql.e2e.test.ts); [protocol](../tests/fencing-protocol.test.ts); [flagship](../tests/three-os-service.e2e.test.ts) | B/C/D boundaries; T32 UNACCEPTED; provider revocation and inbox delivery independently unverified |
+| E | Authorized credential/delegation/consent revocation → invalidated authority/revision → subsequent deny | [governed assignments](../tests/governed-assignments.e2e.test.ts); [scoped consent](../tests/scoped-consent.e2e.test.ts); [remaining authority cases](../tests/rc1-remaining-authority-cases.e2e.test.ts) | C authorized revocation; no automatic generic credential-hygiene sweep claimed |
+| F | Lost claim/worker interruption → expired lease → later authenticated tick → idempotent one-time completion | [runtime worker](../tests/runtime-worker.test.ts); [workflow fairness](../tests/workflow-fairness.e2e.test.ts); [concurrency](../tests/postgres-concurrency.test.ts); [flagship](../tests/three-os-service.e2e.test.ts); `scripts/verify-backup-recovery.mjs` | Controlled interruption/lease expiry explicit; ambiguous downstream operations use receipt reconciliation; restored authority never resurrected |
+| G | Existing waiting run → source expiry timer → separate stale observation/restriction → appropriate fresh-source recovery | [observation freshness](../tests/observation-freshness.e2e.test.ts); [flagship](../tests/three-os-service.e2e.test.ts) | Business waiting/approval state unchanged; private observation-clock and due-delivery fault controls explicitly recorded |
+| H | Operational evidence → deterministic assessment/accountability → authorized signed audit → public-key verify/tamper reject → controlled share | [audit package](../tests/audit-package.test.ts); [audit route](../tests/audit-route.test.ts); [audit storage](../tests/audit-storage-regression.test.ts); [flagship](../tests/three-os-service.e2e.test.ts) | A evidence; C signing/distribution; actual external recipient/professional audit acceptance remains D/C |
+| I | Material high/critical event → completed assessment → trusted fixed six-way advisory dispatch → structured attributed fallback → deterministic/human authorized response boundary | [security orchestration](../tests/security-orchestration.e2e.test.ts); [workforce](../tests/workforce.e2e.test.ts); [AI seam](../tests/workforce.test.ts); [flagship](../tests/three-os-service.e2e.test.ts) | Explicit expiring C opt-in; recommendations have no execution authority; live AI D NOT RUN |
+| J | Authorized SMB setup/policy/connector → authenticated discovery/baseline → installed protected-route conformance → explicitly approved monitoring activation | [installation/billing](../tests/installation-billing.test.ts); [commercial lifecycle](../tests/commercial.e2e.test.ts); [I-WAY enforcement](../tests/iway-enforcement.e2e.test.ts); setup portion of [flagship](../tests/three-os-service.e2e.test.ts) | C/D onboarding and actual customer effort/monitoring approval remain unverified; local setup is not customer acceptance or commercial readiness |
+
+### Automation catalogue — 21 existing surfaces, 18 mandatory fields each
+
+Each expandable row records all 18 mandate fields. `Defined → Implemented → Configured → Enabled → Trigger verified → E2E verified` are separate gates. Definitions and handlers are inspected source state; current tenant configuration/activation and actual final trigger/E2E evidence are [source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json). The planned hygiene row stays planned. Degraded, disabled, expired, blocked, unconfigured and unavailable states are represented explicitly; absence of an advisory policy is **unconfigured**, not an observed disabled policy. A failed human-hold read is **unavailable**, not an empty approval dependency.
+
+<details>
+<summary><strong>approval_escalation</strong> — A — remind, escalate awareness and settle exact review holds</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | approval_escalation |
+| Purpose | A — remind, escalate awareness and settle exact review holds |
+| Trigger | Request enters on_hold under a published review rule carrying escalation settings |
+| Schedule | Persisted step due_at; dispatched by the existing authenticated reliability tick, prepared every minute. Hosted schedule is not activated/proven. |
+| Definition | approval_escalation v1; remind/escalate/settle |
+| Handler | lib/workflows/approval-escalation.ts; wf_approval_remind/escalate/settle |
+| Preconditions | Current held request, original policy/expiry and eligible unfilled reviewer slots |
+| Permissions | Service-only worker; current independent reviewer roles remain mandatory |
+| Configuration | Tenant published policy escalation settings; missing settings are blocked/unconfigured for this trigger |
+| Dependencies | Current hold, notification outbox, database and runtime |
+| Approval | No automatic vote. C: distinct exact-proposal approval and applicable fresh MFA |
+| Timeout | 2-minute database lease; bounded runtime dispatch with a cooperative 45-second invocation budget. Started work is awaited; no hard SQL cancellation is claimed. |
+| Retry | Existing queue: default max_attempts=5 (bounded 1–10), 30s exponential backoff capped at15min; lease-expiry recovery and stale completion fencing. |
+| Failure handling | Atomic final-lease failure rolls back SQL effects; retained failed steps are dead letters in the same queue; transport/errors are sanitized. Consequential authority still fails closed. |
+| Business effect | Notify eligible people; expire at original deadline without widening authority |
+| Evidence | [escalation.e2e.test.ts](../tests/escalation.e2e.test.ts); [reliability.test.ts](../tests/reliability.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts) |
+| Last execution | Latest start observation 2026-12-15T10:16:17.379242-06:00; latest finish observation 2026-12-15T10:16:17.745158-06:00 (independent aggregates; may be different runs); next queued due none observed. Run completion does not independently verify its business outcome. |
+| Blocker | Real reviewer/MFA T28 and hosted/provider validation pending |
+
+</details>
+
+<details>
+<summary><strong>security_assessment</strong> — A — deterministic versioned posture assessment</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | security_assessment |
+| Purpose | A — deterministic versioned posture assessment |
+| Trigger | Material canonical evidence/security revision or scheduled assessment expiry |
+| Schedule | Persisted step due_at; dispatched by the existing authenticated reliability tick, prepared every minute. Hosted schedule is not activated/proven. |
+| Definition | security_assessment v1; assess |
+| Handler | lib/workflows/security-operations.ts; wf_security_assess |
+| Preconditions | Current tenant agent/job revision and current source evidence; no AI authority |
+| Permissions | Service worker with lease; private canonical domain triggers |
+| Configuration | Active applicable source/configuration; missing evidence remains unknown/restricted |
+| Dependencies | Inventory, credentials/delegations, findings, providers/dependencies and observation freshness |
+| Approval | Assessment is A; downstream B/C responses retain their own authority |
+| Timeout | 2-minute database lease; bounded runtime dispatch with a cooperative 45-second invocation budget. Started work is awaited; no hard SQL cancellation is claimed. |
+| Retry | Existing queue: default max_attempts=5 (bounded 1–10), 30s exponential backoff capped at15min; lease-expiry recovery and stale completion fencing. |
+| Failure handling | Atomic final-lease failure rolls back SQL effects; retained failed steps are dead letters in the same queue; transport/errors are sanitized. Consequential authority still fails closed. |
+| Business effect | Persist separate identity, authority, posture, confidence and evidence; restrict current admission |
+| Evidence | [security-operations.e2e.test.ts](../tests/security-operations.e2e.test.ts); [security-orchestration.e2e.test.ts](../tests/security-orchestration.e2e.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts) |
+| Last execution | Latest start observation 2026-12-15T10:16:18.106614-06:00; latest finish observation 2026-12-15T10:16:18.232223-06:00 (independent aggregates; may be different runs); next queued due none observed. Run completion does not independently verify its business outcome. |
+| Blocker | No live threat-feed efficacy or hosted scheduler claim |
+
+</details>
+
+<details>
+<summary><strong>incident_containment</strong> — B — authorized reversible containment with acknowledged downstream fencing</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | incident_containment |
+| Purpose | B — authorized reversible containment with acknowledged downstream fencing |
+| Trigger | Incident under current explicit expiring response policy or separately authorized suspension |
+| Schedule | Persisted step due_at; dispatched by the existing authenticated reliability tick, prepared every minute. Hosted schedule is not activated/proven. |
+| Definition | incident_containment v1; contain |
+| Handler | lib/workflows/security-operations.ts; prepare_incident_fence; authenticated dispatchFence; record_incident_fence_ack |
+| Preconditions | Current containment authority, actual completed assessment dependency and exact connector/agent/epoch request |
+| Permissions | Fresh-MFA owner/security_admin config; service leased execution; authenticated downstream connector |
+| Configuration | Default-off unless automatic_quarantine policy is current; local suspension and downstream ACK tracked independently |
+| Dependencies | Current epoch/hold, final downstream admission and signed durable matching ACK |
+| Approval | C authorizes bounded policy; B executes within that policy; D actual installed connector/provider boundary |
+| Timeout | 2-minute database lease; bounded runtime dispatch with a cooperative 45-second invocation budget. Started work is awaited; no hard SQL cancellation is claimed. |
+| Retry | Existing queue: default max_attempts=5 (bounded 1–10), 30s exponential backoff capped at15min; lease-expiry recovery and stale completion fencing. |
+| Failure handling | Atomic final-lease failure rolls back SQL effects; retained failed steps are dead letters in the same queue; transport/errors are sanitized. Consequential authority still fails closed. |
+| Business effect | Block new claims and old unconsumed claims at downstream admission; pending until authenticated ACK; committed effects reconcile |
+| Evidence | [rc1-coordinated-fencing-sql.e2e.test.ts](../tests/rc1-coordinated-fencing-sql.e2e.test.ts); [fencing-protocol.test.ts](../tests/fencing-protocol.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts) |
+| Last execution | Latest start observation 2026-12-15T10:16:17.985487-06:00; latest finish observation 2026-12-15T10:16:18.128972-06:00 (independent aggregates; may be different runs); next queued due none observed. Run completion does not independently verify its business outcome. |
+| Blocker | T32 UNACCEPTED / RC1 release blocker; provider revocation and hosted proof remain separate |
+
+</details>
+
+<details>
+<summary><strong>emergency_review</strong> — A/C — durable independent post-incident review of scoped emergency authority</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | emergency_review |
+| Purpose | A/C — durable independent post-incident review of scoped emergency authority |
+| Trigger | Authorized emergency review request |
+| Schedule | Persisted step due_at; dispatched by the existing authenticated reliability tick, prepared every minute. Hosted schedule is not activated/proven. |
+| Definition | emergency_review v1; postreview |
+| Handler | lib/workflows/security-operations.ts; wf_emergency_postreview |
+| Preconditions | Recorded necessity, normal-procedure exhaustion, bounded exact scope and independent reviewers |
+| Permissions | Owner/security_admin fresh-MFA request; independent eligible review roles |
+| Configuration | Explicit per-request authorization and original deadline; no general emergency bypass |
+| Dependencies | Current request/assignment, reviewer records, evidence and immutable audit |
+| Approval | C required for emergency grant and independent review; runtime never approves itself |
+| Timeout | 2-minute database lease; bounded runtime dispatch with a cooperative 45-second invocation budget. Started work is awaited; no hard SQL cancellation is claimed. |
+| Retry | Existing queue: default max_attempts=5 (bounded 1–10), 30s exponential backoff capped at15min; lease-expiry recovery and stale completion fencing. |
+| Failure handling | Atomic final-lease failure rolls back SQL effects; retained failed steps are dead letters in the same queue; transport/errors are sanitized. Consequential authority still fails closed. |
+| Business effect | Record post-incident accountability and outstanding review without expanding normal permissions |
+| Evidence | [layered-authorization.e2e.test.ts](../tests/layered-authorization.e2e.test.ts) |
+| Last execution | No run observed in this unattended fixture; named component regressions are separate. No hosted execution inferred. |
+| Blocker | Actual human emergency process/MFA acceptance remains NOT RUN |
+
+</details>
+
+<details>
+<summary><strong>specialist_analysis</strong> — A — bounded evidence-linked advisory analysis; C opt-in; D live provider</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | specialist_analysis |
+| Purpose | A — bounded evidence-linked advisory analysis; C opt-in; D live provider |
+| Trigger | Authorized manual request, or fixed high/critical material assessment routing under current advisory policy |
+| Schedule | Persisted step due_at; dispatched by the existing authenticated reliability tick, prepared every minute. Hosted schedule is not activated/proven. |
+| Definition | specialist_analysis v1; analyze |
+| Handler | lib/workforce/workflow.ts; specialist_execution_context; complete_specialist_analysis; Analyzer seam |
+| Preconditions | Active specialist identity/revision, allowed evidence.read, scoped evidence, current authorizer/policy and quota |
+| Permissions | Manual reviewer roles or private trusted automatic dispatch; no execution credentials |
+| Configuration | Automatic policy is absent/unconfigured, disabled, expired or enabled explicitly; active identities alone mean manual readiness |
+| Dependencies | Actual completed assessment parent, trusted dispatch receipt, policy revision; deterministic fallback by default |
+| Approval | C fresh-MFA owner/security_admin enables expiring policy; every consequential outcome remains independent B/C |
+| Timeout | 2-minute database lease; bounded runtime dispatch with a cooperative 45-second invocation budget. Started work is awaited; no hard SQL cancellation is claimed. |
+| Retry | Existing queue: default max_attempts=5 (bounded 1–10), 30s exponential backoff capped at15min; lease-expiry recovery and stale completion fencing. |
+| Failure handling | Atomic final-lease failure rolls back SQL effects; retained failed steps are dead letters in the same queue; transport/errors are sanitized. Consequential authority still fails closed. |
+| Business effect | Persist structured recommendations only; automatic requested_by=NULL and explicit origin; no protected tools |
+| Evidence | [security-orchestration.e2e.test.ts](../tests/security-orchestration.e2e.test.ts); [workforce.e2e.test.ts](../tests/workforce.e2e.test.ts); [workforce.test.ts](../tests/workforce.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts) |
+| Last execution | Latest start observation 2026-12-15T10:16:18.028907-06:00; latest finish observation 2026-12-15T10:16:18.160731-06:00 (independent aggregates; may be different runs); next queued due none observed. Run completion does not independently verify its business outcome. |
+| Blocker | Live model/provider/budget unconfigured; no paid activation or real-AI efficacy claim |
+
+</details>
+
+<details>
+<summary><strong>external_lifecycle_projection</strong> — A — recoverable source-reported external runtime projection</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | external_lifecycle_projection |
+| Purpose | A — recoverable source-reported external runtime projection |
+| Trigger | Authenticated immutable lifecycle event accepted |
+| Schedule | Persisted step due_at; dispatched by the existing authenticated reliability tick, prepared every minute. Hosted schedule is not activated/proven. |
+| Definition | external_lifecycle_projection v1; project |
+| Handler | lib/workflows/external-lifecycle.ts; wf_project_external_lifecycle |
+| Preconditions | Source-bound identity, stable external run/event identity and idempotency |
+| Permissions | Scoped authenticated connector ingestion and service leased projector; tenant staff read |
+| Configuration | Permitted installed source and scoped key; historical reports never become authority |
+| Dependencies | Immutable events and occurred/known projections |
+| Approval | No execution authorization from projection; C/D source integration governed separately |
+| Timeout | 2-minute database lease; bounded runtime dispatch with a cooperative 45-second invocation budget. Started work is awaited; no hard SQL cancellation is claimed. |
+| Retry | Existing queue: default max_attempts=5 (bounded 1–10), 30s exponential backoff capped at15min; lease-expiry recovery and stale completion fencing. |
+| Failure handling | Atomic final-lease failure rolls back SQL effects; retained failed steps are dead letters in the same queue; transport/errors are sanitized. Consequential authority still fails closed. |
+| Business effect | Preserve terminal-state ordering and both historical clocks; late events cannot reopen terminal runs |
+| Evidence | [external-lifecycle.e2e.test.ts](../tests/external-lifecycle.e2e.test.ts); [temporal-activity.e2e.test.ts](../tests/temporal-activity.e2e.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts) |
+| Last execution | Latest start observation 2026-12-15T10:16:18.284977-06:00; latest finish observation 2026-12-15T10:16:18.821827-06:00 (independent aggregates; may be different runs); next queued due none observed. Run completion does not independently verify its business outcome. |
+| Blocker | Hosted external runtime source/latency validation remains blocked |
+
+</details>
+
+<details>
+<summary><strong>observation_freshness</strong> — A — source-bound independent observation activation/expiry</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | observation_freshness |
+| Purpose | A — source-bound independent observation activation/expiry |
+| Trigger | Authenticated telemetry or freshness configuration; future-source activation and expiry due times |
+| Schedule | Persisted step due_at; dispatched by the existing authenticated reliability tick, prepared every minute. Hosted schedule is not activated/proven. |
+| Definition | observation_freshness v1; evaluate |
+| Handler | lib/workflows/observation-freshness.ts; wf_observation_freshness; app.observation_current |
+| Preconditions | Bound authenticated source and valid trusted timestamps; future observations grant no present authority |
+| Permissions | Scoped source configuration/ingestion; service lease; staff read |
+| Configuration | Per-connection source freshness settings; per-source recovery cannot recover another agent |
+| Dependencies | Immutable observations, actual source deadline and durable timer |
+| Approval | No change to business waiting or approval status; current admission independently restricts stale authority |
+| Timeout | 2-minute database lease; bounded runtime dispatch with a cooperative 45-second invocation budget. Started work is awaited; no hard SQL cancellation is claimed. |
+| Retry | Existing queue: default max_attempts=5 (bounded 1–10), 30s exponential backoff capped at15min; lease-expiry recovery and stale completion fencing. |
+| Failure handling | Atomic final-lease failure rolls back SQL effects; retained failed steps are dead letters in the same queue; transport/errors are sanitized. Consequential authority still fails closed. |
+| Business effect | Append fresh/stale transitions separately from waiting business state; recover only on appropriate fresh source |
+| Evidence | [observation-freshness.e2e.test.ts](../tests/observation-freshness.e2e.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts) |
+| Last execution | Latest start observation 2026-12-15T10:16:17.59892-06:00; latest finish observation 2026-12-15T10:16:17.260694-06:00 (independent aggregates; may be different runs); next queued due 2026-12-15T11:17:15.457-06:00. Run completion does not independently verify its business outcome. |
+| Blocker | Controlled observation clock/timer fault injection is explicit; no real long-duration wait or hosted uptime claim |
+
+</details>
+
+<details>
+<summary><strong>credential_hygiene</strong> — C/D — planned credential/key sweep; no registered executable automation</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | credential_hygiene |
+| Purpose | C/D — planned credential/key sweep; no registered executable automation |
+| Trigger | Designed scheduled sweep only |
+| Schedule | Not implemented/configured/enabled |
+| Definition | credential_hygiene v1 planned; scan/notify/revoke are design metadata |
+| Handler | NONE registered in WORKFLOWS |
+| Preconditions | Future scoped requirement/approval and safe provider contract would be required |
+| Permissions | No new permission granted |
+| Configuration | Planned, not configured or active; existing explicit credential revocation remains implemented separately |
+| Dependencies | Provider/owner rotation authority and source records not established for this planned sweep |
+| Approval | C/D boundary; code presence must not imply authorized automatic revocation |
+| Timeout | Not implemented |
+| Retry | Not implemented |
+| Failure handling | Must remain visibly planned/blocked; no phantom executions |
+| Business effect | NONE from this planned definition |
+| Evidence | Definition/catalogue inspection; no trigger or E2E verification claim |
+| Last execution | NOT RUN; planned, no registered executable handler. |
+| Blocker | Planned handler is outside this bounded remediation; explicit revocation remains available |
+
+</details>
+
+<details>
+<summary><strong>reliability_http</strong> — A — authenticated invocation of the existing runtime</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | reliability_http |
+| Purpose | A — authenticated invocation of the existing runtime |
+| Trigger | Bearer-authenticated POST /api/internal/reliability |
+| Schedule | Prepared pg_cron every minute; isolated local repeated HTTP harness; hosted activation BLOCKED |
+| Definition | Existing scheduler tick receipt; no second workflow engine |
+| Handler | app/api/internal/reliability/route.ts |
+| Preconditions | CG_RELIABILITY_SECRET, service database and durable begin_reliability_tick receipt |
+| Permissions | Scheduler bearer; service-only tick/worker functions; no public monitoring endpoint |
+| Configuration | Explicit environment/Vault URL+secret; never client-supplied worker/handler identities |
+| Dependencies | Expiry, prune, assessments, workflow claims and optional notification provider |
+| Approval | A invocation after D operator configuration; does not authorize protected actions |
+| Timeout | maxDuration60s; cooperative workflow budget45s; prepared pg_net timeout55s |
+| Retry | Next authenticated tick; stage-specific durable queue recovery; no automatic HTTP success on missing receipt |
+| Failure handling | Missing/invalid bearer rejected; missing journal/config503; durable unavailable/degraded stages return503; sanitized codes only |
+| Business effect | Invoke existing bounded maintenance/work queues and append operational receipts |
+| Evidence | [reliability.test.ts](../tests/reliability.test.ts); [runtime-operations.e2e.test.ts](../tests/runtime-operations.e2e.test.ts); [runtime-worker.test.ts](../tests/runtime-worker.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts) |
+| Last execution | 23 authenticated tick receipts; 24 HTTP requests total (22 HTTP200, 1 HTTP401, 1 HTTP503); 1 request(s) without an authenticated tick. Hosted cron remains blocked. |
+| Blocker | A successful invocation never proves enabled hosted cron or provider delivery |
+
+</details>
+
+<details>
+<summary><strong>approval_expiry</strong> — A — settle overdue exact holds without depending on app availability</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | approval_expiry |
+| Purpose | A — settle overdue exact holds without depending on app availability |
+| Trigger | Reliability stage or prepared independent database cron; late vote guard also enforces expiry |
+| Schedule | Prepared every minute; bounded 200 holds per sweep |
+| Definition | Existing action_request expiry transition |
+| Handler | expire_requests; immediate vote/resume/final-admission deadline guards |
+| Preconditions | Actual overdue on_hold request |
+| Permissions | Existing trusted maintenance RPC; role checks for votes remain separate |
+| Configuration | No permission to extend original expiry; hosting/schedule remains unactivated |
+| Dependencies | Authoritative request deadline and immutable event/evidence/outbox |
+| Approval | Never creates approval or overrides human rejection |
+| Timeout | Database transaction and existing deployment limits; no new hard cancellation |
+| Retry | Repeated sweep idempotent; vote-time expiry remains immediate |
+| Failure handling | Delayed settlement shown as expired hold awaiting settlement; execution remains denied |
+| Business effect | Persist expiration once; cancel obsolete escalation work |
+| Evidence | [escalation.e2e.test.ts](../tests/escalation.e2e.test.ts); [reliability.test.ts](../tests/reliability.test.ts); [automation-operations.test.ts](../tests/automation-operations.test.ts) |
+| Last execution | Invoked by authenticated ticks; no overdue hold transition forced in this flagship. Actual expiry/late-vote cases passed in full isolated regressions at623. |
+| Blocker | Hosted scheduler and actual human acceptance blocked |
+
+</details>
+
+<details>
+<summary><strong>rate_bucket_pruning</strong> — A — prune idle shared rate-limit buckets</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | rate_bucket_pruning |
+| Purpose | A — prune idle shared rate-limit buckets |
+| Trigger | Reliability pruning stage or prepared database cron |
+| Schedule | Prepared every minute; delete only safely idle buckets |
+| Definition | Existing rate-bucket maintenance |
+| Handler | prune_rate_buckets |
+| Preconditions | Existing authoritative token bucket storage and prune criteria |
+| Permissions | Trusted maintenance RPC; no authorization mutation |
+| Configuration | Existing per-operation limits remain intact |
+| Dependencies | Shared PostgreSQL rate bucket storage |
+| Approval | A deterministic maintenance; no human grant |
+| Timeout | Existing database/deployment limits |
+| Retry | Next sweep; idempotent deletion of idle entries |
+| Failure handling | Degraded stage/503 rather than claimed healthy; enforcement remains fail closed on limiter failure |
+| Business effect | Bound retained maintenance state; no increase to action authority |
+| Evidence | [reliability.test.ts](../tests/reliability.test.ts); [runtime-operations.e2e.test.ts](../tests/runtime-operations.e2e.test.ts) |
+| Last execution | Invoked by authenticated ticks; no live or hosted bucket activity claimed. |
+| Blocker | No production capacity extrapolation from fixture size |
+
+</details>
+
+<details>
+<summary><strong>assessment_scheduling</strong> — A — create due canonical reassessment jobs</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | assessment_scheduling |
+| Purpose | A — create due canonical reassessment jobs |
+| Trigger | Authenticated reliability assessment stage |
+| Schedule | At each tick; p_limit 50 |
+| Definition | Existing security_assessment jobs and definition |
+| Handler | schedule_security_assessments; existing queue_security_assessment triggers |
+| Preconditions | Current expired/materially invalidated posture revision and source state |
+| Permissions | Service maintenance; no AI-created authorization |
+| Configuration | Current evidence/configuration; stale source remains unknown/restricted |
+| Dependencies | Agent revision, assessment validity and existing queue |
+| Approval | A assessment only; response authority remains B/C |
+| Timeout | 2-minute database lease; bounded runtime dispatch with a cooperative 45-second invocation budget. Started work is awaited; no hard SQL cancellation is claimed. |
+| Retry | Existing queue: default max_attempts=5 (bounded 1–10), 30s exponential backoff capped at15min; lease-expiry recovery and stale completion fencing. |
+| Failure handling | Durable unavailable assessment stage/503; current policy restrictions still enforced |
+| Business effect | Queue bounded reassessment without manual per-job dispatch |
+| Evidence | [security-operations.e2e.test.ts](../tests/security-operations.e2e.test.ts); [runtime-operations.e2e.test.ts](../tests/runtime-operations.e2e.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts) |
+| Last execution | Executed at the named deliberate setup/human/export or automatic boundary in [source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json); actual provider/human/hosted acceptance remains separate. |
+| Blocker | No live intelligence efficacy or hosted activation evidence |
+
+</details>
+
+<details>
+<summary><strong>notification_outbox</strong> — A — eligible recipient dispatch; D actual external delivery</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | notification_outbox |
+| Purpose | A — eligible recipient dispatch; D actual external delivery |
+| Trigger | Durable notification/event queued; reliability delivery stage |
+| Schedule | Each configured tick; at most10 claimed by route |
+| Definition | Existing notifications/app.notification_deliveries; no new queue |
+| Handler | claim_notifications; notification_recipient; lib/server/notification-delivery.ts; finish_notification |
+| Preconditions | Current eligible confirmed staff recipient, generic safe sign-in link, stable provider idempotency key |
+| Permissions | Service leased delivery; recipient scope rechecked before dispatch |
+| Configuration | Disabled when sender/API settings absent; partial settings unavailable; actual provider separately authorized |
+| Dependencies | Provider, HTTPS workspace URL, outbox lease and current recipient |
+| Approval | A scoped notice; D provider/account and actual receipt; no vote or consent from delivery |
+| Timeout | 8-second provider request;2-minute delivery lease; delivery window12h |
+| Retry | At most5 attempts; stable idempotency; persisted retry/rejection/unsaved distinctions |
+| Failure handling | Rejected/retried/unrecorded sends degrade tick/503; acceptance ID is not inbox delivery |
+| Business effect | Persist accepted/retry/failed notice result without duplicating provider operation |
+| Evidence | [reliability.test.ts](../tests/reliability.test.ts); [runtime-operations.e2e.test.ts](../tests/runtime-operations.e2e.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts) |
+| Last execution | 12 actual loopback HTTP provider-fixture acceptances observed; no Resend or inbox delivery. |
+| Blocker | Live provider/recipient validation remains NOT RUN |
+
+</details>
+
+<details>
+<summary><strong>lease_recovery</strong> — A — bounded existing-queue interruption and stale-worker recovery</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | lease_recovery |
+| Purpose | A — bounded existing-queue interruption and stale-worker recovery |
+| Trigger | Claim pass observes expired leases or interrupted invocation |
+| Schedule | Next authenticated tick/claim; no separate recovery engine |
+| Definition | Existing workflow runs/steps and invocation/worker ledgers |
+| Handler | claim_workflow_steps; runWorkflowSteps; atomic final-lease completion |
+| Preconditions | Expired old lease and current run/dependency eligibility |
+| Permissions | Service current-lease fencing only; no grant from worker ID |
+| Configuration | Batch20, concurrency5, bounded attempts/fairness; actual per-tenant metrics only |
+| Dependencies | Current invocation lease, database and same-workspace completed predecessor |
+| Approval | A retry; ambiguous business effects require reconciliation before any redispatch |
+| Timeout | 2-minute database lease; bounded runtime dispatch with a cooperative 45-second invocation budget. Started work is awaited; no hard SQL cancellation is claimed. |
+| Retry | Existing queue: default max_attempts=5 (bounded 1–10), 30s exponential backoff capped at15min; lease-expiry recovery and stale completion fencing. |
+| Failure handling | Roll back stale SQL effects; retain dead letters; await started work on cooperative shutdown; lost receipts reconcile |
+| Business effect | Recover incomplete work without duplicate protected mutation or stale publication |
+| Evidence | [runtime-worker.test.ts](../tests/runtime-worker.test.ts); [runtime-operations.e2e.test.ts](../tests/runtime-operations.e2e.test.ts); [workflow-fairness.e2e.test.ts](../tests/workflow-fairness.e2e.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts) |
+| Last execution | Actual lost-claim response and injected expiry recovered through repeated authenticated HTTP; durable terminal projection counted once. |
+| Blocker | Controlled lost-claim/lease-time injection is explicit; no production RTO/RPO certification |
+
+</details>
+
+<details>
+<summary><strong>gateway_resume_admission_outcome</strong> — A/C — resume an exact approved proposal and reconcile actual downstream receipt</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | gateway_resume_admission_outcome |
+| Purpose | A/C — resume an exact approved proposal and reconcile actual downstream receipt |
+| Trigger | Durable gateway job/callback after exact scoped decision; current independent human approval when required |
+| Schedule | Caller persists job and schedules returned retryAfter; no Cybergents hidden general job runner |
+| Definition | Existing action_request/assignment_run/attempt/admission/receipt state |
+| Handler | lib/gateway/resume-client.ts; resume/admit/outcome routes; pinned I-WAY atomic enforcement adapter |
+| Preconditions | Current original key/assignment/proposal, scope/consent/budget/approval/MFA and monotonic epoch; final downstream admission |
+| Permissions | Scoped decisions/outcomes keys and authenticated connector; exact operation/resource binding |
+| Configuration | Installed protected routes and durable downstream idempotency/lookup; monitor-only does not count |
+| Dependencies | Cybergents current admission and downstream synchronous mutation/receipt transaction |
+| Approval | C independent exact-proposal review where policy requires; callbacks never approve |
+| Timeout | Claims at most30s and bounded by all original expiries; gateway HTTP requests8s |
+| Retry | Read-only receipt lookup on ambiguous result; no blind redispatch; same attempt deduplicated |
+| Failure handling | Mandatory authority/fencing unavailable denies mutation; committed operations remain committed and reconcile |
+| Business effect | Exactly-bound authorized local business mutation once, or deny with no mutation |
+| Evidence | [iway-enforcement.e2e.test.ts](../tests/iway-enforcement.e2e.test.ts); [rc1-coordinated-fencing-sql.e2e.test.ts](../tests/rc1-coordinated-fencing-sql.e2e.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts) |
+| Last execution | Executed at the named deliberate setup/human/export or automatic boundary in [source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json); actual provider/human/hosted acceptance remains separate. |
+| Blocker | Hosted I-WAY conformance and T32 formal independent acceptance remain blocked |
+
+</details>
+
+<details>
+<summary><strong>fence_request_ack_callback</strong> — B/D — authenticated downstream hold/epoch acknowledgment</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | fence_request_ack_callback |
+| Purpose | B/D — authenticated downstream hold/epoch acknowledgment |
+| Trigger | Durable authorized suspension fence request; remote ACK response |
+| Schedule | Immediate existing containment handler with bounded retry, not polling-only enforcement |
+| Definition | Existing monotonic epochs, durable fence requests/ACK ledger and downstream held bindings |
+| Handler | lib/integrations/fencing-dispatch.ts; fencing-protocol.ts; I-WAY contract3 boundary |
+| Preconditions | Exact tenant/agent/connector/generation/request bindings; authenticated signed durable matching ACK |
+| Permissions | Scoped fence MAC keys/connector identity, no logs of secrets |
+| Configuration | Mandatory downstream fencing cannot be disabled through Automations |
+| Dependencies | Actual downstream hold commit and final online admission |
+| Approval | B authorized containment; D coordinated installed downstream connector proof |
+| Timeout | 8-second authenticated dispatch; original lease/fence controls remain mandatory |
+| Retry | Same durable request/idempotency and ACK reconciliation; network loss leaves containment pending |
+| Failure handling | Unavailable/delayed/invalid ACK never successful containment; stale replay/restore authority denied |
+| Business effect | Invalidate unconsumed old claims at downstream boundary; preserve/reconcile already committed operations |
+| Evidence | [fencing-protocol.test.ts](../tests/fencing-protocol.test.ts); [rc1-coordinated-fencing-sql.e2e.test.ts](../tests/rc1-coordinated-fencing-sql.e2e.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts) |
+| Last execution | Executed at the named deliberate setup/human/export or automatic boundary in [source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json); actual provider/human/hosted acceptance remains separate. |
+| Blocker | T32 UNACCEPTED release blocker; no hosted/live enforcement authority |
+
+</details>
+
+<details>
+<summary><strong>authenticated_ingress</strong> — A/D — receive source telemetry, lifecycle and intelligence without granting identity/authority</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | authenticated_ingress |
+| Purpose | A/D — receive source telemetry, lifecycle and intelligence without granting identity/authority |
+| Trigger | Authenticated scoped external source/API callback |
+| Schedule | Event driven; source operator owns frequency |
+| Definition | Existing immutable source events and canonical reconciliation/revision triggers |
+| Handler | discovery/events; lifecycle/events; supply-chain API and existing SQL ingestion |
+| Preconditions | Current scoped credential, connector/agent binding, timestamp bounds, idempotency |
+| Permissions | Narrow source/API key and tenant; operator installation D |
+| Configuration | Explicit connected source, capability and freshness limits; no automatic trusting of unknown claims |
+| Dependencies | Source availability, canonical inventory, projection/assessment handlers |
+| Approval | A scoped ingest after C/D source authorization; reported data does not satisfy independent verification |
+| Timeout | Existing API/body/rate limits and transactions; no new timeout claim |
+| Retry | Same source event/idempotency; durable projector recovery |
+| Failure handling | Reject bad source/replay/malformed events, retain failures and stale/unknown coverage limits |
+| Business effect | Persist attributable inventory/findings/jobs and historical projections |
+| Evidence | [passport-discovery.test.ts](../tests/passport-discovery.test.ts); [external-lifecycle.e2e.test.ts](../tests/external-lifecycle.e2e.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts) |
+| Last execution | Executed at the named deliberate setup/human/export or automatic boundary in [source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json); actual provider/human/hosted acceptance remains separate. |
+| Blocker | Actual provider breadth/source completeness and hosted ingress remain unverified |
+
+</details>
+
+<details>
+<summary><strong>passport_export</strong> — C/A — authorized canonical Passport content/signing and public-key verification</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | passport_export |
+| Purpose | C/A — authorized canonical Passport content/signing and public-key verification |
+| Trigger | Authorized Passport export request; canonical content changes on source evidence |
+| Schedule | Explicit request; no autonomous signer schedule |
+| Definition | Existing passport export/history and signing-key contract; no workflow definition |
+| Handler | Passport route; lib/identity/passport.ts |
+| Preconditions | Tenant reviewer access, trusted issuer/signing custody and bounded validity |
+| Permissions | Authorized server role; public verifier obtains verification keys only |
+| Configuration | Explicit signing keys/issuer/rotation; no private key disclosure or unrelated credentials |
+| Dependencies | Canonical agent/org/delegation evidence and trusted public-key distribution |
+| Approval | C authorized export; A deterministic signing/verification under configured custody; independent assurance remains separate |
+| Timeout | Existing request/expiry bounds; no new background timeout |
+| Retry | Explicit safe export request; revocation and key rotation checked by verifier |
+| Failure handling | Missing signing/storage or tampering/expiry fails closed; never substitutes OV-3 |
+| Business effect | Produce verifiable evidence statement, not authorization or independent organization certification |
+| Evidence | [passport-discovery.test.ts](../tests/passport-discovery.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts) |
+| Last execution | Executed at the named deliberate setup/human/export or automatic boundary in [source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json); actual provider/human/hosted acceptance remains separate. |
+| Blocker | External recipient/issuer process and real signing custody review remain pending |
+
+</details>
+
+<details>
+<summary><strong>audit_export_sharing</strong> — C/A — authorized evidence package, integrity verification and controlled sharing</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | audit_export_sharing |
+| Purpose | C/A — authorized evidence package, integrity verification and controlled sharing |
+| Trigger | Authorized report generation/share/revoke/access request |
+| Schedule | Explicit request; expiring share validity enforced on access |
+| Definition | Existing audit_reports/audit_shares/storage/evidence; no new workflow engine |
+| Handler | Workspace audit route; audit-share route; lib/audit/package.ts; public verifier CLI |
+| Preconditions | Current owner/security_admin/auditor scope, canonical evidence, trusted signing/storage, redaction and bounded share expiry |
+| Permissions | Server role checks/RLS, secret-safe source collection; public token grants only approved redacted share |
+| Configuration | Trusted signing/issuer/storage, redaction and retention/share policy |
+| Dependencies | Immutable source evidence/hash chain, server provenance and access auditing |
+| Approval | C authorized distribution; public-key integrity verification cannot accept a security scenario |
+| Timeout | Existing request, body, retention and expiry bounds |
+| Retry | Explicit safe request; fail instead of distributing an unstored report |
+| Failure handling | Tampering/provenance/storage failure denies export/share; conflicting records retained for reconciliation |
+| Business effect | Signed attributable audit artifact and audited time-limited controlled access |
+| Evidence | [audit-package.test.ts](../tests/audit-package.test.ts); [audit-route.test.ts](../tests/audit-route.test.ts); [audit-storage-regression.test.ts](../tests/audit-storage-regression.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts) |
+| Last execution | Executed at the named deliberate setup/human/export or automatic boundary in [source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json); actual provider/human/hosted acceptance remains separate. |
+| Blocker | Professional audit acceptance, actual external recipient and human custody remain unverified |
+
+</details>
+
+<details>
+<summary><strong>human_authorization_boundary</strong> — C — independent business/security authorization and actual human acceptance</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | human_authorization_boundary |
+| Purpose | C — independent business/security authorization and actual human acceptance |
+| Trigger | Exact proposal hold; scope/configuration/release decision |
+| Schedule | Human controlled within original expiry; runtime never fills an absent reviewer slot |
+| Definition | Existing approval/MFA/emergency/scope decision records; T28 contract unchanged |
+| Handler | Vote/authorization/admin routes and SQL fresh-MFA guards; Auth/MFA challenge UI |
+| Preconditions | Actual distinct eligible people, independent current MFA, exact proposal/role/consent context |
+| Permissions | Separation of duties and scoped owner/security_admin/reviewer roles |
+| Configuration | Dedicated real Auth environment/factors/participants; fixture JWTs explicitly not humans |
+| Dependencies | Real Auth/MFA provider, appointed people and accountable decision evidence |
+| Approval | C mandatory where applicable; no self-approval or automatic acceptance |
+| Timeout | Original proposal/authorization expiry and fresh-MFA limit; no runtime extension |
+| Retry | Fresh explicit human action with current authority; material changes require reapproval |
+| Failure handling | Unavailable/expired/partial human authority fails closed; unavailable UI reads shown unknown |
+| Business effect | Only valid authorized human acts satisfy required decisions; tests cannot manufacture acceptance |
+| Evidence | [approval-freshness.test.ts](../tests/approval-freshness.test.ts); [layered-authorization.e2e.test.ts](../tests/layered-authorization.e2e.test.ts); [automation-operations.test.ts](../tests/automation-operations.test.ts); actual T28 remains NOT RUN |
+| Last execution | Fixture-independent approvals executed; actual people/real provider MFA/T28 NOT RUN. |
+| Blocker | Existing EXT-07 real Auth/MFA/participant blocker; independent T32 reviewer and owner acceptance separately pending |
+
+</details>
+
+<details>
+<summary><strong>external_provider_operator_boundary</strong> — D — isolated infrastructure, issuer/model/mail/billing/customer/operator activation</summary>
+
+| Field | Current contract / evidence boundary |
+|---|---|
+| ID | external_provider_operator_boundary |
+| Purpose | D — isolated infrastructure, issuer/model/mail/billing/customer/operator activation |
+| Trigger | Separately authorized operator/provider/customer action |
+| Schedule | Not activated by this mandate |
+| Definition | Existing staging/configuration/runbooks and provider seams |
+| Handler | supabase/staging/scheduler.sql; provider Analyzer/mail/billing/issuer seams; dedicated environment setup |
+| Preconditions | Dedicated Cybergents project/account, approved purpose/budget/provider and reviewed credentials |
+| Permissions | Explicit existing owner authorization; no unrelated application credentials/project reuse |
+| Configuration | Hosted BLOCKED; live model/issuer/mail/commercial processes NOT RUN |
+| Dependencies | Real external parties, provider accounts, environment and independent evidence |
+| Approval | D intervention and C accountable authorization; never inferred from local test receipt |
+| Timeout | Actual provider/deployment bounds not measured here |
+| Retry | Operator-controlled safe recovery; no fabricated provider results |
+| Failure handling | Mark disabled/blocked/unavailable; preserve mandatory local admission and containment controls |
+| Business effect | NONE claimed until actual authorized external proof exists |
+| Evidence | Prepared runbooks/blocker register; no live provider or hosted activation claim |
+| Last execution | NOT RUN for actual hosted/provider/customer operation; existing external blockers apply. |
+| Blocker | Existing consolidated external blockers; no new infrastructure, paid activation, hosted/live operation or PR merge |
+
+</details>
+
+### Six-specialist execution matrix
+
+All six use the same existing `specialist_analysis.analyze` leased handler, current-tenant identity/tool scope, structured evidence IDs, 10 concurrent / 100 daily limits, private automatic dispatch binding, current policy/specialist revision and final atomic lease check. Manual requests retain human requester checks; automatic analyses use null human requester plus explicit automatic origin. Missing policy is unconfigured; disabled/expired/quota/paused/authorizer branches are durable events. No specialist output fans out recursively or authorizes consequential action. Tests: [workforce identity/RLS/recovery](../tests/workforce.e2e.test.ts), [Analyzer/fallback/injection boundary](../tests/workforce.test.ts), [event routing](../tests/security-orchestration.e2e.test.ts), [actual scheduled composition](../tests/three-os-service.e2e.test.ts). Final trigger/result/latency receipts [source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json); live model/provider operation NOT RUN.
+
+| Specialist | Fixed responsibility | Input/trigger and output boundary |
+|---|---|---|
+| SENTINEL | Threat monitoring | Scoped evidence from authorized manual or fixed material assessment event → evidence-linked monitoring advice |
+| VERITAS | Identity/evidence analysis | Same governed seam → analysis of evidence, never identity assurance or authority issuance |
+| GUARDIAN | Policy/response recommendations | Same governed seam → bounded recommendation, never policy mutation, vote or protected execution |
+| TRACE | Incident investigation | Same governed seam → attributable incident analysis, never provider revocation or containment acceptance |
+| AUDITOR | Security assessment | Same governed seam → evidence-linked assessment advice, never independent audit certification |
+| ORACLE | Threat intelligence | Same governed seam → scoped intelligence analysis, never verified live-feed efficacy by fallback assertion |
+
+### Current capability assessment — 31 entries, 16 required fields each
+
+The [requirements traceability CSV](REQUIREMENTS_TRACEABILITY.csv) remains authoritative for original wording and the complete source/DB/API/UI/test mapping. The cards below integrate the source audit into this register; no separate feature register is created. Listed source subsets are entry points, with the complete mapping retained under the referenced existing R IDs. Local source presence is not a statement of enabled customer configuration. Final new local source/trigger/E2E receipts remain verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged; hosted BLOCKED and actual human/provider acceptance are separate.
+
+R14 remains the original optional Ask requirement under the approved T24 RC1 scope deferral; it is NOT RUN, with no functionality or acceptance claim. R15 remains the original synthetic/shadow/controlled-sandbox validation requirement: controlled local software evidence is distinct from T28 actual human acceptance, which is NOT RUN. These retained requirements do not disappear because this operational capability inventory adds no new Ask or human-provider functionality. Inactive R22 remains the approved consolidated R01/R16 cross-reference; it is not a twenty-fifth active requirement. The [original requirement register](requirements/REQUIREMENTS_REGISTER.md) and traceability CSV preserve all 24 active requirements and their original wording.
+
+<details>
+<summary><strong>Discovery</strong> — R20</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R20; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: Owner-approved current W-scope addition, 2026-12-14 session; docs/rc1/RC03_OWNER_DECISIONS.md. Control entry points: `lib/integrations/installation.ts`; `app/api/v1/discovery/events/route.ts`; `supabase/migrations/20261214160000_w01_passport_discovery.sql`; `supabase/migrations/20261214175000_authenticated_telemetry_freshness.sql`; remaining mappings in the cited requirement rows |
+| DB | `public.discovery_events`; `public.agents`; `public.security_findings`; `public.external_lifecycle_runs`; `public.external_lifecycle_events`; `app.external_lifecycle_projections`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/discovery/events`; `/api/v1/workspaces/:slug/findings`; `/api/v1/workspaces/:slug/security`; `/api/v1/lifecycle/events`; remaining mappings in the cited requirement rows |
+| UI | `Agents`; `Agent profile`; `Security inventory` |
+| Trigger | Authenticated discovery/events ingestion; observation expiry |
+| Handler | Discovery ingestion RPC and observation_freshness.evaluate |
+| Dependencies | Scoped connector/API key; source freshness settings |
+| Configuration | Scoped connector/API key; source freshness settings. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R20: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Persist deduplicated source-attributed observations, flag unmanaged/dormant agents; never grants identity or authority |
+| Test evidence | [passport-discovery.test.ts](../tests/passport-discovery.test.ts); [observation-freshness.e2e.test.ts](../tests/observation-freshness.e2e.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | External telemetry/provider installation and actual shadow-agent coverage remain unverified outside controlled sources |
+
+</details>
+
+<details>
+<summary><strong>Agent registry</strong> — R01 / R20</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R01 / R20; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md; Owner-approved current W-scope addition, 2026-12-14 session; docs/rc1/RC03_OWNER_DECISIONS.md. Control entry points: `lib/engine/identity.ts`; `lib/identity/handshake.ts`; `app/api/v1/handshake/route.ts`; `app/api/v1/workspaces/[slug]/issuers/route.ts`; remaining mappings in the cited requirement rows |
+| DB | `public.agents`; `public.agent_credentials`; `public.external_identity_bindings`; `public.governed_deployments`; `public.trusted_identity_issuers`; `public.external_handshakes`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/handshake`; `/api/v1/workspaces/:slug/admin/agent.save`; `/api/v1/workspaces/:slug/admin/credential.add`; `/api/v1/workspaces/:slug/assignments`; remaining mappings in the cited requirement rows |
+| UI | `Agents`; `Verification`; `Agent profile`; `Security inventory` |
+| Trigger | Authenticated ingestion and authorized agent administration |
+| Handler | Agent identity derivation and server-side agent.save controls |
+| Dependencies | Tenant membership, assigned owner, deployment/credential evidence |
+| Configuration | Tenant membership, assigned owner, deployment/credential evidence. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R01/R20: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Persist stable identity/lifecycle and inventory; suspension changes future governed admission |
+| Test evidence | [passport-discovery.test.ts](../tests/passport-discovery.test.ts); [handshake-db.e2e.test.ts](../tests/handshake-db.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Complete customer inventory and external identity ownership require real source/operator evidence |
+
+</details>
+
+<details>
+<summary><strong>Security Passport</strong> — R21</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R21; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: Owner-approved current W-scope addition, 2026-12-14 session; docs/rc1/RC03_OWNER_DECISIONS.md. Control entry points: `lib/identity/passport.ts`; `app/api/v1/workspaces/[slug]/organizations/route.ts`; `app/api/v1/workspaces/[slug]/passports/[stableId]/export/route.ts` |
+| DB | `public.organizations`; `public.organization_evidence`; `public.organization_domain_challenges`; `public.passport_exports` |
+| API | `/api/v1/workspaces/:slug/organizations`; `/api/v1/workspaces/:slug/passports/:stableId`; `/api/v1/workspaces/:slug/passports/:stableId/export` |
+| UI | `Agents`; `Verification`; `Passport export` |
+| Trigger | Authorized passport issuance/export and independent public-key verification |
+| Handler | lib/identity/passport.ts; passport API |
+| Dependencies | Signing-key identity/rotation/expiry and current reviewed agent evidence |
+| Configuration | Signing-key identity/rotation/expiry and current reviewed agent evidence. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R21: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Sign scoped evidence and history; detect expired/tampered passports without converting claims into authority |
+| Test evidence | [passport-discovery.test.ts](../tests/passport-discovery.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Independent issuer/recipient interoperability and hosted key operations remain blocked |
+
+</details>
+
+<details>
+<summary><strong>Organizational assurance</strong> — R21</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R21; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: Owner-approved current W-scope addition, 2026-12-14 session; docs/rc1/RC03_OWNER_DECISIONS.md. Control entry points: `lib/identity/passport.ts`; `app/api/v1/workspaces/[slug]/organizations/route.ts`; `app/api/v1/workspaces/[slug]/passports/[stableId]/export/route.ts` |
+| DB | `public.organizations`; `public.organization_evidence`; `public.organization_domain_challenges`; `public.passport_exports` |
+| API | `/api/v1/workspaces/:slug/organizations`; `/api/v1/workspaces/:slug/passports/:stableId`; `/api/v1/workspaces/:slug/passports/:stableId/export` |
+| UI | `Agents`; `Verification`; `Passport export` |
+| Trigger | Authorized organization evidence review and assurance updates |
+| Handler | Workspace organizations API and assurance controls |
+| Dependencies | Reviewed source records and allowed OV-0–OV-2 policy |
+| Configuration | Reviewed source records and allowed OV-0–OV-2 policy. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R21: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Attribute represented principal and reviewed organizational evidence; OV-3 remains unavailable |
+| Test evidence | [organization-assurance-regression.test.ts](../tests/organization-assurance-regression.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | No approved external independent OV-3 process; no owner/customer human acceptance |
+
+</details>
+
+<details>
+<summary><strong>External cryptographic handshake</strong> — R01 / R16</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R01 / R16; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md. Control entry points: `lib/engine/identity.ts`; `lib/identity/handshake.ts`; `app/api/v1/handshake/route.ts`; `app/api/v1/workspaces/[slug]/issuers/route.ts`; remaining mappings in the cited requirement rows |
+| DB | `public.agents`; `public.agent_credentials`; `public.external_identity_bindings`; `public.governed_deployments`; `public.trusted_identity_issuers`; `public.external_handshakes`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/handshake`; `/api/v1/workspaces/:slug/admin/agent.save`; `/api/v1/workspaces/:slug/admin/credential.add`; `/api/v1/workspaces/:slug/assignments`; remaining mappings in the cited requirement rows |
+| UI | `Agents`; `Verification`; `Keys`; `Integrations` |
+| Trigger | Authenticated challenge/proof handshake |
+| Handler | lib/identity/handshake.ts; handshake route and hardened SQL |
+| Dependencies | Scoped trusted issuer/public keys, exact audience/environment, bounded proof lifetime |
+| Configuration | Scoped trusted issuer/public keys, exact audience/environment, bounded proof lifetime. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R01/R16: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Reject invalid signature, replay, revoked binding and mismatched audience before protected access |
+| Test evidence | [handshake.test.ts](../tests/handshake.test.ts); [handshake-route.e2e.test.ts](../tests/handshake-route.e2e.test.ts); [handshake-db.e2e.test.ts](../tests/handshake-db.e2e.test.ts); [handshake-fetch.test.ts](../tests/handshake-fetch.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Hosted issuer/provider lifecycle and independent cryptographic review are not established by local fixtures |
+
+</details>
+
+<details>
+<summary><strong>Delegated authority</strong> — R02 / R06</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R02 / R06; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md. Control entry points: `lib/engine/binding.ts`; `lib/gateway/assemble.ts`; `app/api/v1/workspaces/[slug]/assignments/route.ts`; `supabase/migrations/20261214225620_governed_assignments.sql`; remaining mappings in the cited requirement rows |
+| DB | `public.governed_deployments`; `public.governance_assignments`; `public.assignment_revisions`; `public.assignment_authorizations`; `public.assignment_runs`; `public.assignment_budget_ledger`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/workspaces/:slug/assignments`; `/api/v1/decisions`; `/api/v1/requests/:ref/resume`; `/api/v1/requests/:ref/admit`; remaining mappings in the cited requirement rows |
+| UI | `Approvals`; `Policies`; `Agents` |
+| Trigger | Authorized assignment revision/delegation and protected decision/admission |
+| Handler | Governed assignment and delegation SQL/control RPCs |
+| Dependencies | Current parent assignment, child intersection, depth/budget/deadline and authority |
+| Configuration | Current parent assignment, child intersection, depth/budget/deadline and authority. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R02/R06: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Bound children to parent restrictions and aggregate budgets; changed parent revisions invalidate derived authority |
+| Test evidence | [governed-assignments.e2e.test.ts](../tests/governed-assignments.e2e.test.ts); [rc1-remaining-authority-cases.e2e.test.ts](../tests/rc1-remaining-authority-cases.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Local fixtures cover controls; actual customer approval/legal authority and installed route coverage remain external |
+
+</details>
+
+<details>
+<summary><strong>Continuous posture</strong> — R23</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R23; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: Owner-approved current W-scope addition, 2026-12-14 session; docs/rc1/RC03_OWNER_DECISIONS.md. Control entry points: `lib/security/supply-chain.ts`; `lib/engine/decide.ts`; `lib/gateway/assemble.ts`; `supabase/migrations/20261214162000_continuous_posture.sql`; remaining mappings in the cited requirement rows |
+| DB | `public.security_assessments`; `public.security_findings`; `public.security_intelligence_sources`; `public.agent_dependency_inventories`; `public.security_vulnerability_evidence`; `public.provider_security_evidence`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/workspaces/:slug/security`; `/api/v1/workspaces/:slug/supply-chain`; `/api/v1/workspaces/:slug/findings`; `/api/v1/decisions`; remaining mappings in the cited requirement rows |
+| UI | `Agents`; `Agent profile`; `Security posture`; `Supply chain`; remaining mappings in the cited requirement rows |
+| Trigger | Material evidence mutation, scheduled expiry and authenticated observation activation |
+| Handler | security_assessment.assess; observation_freshness.evaluate |
+| Dependencies | Active source/current evidence and reliability scheduler invocation |
+| Configuration | Active source/current evidence and reliability scheduler invocation. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R23: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Append versioned assessments and enforce policy restrictions without conflating identity/authority/confidence |
+| Test evidence | [security-operations.e2e.test.ts](../tests/security-operations.e2e.test.ts); [security-orchestration.e2e.test.ts](../tests/security-orchestration.e2e.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Finite local orchestration proof is captured; actual hosted/provider/human/customer evidence remains unknown/restricted |
+
+</details>
+
+<details>
+<summary><strong>Threat intelligence</strong> — R23</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R23; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: Owner-approved current W-scope addition, 2026-12-14 session; docs/rc1/RC03_OWNER_DECISIONS.md. Control entry points: `lib/security/supply-chain.ts`; `lib/engine/decide.ts`; `lib/gateway/assemble.ts`; `supabase/migrations/20261214162000_continuous_posture.sql`; remaining mappings in the cited requirement rows |
+| DB | `public.security_assessments`; `public.security_findings`; `public.security_intelligence_sources`; `public.agent_dependency_inventories`; `public.security_vulnerability_evidence`; `public.provider_security_evidence`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/workspaces/:slug/security`; `/api/v1/workspaces/:slug/supply-chain`; `/api/v1/workspaces/:slug/findings`; `/api/v1/decisions`; remaining mappings in the cited requirement rows |
+| UI | `Agents`; `Agent profile`; `Security posture`; `Supply chain`; remaining mappings in the cited requirement rows |
+| Trigger | Authorized intelligence/provider evidence change |
+| Handler | Continuous-posture evidence invalidation and security_assessment.assess |
+| Dependencies | Tenant-scoped trusted evidence sources, validity and provider/dependency attribution |
+| Configuration | Tenant-scoped trusted evidence sources, validity and provider/dependency attribution. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R23: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Reassess impacted agents and preserve evidence/confidence limits |
+| Test evidence | [security-operations.e2e.test.ts](../tests/security-operations.e2e.test.ts); [supply-chain.e2e.test.ts](../tests/supply-chain.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | No live commercial intelligence feed or externally verified threat efficacy; controlled source fixtures only |
+
+</details>
+
+<details>
+<summary><strong>Supply-chain cybersecurity</strong> — R23</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R23; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: Owner-approved current W-scope addition, 2026-12-14 session; docs/rc1/RC03_OWNER_DECISIONS.md. Control entry points: `lib/security/supply-chain.ts`; `lib/engine/decide.ts`; `lib/gateway/assemble.ts`; `supabase/migrations/20261214162000_continuous_posture.sql`; remaining mappings in the cited requirement rows |
+| DB | `public.security_assessments`; `public.security_findings`; `public.security_intelligence_sources`; `public.agent_dependency_inventories`; `public.security_vulnerability_evidence`; `public.provider_security_evidence`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/workspaces/:slug/security`; `/api/v1/workspaces/:slug/supply-chain`; `/api/v1/workspaces/:slug/findings`; `/api/v1/decisions`; remaining mappings in the cited requirement rows |
+| UI | `Agents`; `Agent profile`; `Security posture`; `Supply chain`; remaining mappings in the cited requirement rows |
+| Trigger | Authorized provider/dependency update and security finding |
+| Handler | lib/security/supply-chain.ts; supply-chain API/RPC |
+| Dependencies | Provider/dependency relationships, scoped source evidence and response policy |
+| Configuration | Provider/dependency relationships, scoped source evidence and response policy. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R23: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Propagate dependent-agent reassessment and findings without source claims granting authorization |
+| Test evidence | [supply-chain.test.ts](../tests/supply-chain.test.ts); [supply-chain.e2e.test.ts](../tests/supply-chain.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Actual provider feeds and breadth/completeness of deployed dependency inventory remain unverified |
+
+</details>
+
+<details>
+<summary><strong>Policy enforcement</strong> — R05 / R12 / R19</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R05 / R12 / R19; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md; docs/PRD.md. Control entry points: `lib/integrations`; `app/api/v1/requests/[ref]/resume/route.ts`; `lib/integrations/installation.ts`; `../iway-integration/domain/operations.mjs`; remaining mappings in the cited requirement rows |
+| DB | `app.execution_attempts`; `public.action_requests`; `public.connections`; `I-WAY SQLite cybergents_bindings`; `I-WAY SQLite cybergents_tenants`; `public.security_specialists`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/decisions`; `/api/v1/requests/:ref/resume`; `/api/v1/requests/:ref/admit`; `/api/v1/requests/:ref/outcome`; remaining mappings in the cited requirement rows |
+| UI | `Approvals`; `Activity`; `Setup`; `Integrations`; remaining mappings in the cited requirement rows |
+| Trigger | Every governed decision/resume/execution admission |
+| Handler | Decision engine, authoritative SQL final gates and connector adapter |
+| Dependencies | Published tenant policy, current evidence, integrated protected routes |
+| Configuration | Published tenant policy, current evidence, integrated protected routes. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R05/R12/R19: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Deny consequential mutation when scope, identity, consent, approval or current authority is unavailable |
+| Test evidence | [engine.test.ts](../tests/engine.test.ts); [iway-enforcement.e2e.test.ts](../tests/iway-enforcement.e2e.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Hosted I-WAY route completeness and independent enforcement certification remain blocked |
+
+</details>
+
+<details>
+<summary><strong>Independent human authorization</strong> — R04</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R04; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md. Control entry points: `lib/engine/approvals.ts`; `supabase/migrations` |
+| DB | `public.approval_votes`; `public.approval_authority_delegations`; `public.approval_withdrawals`; `public.emergency_authorizations` |
+| API | `/api/v1/workspaces/:slug/requests/:ref/votes`; `/api/v1/workspaces/:slug/requests/:ref/authorization`; `/api/v1/workspaces/:slug/aggregation` |
+| UI | `Approvals`; `Policies` |
+| Trigger | Exact proposal review by independent eligible reviewers |
+| Handler | Vote, layered/sequential approval and approval freshness SQL |
+| Dependencies | Distinct eligible identities, current role/delegation, exact binding and expiry |
+| Configuration | Distinct eligible identities, current role/delegation, exact binding and expiry. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R04: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Partial votes do not authorize execution; material proposal changes require reapproval |
+| Test evidence | [layered-authorization.e2e.test.ts](../tests/layered-authorization.e2e.test.ts); [approval-freshness.test.ts](../tests/approval-freshness.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Real distinct users, actual MFA and human acceptance are NOT RUN (T28); controlled JWT fixtures are not people |
+
+</details>
+
+<details>
+<summary><strong>MFA</strong> — R04 / R11</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R04 / R11; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md. Control entry points: `lib/engine/approvals.ts`; `supabase/migrations`; `app/api/v1/workspaces`; `lib/audit/package.ts` |
+| DB | `public.approval_votes`; `public.approval_authority_delegations`; `public.approval_withdrawals`; `public.emergency_authorizations`; `public.memberships`; `public.audit_shares`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/workspaces/:slug/requests/:ref/votes`; `/api/v1/workspaces/:slug/requests/:ref/authorization`; `/api/v1/workspaces/:slug/aggregation`; `/api/v1/workspaces/:slug/audit`; remaining mappings in the cited requirement rows |
+| UI | `Approvals`; `Policies`; `All existing workspace screens` |
+| Trigger | Consequential human operation and fresh authentication check |
+| Handler | lib/server authorization; fresh MFA SQL guards; approval-mfa component |
+| Dependencies | Actual Auth provider, enrolled factor, verified challenge and fresh AAL2 session |
+| Configuration | Actual Auth provider, enrolled factor, verified challenge and fresh AAL2 session. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R04/R11: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Require fresh authentication for protected owner/reviewer actions; retain server-side policy checks |
+| Test evidence | [approval-freshness.test.ts](../tests/approval-freshness.test.ts); [layered-authorization.e2e.test.ts](../tests/layered-authorization.e2e.test.ts); [security-orchestration.e2e.test.ts](../tests/security-orchestration.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Real local Auth stack/provider unavailable; no real human/factor acceptance claim |
+
+</details>
+
+<details>
+<summary><strong>Emergency authorization</strong> — R04 / R18</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R04 / R18; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md. Control entry points: `lib/engine/approvals.ts`; `supabase/migrations`; `scripts/verify-backup-recovery.mjs`; `lib/gateway/resume-client.ts` |
+| DB | `public.approval_votes`; `public.approval_authority_delegations`; `public.approval_withdrawals`; `public.emergency_authorizations`; `app.execution_attempts`; `public.api_keys`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/workspaces/:slug/requests/:ref/votes`; `/api/v1/workspaces/:slug/requests/:ref/authorization`; `/api/v1/workspaces/:slug/aggregation`; `/api/v1/requests/:ref/resume`; remaining mappings in the cited requirement rows |
+| UI | `Approvals`; `Policies`; `Incidents`; `Automations` |
+| Trigger | Explicit fresh-MFA bounded emergency request and independent post-review |
+| Handler | request_emergency_authorization; emergency_review.postreview |
+| Dependencies | Necessity, normal-procedure exhaustion, scoped deadline, eligible independent reviewers |
+| Configuration | Necessity, normal-procedure exhaustion, scoped deadline, eligible independent reviewers. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R04/R18: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Bound exceptional authorization and persist post-incident review without broad bypass |
+| Test evidence | [layered-authorization.e2e.test.ts](../tests/layered-authorization.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Actual operator necessity, separation-of-duties acceptance and hosted Auth evidence are unverified |
+
+</details>
+
+<details>
+<summary><strong>Actual business enforcement</strong> — R05 / R12</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R05 / R12; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md. Control entry points: `lib/integrations`; `app/api/v1/requests/[ref]/resume/route.ts`; `lib/integrations/installation.ts`; `../iway-integration/domain/operations.mjs` |
+| DB | `app.execution_attempts`; `public.action_requests`; `public.connections`; `I-WAY SQLite cybergents_bindings`; `I-WAY SQLite cybergents_tenants` |
+| API | `/api/v1/decisions`; `/api/v1/requests/:ref/resume`; `/api/v1/requests/:ref/admit`; `/api/v1/requests/:ref/outcome`; remaining mappings in the cited requirement rows |
+| UI | `Approvals`; `Activity`; `Setup`; `Integrations` |
+| Trigger | I-WAY protected mutation through installed enforcement adapter |
+| Handler | lib/integrations/cybergents-adapter.ts; pinned I-WAY route hooks |
+| Dependencies | Pinned source pair, route-bound resource/operation and authenticated gateway |
+| Configuration | Pinned source pair, route-bound resource/operation and authenticated gateway. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R05/R12: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Allow current scoped mutation and deny protected mutation when mandatory checks fail |
+| Test evidence | [iway-enforcement.e2e.test.ts](../tests/iway-enforcement.e2e.test.ts); [rc1-coordinated-fencing-sql.e2e.test.ts](../tests/rc1-coordinated-fencing-sql.e2e.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Local source-paired synthetic mutation evidence exists; hosted installation and independent review remain blocked |
+
+</details>
+
+<details>
+<summary><strong>Execution admission</strong> — R05 / R07</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R05 / R07; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md. Control entry points: `lib/integrations`; `app/api/v1/requests/[ref]/resume/route.ts`; `lib/gateway/resume-client.ts`; `../iway-integration/server/operations-cybergents.mjs`; remaining mappings in the cited requirement rows |
+| DB | `app.execution_attempts`; `public.action_requests`; `I-WAY SQLite cybergents_grants`; `I-WAY SQLite cybergents_receipts`; `I-WAY SQLite cybergents_outcomes`; `public.independent_outcome_verifiers`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/decisions`; `/api/v1/requests/:ref/resume`; `/api/v1/requests/:ref/admit`; `/api/v1/requests/:ref/outcome`; remaining mappings in the cited requirement rows |
+| UI | `Approvals`; `Activity` |
+| Trigger | Authenticated final admission/claim consumption |
+| Handler | Execution admission SQL and authenticated adapter boundary |
+| Dependencies | Current proposal/assignment/epoch, claim lifetime and idempotency binding |
+| Configuration | Current proposal/assignment/epoch, claim lifetime and idempotency binding. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R05/R07: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Consume authorization once at the protected mutation boundary; deny stale/replayed claims |
+| Test evidence | [execution-contract.test.ts](../tests/execution-contract.test.ts); [postgres-concurrency.test.ts](../tests/postgres-concurrency.test.ts); [rc1-coordinated-fencing-sql.e2e.test.ts](../tests/rc1-coordinated-fencing-sql.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Previously committed effects require reconciliation; no claim that admission reverses prior mutations |
+
+</details>
+
+<details>
+<summary><strong>Acknowledged downstream fencing</strong> — R10 / R17 / R18</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R10 / R17 / R18; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md. Control entry points: `lib/engine/decide.ts`; `lib/workflows/security-operations.ts`; `supabase/migrations`; `scripts/verify-backup-recovery.mjs`; remaining mappings in the cited requirement rows |
+| DB | `public.agents`; `public.agent_credentials`; `public.incidents`; `app.execution_attempts`; `public.workflow_steps`; `public.api_keys`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/workspaces/:slug/admin/agent.save`; `/api/v1/workspaces/:slug/admin/credential.revoke`; `/api/v1/workspaces/:slug/security`; `/api/v1/requests/:ref/resume`; remaining mappings in the cited requirement rows |
+| UI | `Incidents`; `Agents`; `Activity`; `Automations`; remaining mappings in the cited requirement rows |
+| Trigger | Authorized suspension increments monotonic epoch and dispatches authenticated fence |
+| Handler | lib/integrations/fencing-dispatch.ts; fencing protocol; coordinated I-WAY admission transaction |
+| Dependencies | Authorized connector, signed request/ACK binding, durable external recovery floor |
+| Configuration | Authorized connector, signed request/ACK binding, durable external recovery floor. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R10/R17/R18: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Deny new claims, invalidate old unconsumed claims at downstream admission, distinguish pending vs acknowledged containment |
+| Test evidence | [fencing-protocol.test.ts](../tests/fencing-protocol.test.ts); [rc1-coordinated-fencing-sql.e2e.test.ts](../tests/rc1-coordinated-fencing-sql.e2e.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | T32 remains PARTIAL/UNACCEPTED pending independent predicate review and formal acceptance; hosted unavailable |
+
+</details>
+
+<details>
+<summary><strong>Incident containment</strong> — R10 / R17</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R10 / R17; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md. Control entry points: `lib/engine/decide.ts`; `lib/workflows/security-operations.ts`; `supabase/migrations` |
+| DB | `public.agents`; `public.agent_credentials`; `public.incidents`; `app.execution_attempts`; `public.workflow_steps` |
+| API | `/api/v1/workspaces/:slug/admin/agent.save`; `/api/v1/workspaces/:slug/admin/credential.revoke`; `/api/v1/workspaces/:slug/security`; `/api/v1/requests/:ref/resume`; remaining mappings in the cited requirement rows |
+| UI | `Incidents`; `Agents`; `Activity`; `Automations` |
+| Trigger | Incident under explicit current expiring authorized automatic response policy |
+| Handler | incident_containment.contain; coordinated fence dispatch |
+| Dependencies | Human/MFA configured bounded reversible policy, connector ACK, current authority |
+| Configuration | Human/MFA configured bounded reversible policy, connector ACK, current authority. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R10/R17: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Apply authorized local quarantine/revocation; report acknowledged containment only after verified downstream ACK |
+| Test evidence | [security-operations.e2e.test.ts](../tests/security-operations.e2e.test.ts); [rc1-coordinated-fencing-sql.e2e.test.ts](../tests/rc1-coordinated-fencing-sql.e2e.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Default-off configuration is not activated by code presence; provider revocation and T32 formal acceptance remain separate |
+
+</details>
+
+<details>
+<summary><strong>Credential and consent revocation</strong> — R01 / R03 / R10 / R16</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R01 / R03 / R10 / R16; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md. Control entry points: `lib/engine/identity.ts`; `lib/identity/handshake.ts`; `app/api/v1/handshake/route.ts`; `app/api/v1/workspaces/[slug]/issuers/route.ts`; remaining mappings in the cited requirement rows |
+| DB | `public.agents`; `public.agent_credentials`; `public.external_identity_bindings`; `public.governed_deployments`; `public.trusted_identity_issuers`; `public.external_handshakes`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/handshake`; `/api/v1/workspaces/:slug/admin/agent.save`; `/api/v1/workspaces/:slug/admin/credential.add`; `/api/v1/workspaces/:slug/assignments`; remaining mappings in the cited requirement rows |
+| UI | `Agents`; `Verification`; `Policies`; `Approval detail`; remaining mappings in the cited requirement rows |
+| Trigger | Authorized credential/consent withdrawal, compromise or expiry |
+| Handler | Scoped credential/consent SQL and final admission checks |
+| Dependencies | Current tenant authority, specific credential/consent scope and audit attribution |
+| Configuration | Current tenant authority, specific credential/consent scope and audit attribution. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R01/R03/R10/R16: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Reject affected future authority while retaining unrelated scopes and historical evidence |
+| Test evidence | [scoped-consent.e2e.test.ts](../tests/scoped-consent.e2e.test.ts); [governed-assignments.e2e.test.ts](../tests/governed-assignments.e2e.test.ts); [rc1-remaining-authority-cases.e2e.test.ts](../tests/rc1-remaining-authority-cases.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Generic scheduled credential_hygiene workflow remains planned; real provider credential revocation is not proven |
+
+</details>
+
+<details>
+<summary><strong>External lifecycle projection</strong> — R08 / R13</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R08 / R13; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md. Control entry points: `app/api/v1/discovery/events/route.ts`; `app/api/v1/workspaces/[slug]/activity/route.ts`; `lib/data`; `supabase/migrations/20261214230130_temporal_activity_views.sql`; remaining mappings in the cited requirement rows |
+| DB | `public.discovery_events`; `public.events`; `public.security_assessments`; `public.external_lifecycle_runs`; `public.external_lifecycle_events`; `app.external_lifecycle_projections`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/discovery/events`; `/api/v1/workspaces/:slug/activity`; `/api/v1/workspaces/:slug/security`; `/api/v1/lifecycle/events`; remaining mappings in the cited requirement rows |
+| UI | `Agents`; `Activity`; `Overview`; `Automations`; remaining mappings in the cited requirement rows |
+| Trigger | Authenticated immutable lifecycle event ingestion |
+| Handler | external_lifecycle_projection.project |
+| Dependencies | Source-bound connector/API identity, idempotent external event and run identity |
+| Configuration | Source-bound connector/API identity, idempotent external event and run identity. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R08/R13: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Preserve occurred/known history and recoverable reported projection; never grants execution authority |
+| Test evidence | [external-lifecycle.e2e.test.ts](../tests/external-lifecycle.e2e.test.ts); [temporal-activity.e2e.test.ts](../tests/temporal-activity.e2e.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | T04 controlled original-case evidence exists; installed external runtime sources and latency SLA unverified |
+
+</details>
+
+<details>
+<summary><strong>Heartbeat and source freshness</strong> — R08 / R13 / R20</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R08 / R13 / R20; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md; Owner-approved current W-scope addition, 2026-12-14 session; docs/rc1/RC03_OWNER_DECISIONS.md. Control entry points: `app/api/v1/discovery/events/route.ts`; `app/api/v1/workspaces/[slug]/activity/route.ts`; `lib/data`; `supabase/migrations/20261214230130_temporal_activity_views.sql`; remaining mappings in the cited requirement rows |
+| DB | `public.discovery_events`; `public.events`; `public.security_assessments`; `public.external_lifecycle_runs`; `public.external_lifecycle_events`; `app.external_lifecycle_projections`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/discovery/events`; `/api/v1/workspaces/:slug/activity`; `/api/v1/workspaces/:slug/security`; `/api/v1/lifecycle/events`; remaining mappings in the cited requirement rows |
+| UI | `Agents`; `Activity`; `Overview`; `Automations`; remaining mappings in the cited requirement rows |
+| Trigger | Source observation, future activation time and expiry timer |
+| Handler | observation_freshness.evaluate; app.observation_current |
+| Dependencies | Authenticated configured source, trusted timestamp bounds and scheduler |
+| Configuration | Authenticated configured source, trusted timestamp bounds and scheduler. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R08/R13/R20: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Expire telemetry independently from review/business state and reject future evidence until activation |
+| Test evidence | [observation-freshness.e2e.test.ts](../tests/observation-freshness.e2e.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | T20 controlled original-case evidence exists; real source uptime/hosted scheduler unverified |
+
+</details>
+
+<details>
+<summary><strong>Cybersecurity audit and accountability</strong> — R09 / R11</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R09 / R11; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md. Control entry points: `lib/audit`; `lib/identity/passport.ts`; `scripts/verify-audit.mjs`; `supabase/migrations`; remaining mappings in the cited requirement rows |
+| DB | `public.evidence`; `public.audit_reports`; `public.evidence_access_log`; `public.memberships`; `public.audit_shares` |
+| API | `/api/v1/workspaces/:slug/evidence`; `/api/v1/workspaces/:slug/audit`; `/api/v1/audit-shares/:token`; `/api/v1/workspaces/:slug/service` |
+| UI | `Evidence`; `All existing workspace screens` |
+| Trigger | Authorized package request, artifact generation and integrity verification |
+| Handler | lib/audit/package.ts; audit storage/route controls |
+| Dependencies | Current workspace/data scope, immutable source evidence, redacted sharing and expiring links |
+| Configuration | Current workspace/data scope, immutable source evidence, redacted sharing and expiring links. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R09/R11: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Generate attributable hash-verifiable evidence package and preserve conflicting records/reconciliation |
+| Test evidence | [audit-package.test.ts](../tests/audit-package.test.ts); [audit-route.test.ts](../tests/audit-route.test.ts); [audit-storage-regression.test.ts](../tests/audit-storage-regression.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Independent audit assessment, custody beyond local artifacts and customer acceptance remain external |
+
+</details>
+
+<details>
+<summary><strong>Notifications and escalation</strong> — R04 / R08 / R13</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R04 / R08 / R13; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md. Control entry points: `lib/engine/approvals.ts`; `supabase/migrations`; `app/api/v1/discovery/events/route.ts`; `app/api/v1/workspaces/[slug]/activity/route.ts`; remaining mappings in the cited requirement rows |
+| DB | `public.approval_votes`; `public.approval_authority_delegations`; `public.approval_withdrawals`; `public.emergency_authorizations`; `public.discovery_events`; `public.events`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/workspaces/:slug/requests/:ref/votes`; `/api/v1/workspaces/:slug/requests/:ref/authorization`; `/api/v1/workspaces/:slug/aggregation`; `/api/v1/discovery/events`; remaining mappings in the cited requirement rows |
+| UI | `Approvals`; `Policies`; `Agents`; `Activity`; remaining mappings in the cited requirement rows |
+| Trigger | Approval/incident events and due delivery queue work |
+| Handler | approval_escalation handlers; lib/server/notification-delivery.ts |
+| Dependencies | Eligible recipient, channel configuration and outbox worker; explicit provider availability |
+| Configuration | Eligible recipient, channel configuration and outbox worker; explicit provider availability. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R04/R08/R13: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Queue bounded reminders/alerts and retain retry/failure evidence without casting votes or extending holds |
+| Test evidence | [reliability.test.ts](../tests/reliability.test.ts); [escalation.e2e.test.ts](../tests/escalation.e2e.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Local injected delivery is not real provider receipt; actual email/SMS recipient confirmation unverified |
+
+</details>
+
+<details>
+<summary><strong>Governed AI security workforce</strong> — R19 / R24</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R19 / R24; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: docs/PRD.md; Owner-approved current W-scope addition, 2026-12-14 session; docs/rc1/RC03_OWNER_DECISIONS.md. Control entry points: `lib/workforce`; `lib/engine`; `../iway-integration/domain/operations.mjs`; `app/api/v1/workspaces/[slug]/specialists/route.ts`; remaining mappings in the cited requirement rows |
+| DB | `public.security_specialists`; `public.specialist_analyses`; `public.workflow_steps`; `public.action_requests`; `public.workflow_runs` |
+| API | `/api/v1/workspaces/:slug/specialists`; `/api/v1/decisions`; `/api/v1/requests/:ref/resume`; `/api/v1/requests/:ref/admit` |
+| UI | `Automations`; `Approvals`; `Governed workforce` |
+| Trigger | Authorized human evidence request; newly configured deterministic advisory event routing |
+| Handler | specialist_analysis.analyze; lib/workforce/governance.ts; six fixed specialists |
+| Dependencies | Persistent tenant-scoped identities, bounded evidence/tools/quotas; expiring advisory configuration |
+| Configuration | Persistent tenant-scoped identities, bounded evidence/tools/quotas; expiring advisory configuration. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R19/R24: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Produce evidence-linked advisory output with deterministic fallback; never approve, revoke or execute protected actions |
+| Test evidence | [workforce.test.ts](../tests/workforce.test.ts); [workforce.e2e.test.ts](../tests/workforce.e2e.test.ts); [security-orchestration.e2e.test.ts](../tests/security-orchestration.e2e.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Fixed automatic routing implemented; exact-source unattended proof verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged; no live model efficacy or external provider claim |
+
+</details>
+
+<details>
+<summary><strong>SMB installation</strong> — R25</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R25; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: Owner-approved current W-scope addition, 2026-12-14 session; docs/rc1/RC03_OWNER_DECISIONS.md. Control entry points: `lib/commercial/billing.ts`; `lib/integrations/installation.ts`; `app/api/v1/workspaces/[slug]/installation/route.ts`; `app/api/v1/workspaces/[slug]/service/route.ts`; remaining mappings in the cited requirement rows |
+| DB | `public.service_plans`; `public.tenant_subscriptions`; `public.service_usage`; `public.billing_events`; `public.customer_support_cases`; `public.api_keys`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/workspaces/:slug/installation`; `/api/v1/workspaces/:slug/service`; `/api/v1/billing/events` |
+| UI | `Setup`; `Integrations`; `Keys`; `Service operations` |
+| Trigger | Authorized installation planning, validation and activation transitions |
+| Handler | lib/integrations/installation.ts; workspace installation API |
+| Dependencies | Dedicated environment, scoped connector credentials, route conformance and human approval |
+| Configuration | Dedicated environment, scoped connector credentials, route conformance and human approval. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R25: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Record guided integration readiness and fail protected service transitions safely |
+| Test evidence | [installation-billing.test.ts](../tests/installation-billing.test.ts); [commercial.e2e.test.ts](../tests/commercial.e2e.test.ts); [iway-enforcement.e2e.test.ts](../tests/iway-enforcement.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Actual customer integration effort/acceptability (BV-11), dedicated staging and human signoff remain blocked |
+
+</details>
+
+<details>
+<summary><strong>Commercial entitlements</strong> — R25</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R25; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: Owner-approved current W-scope addition, 2026-12-14 session; docs/rc1/RC03_OWNER_DECISIONS.md. Control entry points: `lib/commercial/billing.ts`; `lib/integrations/installation.ts`; `app/api/v1/workspaces/[slug]/installation/route.ts`; `app/api/v1/workspaces/[slug]/service/route.ts`; remaining mappings in the cited requirement rows |
+| DB | `public.service_plans`; `public.tenant_subscriptions`; `public.service_usage`; `public.billing_events`; `public.customer_support_cases`; `public.api_keys`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/workspaces/:slug/installation`; `/api/v1/workspaces/:slug/service`; `/api/v1/billing/events` |
+| UI | `Setup`; `Integrations`; `Keys`; `Service operations` |
+| Trigger | Authorized plan/trial/usage or signed billing webhook transition |
+| Handler | lib/commercial/billing.ts; service/billing controls |
+| Dependencies | Server-side entitlements, authenticated provider event, explicit billing authorization |
+| Configuration | Server-side entitlements, authenticated provider event, explicit billing authorization. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R25: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Enforce plan/usage transitions while preserving mandatory safety/evidence on expiry or cancellation |
+| Test evidence | [installation-billing.test.ts](../tests/installation-billing.test.ts); [commercial.e2e.test.ts](../tests/commercial.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | No paid action/live billing authorized; actual willingness to pay BV-12 requires customer evidence |
+
+</details>
+
+<details>
+<summary><strong>Managed security services</strong> — R11 / R25</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R11 / R25; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md; Owner-approved current W-scope addition, 2026-12-14 session; docs/rc1/RC03_OWNER_DECISIONS.md. Control entry points: `supabase/migrations`; `app/api/v1/workspaces`; `lib/audit/package.ts`; `lib/commercial/billing.ts`; remaining mappings in the cited requirement rows |
+| DB | `public.memberships`; `public.audit_shares`; `public.evidence_access_log`; `public.service_plans`; `public.tenant_subscriptions`; `public.service_usage`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/workspaces/:slug/audit`; `/api/v1/workspaces/:slug/evidence`; `/api/v1/audit-shares/:token`; `/api/v1/workspaces/:slug/service`; remaining mappings in the cited requirement rows |
+| UI | `All existing workspace screens`; `Setup`; `Integrations`; `Keys`; remaining mappings in the cited requirement rows |
+| Trigger | Explicit tenant-limited MSP delegation and service operation |
+| Handler | Service operations API and MSP SQL scope checks |
+| Dependencies | Current bounded delegation/tenant membership and consented scope |
+| Configuration | Current bounded delegation/tenant membership and consented scope. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R11/R25: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Reject cross-tenant provider access and preserve tenant-specific audit attribution |
+| Test evidence | [commercial.e2e.test.ts](../tests/commercial.e2e.test.ts); [rc1-remaining-authority-cases.e2e.test.ts](../tests/rc1-remaining-authority-cases.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Actual MSP operating model/agreements and customer human acceptance remain unverified |
+
+</details>
+
+<details>
+<summary><strong>Platform resilience and recovery</strong> — R07 / R13 / R18</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R07 / R13 / R18; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md. Control entry points: `lib/gateway/resume-client.ts`; `lib/integrations`; `../iway-integration/server/operations-cybergents.mjs`; `app/api/v1/workspaces/[slug]/outcome-verifiers/route.ts`; remaining mappings in the cited requirement rows |
+| DB | `app.execution_attempts`; `I-WAY SQLite cybergents_grants`; `I-WAY SQLite cybergents_receipts`; `I-WAY SQLite cybergents_outcomes`; `public.independent_outcome_verifiers`; `public.independent_no_effect_attestations`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/requests/:ref/resume`; `/api/v1/requests/:ref/admit`; `/api/v1/requests/:ref/outcome`; `/api/v1/workspaces/:slug/outcome-verifiers`; remaining mappings in the cited requirement rows |
+| UI | `Activity`; `Approvals`; `Automations`; `Notifications`; remaining mappings in the cited requirement rows |
+| Trigger | Worker/network interruption, lease expiry and operator restoration |
+| Handler | Workflow lease/retry primitives; trusted recovery-floor/backup verifier |
+| Dependencies | Current external recovery generation, retained evidence, safe idempotency/reconciliation |
+| Configuration | Current external recovery generation, retained evidence, safe idempotency/reconciliation. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R07/R13/R18: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Recover incomplete work without duplicate mutation or resurrecting stale authorization |
+| Test evidence | [runtime-worker.test.ts](../tests/runtime-worker.test.ts); [runtime-operations.e2e.test.ts](../tests/runtime-operations.e2e.test.ts); [postgres-concurrency.test.ts](../tests/postgres-concurrency.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Local controlled restore evidence is not production RTO/RPO/hosted disaster-recovery certification |
+
+</details>
+
+<details>
+<summary><strong>Workflow OS</strong> — R04 / R07 / R13</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R04 / R07 / R13; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md. Control entry points: `lib/engine/approvals.ts`; `supabase/migrations`; `lib/gateway/resume-client.ts`; `lib/integrations`; remaining mappings in the cited requirement rows |
+| DB | `public.approval_votes`; `public.approval_authority_delegations`; `public.approval_withdrawals`; `public.emergency_authorizations`; `app.execution_attempts`; `I-WAY SQLite cybergents_grants`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/workspaces/:slug/requests/:ref/votes`; `/api/v1/workspaces/:slug/requests/:ref/authorization`; `/api/v1/workspaces/:slug/aggregation`; `/api/v1/requests/:ref/resume`; remaining mappings in the cited requirement rows |
+| UI | `Approvals`; `Policies`; `Activity`; `Automations`; remaining mappings in the cited requirement rows |
+| Trigger | Existing versioned workflow definitions and fixed business events |
+| Handler | app.wf_start and existing workflow definitions/runs/steps |
+| Dependencies | Per-workflow configuration, scoped event causes and explicit human prerequisites |
+| Configuration | Per-workflow configuration, scoped event causes and explicit human prerequisites. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R04/R07/R13: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Persist business workflow transitions; approval waits retain policy and original deadline |
+| Test evidence | [workflow.e2e.test.ts](../tests/workflow.e2e.test.ts); [escalation.e2e.test.ts](../tests/escalation.e2e.test.ts); [external-lifecycle.e2e.test.ts](../tests/external-lifecycle.e2e.test.ts); [observation-freshness.e2e.test.ts](../tests/observation-freshness.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Global active definition is not tenant activation; current OS09 shows registration/configuration/observation independently |
+
+</details>
+
+<details>
+<summary><strong>Runtime OS</strong> — R07 / R13 / R18</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R07 / R13 / R18; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md. Control entry points: `lib/gateway/resume-client.ts`; `lib/integrations`; `../iway-integration/server/operations-cybergents.mjs`; `app/api/v1/workspaces/[slug]/outcome-verifiers/route.ts`; remaining mappings in the cited requirement rows |
+| DB | `app.execution_attempts`; `I-WAY SQLite cybergents_grants`; `I-WAY SQLite cybergents_receipts`; `I-WAY SQLite cybergents_outcomes`; `public.independent_outcome_verifiers`; `public.independent_no_effect_attestations`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/requests/:ref/resume`; `/api/v1/requests/:ref/admit`; `/api/v1/requests/:ref/outcome`; `/api/v1/workspaces/:slug/outcome-verifiers`; remaining mappings in the cited requirement rows |
+| UI | `Activity`; `Approvals`; `Automations`; `Notifications`; remaining mappings in the cited requirement rows |
+| Trigger | Authenticated existing /api/internal/reliability invocation |
+| Handler | runReliability; claim_workflow_steps; lease-fenced handlers; tick receipts |
+| Dependencies | Scheduler secret/configuration, registered handlers, database availability and notification mode |
+| Configuration | Scheduler secret/configuration, registered handlers, database availability and notification mode. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R07/R13/R18: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Claim bounded work, retry safely, retain dead letters and observe recovery within existing queue |
+| Test evidence | [runtime-worker.test.ts](../tests/runtime-worker.test.ts); [runtime-operations.e2e.test.ts](../tests/runtime-operations.e2e.test.ts); [workflow-fairness.e2e.test.ts](../tests/workflow-fairness.e2e.test.ts); [reliability.test.ts](../tests/reliability.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Authenticated HTTP unattended harness implemented; exact-source result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged; local invocation does not prove an enabled hosted schedule |
+
+</details>
+
+<details>
+<summary><strong>Flow Orchestration OS</strong> — R07 / R13 / R19 / R24</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R07 / R13 / R19 / R24; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md; docs/PRD.md; Owner-approved current W-scope addition, 2026-12-14 session; docs/rc1/RC03_OWNER_DECISIONS.md. Control entry points: `lib/gateway/resume-client.ts`; `lib/integrations`; `../iway-integration/server/operations-cybergents.mjs`; `app/api/v1/workspaces/[slug]/outcome-verifiers/route.ts`; remaining mappings in the cited requirement rows |
+| DB | `app.execution_attempts`; `I-WAY SQLite cybergents_grants`; `I-WAY SQLite cybergents_receipts`; `I-WAY SQLite cybergents_outcomes`; `public.independent_outcome_verifiers`; `public.independent_no_effect_attestations`; remaining mappings in the cited requirement rows |
+| API | `/api/v1/requests/:ref/resume`; `/api/v1/requests/:ref/admit`; `/api/v1/requests/:ref/outcome`; `/api/v1/workspaces/:slug/outcome-verifiers`; remaining mappings in the cited requirement rows |
+| UI | `Activity`; `Approvals`; `Automations`; `Notifications`; remaining mappings in the cited requirement rows |
+| Trigger | Fixed material-evidence/assessment/authorized incident/advisory transitions |
+| Handler | Existing event router plus fixed parent/dependency/correlation metadata |
+| Dependencies | Same-workspace parent, predecessor completion, exact trigger source and authorized bounded configuration |
+| Configuration | Same-workspace parent, predecessor completion, exact trigger source and authorized bounded configuration. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R07/R13/R19/R24: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Causally order fixed child flows without adding a general DAG or granting authority from events |
+| Test evidence | [security-orchestration.e2e.test.ts](../tests/security-orchestration.e2e.test.ts); [three-os-service.e2e.test.ts](../tests/three-os-service.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Fixed routing/dependency remediation implemented; exact-source unattended proof verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged; no separate orchestration platform |
+
+</details>
+
+<details>
+<summary><strong>Consent applicability</strong> — R03</summary>
+
+| Required field | Current assessment |
+|---|---|
+| Requirement | R03; original wording preserved in requirements traceability |
+| Source | Existing approved requirement sources: kit/Product_Specification.md. Control entry points: `app/api/v1/workspaces/[slug]/consent/route.ts`; `supabase/migrations` |
+| DB | `public.consent_applicability_policies`; `public.consent_subjects`; `public.scoped_consent_records` |
+| API | `/api/v1/workspaces/:slug/consent`; `/api/v1/decisions`; `/api/v1/requests/:ref/resume`; `/api/v1/requests/:ref/admit` |
+| UI | `Policies`; `Approval detail` |
+| Trigger | Current purpose/recipient-scoped consent applicability at decision and admission |
+| Handler | Scoped consent SQL; consent controls and final admission |
+| Dependencies | Policy basis and accountable decision when inapplicable; current bounded consent when applicable |
+| Configuration | Policy basis and accountable decision when inapplicable; current bounded consent when applicable. Actual tenant/environment setting UNINSPECTED outside explicitly captured synthetic fixture; no code-presence activation claim. |
+| Security controls | R03: No trigger, scheduler tick, AI output, registered handler or configured automation grants execution authority. Current identity, scope, consent applicability, independent approval/MFA, budget, fencing and final admission still apply. |
+| Actual business effect | Block affected future actions on decline, expiry or withdrawal; do not equate consent with approval |
+| Test evidence | [scoped-consent.e2e.test.ts](../tests/scoped-consent.e2e.test.ts); complete baseline mapping in referenced R rows; final exact-source new/full result verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged |
+| Local status | Existing implementation paths identified; bounded OS remediation present where described above. Configuration, activation, trigger and E2E verification remain distinct; final source/results verified within indexed local fixtures ([source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json)); hosted/human/provider gates remain unchanged. |
+| Hosted status | BLOCKED; historical Cybergents project inaccessible, no replacement selected; no hosted I-WAY enforcement claim |
+| Human acceptance | NOT RUN unless an existing explicit owner scope decision applies; T28 real Auth/MFA and actual humans blocked; T24/T30 RC1 scope deferrals do not accept scenarios |
+| Gap | Actual subject/legal basis and human consent evidence remain owner/customer responsibilities |
+
+</details>
+
+### Operational health, performance, remediation and readiness disposition
+
+Operational source contracts are in `automation_runtime_state(workspace)`, the existing reliability route and [architecture](ARCHITECTURE.md). Staff see only own-workspace queue/run/configuration/notification counts; shared scheduler observations expose status/timestamps without another tenant's identifiers, queue counts or errors. Definitions show handler registration, tenant configuration, trigger/run observation and blockers separately. No tick proves an enabled hosted schedule or actual inbox/model/issuer operation.
+
+| Measurement / observation | Current evidence boundary |
+|---|---|
+| Last successful authenticated tick, last attempt/completion/status and observation freshness | Actual durable tick ledger; [source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json) for exact current trace |
+| Own-workspace queue depth, due/scheduled/leased/expired leases, oldest due/lag, retries/dead letters | Actual existing-queue SQL aggregates; [source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json); scheduled includes due, not an additional queue |
+| Human approval holds / deadlines | Actual on_hold records, including unsettled expired holds; expired proposals remain immediately ineligible regardless of settlement lag; failed read is unavailable |
+| Workflow duration, HTTP tick latency, queue delay and local capacity | [source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json); report actual sample size/batch/clock controls and avoid production extrapolation |
+| Protected decision/admission, revocation propagation and downstream ACK ordering | Exact source-paired SQL/downstream receipts and timestamps [source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json); no silent30-second residual lease acceptance |
+| Notification backlog/delay/provider result | Explicit disabled/configured/unavailable mode and own outbox counts; loopback acceptance remains a fixture and does not prove external delivery |
+| Failure, concurrency, fairness, interruption and restoration | Focused/full exact-source results 353 default passes +6 PG-only skips;359/359 PostgreSQL;801/801 I-WAY;44 migrations/42 named DB checks; type/lint/SDK/build pass; preserve prior restore receipts; no production RTO/RPO claim |
+| Actual UI views | SQL-backed actual component Chrome screenshots [source-paired local evidence](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json); static SSR/fixture Auth transport limits retained, no hydrated real login/human UAT claim |
+
+Confirmed bounded remediation comprises durable authenticated runtime/invocation receipts and current-lease fencing; validated atomic handler acknowledgments and rollback on final lease loss; fixed canonical-event/advisory orchestration with trusted lineage/dependencies and bounded current expiring opt-in; and the existing Automations workspace's truthful configuration/unknown/deadletter/approval views. Material fixes remain in the existing [findings register](rc1/RC01_FINDINGS_REGISTER.csv); no second defect register is introduced. Exact remediation commits are `807621f376164b2bf61c737dd5b3625edd43f321` / I-WAY `92a93a6c03c53384b2cdce429be16c1decacbcc3` and must be stamped from Git, not inferred from a passing test.
+
+The bounded unattended local security chain is verified at this source by the indexed HTTP/I-WAY/audit/recovery trace and full regressions/CI. Deliberate setup, fixture-human/export handoffs and actual provider/customer gaps remain separate. Independently executable deterministic local paths may proceed. Real Auth/MFA, independent T32 review/acceptance, isolated hosted infrastructure, installed hosted I-WAY, actual external providers/customer validation and release authority remain blockers in the existing [owner action center](rc1/EXTERNAL_BLOCKERS.md). No new public monitoring HTTP route, paid provider, external communication, infrastructure, PR merge or production action is authorized by this register.
+
+**T32 remains UNACCEPTED and release-blocking; T28 remains NOT RUN; T24/T30 remain approved RC1 scope deferrals; hosted validation stays BLOCKED; live enforcement and production remain NO-GO.**
+
+<!-- THREE_OS_CURRENT_END -->
+
+The sections below are retained source-specific historical checkpoints. Their earlier “current” headings refer to those checkpoints and do not supersede the OS01–OS10 assessment or turn pending evidence into verified results.
+
+
+
 ## Current final assurance and release handoff
 
 The current compatible application pair is **Cybergents `e5e46ecbd239a9e6c14eda6f25802e31aca24a4f` / I-WAY `92a93a6c03c53384b2cdce429be16c1decacbcc3`**; starting evidence `fd001fe9cac22b224a62b9926d4100ec64019c08`. [Manifest](rc1/RC04_RELEASE_MANIFEST.json), [final local report](rc1/final-handoff/RC1_FINAL_LOCAL_ASSURANCE.md), [20-deliverable map](rc1/RC10_EVIDENCE_INDEX.md), [single owner action center](rc1/EXTERNAL_BLOCKERS.md#consolidated-owner-action-center--final-rc1-handoff). The exact descendant handoff packaging SHA is reported at delivery; its read-only tooling digest/verification is separate from frozen application CI.

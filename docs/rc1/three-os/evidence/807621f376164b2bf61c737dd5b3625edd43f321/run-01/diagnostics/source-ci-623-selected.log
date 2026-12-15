@@ -1,0 +1,17 @@
+2026-12-15T15:57:33.9368295Z [command]/usr/bin/git log -1 --format=%H
+2026-12-15T15:58:36.2987633Z ℹ tests 801
+2026-12-15T15:58:36.2988413Z ℹ pass 801
+2026-12-15T15:58:36.2988867Z ℹ fail 0
+2026-12-15T15:58:51.8302467Z Connector SDK matches its authoritative source.
+2026-12-15T16:00:24.8567574Z [2m Test Files [22m [1m[32m55 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (57)[39m
+2026-12-15T16:00:24.8576313Z [2m      Tests [22m [1m[32m353 passed[39m[22m[2m | [22m[33m6 skipped[39m[90m (359)[39m
+2026-12-15T16:00:27.5295750Z applied 20261215150350_os_runtime_operations.sql
+2026-12-15T16:00:27.5620625Z applied 20261215150443_os_security_orchestration.sql
+2026-12-15T16:00:27.7683738Z All database checks passed.
+2026-12-15T16:00:27.7684104Z {"namedDatabaseChecks":42,"backend":"PGlite"}
+2026-12-15T16:01:16.8932855Z applied 20261215150350_os_runtime_operations.sql
+2026-12-15T16:01:16.9099088Z applied 20261215150443_os_security_orchestration.sql
+2026-12-15T16:01:17.2137473Z All database checks passed.
+2026-12-15T16:01:17.2138014Z {"namedDatabaseChecks":42,"backend":"PostgreSQL"}
+2026-12-15T16:01:48.2431058Z [2m Test Files [22m [1m[32m57 passed[39m[22m[90m (57)[39m
+2026-12-15T16:01:48.2433710Z [2m      Tests [22m [1m[32m359 passed[39m[22m[90m (359)[39m

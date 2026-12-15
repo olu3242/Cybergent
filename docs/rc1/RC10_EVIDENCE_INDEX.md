@@ -1,4 +1,32 @@
-# RC1 final assurance and release handoff index
+# RC1 operational assurance and evidence index
+
+## Current three-OS local implementation evidence
+
+December 15, 2026 (America/Chicago). The [single implementation/feature/automation/release register](../B01-B20_IMPLEMENTATION_REGISTER.md#current-os01os10-architecture-feature-and-automation-assessment) owns current decisions. Exact new compatible application source: **`807621f376164b2bf61c737dd5b3625edd43f321`** / I-WAY `92a93a6c03c53384b2cdce429be16c1decacbcc3`; focused807 capture and full exact807 coordinated CI are **SUCCESS**; inherited complete local suites/native restore retain623 execution provenance, retained in [source CI](https://github.com/olu3242/Cybergent/actions/runs/49586895087) and [local scope](three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json). The old source-specific sections below remain history, not new-source verification.
+
+| Requested deliverable | Artifact / evidence boundary |
+|---|---|
+| 1–2 Current feature assessment and requirements traceability | Single register:31 capability assessments, each with the requested16 fields; [24-requirement traceability](../REQUIREMENTS_TRACEABILITY.csv), no new IDs or original acceptance |
+| 3 Architecture/responsibilities | [Existing architecture](../ARCHITECTURE.md#unified-three-os-ownership-and-contracts), shared identifiers/events/versions/authority/contracts and one existing queue |
+| 4 Workflow/Runtime/Orchestration matrices | Single register, OS01–OS10 and granular capability matrices; no competing status register |
+| 5 Automation catalogue/configuration | Single register:21 automation cards, each with18 fields; configured/enabled/observed/verified and blocked/planned boundaries |
+| 6 Trigger and E2E verification | Single register A–J and trigger matrices; actual repeated authenticated HTTP flagship and persisted SQL/I-WAY receipts |
+| 7 Autonomous/human matrix | Single register A–D classifications; current policy never grants human, AI or provider authority by inference |
+| 8 Circular lifecycle diagrams | [Architecture](../ARCHITECTURE.md) and single register; actual source, approval, containment, audit and recovery handoffs |
+| 9 AI execution matrix | Single register six-specialist matrix; source-bound automatic read-only fan-out under expiring MFA-authorized policy; default deterministic fallback, no live provider |
+| 10 Scheduler health/performance | [Local observation report](three-os/LOCAL_OPERATIONAL_ASSURANCE.md#measured-health-timing-and-recovery); actual timestamp/counter/timing receipts, no production extrapolation |
+| 11 Failure/recovery | Same report; lease interruption, dependency failures, actual independent-session concurrency, restore quarantine and idempotent reconciliation |
+| 12 Control Center screenshots | Versioned browser artifacts indexed by new raw inventory; actual SQL-backed SSR/Chromium desktop/mobile screenshots, desktop-only axe and mobile overflow assertions, fixture Auth, no hydrated login or human acceptance |
+| 13 Confirmed gaps/defects | [Existing findings register](RC01_FINDINGS_REGISTER.csv) and single register; internal review distinguished from independent assessment |
+| 14 Actual remediation commits | Frozen application source in [manifest](RC04_RELEASE_MANIFEST.json); descendant evidence packaging SHA reported separately |
+| 15 Regression/CI | Full local default/PostgreSQL/SDK/type/lint/build and native restore at623; helper-only font delta; actual807 focused capture and full exact807 coordinated CI, with per-file provenance |
+| 16 Exact compatible manifest | [Manifest](RC04_RELEASE_MANIFEST.json),44 ordered migration hashes, reviewed changed source hashes, SDK0.3.0/wire3 and unchanged I-WAY pin |
+| 17 External blockers | [One existing owner action center](EXTERNAL_BLOCKERS.md#consolidated-owner-action-center--final-rc1-handoff); no repeated decision requests |
+| 18 Service readiness | Single register separate implementation/configuration/trigger/E2E/hosted/human dimensions; T32 UNACCEPTED, T28 NOT RUN, T24/T30 approved deferrals, hosted BLOCKED, both PRs draft/unmerged, live/production NO-GO |
+
+Historical raw integrity:277 prior artifacts and81 prior enumerated source hashes verified with zero mismatch. New immutable receipts are indexed at **[raw inventory](three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/artifact-inventory.json)**. No new controlled local result changes original scenario acceptance or closes an external gate.
+
+## Historical final-assurance handoff index
 
 Current compatible pair: Cybergents `e5e46ecbd239a9e6c14eda6f25802e31aca24a4f` / I-WAY `92a93a6c03c53384b2cdce429be16c1decacbcc3`. Starting evidence `fd001fe9cac22b224a62b9926d4100ec64019c08`; the final descendant handoff SHA is reported at delivery. [Single release register](../B01-B20_IMPLEMENTATION_REGISTER.md) and [manifest](RC04_RELEASE_MANIFEST.json) own status/source. No controlled local/CI result is independent cybersecurity review or human acceptance.
 

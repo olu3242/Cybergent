@@ -1,21 +1,22 @@
 {
   "type": "cybergents-rc1-compatible-source-manifest",
-  "version": 3,
-  "recordedAt": "2026-12-15T04:44:15.013226Z",
-  "ownerFacingDate": "2026-12-14",
+  "version": 4,
+  "recordedAt": "2026-12-15T16:15:46.150Z",
+  "ownerFacingDate": "2026-12-15",
   "timezone": "America/Chicago",
   "cybergents": {
     "repository": "olu3242/Cybergent",
     "branch": "b01-consolidated",
     "reviewedBaseline": "08d0c4f2b54e0f7f7d3c7d977d6f6b6704ed83cd",
-    "implementationCandidate": "e5e46ecbd239a9e6c14eda6f25802e31aca24a4f",
+    "implementationCandidate": "807621f376164b2bf61c737dd5b3625edd43f321",
     "baseBranch": "main",
     "observedBase": "a6ca14f7730633bbfa665bd15ae6e5d19c6eea2c",
     "pullRequest": "https://github.com/olu3242/Cybergent/pull/2",
-    "workingHeadAtManifestGeneration": "e5e46ecbd239a9e6c14eda6f25802e31aca24a4f",
-    "runtimeControlImplementation": "8815b5693c9b6e11b0b8bc38bd2fdc705075f789",
+    "workingHeadAtManifestGeneration": "807621f376164b2bf61c737dd5b3625edd43f321",
+    "runtimeControlImplementation": "4d2d349fbf62b600fde89d2bc00b69b9ba896895",
     "priorFrozenImplementation": "572a50ca3d80f2371165d9785782645bf1d07fdc",
-    "priorImplementationCandidate": "e30e6114a66a3c6f88adffa13e4e43a504911042"
+    "priorImplementationCandidate": "e5e46ecbd239a9e6c14eda6f25802e31aca24a4f",
+    "startingThreeOsHandoff": "d0c1b1293d0aed06231ae9805a9c51f9da919295"
   },
   "iway": {
     "repository": "olu3242/I-WAY",
@@ -63,7 +64,7 @@
     "restoration": "quarantine archived authority and burn old grants; historical archive epoch is not knowledge of current external epoch; no automatic unhold",
     "t32Acceptance": "UNACCEPTED; RC1 RELEASE BLOCKER pending complete coordinated evidence and acceptance"
   },
-  "migrationCount": 42,
+  "migrationCount": 44,
   "migrations": [
     {
       "file": "supabase/migrations/20261204000659_core.sql",
@@ -232,9 +233,17 @@
     {
       "file": "supabase/migrations/20261215031551_rc1_independent_observation_freshness.sql",
       "normalizedLfSha256": "8637cf63ed5649c34b339e467c943eedec285447d5a82fe665e1adba4dae6504"
+    },
+    {
+      "file": "supabase/migrations/20261215150350_os_runtime_operations.sql",
+      "normalizedLfSha256": "60c9312e842d789f8a8499c847d67af4a67fb5f1c98a6e12bd3cbac50ea7f8eb"
+    },
+    {
+      "file": "supabase/migrations/20261215150443_os_security_orchestration.sql",
+      "normalizedLfSha256": "7be752166fdff4d0d5d0e3b69fd9c6d20a3d16ceab2e44ed35993f60986d62d2"
     }
   ],
-  "migrationDigest": "28c87b1f92f526e361d56dd0b2f49cddb464f8826b3d4a4c1f1fb6d2e0c68df1",
+  "migrationDigest": "b3debbe01ff59a89fb8cd67ef9d2b9e0a618f78693f39451fc7368ce93ef270b",
   "reviewedChangedSource": [
     {
       "file": ".env.example",
@@ -242,11 +251,19 @@
     },
     {
       "file": ".gitattributes",
-      "normalizedLfSha256": "5a03701810167f9cc20cc5396844497018184a4f44ed3e967adf3b9256e59829"
+      "normalizedLfSha256": "04fa01057a819219b0742169945e63f59deb70b0ffae9ae875509c1a1c223d00"
     },
     {
       "file": ".github/workflows/ci.yml",
       "normalizedLfSha256": "1774b0660abaccdc06e602616ff78db978852550570ceb0239ea7591d3b7ea88"
+    },
+    {
+      "file": "app/api/internal/reliability/route.ts",
+      "normalizedLfSha256": "8026c3837b42609ba32f7d472aa33bc23600cdf48db859a5a2a91e1bf1440d16"
+    },
+    {
+      "file": "app/api/v1/audit-shares/[token]/route.ts",
+      "normalizedLfSha256": "e86b14f17e5d4c373ee57e144512de33c721ac1b6dbd6ec6bad2db10a945487d"
     },
     {
       "file": "app/api/v1/lifecycle/events/route.ts",
@@ -281,6 +298,14 @@
       "normalizedLfSha256": "05438802e27a5f947bb4dbdc7602183311f1668b53e4c37f6c38a58a59ca5447"
     },
     {
+      "file": "app/w/[workspace]/automations/page.tsx",
+      "normalizedLfSha256": "92ff6584f96240b0b8afcfe19046755c2a06621345721692435d58471c0e1c6f"
+    },
+    {
+      "file": "components/workspace/automation-operations.tsx",
+      "normalizedLfSha256": "b2ccc50b9083ca838e4f8f7ebd1203b066e95d72841613c5c8b853f28d4761e1"
+    },
+    {
       "file": "components/workspace/cells.ts",
       "normalizedLfSha256": "31a6714a758d89368d02342050fb4dada3d616c3a8ba045e3eda5449cf7a8943"
     },
@@ -301,6 +326,10 @@
       "normalizedLfSha256": "df243b4285bf04dc134d4b099b2fb79f0a9e67dd11e60b9adadce7d8b8101bbc"
     },
     {
+      "file": "lib/data/automation-state.ts",
+      "normalizedLfSha256": "e3e81bf38c080ad9697fb343e45c4fc3b7c6f5346acb0edde98317951c277e06"
+    },
+    {
       "file": "lib/data/operational.ts",
       "normalizedLfSha256": "42c4b569104ee20c92f379eefd5524683e85a0cf011973caaf7556236f2d7876"
     },
@@ -310,7 +339,7 @@
     },
     {
       "file": "lib/data/sample.ts",
-      "normalizedLfSha256": "5e1485edf1b1b86c34825437b9efbdf311f02864726bd7e9d00134c7ce5e75e3"
+      "normalizedLfSha256": "98f57fc88d0ef33ed26e952fa408adae634024a5baf7ce013f5209a1027ac33d"
     },
     {
       "file": "lib/data/status-label.ts",
@@ -318,7 +347,11 @@
     },
     {
       "file": "lib/data/supabase-repo.ts",
-      "normalizedLfSha256": "7128bc0a6b262c3d2d4c8214f65b6cc190997d39b0867a33076b89daee5f81d5"
+      "normalizedLfSha256": "3541c0e8093c451e1f435ed2e0e00c1b6e23195062773cdc939504710d4ad281"
+    },
+    {
+      "file": "lib/data/types.ts",
+      "normalizedLfSha256": "b1adc73394ee253f8a51461f75d0b93cdc57ce495b2b0b51536f3eb2cedf5c54"
     },
     {
       "file": "lib/gateway/current-authorization.ts",
@@ -350,15 +383,23 @@
     },
     {
       "file": "lib/workflows/index.ts",
-      "normalizedLfSha256": "070b871f08ebd42341c10c50c3313d90cc18310d247952810f4c6ebc65490c58"
+      "normalizedLfSha256": "d158b321db3da3cfc7dcb1929ae6814a846e3d75426fd6e029f1bb344db021f8"
     },
     {
       "file": "lib/workflows/observation-freshness.ts",
       "normalizedLfSha256": "f87860a624ad3c7e08294a50b59516fd8e6a8a444ecc327310341631368b2055"
     },
     {
+      "file": "lib/workflows/runtime.ts",
+      "normalizedLfSha256": "cbca09317bcd0c6ac5fe332b7ccef7ffbff75d21cd72ab1fea92c9dcdd67df21"
+    },
+    {
       "file": "lib/workflows/security-operations.ts",
-      "normalizedLfSha256": "30d4c7440ccd06d07e69288e905ed8854793fbec17bd81deb047da869317c0af"
+      "normalizedLfSha256": "3ebc03c577dc416f8f7bd270172fbb813a1c874b2398abf7973f22fe71ca6143"
+    },
+    {
+      "file": "lib/workforce/workflow.ts",
+      "normalizedLfSha256": "f2b901f781872ee5686fe574be3e87e268298aee3a764fc743b7eb65cf99922d"
     },
     {
       "file": "scripts/build-connector-sdk.mjs",
@@ -382,11 +423,11 @@
     },
     {
       "file": "scripts/summarize-verification.mjs",
-      "normalizedLfSha256": "ce7561b987b33d49a5d288c87ce78ab3c0b4f3b7d46b179fce95871b8619b0ae"
+      "normalizedLfSha256": "0e395a666a01c07b53d9cff9c76e202c5cd9ac07a89c8ae2efe40129baa2adbe"
     },
     {
       "file": "scripts/verify-backup-recovery.mjs",
-      "normalizedLfSha256": "d41cf8e239739a7e39650790a5c17c39161f25904924b0f1a746fd2606dd50b6"
+      "normalizedLfSha256": "b01aca2997e3388263aa62526f155ef53e905be1f586fcecb01c93ed42aacd1f"
     },
     {
       "file": "scripts/verify-local-browser.mjs",
@@ -441,12 +482,36 @@
       "normalizedLfSha256": "8637cf63ed5649c34b339e467c943eedec285447d5a82fe665e1adba4dae6504"
     },
     {
+      "file": "supabase/migrations/20261215150350_os_runtime_operations.sql",
+      "normalizedLfSha256": "60c9312e842d789f8a8499c847d67af4a67fb5f1c98a6e12bd3cbac50ea7f8eb"
+    },
+    {
+      "file": "supabase/migrations/20261215150443_os_security_orchestration.sql",
+      "normalizedLfSha256": "7be752166fdff4d0d5d0e3b69fd9c6d20a3d16ceab2e44ed35993f60986d62d2"
+    },
+    {
+      "file": "supabase/staging/scheduler.sql",
+      "normalizedLfSha256": "18d10dbcb58fa00c9e0916d61dbe2a69d9e4bdf93e21bfd04d408b35c1750bfe"
+    },
+    {
+      "file": "tests/advisory-blocked-recovery.e2e.test.ts",
+      "normalizedLfSha256": "d534998f42d0f6877b8849fdacc3bd3544db87ab47d246e73461c765657899c1"
+    },
+    {
+      "file": "tests/advisory-quota-concurrency.e2e.test.ts",
+      "normalizedLfSha256": "6ac4743852270a2d83c0edab50e63893e802f6be9e2a3c468ae301f322384e41"
+    },
+    {
       "file": "tests/audit-package.test.ts",
       "normalizedLfSha256": "94e5f27cd9cfc3cd5c426b33c76fbec56560d4969ec712e296de3a4f82ed27e3"
     },
     {
       "file": "tests/audit-route.test.ts",
       "normalizedLfSha256": "a79832dda1f85a7c6e5009eaf96481fce63ff00a07d6c283065532e970fcb306"
+    },
+    {
+      "file": "tests/audit-share-rate.e2e.test.ts",
+      "normalizedLfSha256": "d66e3fb6b5a566c004b1ef6059a4cb74a597ddc33cbdac307934d8c526d6daa2"
     },
     {
       "file": "tests/audit-storage-regression.test.ts",
@@ -457,12 +522,16 @@
       "normalizedLfSha256": "cf7c1660ead6603e4e01797f51257d9d2393870a4e16fe9f96a97147700b9f12"
     },
     {
+      "file": "tests/automation-operations.test.ts",
+      "normalizedLfSha256": "26b8713bda437c697cbe2261263ecb9ba51e20c9c82d265535902ecfa87b5bff"
+    },
+    {
       "file": "tests/connection-scope.e2e.test.ts",
       "normalizedLfSha256": "599292490be76cdfe5946068ba921a0280b5241e496dec7f089e7d0fa2fecbe7"
     },
     {
       "file": "tests/escalation.e2e.test.ts",
-      "normalizedLfSha256": "9a8084502ddb7b24bb75e276ddcf0414497cc2f8cb488ba7217b07d7574f6d88"
+      "normalizedLfSha256": "6de2e8eb1486cb48f8342ed96b2c4fb9fd0f5f78550b8521b5095f3a37bd7be8"
     },
     {
       "file": "tests/execution-contract.test.ts",
@@ -510,7 +579,7 @@
     },
     {
       "file": "tests/rc1-browser.ts",
-      "normalizedLfSha256": "3c2331f4acf5d10ec6c508ddf67ba5245092efd130ee5e5865c4054de34033f3"
+      "normalizedLfSha256": "8234d23bf964a40d528ebd3a9b67166147800e8a3b3cc4147455c736423dfb8c"
     },
     {
       "file": "tests/rc1-capture.ts",
@@ -541,8 +610,20 @@
       "normalizedLfSha256": "32700d7dc9d53358339cc4d91e22da153e5ba1ee010f6bfcdbf436e59a0c87fb"
     },
     {
+      "file": "tests/reliability.test.ts",
+      "normalizedLfSha256": "120a49091fd9b7eeeb692b4d00eb43c9f13fbcc16a79e3c9ab5faf753dd0c5a2"
+    },
+    {
       "file": "tests/reported-outcome-label.test.ts",
       "normalizedLfSha256": "31ef06fe2aeb3d8b10e3b12a6c9757bcf7c786b47da4746a516d421ac6671877"
+    },
+    {
+      "file": "tests/runtime-operations.e2e.test.ts",
+      "normalizedLfSha256": "535901679936e3060aa0160017cae4ddc275d8a8039be8b29c57bac385e97def"
+    },
+    {
+      "file": "tests/runtime-worker.test.ts",
+      "normalizedLfSha256": "08e48c7d2b6482a7555da9f11a4c96bf94d4e129cc75d7059b600664a4673de5"
     },
     {
       "file": "tests/scoped-supabase-fixture.ts",
@@ -553,6 +634,14 @@
       "normalizedLfSha256": "95e20d73b0734ace12430875418ffe9c949772899d4a3b99889bc6c3ba6141d8"
     },
     {
+      "file": "tests/security-orchestration.e2e.test.ts",
+      "normalizedLfSha256": "c8fec553451894462c317e965335d9f87655ae451307bc8b55aa1bc21dad7e36"
+    },
+    {
+      "file": "tests/three-os-service.e2e.test.ts",
+      "normalizedLfSha256": "6f0cebbf8ed6d3bd3f1530c9cdf591c6d9d7c0cabf88366295c0e6548a8c2cee"
+    },
+    {
       "file": "tests/workflow.e2e.test.ts",
       "normalizedLfSha256": "e4a6e9599691d85417d0cca654c70b7f083c2b3650377c7084350e761bff1356"
     },
@@ -561,7 +650,7 @@
       "normalizedLfSha256": "a6ae8b08f424d20c8e60aeadf3dcd2ba3800ad90e882651299c82e633523ef6b"
     }
   ],
-  "changedSourceDigest": "1fad5e66b6e711eacc80d49a250798305f08e9085b951e2694dbe10325f35652",
+  "changedSourceDigest": "8813c5db7b62b15b04ea1d5b8c0198d9d3b32f027f8df6e946d5f6d9c6f6b1b2",
   "runtime": {
     "verifiedNode": "24.16.0 local; CI Node24",
     "iwayMinimum": "24.13.0",
@@ -588,6 +677,193 @@
   "verification": {
     "baselineCi": "https://github.com/olu3242/Cybergent/actions/runs/49424737634",
     "rc1Ci": {
+      "recordedAt": "2026-12-15T16:22:12.131Z",
+      "sourceHead": "807621f376164b2bf61c737dd5b3625edd43f321",
+      "runtimeUiSqlFreeze": "4d2d349fbf62b600fde89d2bc00b69b9ba896895",
+      "fullLocalSuiteSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+      "captureHelperSource": "807621f376164b2bf61c737dd5b3625edd43f321",
+      "pinnedIway": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+      "runId": 49586895087,
+      "jobId": 152693211210,
+      "url": "https://github.com/olu3242/Cybergent/actions/runs/49586895087",
+      "conclusion": "success",
+      "default": {
+        "passed": 353,
+        "skipped": 6,
+        "failed": 0
+      },
+      "postgresql": {
+        "passed": 359,
+        "skipped": 0,
+        "failed": 0
+      },
+      "iway": {
+        "passed": 801,
+        "failed": 0
+      },
+      "migrations": 44,
+      "namedDatabaseChecks": 42,
+      "artifacts": [
+        {
+          "id": 16903461351,
+          "name": "local-verification-results",
+          "size_in_bytes": 47189,
+          "url": "https://api.github.com/repos/olu3242/Cybergent/actions/artifacts/16903461351",
+          "archive_download_url": "https://api.github.com/repos/olu3242/Cybergent/actions/artifacts/16903461351/zip",
+          "expired": false,
+          "created_at": "2026-12-15T16:20:24Z",
+          "expires_at": "2027-03-15T16:15:56Z",
+          "updated_at": "2026-12-15T16:20:24Z",
+          "digest": "sha256:175413c4b4efa5045d3f4011fa1897678531c258c37df79ab8e250e7ac54fcc5",
+          "workflow_run": {
+            "id": 49586895087,
+            "repository_id": 1482695928,
+            "head_repository_id": 1482695928,
+            "head_branch": "b01-consolidated",
+            "head_sha": "807621f376164b2bf61c737dd5b3625edd43f321"
+          }
+        }
+      ],
+      "job": {
+        "id": 152693211210,
+        "name": "verify",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 49586895087,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Initialize containers",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Fetch pinned I-WAY integration",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run npm ci",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Run npm run verify",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Run npm ci",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Run node -e \"require('node:fs').accessSync('../iway-integration/server/operations-cybergents.mjs')\"",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Run npm run lint",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Run npm run verify",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Run npm run test:pg",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Run npm run verify:report",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 27
+          },
+          {
+            "name": "Stop containers",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29
+          }
+        ]
+      },
+      "base": "a6ca14f7730633bbfa665bd15ae6e5d19c6eea2c",
+      "baseIsSourceAncestor": true,
+      "jobLogRetention": "Selected verbatim lines only; full authoritative log remains on GitHub. Artifact digest is GitHub-reported, not independently downloaded ZIP verification.",
+      "localScope": "Full local suites/native restore at623df3d.807621f changes only bundled-font capture helper; real807localHTTP/Chromium/loaded-font/axe/mobile capture passed. Runtime/UI/SQL/SDK identical to full local source. Exact807fullCIpassed.",
+      "browserAndNativeRestore": "Not CI steps; source-paired actual local observations retained separately.",
+      "independentAcceptance": "NOT RUN",
+      "humanUat": "NOT RUN",
+      "hosted": "BLOCKED",
+      "t32": "UNACCEPTED",
+      "production": "NO-GO"
+    },
+    "local": "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/local-verification-scope.json",
+    "reporters": [
+      "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/regression-default.json",
+      "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/regression-postgresql.json",
+      "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/case-capture-postgresql.json"
+    ],
+    "originalCases": "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/original-case-summary.json",
+    "hosted": "BLOCKED by owner",
+    "externalIndependent": "NOT PERFORMED",
+    "humanUat": "NOT RUN; real local Auth/MFA and actual people pending",
+    "priorRc1Ci": {
       "recordedAt": "2026-12-15T04:40:34.296Z",
       "sourceHead": "e5e46ecbd239a9e6c14eda6f25802e31aca24a4f",
       "pinnedIway": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
@@ -637,74 +913,16 @@
       "hosted": "BLOCKED",
       "t32": "PARTIAL/UNACCEPTED"
     },
-    "local": "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/local-verification-scope.json",
-    "reporters": [
-      "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/regression-default.json",
-      "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/regression-postgresql.json",
-      "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/case-capture-postgresql.json"
-    ],
-    "originalCases": "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/original-case-summary.json",
-    "hosted": "BLOCKED by owner",
-    "externalIndependent": "NOT PERFORMED",
-    "humanUat": "NOT RUN; real local Auth/MFA and actual people pending",
-    "priorRc1Ci": {
-      "type": "source-paired-coordinated-ci",
-      "recordedAt": "2026-12-15T03:53:27.643Z",
-      "url": "https://github.com/olu3242/Cybergent/actions/runs/49457906521",
-      "runId": 49457906521,
-      "jobId": 152247445129,
-      "conclusion": "success",
-      "sourceHead": "e30e6114a66a3c6f88adffa13e4e43a504911042",
-      "pinnedIway": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
-      "fullDefault": {
-        "passed": 315,
-        "skipped": 5,
-        "failed": 0
-      },
-      "fullPostgresql": {
-        "passed": 320,
-        "skipped": 0,
-        "failed": 0
-      },
-      "iway": {
-        "passed": 801,
-        "failed": 0
-      },
-      "migrations": 42,
-      "namedDatabaseChecks": 42,
-      "artifact": {
-        "id": 16840573102,
-        "name": "local-verification-results",
-        "size_in_bytes": 42214,
-        "url": "https://api.github.com/repos/olu3242/Cybergent/actions/artifacts/16840573102",
-        "archive_download_url": "https://api.github.com/repos/olu3242/Cybergent/actions/artifacts/16840573102/zip",
-        "expired": false,
-        "created_at": "2026-12-15T03:51:58Z",
-        "expires_at": "2027-03-15T03:48:08Z",
-        "updated_at": "2026-12-15T03:51:58Z",
-        "digest": "sha256:7eef4c0d315058e417934f803aba002b50f037da5a6ae16ab6d5a769bcefdf55",
-        "workflow_run": {
-          "id": 49457906521,
-          "repository_id": 1482695928,
-          "head_repository_id": 1482695928,
-          "head_branch": "b01-consolidated",
-          "head_sha": "e30e6114a66a3c6f88adffa13e4e43a504911042"
-        }
-      },
-      "uploadedFiles": 5,
-      "hosted": "NOT RUN",
-      "humanUat": "NOT RUN",
-      "t32Acceptance": "UNACCEPTED",
-      "independentExternalReview": "NOT RUN",
-      "verificationBoundary": "Actual GitHub Actions source/workflow and exact pinned second checkout; fixture Auth/MFA/model transports remain controlled. No merge or hosted/human/security-certification acceptance inferred.",
-      "rawJobLogSha256": "2e38ff5883a99428d6ec548958ce1e5c1d0f051004625a58680e12f11191ff1d"
-    },
     "finalLocalHandoff": "final-handoff/evidence/fd001fe9cac22b224a62b9926d4100ec64019c08/run-01/clean-reproduction.json",
-    "realAuthMfa": "BLOCKED: no approved healthy local provider demonstrated; controlled fixtures and real I-WAY application login do not verify Cybergents provider/TOTP."
+    "realAuthMfa": "BLOCKED: no approved healthy local provider demonstrated; controlled fixtures and real I-WAY application login do not verify Cybergents provider/TOTP.",
+    "threeOsLocalEvidence": "docs/rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json",
+    "localFullSuiteSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+    "nativeRestoreSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+    "nativeRecovery": "Actual623 local pg_dump/restore, inherited raw bytes unchanged; not807 rerun, CI recovery, hosted or production proof."
   },
   "production": "NO-GO",
   "mergeAuthorization": "NOT GRANTED",
-  "featureScope": "frozen; security fixes/assurance only",
+  "featureScope": "Owner-authorized existing-scope OS01–OS10 local harmonization on one PostgreSQL execution infrastructure; no hosted/paid/new-product scope.",
   "originalScenarioDispositions": {
     "preserved": 37,
     "receipted": 34,
@@ -716,7 +934,7 @@
   },
   "executionStartingHead": "1ae469a8d3e4140787bd1159d20dbf45324b7254",
   "evidenceRoot": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01",
-  "evidencePackagingRevision": "The descendant handoff documentation/tooling commit containing this manifest; exact final SHA is reported at delivery. Never substitute it for retained receipt source IDs.",
+  "evidencePackagingRevision": "Descendant documentation/evidence commit; exact final delivery SHA is reported separately from frozen application source.",
   "digestEncoding": "SHA256 of UTF-8 canonical sorted-key compact JSON inventory; each source file normalizes CRLF to LF. Raw evidence inventory hashes original bytes.",
   "ownerApprovedScopeDeferrals": {
     "T24": "Optional Ask deferred from RC1; NOT RUN; requirement preserved; not N/A",
@@ -792,6 +1010,286 @@
       "t32": "PARTIAL/UNACCEPTED"
     },
     "toolingSource": "Exact helper digest below; new handoff-head CI is separate from application-source CI.",
-    "ownerActionCenter": "EXTERNAL_BLOCKERS.md#consolidated-owner-action-center--final-rc1-handoff"
+    "ownerActionCenter": "EXTERNAL_BLOCKERS.md#consolidated-owner-action-center--final-rc1-handoff",
+    "historical": true
+  },
+  "threeOs": {
+    "startingHandoff": "d0c1b1293d0aed06231ae9805a9c51f9da919295",
+    "implementationSource": "807621f376164b2bf61c737dd5b3625edd43f321",
+    "iwaySource": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+    "evidenceRoot": "docs/rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01",
+    "baseline": {
+      "postgresql": 320,
+      "defaultPassed": 315,
+      "pgOnlySkips": 5,
+      "iway": 801,
+      "migrations": 42,
+      "namedDatabaseChecks": 42
+    },
+    "localVerification": {
+      "applicationSource": "807621f376164b2bf61c737dd5b3625edd43f321",
+      "captureSource": "807621f376164b2bf61c737dd5b3625edd43f321",
+      "sourceCiSource": "807621f376164b2bf61c737dd5b3625edd43f321",
+      "runtimeUiSqlFreeze": "4d2d349fbf62b600fde89d2bc00b69b9ba896895",
+      "iwaySource": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+      "localFullSuiteSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+      "nativeRestoreSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+      "default": {
+        "passed": 353,
+        "skipped": 6,
+        "failed": 0
+      },
+      "postgresql": {
+        "passed": 359,
+        "skipped": 0,
+        "failed": 0
+      },
+      "migrations": 44,
+      "namedDatabaseChecks": 42,
+      "iway": {
+        "passed": 801,
+        "failed": 0
+      },
+      "focusedCapture": {
+        "source": "807621f376164b2bf61c737dd5b3625edd43f321",
+        "passed": 1,
+        "skipped": 0,
+        "failed": 0
+      },
+      "browser": {
+        "views": 5,
+        "screenshots": 10,
+        "axeViolations": 0,
+        "axeViewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "desktopAxeObservations": 5,
+        "mobileAxeObservations": 0,
+        "mobileViewport": {
+          "width": 390,
+          "height": 844
+        },
+        "horizontalMobileOverflow": false,
+        "loadedFontFamilies": [
+          "Bricolage Grotesque Variable",
+          "Instrument Sans Variable"
+        ],
+        "fontLoadsVerifiedInEveryView": true,
+        "transport": "Actual SQL-backed SSR components, production CSS and bundled fonts; real Chromium; fixture Auth, no hydration or human UAT."
+      },
+      "sourceCi": "https://github.com/olu3242/Cybergent/actions/runs/49586895087",
+      "sourceDeltaFromLocalFullSuite": [
+        "tests/rc1-browser.ts"
+      ],
+      "helperOnlyDelta": "807 changes only tests/rc1-browser.ts to serve bundled font assets and assert font loading.623 changed browser context setup. Runtime/UI/SQL/SDK remain identical to4d2d349.",
+      "overlap": "359 unique PostgreSQL tests; default/PG/focused/capture/CI repeats overlap. One integrated flagship plus separately indexed component regressions; actual customer/onboarding acceptance NOT RUN. Original37 scenario dispositions unchanged.",
+      "sourceFormat": "Final suites used44SQL files byte-identical to frozen Git blobs. Earlier overlapping CRLF-working-copy runs are retained as diagnostics; committed SQL did not change.",
+      "nativeRestore": "Actual new disconnected loopback target;50 evidence rows plus tick/lease history preserved; authority quarantined. Consumed lease tested; not a claim that every possible unconsumed workflow lease is globally invalidated.",
+      "ciLimits": "Full exact807 coordinated CI is separately observed. Complete local suites/native restore were executed at623, not rerun at807. Browser/axe/font capture is actual local807. No independent review/human/hosted inference.",
+      "t32": "UNACCEPTED/release blocker",
+      "t28": "NOT RUN",
+      "t24t30": "Approved deferrals; NOT RUN",
+      "hosted": "BLOCKED",
+      "live": "NO-GO",
+      "production": "NO-GO"
+    },
+    "ciVerification": {
+      "recordedAt": "2026-12-15T16:22:12.131Z",
+      "sourceHead": "807621f376164b2bf61c737dd5b3625edd43f321",
+      "runtimeUiSqlFreeze": "4d2d349fbf62b600fde89d2bc00b69b9ba896895",
+      "fullLocalSuiteSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+      "captureHelperSource": "807621f376164b2bf61c737dd5b3625edd43f321",
+      "pinnedIway": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+      "runId": 49586895087,
+      "jobId": 152693211210,
+      "url": "https://github.com/olu3242/Cybergent/actions/runs/49586895087",
+      "conclusion": "success",
+      "default": {
+        "passed": 353,
+        "skipped": 6,
+        "failed": 0
+      },
+      "postgresql": {
+        "passed": 359,
+        "skipped": 0,
+        "failed": 0
+      },
+      "iway": {
+        "passed": 801,
+        "failed": 0
+      },
+      "migrations": 44,
+      "namedDatabaseChecks": 42,
+      "artifacts": [
+        {
+          "id": 16903461351,
+          "name": "local-verification-results",
+          "size_in_bytes": 47189,
+          "url": "https://api.github.com/repos/olu3242/Cybergent/actions/artifacts/16903461351",
+          "archive_download_url": "https://api.github.com/repos/olu3242/Cybergent/actions/artifacts/16903461351/zip",
+          "expired": false,
+          "created_at": "2026-12-15T16:20:24Z",
+          "expires_at": "2027-03-15T16:15:56Z",
+          "updated_at": "2026-12-15T16:20:24Z",
+          "digest": "sha256:175413c4b4efa5045d3f4011fa1897678531c258c37df79ab8e250e7ac54fcc5",
+          "workflow_run": {
+            "id": 49586895087,
+            "repository_id": 1482695928,
+            "head_repository_id": 1482695928,
+            "head_branch": "b01-consolidated",
+            "head_sha": "807621f376164b2bf61c737dd5b3625edd43f321"
+          }
+        }
+      ],
+      "job": {
+        "id": 152693211210,
+        "name": "verify",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 49586895087,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Initialize containers",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Fetch pinned I-WAY integration",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run npm ci",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Run npm run verify",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Run npm ci",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Run node -e \"require('node:fs').accessSync('../iway-integration/server/operations-cybergents.mjs')\"",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Run npm run lint",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Run npm run verify",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Run npm run test:pg",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Run npm run verify:report",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 27
+          },
+          {
+            "name": "Stop containers",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29
+          }
+        ]
+      },
+      "base": "a6ca14f7730633bbfa665bd15ae6e5d19c6eea2c",
+      "baseIsSourceAncestor": true,
+      "jobLogRetention": "Selected verbatim lines only; full authoritative log remains on GitHub. Artifact digest is GitHub-reported, not independently downloaded ZIP verification.",
+      "localScope": "Full local suites/native restore at623df3d.807621f changes only bundled-font capture helper; real807localHTTP/Chromium/loaded-font/axe/mobile capture passed. Runtime/UI/SQL/SDK identical to full local source. Exact807fullCIpassed.",
+      "browserAndNativeRestore": "Not CI steps; source-paired actual local observations retained separately.",
+      "independentAcceptance": "NOT RUN",
+      "humanUat": "NOT RUN",
+      "hosted": "BLOCKED",
+      "t32": "UNACCEPTED",
+      "production": "NO-GO"
+    },
+    "architecture": "docs/ARCHITECTURE.md",
+    "canonicalRegister": "docs/B01-B20_IMPLEMENTATION_REGISTER.md",
+    "evidenceIndex": "docs/rc1/RC10_EVIDENCE_INDEX.md",
+    "authority": "Worker/tick/analysis IDs confer no business authority. Contract3 admission and acknowledged downstream holds remain mandatory.",
+    "restrictions": {
+      "t32": "UNACCEPTED/release-blocking",
+      "t28": "NOT RUN",
+      "t24t30": "Approved deferrals; NOT RUN",
+      "hosted": "BLOCKED",
+      "liveEnforcement": "NO-GO",
+      "production": "NO-GO",
+      "prs": "draft and unmerged"
+    },
+    "runtimeUiSqlFreeze": "4d2d349fbf62b600fde89d2bc00b69b9ba896895",
+    "captureHelperSource": "807621f376164b2bf61c737dd5b3625edd43f321",
+    "localFullSuiteSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+    "nativeRestoreSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+    "measurements": "docs/rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/operational-measurements.json",
+    "artifactInventory": "docs/rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/artifact-inventory.json",
+    "evidenceProvenance": "docs/rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/evidence-provenance.json"
   }
 }

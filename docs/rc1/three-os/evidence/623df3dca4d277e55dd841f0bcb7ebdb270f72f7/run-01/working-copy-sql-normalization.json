@@ -1,0 +1,9 @@
+{
+  "source": "4d2d349fbf62b600fde89d2bc00b69b9ba896895",
+  "recordedAt": "2026-12-15T15:53:20.263Z",
+  "committedSqlChanged": false,
+  "workingCopiesNormalized": 18,
+  "all44NowMatchFrozenGitBlobBytes": true,
+  "reason": "Existing working copies retained CRLF from before the LF checkout policy; new final local verification uses exact committed migration bytes.",
+  "verification": "Repeat final default/PostgreSQL and restoration against byte-identical frozen SQL; retain earlier overlapping results."
+}

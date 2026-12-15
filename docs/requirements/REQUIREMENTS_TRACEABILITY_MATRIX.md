@@ -2,6 +2,8 @@
 
 # Requirements traceability matrix
 
+The December 15 three-OS extension maps the same24 active requirements across31 capability assessments and the existing automation catalogue in the [single implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md#current-os01os10-architecture-feature-and-automation-assessment). It introduces no new requirement IDs or original scenario acceptance. Source-paired runtime/orchestration tests and operational evidence are indexed by [RC10](../rc1/RC10_EVIDENCE_INDEX.md).
+
 Date: 2026-12-14. This is a requirements/source reconciliation, not a second implementation-status register. [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md) owns actual local, CI, hosted and UAT dispositions and ending commit evidence. [authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv) remains the single detailed requirement-to-code traceability table. Production remains NO-GO until functional release gates, independent external review, UAT and explicit owner approval are satisfied. Historical count discrepancies do not stop independently executable engineering.
 
 Owner documentation decision, 2026-12-14: **24 active requirement IDs** — original R01–R19 plus adopted R20, R21, R23, R24 and R25. R22 is an inactive consolidation cross-reference; its W02 criteria are normative under R01/R16 with R05/R06 links. See [session approval and governance](../rc1/RC03_OWNER_DECISIONS.md). This documentation approval does not close original T/BV/GS acceptance, hosted validation or UAT.

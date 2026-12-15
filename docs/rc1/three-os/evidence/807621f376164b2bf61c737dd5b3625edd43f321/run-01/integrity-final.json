@@ -1,0 +1,15 @@
+{
+  "recordedAt": "2026-12-15T16:28:10.419120+00:00",
+  "candidate": "807621f376164b2bf61c737dd5b3625edd43f321",
+  "fullLocalSuiteSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+  "historicalRawArtifactsVerified": 277,
+  "sourceEntriesVerified": 101,
+  "migrationsVerifiedByteIdenticalToFrozenGitBlobs": 44,
+  "localLinksVerified": 560,
+  "newJsonFilesScanned": 37,
+  "privateJwkCount": 0,
+  "originalKitAndRequirementWording": "unchanged",
+  "sourceDeltaAfterFullLocalSuite": "Only bundled-font capture helper; verified focused807capture and exact807full CI",
+  "rawVersions": "All4d failed context,623 fallback-font captures, and807 font-verified captures retained; no raw rewrite",
+  "release": "T32 UNACCEPTED;T28 NOT RUN;T24/T30 deferred NOT RUN;hosted BLOCKED;live/production NO-GO"
+}
