@@ -1,0 +1,237 @@
+{
+  "caseId": "T31",
+  "description": "Actual scoped connector gateway-key rotation",
+  "recordedAt": "2026-12-15T03:45:04.339Z",
+  "environment": "isolated loopback actual PostgreSQL gateway/roles plus actual I-WAY HTTP/SQLite; synthetic records only",
+  "backend": "real PostgreSQL",
+  "sourceRevision": "384f8250ed9e31617bc8f009f1d92f3fa90d2367",
+  "iwayRevision": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "actors": [
+    {
+      "id": "95000000-0000-4000-8000-000000000001",
+      "role": "synthetic owner/approver with fixture MFA"
+    },
+    {
+      "id": "95000000-0000-4000-8000-000000000002",
+      "role": "distinct synthetic security reviewer with fixture MFA"
+    }
+  ],
+  "steps": [
+    "Rotate credential using current owner RPC and unchanged connection binding",
+    "Verify new and old bearer secrets independently through actual gateway authenticator",
+    "Exercise HTTP old401/new201 then execute one authorized synthetic business command with new key",
+    "Inspect rotation rows and actual redacted event/request log samples"
+  ],
+  "expected": "New credential independently verified; old credential loses access; logs contain opaque references",
+  "actual": {
+    "credentialLayer": "connection-bound Cybergents gateway API key",
+    "oldAccessStatus": 401,
+    "newAccessStatus": 201,
+    "records": [
+      {
+        "id": "610fa3d3-e642-4d9c-822f-5396a17f4d01",
+        "connection_id": "08dcc53e-d67c-4251-8c14-ebd38d095b47",
+        "rotated_from": null,
+        "revoked_at": "2026-12-15T03:45:04.218Z"
+      },
+      {
+        "id": "b8ff2da3-29b9-4eee-99ad-939aeacb713e",
+        "connection_id": "08dcc53e-d67c-4251-8c14-ebd38d095b47",
+        "rotated_from": "610fa3d3-e642-4d9c-822f-5396a17f4d01",
+        "revoked_at": null
+      }
+    ],
+    "logs": {
+      "events": [
+        {
+          "id": "421",
+          "type": "admin.api_key.issued",
+          "subject_id": "610fa3d3-e642-4d9c-822f-5396a17f4d01",
+          "summary": "Gateway credential issued with explicit connection scope",
+          "payload": {
+            "prefix": "qb0n6uco",
+            "scopes": [
+              "decisions:write",
+              "outcomes:write",
+              "discovery:write"
+            ],
+            "connection_id": "08dcc53e-d67c-4251-8c14-ebd38d095b47",
+            "broad_compatibility": false,
+            "rotated_from_prefix": null
+          }
+        },
+        {
+          "id": "459",
+          "type": "admin.api_key.rotated",
+          "subject_id": "b8ff2da3-29b9-4eee-99ad-939aeacb713e",
+          "summary": "Gateway credential issued with explicit connection scope",
+          "payload": {
+            "prefix": "7xpygspk",
+            "scopes": [
+              "decisions:write",
+              "outcomes:write",
+              "discovery:write"
+            ],
+            "connection_id": "08dcc53e-d67c-4251-8c14-ebd38d095b47",
+            "broad_compatibility": false,
+            "rotated_from_prefix": "qb0n6uco"
+          }
+        }
+      ],
+      "gateway": [
+        {
+          "path": "/api/v1/discovery/events",
+          "status": 201
+        },
+        {
+          "path": "/api/v1/decisions",
+          "status": 401
+        },
+        {
+          "path": "/api/v1/decisions",
+          "status": 201
+        },
+        {
+          "path": "/api/v1/decisions",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/requests/REQ-108/resume",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/requests/REQ-108/admit",
+          "status": 200
+        },
+        {
+          "path": "/api/v1/requests/REQ-108/outcome",
+          "status": 200
+        }
+      ],
+      "iway": [
+        {
+          "version": 1,
+          "event": "http_request",
+          "correlationId": "b1bbea41-d5e4-40e4-bf67-b8c6abaf61ad",
+          "route": "/api/ops/login",
+          "method": "POST",
+          "status": 200,
+          "category": "none",
+          "durationMs": 70.481
+        }
+      ]
+    },
+    "before": {
+      "load": {
+        "reference": "ILL-884c01",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "9f497afc-cb10-46c1-8ef9-3fa6e3bd6784",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-15T03:45:04.023Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "068cb2a5-c251-4d9e-a24a-d7770537b4a1",
+        "tenantId": "6b312b91-27d3-4abd-b995-647cb0d7f8fd",
+        "version": 2
+      },
+      "assignments": 0,
+      "receipts": 0
+    },
+    "after": {
+      "load": {
+        "reference": "ILL-884c01",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "9f497afc-cb10-46c1-8ef9-3fa6e3bd6784",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "assigned",
+        "driverId": "72018089-be52-4f4d-bc27-68232406c0de",
+        "vehicleId": "62af6b71-ab4f-4638-a379-d52f48a023fa",
+        "fleetId": null,
+        "createdAt": "2026-12-15T03:45:04.023Z",
+        "lifecycleState": "assigned",
+        "kind": "load",
+        "id": "068cb2a5-c251-4d9e-a24a-d7770537b4a1",
+        "tenantId": "6b312b91-27d3-4abd-b995-647cb0d7f8fd",
+        "version": 3
+      },
+      "assignments": 1,
+      "receipts": 1
+    },
+    "receipt": {
+      "receipt_id": "70394761-8224-41f1-b6b1-5356724d94e8",
+      "attempt_id": "21974671-1adb-4fa3-9518-44d665eba584",
+      "load_id": "068cb2a5-c251-4d9e-a24a-d7770537b4a1",
+      "driver_id": "72018089-be52-4f4d-bc27-68232406c0de",
+      "vehicle_id": "62af6b71-ab4f-4638-a379-d52f48a023fa",
+      "version": 3,
+      "status": "assigned",
+      "audit_sequence": 13
+    }
+  },
+  "localVerification": "LOCAL_PASS",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Supabase transport and human Auth/MFA are controlled fixtures; no hosted/provider credential or actual human acceptance is claimed.",
+    "A passed characterization test is not original-case acceptance when localVerification is PARTIAL or UNMET.",
+    "The independently checked credential layer is the supported gateway API key. No external identity-provider or provider-side credential rotation is claimed."
+  ]
+}

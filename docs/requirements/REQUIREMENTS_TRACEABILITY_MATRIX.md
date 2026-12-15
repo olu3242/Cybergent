@@ -1,3 +1,5 @@
+> Current RC1 gap closure: original T04/T20 local predicates now have versioned exact-source receipts. Owner approved RC1 deferral of optional Ask(T24) and governed MCP(T30); both stay NOT RUN, requirements preserved, never N/A or accepted.24 active IDs and inactive consolidated R22 remain unchanged. See the [single release register](../B01-B20_IMPLEMENTATION_REGISTER.md) and [approved scope receipt](../rc1/gap-closure/OWNER_SCOPE_DECISIONS.json).
+
 # Requirements traceability matrix
 
 Date: 2026-12-14. This is a requirements/source reconciliation, not a second implementation-status register. [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md) owns actual local, CI, hosted and UAT dispositions and ending commit evidence. [authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv) remains the single detailed requirement-to-code traceability table. Production remains NO-GO until functional release gates, independent external review, UAT and explicit owner approval are satisfied. Historical count discrepancies do not stop independently executable engineering.

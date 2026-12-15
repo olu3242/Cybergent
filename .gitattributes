@@ -5,3 +5,4 @@ docs/rc1/evidence/*.log -text -whitespace
 docs/rc1/evidence/** -text
 docs/rc1/gap-closure/evidence/** -text
 docs/rc1/gap-closure/evidence/**/*.log -text -whitespace
+docs/rc1/gap-closure/history/** -text

@@ -1,6 +1,8 @@
 # Material decision: claim issuance, in-flight work and T32 fencing
 
-Status: **OWNER APPROVED OPTION 1; coordinated local remediation IN PROGRESS; T32 NOT ACCEPTED; RC1 release BLOCKED; hosted/live/production NO-GO.** The unified RC1 mandate requires escalation of material security decisions. This is a reviewable contract decision, not permission to weaken controls or an assertion that a new protocol is implemented. The actionable owner record is EXT-11 in [EXTERNAL_BLOCKERS.md](EXTERNAL_BLOCKERS.md).
+Status: **OWNER APPROVED OPTION1; contract3 implemented; final new-source assurance per manifest; T32 UNACCEPTED; RC1 release BLOCKED; hosted/live/production NO-GO.** The architecture selection is resolved. The [release manifest](RC04_RELEASE_MANIFEST.json) and [canonical register](../B01-B20_IMPLEMENTATION_REGISTER.md) own the exact compatible source and actual ending verification; no old CI result is inherited by a changed source. EXT-11 in [EXTERNAL_BLOCKERS.md](EXTERNAL_BLOCKERS.md) tracks the acceptance dependency.
+
+The prior `572a50c`/`92a93a6` pair already retained actual local affected denial and same-store unaffected execution after ACK. The new capture adds actual signed control/ACK bytes and permitted MAC headers, local verification results, durable SQL acknowledgment equality and actual affected/new-claim403 responses. See the [original-predicate review](gap-closure/T32_PREDICATE_REVIEW.md); source-frozen receipts/digests and formal acceptance remain separate. The historical issued-lease observation and unselected alternatives below are retained to explain the decision, not presented as current protocol behavior.
 
 ## Owner decision — December 14, 2026
 
@@ -12,9 +14,9 @@ Required regressions cover suspension before issuance/admission, both concurrent
 
 ## Historical observation before remediation
 
-The current gateway authorizes and reserves an attempt at claim issuance. Its capability lasts at most30 seconds and is bound to exact tenant, actor, intent, credential/authority and deadline. I-WAY stores/consumes it atomically with its actual mutation/receipt. A fresh claim checks current security state, but local consumption does not call Cybergents again.
+The predecessor gateway authorized and reserved an attempt at claim issuance. Its capability lasted at most30 seconds and was bound to exact tenant, actor, intent, credential/authority and deadline. I-WAY stored/consumed it atomically with its actual mutation/receipt. A fresh claim checked current security state, but local consumption did not call Cybergents again.
 
-The controlled HTTP/PostgreSQL/SQLite characterization in `tests/iway-enforcement.e2e.test.ts` issues a real claim, suspends the agent **before returning that response to I-WAY**, then observes the previously admitted operation commit once before its deadline. A fresh operation is refused. The source-paired T26-T32 receipt records this as PARTIAL, never T32 acceptance. This is the claim-wins in-flight ordering allowed by T26's current interpretation; it does not prove T32's affected-existing-grant fencing or unaffected-binding clauses.
+The supplied pre-remediation HTTP/PostgreSQL/SQLite characterization issued a real claim, suspended the agent **before returning that response to I-WAY**, then observed the operation commit once before its deadline while fresh work was refused. It was recorded as PARTIAL, never acceptance; its source is preserved in history. The current joined test/receipt exercises the changed contract3 behavior: the authenticated downstream hold wins, the affected operation is denied and the separate authorized binding commits once. Do not substitute the historical observation for that current proof or silently narrow original T32.
 
 ## Reviewed alternatives (Option 1 approved; others not selected)
 
@@ -24,6 +26,6 @@ The controlled HTTP/PostgreSQL/SQLite characterization in `tests/iway-enforcemen
 
 A final online revalidation can reduce the interval between issuance and business admission, but it is itself a final authorization point: work may already be in flight after it. Revalidation alone must not be advertised as instantaneous cross-system cancellation. Failure/unknown outcomes still retain reservations and reconcile the original operation; neither a timeout nor expired grant proves no effect.
 
-## Required proof for any changed protocol
+## Required proof and remaining acceptance process
 
-Use actual local engine/store first, then the explicitly authorized hosted target. Exercise fencing-before-admission and admission-before-fencing, old/duplicate/expired/modified/cross-tenant grants, changed parent/policy/posture/consent/approvals, separate verified bindings, response loss, retry, control endpoint outage, restore and budget consistency. Bind source revisions, generation, ordered events, actual business state, receipt and incident acknowledgment. Preserve existing business authorization and all original T26/T32 clauses until formally reconciled. An owner decision does not substitute for implementation, independent review, human UAT or production release approval.
+Use the actual local engine/store and the [predicate-by-predicate package](gap-closure/T32_PREDICATE_REVIEW.md). Preserve fencing-before-admission and admission-before-fencing, old/duplicate/expired/modified/cross-tenant grants, changed parent/policy/posture/consent/approvals, two valid outstanding grants, separate verified bindings, response loss, retry, control endpoint outage, restore and budget consistency. Bind exact source, generation, ordered business records, allow/deny receipts and authenticated durable ACK. Hosted execution remains BLOCKED and requires separate authorization; independent review, actual human UAT and formal owner T32 acceptance are still pending. No regression count, enriched receipt or approved architecture changes those gates.

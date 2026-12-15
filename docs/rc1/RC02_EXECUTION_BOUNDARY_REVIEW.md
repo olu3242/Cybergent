@@ -1,10 +1,18 @@
-> Ending source note: the earlier issued-lease characterization below records the predecessor protocol. The current572a50c/92a93a6 pair implements owner-approved contract 3 final admission and authenticated downstream fencing, and passed coordinated CI 49448869162. Actual local [T26/T32 evidence](evidence/cases/T26-T32.json) proves affected denial and same-store unaffected execution after ACK; formal T32 remains unaccepted. See the authoritative register/manifest for ending counts and gates.
+> Current acceptance-gap notice: the [release manifest](RC04_RELEASE_MANIFEST.json) and [canonical register](../B01-B20_IMPLEMENTATION_REGISTER.md) own the final source pair and actual verification results. T04 lifecycle projection and T20 independent freshness now have source-frozen LOCAL_PASS receipts in [the new capture](gap-closure/evidence/8815b5693c9b6e11b0b8bc38bd2fdc705075f789/run-01/cases/). The new T32 receipt retains actual signed request/ACK envelopes, durable acknowledgment equality and403 bodies; formal T32 remains UNACCEPTED. Earlier `572a50c`/`92a93a6` results and predecessor lease findings below remain historical, not verification of changed source. See [internal gap review](gap-closure/INTERNAL_SECURITY_REVIEW.md) and [T32 predicate review](gap-closure/T32_PREDICATE_REVIEW.md).
 
 # RC02 execution boundary review
 
 Review date: 2026-12-14. Status: internal source review and controlled local synthetic verification. This report is not independent security certification, hosted enforcement verification, human acceptance, or production authorization.
 
-The initial review used Cybergents `08d0c4f2b54e0f7f7d3c7d977d6f6b6704ed83cd` / I-WAY `9ed3a76bc3ee2226bd87c07657a22734f08cba00`; the before-remediation findings below preserve that historical context. The ending committed pair is **572a50ca3d80f2371165d9785782645bf1d07fdc / 92a93a6c03c53384b2cdce429be16c1decacbcc3**, verified by coordinated CI 49448869162 and the retained local receipts. No changes were made to the original `C:\Cdev\Dec iWAY\I-WAY` working tree. See [RC04 compatibility](RC04_COMPATIBILITY_AND_SEQUENCE.md).
+The initial review used Cybergents `08d0c4f2b54e0f7f7d3c7d977d6f6b6704ed83cd` / I-WAY `9ed3a76bc3ee2226bd87c07657a22734f08cba00`; the before-remediation findings below preserve that historical context. The prior contract-3 checkpoint was **572a50ca3d80f2371165d9785782645bf1d07fdc / 92a93a6c03c53384b2cdce429be16c1decacbcc3**, verified by coordinated CI49448869162 and retained local receipts. The manifest now identifies the new candidate and its own evidence. No changes were made to the original `C:\Cdev\Dec iWAY\I-WAY` working tree. See [RC04 compatibility](RC04_COMPATIBILITY_AND_SEQUENCE.md).
+
+## Current acceptance-gap review
+
+Authenticated T04 events are bound to tenant, connection and stable external run/source identity; immutable receipt time is distinct from source occurrence. The registered Workflow OS projects late events once, preserves terminal state and exposes both cutoff views through actual application readers. Source-reported lifecycle never grants protected execution authority.
+
+T20 separates business waiting state, human approval, source observation freshness, connector health, posture and final execution eligibility. Mandatory freshness is recomputed at claim and admission; attempted decisions, other connectors and public controlled-view timestamps cannot refresh authority. Internal review's future-source scheduling and lease-expiry rollback findings are remediated and covered by focused/full local verification. Exact regression/capture outcomes belong to the manifest/register; current CI is separately recorded there. Nine actual Chromium screenshots use SQL-backed server components with fixture Auth/static SSR transport, not a real sign-in or human acceptance.
+
+The [ten-check internal review](gap-closure/INTERNAL_SECURITY_REVIEW.md) is not external independent assurance. Owner-approved T24/T30 RC1 scope deferrals preserve original requirements and NOT RUN status; [decision receipt](gap-closure/OWNER_SCOPE_DECISIONS.json). T28 requires the [real-Auth human sandbox](gap-closure/T28_LOCAL_SANDBOX.md), actual participants and attributable sign-off. Hosted validation stays BLOCKED; T32 acceptance, PR merge, live enforcement and production remain unauthorized.
 
 ## Scope and threat model
 
@@ -44,7 +52,9 @@ The remote agent controls authenticated I-WAY command input, including action, r
 - Regression: `tests/operations-recovery.test.mjs:77` performs actual backup/restore, asserts mode/grant fencing, denies the old command, rejects same-binding installation and actual `startLocalOperations`, proves no protected mutation, and proves the source database remains unchanged.
 - Status: fixed in working tree; actual local SQLite backup/restore regression passed. Resumption requires a separately reviewed recovery action and fresh upstream authority; this patch intentionally does not create a new automatic recovery workflow.
 
-### RC02-L01 — Issued distributed capabilities have a bounded in-flight window
+### RC02-L01 — Historical issued-capability limitation; Option 1 implemented, acceptance open
+
+Historical predecessor characterization follows. The owner rejected silently accepting this exposure and approved acknowledged downstream fencing. Contract3 now combines fresh final admission with the atomic downstream held/epoch check and authenticated durable ACK. The architectural choice is resolved; [T32 predicate acceptance](gap-closure/T32_PREDICATE_REVIEW.md) remains open. Do not interpret the historical recommendation/status below as a new option-selection request or an accepted exception.
 
 - Repository/source: Cybergents `supabase/migrations/20261214163000_execution_grants.sql:49`, `:113`; I-WAY `server/operations-cybergents.mjs:32`–`:42`; Cybergents containment `supabase/migrations/20261214162000_continuous_posture.sql:282`.
 - Classification: material residual protocol limitation, not a claim of an additional remote exploit or instant revocation. Owner acceptance of original scenario wording remains open.
@@ -53,7 +63,7 @@ The remote agent controls authenticated I-WAY command input, including action, r
 - Recommendation: record the claim-issuance versus downstream-admission distinction in release review and resolve T32's requirement that affected existing grants be fenced. If immediate downstream revocation is required, define and verify a coordinated connector fencing/revalidation protocol before acceptance. No protocol expansion was introduced in this patch.
 - Status: open owner requirement/risk decision; T32 not accepted by this report. Independent containment of another binding and all original business-case clauses need actual evidence.
 
-## Boundary/control assessment
+## Historical initial boundary/control assessment
 
 | Control | Actual reviewed behavior | Evidence and limit |
 | --- | --- | --- |
@@ -70,7 +80,7 @@ The remote agent controls authenticated I-WAY command input, including action, r
 | Commercial boundary | Subscription changes limit optional installation/service use; mandatory protection, incident response and evidence/export remain available. Installed enforcement cannot silently become monitor-only. | `20261214165200_installation_commercial.sql:70`, `:96`; existing commercial test coverage; no paid service activated. |
 | Recovery | Cybergents rehearsal fences keys, credentials, delegations, agents/connections, assignments/runs/deployments/requests. I-WAY actual restore now independently suspends its installed gate and burns old local grants. | `scripts/verify-backup-recovery.mjs`; RC02-003. Restoring only one application cannot reconcile external business effects or attest the other database's state. |
 
-## Executed local evidence
+## Historical boundary-remediation local evidence
 
 All records were synthetic and all servers/databases local. Node `v24.16.0`; I-WAY SQLite is the actual local system of record. No production, original I-WAY working-tree or customer mutation was performed.
 

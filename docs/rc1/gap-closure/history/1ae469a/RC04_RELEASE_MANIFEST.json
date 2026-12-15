@@ -1,0 +1,541 @@
+{
+  "type": "cybergents-rc1-compatible-source-manifest",
+  "version": 1,
+  "recordedAt": "2026-12-15T02:45:45.489Z",
+  "ownerFacingDate": "2026-12-14",
+  "timezone": "America/Chicago",
+  "cybergents": {
+    "repository": "olu3242/Cybergent",
+    "branch": "b01-consolidated",
+    "reviewedBaseline": "08d0c4f2b54e0f7f7d3c7d977d6f6b6704ed83cd",
+    "implementationCandidate": "572a50ca3d80f2371165d9785782645bf1d07fdc",
+    "baseBranch": "main",
+    "observedBase": "a6ca14f7730633bbfa665bd15ae6e5d19c6eea2c",
+    "pullRequest": "https://github.com/olu3242/Cybergent/pull/2",
+    "workingHeadAtManifestGeneration": "572a50ca3d80f2371165d9785782645bf1d07fdc"
+  },
+  "iway": {
+    "repository": "olu3242/I-WAY",
+    "branch": "cybergents-w04-enforcement",
+    "commit": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+    "reviewedBaseline": "9ed3a76bc3ee2226bd87c07657a22734f08cba00",
+    "observedTargetBranch": "ui-opt-001-010",
+    "observedTargetCommit": "1bb110c7a8caf8301702ce403b3ca430394e1389",
+    "targetProductionStatus": "not established; distinct main is not inferred as target",
+    "pullRequest": "https://github.com/olu3242/I-WAY/pull/28"
+  },
+  "sdk": {
+    "package": "@cybergents/sdk",
+    "version": "0.3.0",
+    "sourceManifestFormat": 1,
+    "normalizedLfSha256": "3e4aae9c5a8362fa2e3b898a1052fd77061c0d3a652da7f0a5eaaefdcb5aad36",
+    "sourceDigests": {
+      "lib/integrations/cybergents-adapter.ts": "da0e77a2daa37fb923d4b586af8ccefe1f81dcb26e75e850416a6744adadf9a8",
+      "lib/integrations/iway-load-assignment.ts": "7edc44db77afe524d9a97948af00b8a74cb9d6118a1a9cdb2b6b0d069180045b",
+      "lib/integrations/installation.ts": "08cd1ded400773f2eccae31b2c6c331947fdfab13bd5a16a579bd3c08318bf3c",
+      "lib/engine/binding.ts": "5cb185a2ce0c74e57b66abb9656490f0aa437768c47bc5d8afbbf945979d444e",
+      "lib/integrations/fencing-protocol.ts": "e2f3883dfe8fa6e75bcf9603b4b5c0cea5744a5e044e0eb75a5d964bff102443"
+    },
+    "vendoredIn": "I-WAY server/vendor/cybergents; verify:sdk --check --iway validates bytes"
+  },
+  "executionClaim": {
+    "wireVersion": 3,
+    "requiredHeader": "cg-contract: 3",
+    "adapterHeader": "cg-adapter: cybergents-adapter/3",
+    "legacyProtocol": "2 refused for new protected admission; unresolved legacy attempts quarantined",
+    "contract": "Initial decisions never authorize mutation; a fresh bound claim reserves budget; one-use final online admission precedes synchronous downstream atomic epoch/hold check, mutation and receipt; max30s deadline; no blind retry",
+    "control": "CG-FENCE/3 request and CG-FENCE-ACK/3 response use dedicated scoped HMAC-SHA256, fresh timestamp, durable request/nonce and exact canonical body; only authenticated held-binding readback can mark containment acknowledged",
+    "epoch": "canonical positive int64 decimal string on wire; monotonic/sticky hold in both stores",
+    "receiptFields": [
+      "receipt_id",
+      "attempt_id",
+      "load_id",
+      "driver_id",
+      "vehicle_id",
+      "version",
+      "status",
+      "audit_sequence"
+    ],
+    "containment": "manual or policy-authorized local suspension -> pending control request -> authenticated downstream acknowledgement; provider revocation separate; committed effects reconciled, never represented as reversed",
+    "restoration": "quarantine archived authority and burn old grants; historical archive epoch is not knowledge of current external epoch; no automatic unhold",
+    "t32Acceptance": "UNACCEPTED; RC1 RELEASE BLOCKER pending complete coordinated evidence and acceptance"
+  },
+  "migrationCount": 40,
+  "migrations": [
+    {
+      "file": "supabase/migrations/20261204000659_core.sql",
+      "normalizedLfSha256": "b9424e4049ffdc73d5b50820f6beee3d837d372f4cfd14c64c9d2ab929502e5a"
+    },
+    {
+      "file": "supabase/migrations/20261204001255_hardening.sql",
+      "normalizedLfSha256": "51337d4d0f6dc4f1ea8c4b6ff0d14a11bd3e91efbe7fa30896d9a4b579267daa"
+    },
+    {
+      "file": "supabase/migrations/20261204010307_admin_console.sql",
+      "normalizedLfSha256": "3200d22579321b7fe65b00097226d803919725b0a211c4dbcd782489832169cc"
+    },
+    {
+      "file": "supabase/migrations/20261204010413_admin_fk_indexes.sql",
+      "normalizedLfSha256": "eaf1d95572d4bc94bc1e3afbdf34aa0766dd60b4ef8ee0bb46dfd1525b26ea49"
+    },
+    {
+      "file": "supabase/migrations/20261204013434_operational_reliability.sql",
+      "normalizedLfSha256": "fe9db0ddf1b77062d1c985983caee2e19a4066ad006443a4fb5658245ffa5156"
+    },
+    {
+      "file": "supabase/migrations/20261204013443_rate_bucket_pruning.sql",
+      "normalizedLfSha256": "5097e90095a82f51b6dfd4d12123e5eee183e677eafcd8ca3c1f40bb64c782f2"
+    },
+    {
+      "file": "supabase/migrations/20261204030103_workflow_os.sql",
+      "normalizedLfSha256": "2c54a9d98804a58d3506c8b16fd6b2cc8efa477369c516cc0a67bcd271088c9f"
+    },
+    {
+      "file": "supabase/migrations/20261204111848_gateway_resume.sql",
+      "normalizedLfSha256": "5f82cba1a3ce9d06526c25cfcc73a7f207ab52ec6ba32f7778fd0120c8a05cb9"
+    },
+    {
+      "file": "supabase/migrations/20261214150000_discovery_lifecycle.sql",
+      "normalizedLfSha256": "7f4bddf6a86515219c4190e5f03bcae3dbbb1bd453a4d4ce39f0ecd9b1d3c337"
+    },
+    {
+      "file": "supabase/migrations/20261214152000_security_passport.sql",
+      "normalizedLfSha256": "74e903769cabcc54c666dc81e6cafe06ece0ee32ba3440cf332fc934266b3d2c"
+    },
+    {
+      "file": "supabase/migrations/20261214153000_vertical1_passports.sql",
+      "normalizedLfSha256": "7b69d064955c2ec0aa4206c0c09431f52653a4ee04e79f963f35f19a2c29282b"
+    },
+    {
+      "file": "supabase/migrations/20261214154000_external_handshake.sql",
+      "normalizedLfSha256": "9ff283facf15bac796475b27e9260f95e3c1db782019462041dd0a165dae3ea1"
+    },
+    {
+      "file": "supabase/migrations/20261214160000_w01_passport_discovery.sql",
+      "normalizedLfSha256": "9a788102aabe7fa73465803def11124ff789981899f844e4a859570cc9881619"
+    },
+    {
+      "file": "supabase/migrations/20261214161000_handshake_hardening.sql",
+      "normalizedLfSha256": "644429833574b3d12d1d259512848234dd99139db4a6ffbc5f7b0bf759206ef1"
+    },
+    {
+      "file": "supabase/migrations/20261214162000_continuous_posture.sql",
+      "normalizedLfSha256": "b3d66aab5c1193c1c8f58cd2526f9617834d3ab6cd3b7b7044717245de735135"
+    },
+    {
+      "file": "supabase/migrations/20261214163000_execution_grants.sql",
+      "normalizedLfSha256": "044bd21c0d1e218dfeb84b31c9219a703b55776b7c272f4fe27aaa3308b5cc41"
+    },
+    {
+      "file": "supabase/migrations/20261214163100_mfa_future_rejection.sql",
+      "normalizedLfSha256": "7648e08a06bd9f815d8f75cb25880589bb0da92a163955865d2e980834f6f879"
+    },
+    {
+      "file": "supabase/migrations/20261214163200_ingestion_rate_limits.sql",
+      "normalizedLfSha256": "29af11399fef8ef1281ae30d829d346647ef18b65a343c0965abf9589d6a4339"
+    },
+    {
+      "file": "supabase/migrations/20261214165000_accountability_audits.sql",
+      "normalizedLfSha256": "3094c3e6274dfb8c05302675e67bc06b27913030e7d0c8e203848e5c8e24f319"
+    },
+    {
+      "file": "supabase/migrations/20261214165100_governed_workforce.sql",
+      "normalizedLfSha256": "ada3c4382ebd575750df0d143b966be9a45df8b7a1536f09ce8f9abca561eced"
+    },
+    {
+      "file": "supabase/migrations/20261214165200_installation_commercial.sql",
+      "normalizedLfSha256": "b46ccb99737f66a5ab91d69e1410784b49014ace516ff3c8e9b0e5da976edc0b"
+    },
+    {
+      "file": "supabase/migrations/20261214165300_layered_authorization.sql",
+      "normalizedLfSha256": "381132885532174a50016e2dbb75380c0b29a6db6fa4041f44fcf0c6328801b3"
+    },
+    {
+      "file": "supabase/migrations/20261214165400_supply_chain_intelligence.sql",
+      "normalizedLfSha256": "54d7412d875a6ef9fc1157be084cba1c61e4d7596905951c9a9fc3214ef756f2"
+    },
+    {
+      "file": "supabase/migrations/20261214170000_transaction_aggregation.sql",
+      "normalizedLfSha256": "ff3aa481012d6ae8ef2c9f5038a1674aa0b6f0841834ed5fea087cb07b111ee3"
+    },
+    {
+      "file": "supabase/migrations/20261214171000_reported_receipts.sql",
+      "normalizedLfSha256": "46c6cec4ab22a8a89fdb1b35e9f021f19c5be139466c837c744c92ed8c755704"
+    },
+    {
+      "file": "supabase/migrations/20261214172000_workflow_queue_fairness.sql",
+      "normalizedLfSha256": "d02f7553d0a03c6c322297d20f3d9272c926744bac5467b3e05a1cd2a7ee725d"
+    },
+    {
+      "file": "supabase/migrations/20261214173000_scoped_consent.sql",
+      "normalizedLfSha256": "781f2f597498329557956bf35ce4289d3da4b33b59cc2b2b065a42969c29cc27"
+    },
+    {
+      "file": "supabase/migrations/20261214174000_connection_bound_keys.sql",
+      "normalizedLfSha256": "9f3194c33b5c576b36927ab8d9fb0d5cd349c62e4b53986211572e689761ea63"
+    },
+    {
+      "file": "supabase/migrations/20261214175000_authenticated_telemetry_freshness.sql",
+      "normalizedLfSha256": "7ee3c78134fca479b636af438282c396d5f2b8a5957ddc1b90f1e94308ca94a3"
+    },
+    {
+      "file": "supabase/migrations/20261214224341_originating_authority_binding.sql",
+      "normalizedLfSha256": "efcb59cc351cdf7048a4d24bde225234a2fe9e3242c4b8a74e4f18796a09a627"
+    },
+    {
+      "file": "supabase/migrations/20261214225536_provider_dependency_reassessment.sql",
+      "normalizedLfSha256": "94aa8a0ea0355c71783c6b384a4f0e9a4bad22a4092b6a5b245192ded55c90f5"
+    },
+    {
+      "file": "supabase/migrations/20261214225620_governed_assignments.sql",
+      "normalizedLfSha256": "a6b7314ebe15742122f8db750989a461eacba30efe85e40a8257f2184b4a377c"
+    },
+    {
+      "file": "supabase/migrations/20261214230130_temporal_activity_views.sql",
+      "normalizedLfSha256": "7ddb9414703a939179ac996ef878dd6f1bb4ad6441de2ba5737dd16dee68f4bd"
+    },
+    {
+      "file": "supabase/migrations/20261214232218_independent_finality_attestations.sql",
+      "normalizedLfSha256": "10db5b473e7f7617ffc7bd6877a565ea66f0c68c4fae43d49f7acfd16a1b5d52"
+    },
+    {
+      "file": "supabase/migrations/20261215002332_rc1_organization_review_invalidation.sql",
+      "normalizedLfSha256": "8a94b24bc7227bd97bbe200b1e09705c4eaa785e3d1359970931d4402df894b7"
+    },
+    {
+      "file": "supabase/migrations/20261215004015_rc1_audit_report_provenance.sql",
+      "normalizedLfSha256": "1d08f061812f86c8723acb94eb95f8499d9b605d82ae3701823a985c67de3f1c"
+    },
+    {
+      "file": "supabase/migrations/20261215011629_rc1_incident_source_availability.sql",
+      "normalizedLfSha256": "2c9690dda5e2ba8d10f82f3e6aaae45ff8b049261b03d728fd44ac36d62bfb32"
+    },
+    {
+      "file": "supabase/migrations/20261215013319_rc1_coordinated_execution_fencing.sql",
+      "normalizedLfSha256": "45c9e6404cfb1f6e14036dce36874721a3f472eacd05d7e70e2f0b35cde12ee2"
+    },
+    {
+      "file": "supabase/migrations/20261215014729_rc1_activity_coverage_boundaries.sql",
+      "normalizedLfSha256": "97148be7d6ca547a3bb8800254be55e985274095488fca9e4998630b56792445"
+    },
+    {
+      "file": "supabase/migrations/20261215015927_rc1_conflicting_outcome_evidence.sql",
+      "normalizedLfSha256": "600fe845e0812c00dd676dd0374af5535b8830ae7d812dfb83efaba380b86820"
+    }
+  ],
+  "migrationDigest": "12be36abe73d0efc0923b76dce0eaa45f4640f86317cf7062cc8168d73796931",
+  "reviewedChangedSource": [
+    {
+      "file": ".env.example",
+      "normalizedLfSha256": "97d1961c8dd7696cd5638dd0f0fc280c917b52b25187f958f41b2f743eeaf8e8"
+    },
+    {
+      "file": ".gitattributes",
+      "normalizedLfSha256": "a377246a51876ad021dd324e566b1744bfeff4b90dd6ca7ccf3f67fe98b2d2a4"
+    },
+    {
+      "file": ".github/workflows/ci.yml",
+      "normalizedLfSha256": "1774b0660abaccdc06e602616ff78db978852550570ceb0239ea7591d3b7ea88"
+    },
+    {
+      "file": "app/api/v1/requests/[ref]/admit/route.ts",
+      "normalizedLfSha256": "3e7516b2917e5e47db5f0627da655636bd8a6153755c6f6e02a6fc459477db05"
+    },
+    {
+      "file": "app/api/v1/requests/[ref]/resume/route.ts",
+      "normalizedLfSha256": "e7ab2d145542aeba52c9d33393a3e844f2787c3a93869209a1bd8f3fdeda9294"
+    },
+    {
+      "file": "app/api/v1/workspaces/[slug]/audit/route.ts",
+      "normalizedLfSha256": "9c7c0a990194cdcf0d39977ca60fe61630f706111177758225e1e3dfbf85213e"
+    },
+    {
+      "file": "app/auth/callback/route.ts",
+      "normalizedLfSha256": "771fb94b242cb4e8581abf7da6833bcf7b4fdbafde8306a2bd68608c640b556e"
+    },
+    {
+      "file": "components/workspace/cells.ts",
+      "normalizedLfSha256": "31a6714a758d89368d02342050fb4dada3d616c3a8ba045e3eda5449cf7a8943"
+    },
+    {
+      "file": "components/workspace/incident-facts.tsx",
+      "normalizedLfSha256": "67950b782239d5426d3424c1d74c76b53e1cccdc4a06afd0570f1d1667da08b5"
+    },
+    {
+      "file": "components/workspace/temporal-activity.tsx",
+      "normalizedLfSha256": "ac5c7e5117bdcc363d4482686fec6859292a398617680696007cd261d82d8adb"
+    },
+    {
+      "file": "examples/reference-ledger.ts",
+      "normalizedLfSha256": "df243b4285bf04dc134d4b099b2fb79f0a9e67dd11e60b9adadce7d8b8101bbc"
+    },
+    {
+      "file": "lib/data/status-label.ts",
+      "normalizedLfSha256": "e859478cdaca86d671d603b6c3bd4f970c9f088082aadf1752988531c64d9497"
+    },
+    {
+      "file": "lib/data/supabase-repo.ts",
+      "normalizedLfSha256": "aa79ee1c348a224b2a853d3f8b2e2cc51fd5bb4f524a77fd3e9f41af120b2322"
+    },
+    {
+      "file": "lib/gateway/current-authorization.ts",
+      "normalizedLfSha256": "cc081ec351e813d59563c2be25c5afe2fe63288917fe8456fe44100a9322e594"
+    },
+    {
+      "file": "lib/gateway/resume-client.ts",
+      "normalizedLfSha256": "f40205512ce7a1e428b8e3b497d971ebdb7d52593f7ec7062a9b4b100674e43b"
+    },
+    {
+      "file": "lib/integrations/cybergents-adapter.ts",
+      "normalizedLfSha256": "da0e77a2daa37fb923d4b586af8ccefe1f81dcb26e75e850416a6744adadf9a8"
+    },
+    {
+      "file": "lib/integrations/fencing-dispatch.ts",
+      "normalizedLfSha256": "818ca569a337cb5eed22d07fdf46a08c63e25389e4e620da4d06b66bc570bd4d"
+    },
+    {
+      "file": "lib/integrations/fencing-protocol.ts",
+      "normalizedLfSha256": "e2f3883dfe8fa6e75bcf9603b4b5c0cea5744a5e044e0eb75a5d964bff102443"
+    },
+    {
+      "file": "lib/integrations/iway-load-assignment.ts",
+      "normalizedLfSha256": "7edc44db77afe524d9a97948af00b8a74cb9d6118a1a9cdb2b6b0d069180045b"
+    },
+    {
+      "file": "lib/workflows/security-operations.ts",
+      "normalizedLfSha256": "30d4c7440ccd06d07e69288e905ed8854793fbec17bd81deb047da869317c0af"
+    },
+    {
+      "file": "scripts/build-connector-sdk.mjs",
+      "normalizedLfSha256": "ba79c0b5a5741ac00adb15fe01907f108684cc1e0e3975f7cea78e3277b4bf5f"
+    },
+    {
+      "file": "scripts/check-kit.js",
+      "normalizedLfSha256": "7daeb67fe474c3fcfa25be981288d342c65f268cc5bf916c5d5ba3e534fc69ed"
+    },
+    {
+      "file": "scripts/db-harness.d.mts",
+      "normalizedLfSha256": "5e21be2087242c9f02e2108840b6b5724d48138a44201b1b5c4a9207de63c2ef"
+    },
+    {
+      "file": "scripts/db-harness.mjs",
+      "normalizedLfSha256": "39cd214efe23b33e9e55c4263f46d04c563fd97fa0cd5ac9844f75ecf0def8bd"
+    },
+    {
+      "file": "scripts/finalize-rc1-case-evidence.mjs",
+      "normalizedLfSha256": "c7e45387d86036e792f30e90672b9caeb093498e5e68b418a01f25bd10b25929"
+    },
+    {
+      "file": "scripts/summarize-verification.mjs",
+      "normalizedLfSha256": "ce7561b987b33d49a5d288c87ce78ab3c0b4f3b7d46b179fce95871b8619b0ae"
+    },
+    {
+      "file": "scripts/verify-backup-recovery.mjs",
+      "normalizedLfSha256": "d41cf8e239739a7e39650790a5c17c39161f25904924b0f1a746fd2606dd50b6"
+    },
+    {
+      "file": "scripts/verify-local-browser.mjs",
+      "normalizedLfSha256": "d6f1c2e77b9598d0776cbc9dadbc9dfe887e8b05dce56f31832029f934eac3b3"
+    },
+    {
+      "file": "sdk/cybergents-adapter.mjs",
+      "normalizedLfSha256": "593c85088cf0827972cce5949242257e9572c036ea5290a5c6bd841319764e4c"
+    },
+    {
+      "file": "sdk/fencing-protocol.mjs",
+      "normalizedLfSha256": "173db167b7ec5c1304d73e1699ddef08f7fcd0afd5b061fb0ea977665787a896"
+    },
+    {
+      "file": "sdk/iway-load-assignment.mjs",
+      "normalizedLfSha256": "f6de9ba1e460bb0558bfe5495c4324d9dd00a66921068e781ecd28fdce12efc4"
+    },
+    {
+      "file": "sdk/source-manifest.json",
+      "normalizedLfSha256": "3e4aae9c5a8362fa2e3b898a1052fd77061c0d3a652da7f0a5eaaefdcb5aad36"
+    },
+    {
+      "file": "supabase/migrations/20261215002332_rc1_organization_review_invalidation.sql",
+      "normalizedLfSha256": "8a94b24bc7227bd97bbe200b1e09705c4eaa785e3d1359970931d4402df894b7"
+    },
+    {
+      "file": "supabase/migrations/20261215004015_rc1_audit_report_provenance.sql",
+      "normalizedLfSha256": "1d08f061812f86c8723acb94eb95f8499d9b605d82ae3701823a985c67de3f1c"
+    },
+    {
+      "file": "supabase/migrations/20261215011629_rc1_incident_source_availability.sql",
+      "normalizedLfSha256": "2c9690dda5e2ba8d10f82f3e6aaae45ff8b049261b03d728fd44ac36d62bfb32"
+    },
+    {
+      "file": "supabase/migrations/20261215013319_rc1_coordinated_execution_fencing.sql",
+      "normalizedLfSha256": "45c9e6404cfb1f6e14036dce36874721a3f472eacd05d7e70e2f0b35cde12ee2"
+    },
+    {
+      "file": "supabase/migrations/20261215014729_rc1_activity_coverage_boundaries.sql",
+      "normalizedLfSha256": "97148be7d6ca547a3bb8800254be55e985274095488fca9e4998630b56792445"
+    },
+    {
+      "file": "supabase/migrations/20261215015927_rc1_conflicting_outcome_evidence.sql",
+      "normalizedLfSha256": "600fe845e0812c00dd676dd0374af5535b8830ae7d812dfb83efaba380b86820"
+    },
+    {
+      "file": "tests/audit-package.test.ts",
+      "normalizedLfSha256": "94e5f27cd9cfc3cd5c426b33c76fbec56560d4969ec712e296de3a4f82ed27e3"
+    },
+    {
+      "file": "tests/audit-route.test.ts",
+      "normalizedLfSha256": "a79832dda1f85a7c6e5009eaf96481fce63ff00a07d6c283065532e970fcb306"
+    },
+    {
+      "file": "tests/audit-storage-regression.test.ts",
+      "normalizedLfSha256": "184b0f7654c8331d90104dd1a8be11d9bfc31bce0e98b0c4b8a76679c80918d6"
+    },
+    {
+      "file": "tests/auth-callback.test.ts",
+      "normalizedLfSha256": "cf7c1660ead6603e4e01797f51257d9d2393870a4e16fe9f96a97147700b9f12"
+    },
+    {
+      "file": "tests/connection-scope.e2e.test.ts",
+      "normalizedLfSha256": "599292490be76cdfe5946068ba921a0280b5241e496dec7f089e7d0fa2fecbe7"
+    },
+    {
+      "file": "tests/execution-contract.test.ts",
+      "normalizedLfSha256": "70c4cc8a5806cd20ddde60e3ae61fcc51f61e840099b46449b6147571370d33f"
+    },
+    {
+      "file": "tests/fencing-protocol.test.ts",
+      "normalizedLfSha256": "d7c608b9985eb08a615bed217a98246498d64cae24547167d3524834cb9b67fa"
+    },
+    {
+      "file": "tests/governed-assignments.e2e.test.ts",
+      "normalizedLfSha256": "b1f7f203216d234e160600db1de53e152f665a12b5c7842f2bca440603378876"
+    },
+    {
+      "file": "tests/helpers/rc1-boundary-fixture.ts",
+      "normalizedLfSha256": "4bc9746c4da320a25a5fad017e71ac05ae307ea8330f1bd0c06f5de9275c5a7c"
+    },
+    {
+      "file": "tests/integration-adapter.test.ts",
+      "normalizedLfSha256": "9bfb0baf84ec09ffc57d602a0492c2f5278b521179f31ecf5350d41a074ef89d"
+    },
+    {
+      "file": "tests/iway-enforcement.e2e.test.ts",
+      "normalizedLfSha256": "69330ff4bd99369519a114e070f5b025f1797bbc01d1a682d6c1a3ddd8246964"
+    },
+    {
+      "file": "tests/organization-assurance-regression.test.ts",
+      "normalizedLfSha256": "113a43364764feef6e0be7d72722ba5700edb611afa9318e35dbcde6b3363535"
+    },
+    {
+      "file": "tests/passport-discovery.test.ts",
+      "normalizedLfSha256": "109dda142f317e5a6eb3ef58914baa2d670755490a1af425318006662f1322db"
+    },
+    {
+      "file": "tests/performance.e2e.test.ts",
+      "normalizedLfSha256": "b97da38beae08e89e9ec1735a0edbeeb1432ce217ea7e8f71cf173873380a9fd"
+    },
+    {
+      "file": "tests/rc1-coordinated-fencing-sql.e2e.test.ts",
+      "normalizedLfSha256": "6ac48fdddfa2e5bbe46020e5011a256b264f5285fb7e53c9626d658ba9474d13"
+    },
+    {
+      "file": "tests/rc1-original-sql-cases.e2e.test.ts",
+      "normalizedLfSha256": "29ab3a23a43d44890aba704c69974343f6e509cf32252c2824d2334379a39c1f"
+    },
+    {
+      "file": "tests/rc1-remaining-authority-cases.e2e.test.ts",
+      "normalizedLfSha256": "237f79cf5b86521499f2768c6c31f2cc96f92723712f3b61186c482b9dd21571"
+    },
+    {
+      "file": "tests/rc1-remaining-boundary-cases.e2e.test.ts",
+      "normalizedLfSha256": "e93fae56e39dc83a77d82ac2d8f5e110d2029f7392eedfb2b7e01238eac63548"
+    },
+    {
+      "file": "tests/rc1-remaining-observation-cases.e2e.test.ts",
+      "normalizedLfSha256": "540ac6140a3f44ed726330f649c8e1f065be0ca932f388293a4bf90374dbe73d"
+    },
+    {
+      "file": "tests/reference-fencing.test.ts",
+      "normalizedLfSha256": "32700d7dc9d53358339cc4d91e22da153e5ba1ee010f6bfcdbf436e59a0c87fb"
+    },
+    {
+      "file": "tests/reported-outcome-label.test.ts",
+      "normalizedLfSha256": "31ef06fe2aeb3d8b10e3b12a6c9757bcf7c786b47da4746a516d421ac6671877"
+    },
+    {
+      "file": "tests/scoped-supabase-fixture.ts",
+      "normalizedLfSha256": "4454c2df6c76a0ac70409d9ad568ef53b032fceb4c739e6866dc8ef87079397d"
+    },
+    {
+      "file": "tests/security-operations.e2e.test.ts",
+      "normalizedLfSha256": "95e20d73b0734ace12430875418ffe9c949772899d4a3b99889bc6c3ba6141d8"
+    },
+    {
+      "file": "tests/workflow.e2e.test.ts",
+      "normalizedLfSha256": "e4a6e9599691d85417d0cca654c70b7f083c2b3650377c7084350e761bff1356"
+    },
+    {
+      "file": "vitest.config.mts",
+      "normalizedLfSha256": "a6ae8b08f424d20c8e60aeadf3dcd2ba3800ad90e882651299c82e633523ef6b"
+    }
+  ],
+  "changedSourceDigest": "7d27c5876452005e272933e4f7cb06e21081175841a70780c3763be07bf457a7",
+  "runtime": {
+    "verifiedNode": "24.16.0 local; CI Node24",
+    "iwayMinimum": "24.13.0",
+    "localDatabase": "isolated PostgreSQL18; PGlite separate",
+    "hostedDatabase": "unselected/blocked by owner",
+    "businessStore": "actual local SQLite Operations; hosted PostgreSQL engine integration BLOCKED"
+  },
+  "configurationInventory": "RC05_ENVIRONMENT_INVENTORY.csv",
+  "deploymentOrder": [
+    "Owner selects dedicated isolated Cybergents database/Auth and approved persistent I-WAY Operations runtime; no action is authorized by this package",
+    "Stop new protected admissions in both applications; preserve unknown claims, receipts, holds and budget reservations",
+    "Backup then apply reviewed forty ordered additive migrations/privileges on explicitly authorized isolated target; legacy uncertainty stays quarantined",
+    "Install the compatible contract3 pair and dedicated scoped HMAC keys/HTTPS targets while admissions remain held; no protocol2 fallback",
+    "Verify actual authenticated binding readback and current identity/delegation/assignment/consent/independent MFA/posture controls on synthetic bindings; do not auto-unhold restored authority",
+    "Execute hosted conformance only under separately applicable authorization; retain T32 and production gates"
+  ],
+  "rollbackOrder": [
+    "Stop new protected admissions, preserve mandatory gates and in-flight reservations",
+    "Reconcile actual business outcomes independently before retry or recovery",
+    "Use only compatible security-fixed application pair or reviewed forward repair",
+    "Restore into new disconnected/fenced target if needed; do not lower generations or revive credentials",
+    "Fresh owner review and separately authorized reactivation"
+  ],
+  "verification": {
+    "baselineCi": "https://github.com/olu3242/Cybergent/actions/runs/49424737634",
+    "rc1Ci": {
+      "url": "https://github.com/olu3242/Cybergent/actions/runs/49448869162",
+      "runId": 49448869162,
+      "jobId": 152217017551,
+      "conclusion": "success",
+      "sourceHead": "572a50ca3d80f2371165d9785782645bf1d07fdc",
+      "pinnedIway": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+      "artifactId": 16835633637,
+      "artifactSha256": "sha256:7691092937435603b6924b8e185a26ddf83d8ad521fa496051be5bffd1929ad8",
+      "uploadedFiles": 5
+    },
+    "local": "evidence/local-verification.json",
+    "reporters": [
+      "evidence/regression-default.json",
+      "evidence/regression-postgresql.json",
+      "evidence/rc1-case-capture-postgresql.json"
+    ],
+    "originalCases": "evidence/original-case-summary.json",
+    "hosted": "BLOCKED by owner",
+    "externalIndependent": "NOT PERFORMED",
+    "humanUat": "NOT RUN"
+  },
+  "production": "NO-GO",
+  "mergeAuthorization": "NOT GRANTED",
+  "featureScope": "frozen; security fixes/assurance only",
+  "originalScenarioDispositions": {
+    "preserved": 37,
+    "receipted": 34,
+    "localPass": 31,
+    "partial": 1,
+    "unmet": 2,
+    "notRun": 3,
+    "t32Acceptance": "UNACCEPTED"
+  }
+}

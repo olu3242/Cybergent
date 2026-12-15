@@ -1,18 +1,20 @@
 {
   "type": "cybergents-rc1-compatible-source-manifest",
-  "version": 1,
-  "recordedAt": "2026-12-15T02:45:45.489Z",
+  "version": 2,
+  "recordedAt": "2026-12-15T03:55:22.241309Z",
   "ownerFacingDate": "2026-12-14",
   "timezone": "America/Chicago",
   "cybergents": {
     "repository": "olu3242/Cybergent",
     "branch": "b01-consolidated",
     "reviewedBaseline": "08d0c4f2b54e0f7f7d3c7d977d6f6b6704ed83cd",
-    "implementationCandidate": "572a50ca3d80f2371165d9785782645bf1d07fdc",
+    "implementationCandidate": "e30e6114a66a3c6f88adffa13e4e43a504911042",
     "baseBranch": "main",
     "observedBase": "a6ca14f7730633bbfa665bd15ae6e5d19c6eea2c",
     "pullRequest": "https://github.com/olu3242/Cybergent/pull/2",
-    "workingHeadAtManifestGeneration": "572a50ca3d80f2371165d9785782645bf1d07fdc"
+    "workingHeadAtManifestGeneration": "e30e6114a66a3c6f88adffa13e4e43a504911042",
+    "runtimeControlImplementation": "8815b5693c9b6e11b0b8bc38bd2fdc705075f789",
+    "priorFrozenImplementation": "572a50ca3d80f2371165d9785782645bf1d07fdc"
   },
   "iway": {
     "repository": "olu3242/I-WAY",
@@ -60,7 +62,7 @@
     "restoration": "quarantine archived authority and burn old grants; historical archive epoch is not knowledge of current external epoch; no automatic unhold",
     "t32Acceptance": "UNACCEPTED; RC1 RELEASE BLOCKER pending complete coordinated evidence and acceptance"
   },
-  "migrationCount": 40,
+  "migrationCount": 42,
   "migrations": [
     {
       "file": "supabase/migrations/20261204000659_core.sql",
@@ -221,9 +223,17 @@
     {
       "file": "supabase/migrations/20261215015927_rc1_conflicting_outcome_evidence.sql",
       "normalizedLfSha256": "600fe845e0812c00dd676dd0374af5535b8830ae7d812dfb83efaba380b86820"
+    },
+    {
+      "file": "supabase/migrations/20261215031506_rc1_external_lifecycle_projection.sql",
+      "normalizedLfSha256": "9cc7a01fc3a44803bb8fcc85f4b5273eea2c6048263dbbf81581a798a1e5c643"
+    },
+    {
+      "file": "supabase/migrations/20261215031551_rc1_independent_observation_freshness.sql",
+      "normalizedLfSha256": "8637cf63ed5649c34b339e467c943eedec285447d5a82fe665e1adba4dae6504"
     }
   ],
-  "migrationDigest": "12be36abe73d0efc0923b76dce0eaa45f4640f86317cf7062cc8168d73796931",
+  "migrationDigest": "28c87b1f92f526e361d56dd0b2f49cddb464f8826b3d4a4c1f1fb6d2e0c68df1",
   "reviewedChangedSource": [
     {
       "file": ".env.example",
@@ -231,11 +241,15 @@
     },
     {
       "file": ".gitattributes",
-      "normalizedLfSha256": "a377246a51876ad021dd324e566b1744bfeff4b90dd6ca7ccf3f67fe98b2d2a4"
+      "normalizedLfSha256": "d7b297e9f68f8de5fbdf52b8972b6aadaba939f53f494ff4c013a888f395d2c5"
     },
     {
       "file": ".github/workflows/ci.yml",
       "normalizedLfSha256": "1774b0660abaccdc06e602616ff78db978852550570ceb0239ea7591d3b7ea88"
+    },
+    {
+      "file": "app/api/v1/lifecycle/events/route.ts",
+      "normalizedLfSha256": "f7b82c3db52fd81be7f0dc3ffb9dfa06f5f9dfabc4230b2638b3d844fbe27276"
     },
     {
       "file": "app/api/v1/requests/[ref]/admit/route.ts",
@@ -246,12 +260,24 @@
       "normalizedLfSha256": "e7ab2d145542aeba52c9d33393a3e844f2787c3a93869209a1bd8f3fdeda9294"
     },
     {
+      "file": "app/api/v1/workspaces/[slug]/activity/route.ts",
+      "normalizedLfSha256": "a9cb9bccc761943c1e3d7b912042373d9ef27abfa3f239f02ea8bcc80fae4451"
+    },
+    {
       "file": "app/api/v1/workspaces/[slug]/audit/route.ts",
       "normalizedLfSha256": "9c7c0a990194cdcf0d39977ca60fe61630f706111177758225e1e3dfbf85213e"
     },
     {
       "file": "app/auth/callback/route.ts",
       "normalizedLfSha256": "771fb94b242cb4e8581abf7da6833bcf7b4fdbafde8306a2bd68608c640b556e"
+    },
+    {
+      "file": "app/w/[workspace]/activity/page.tsx",
+      "normalizedLfSha256": "844cce61d40ec6470def5a319564014e9a7b7ce088099f065c52e1de827293aa"
+    },
+    {
+      "file": "app/w/[workspace]/agents/page.tsx",
+      "normalizedLfSha256": "05438802e27a5f947bb4dbdc7602183311f1668b53e4c37f6c38a58a59ca5447"
     },
     {
       "file": "components/workspace/cells.ts",
@@ -262,12 +288,28 @@
       "normalizedLfSha256": "67950b782239d5426d3424c1d74c76b53e1cccdc4a06afd0570f1d1667da08b5"
     },
     {
+      "file": "components/workspace/operational-state.tsx",
+      "normalizedLfSha256": "79c329e93dc019ee736c6d7e92207bc7f1b386380d9e8447cad4bd41009f4de1"
+    },
+    {
       "file": "components/workspace/temporal-activity.tsx",
-      "normalizedLfSha256": "ac5c7e5117bdcc363d4482686fec6859292a398617680696007cd261d82d8adb"
+      "normalizedLfSha256": "43e9b6e167b6938442b761a968cc16f351a6b69598925658c1d87aa6ce1529f6"
     },
     {
       "file": "examples/reference-ledger.ts",
       "normalizedLfSha256": "df243b4285bf04dc134d4b099b2fb79f0a9e67dd11e60b9adadce7d8b8101bbc"
+    },
+    {
+      "file": "lib/data/operational.ts",
+      "normalizedLfSha256": "42c4b569104ee20c92f379eefd5524683e85a0cf011973caaf7556236f2d7876"
+    },
+    {
+      "file": "lib/data/repo.ts",
+      "normalizedLfSha256": "0c9f1e915c19bcd5c9d6bd9f6d0d71c89adebea8e3af9440c9a2a873cb1b233a"
+    },
+    {
+      "file": "lib/data/sample.ts",
+      "normalizedLfSha256": "5e1485edf1b1b86c34825437b9efbdf311f02864726bd7e9d00134c7ce5e75e3"
     },
     {
       "file": "lib/data/status-label.ts",
@@ -275,7 +317,7 @@
     },
     {
       "file": "lib/data/supabase-repo.ts",
-      "normalizedLfSha256": "aa79ee1c348a224b2a853d3f8b2e2cc51fd5bb4f524a77fd3e9f41af120b2322"
+      "normalizedLfSha256": "7128bc0a6b262c3d2d4c8214f65b6cc190997d39b0867a33076b89daee5f81d5"
     },
     {
       "file": "lib/gateway/current-authorization.ts",
@@ -302,6 +344,18 @@
       "normalizedLfSha256": "7edc44db77afe524d9a97948af00b8a74cb9d6118a1a9cdb2b6b0d069180045b"
     },
     {
+      "file": "lib/workflows/external-lifecycle.ts",
+      "normalizedLfSha256": "f0fb16effc3e7ca5b066f73334c59cdde3193206477671b334a76b89f54cc410"
+    },
+    {
+      "file": "lib/workflows/index.ts",
+      "normalizedLfSha256": "070b871f08ebd42341c10c50c3313d90cc18310d247952810f4c6ebc65490c58"
+    },
+    {
+      "file": "lib/workflows/observation-freshness.ts",
+      "normalizedLfSha256": "f87860a624ad3c7e08294a50b59516fd8e6a8a444ecc327310341631368b2055"
+    },
+    {
       "file": "lib/workflows/security-operations.ts",
       "normalizedLfSha256": "30d4c7440ccd06d07e69288e905ed8854793fbec17bd81deb047da869317c0af"
     },
@@ -323,7 +377,7 @@
     },
     {
       "file": "scripts/finalize-rc1-case-evidence.mjs",
-      "normalizedLfSha256": "c7e45387d86036e792f30e90672b9caeb093498e5e68b418a01f25bd10b25929"
+      "normalizedLfSha256": "85b581885150ba08544e670953cfc8b6c7eef7c2c2596f8a4b562639e348992c"
     },
     {
       "file": "scripts/summarize-verification.mjs",
@@ -378,6 +432,14 @@
       "normalizedLfSha256": "600fe845e0812c00dd676dd0374af5535b8830ae7d812dfb83efaba380b86820"
     },
     {
+      "file": "supabase/migrations/20261215031506_rc1_external_lifecycle_projection.sql",
+      "normalizedLfSha256": "9cc7a01fc3a44803bb8fcc85f4b5273eea2c6048263dbbf81581a798a1e5c643"
+    },
+    {
+      "file": "supabase/migrations/20261215031551_rc1_independent_observation_freshness.sql",
+      "normalizedLfSha256": "8637cf63ed5649c34b339e467c943eedec285447d5a82fe665e1adba4dae6504"
+    },
+    {
       "file": "tests/audit-package.test.ts",
       "normalizedLfSha256": "94e5f27cd9cfc3cd5c426b33c76fbec56560d4969ec712e296de3a4f82ed27e3"
     },
@@ -398,8 +460,16 @@
       "normalizedLfSha256": "599292490be76cdfe5946068ba921a0280b5241e496dec7f089e7d0fa2fecbe7"
     },
     {
+      "file": "tests/escalation.e2e.test.ts",
+      "normalizedLfSha256": "9a8084502ddb7b24bb75e276ddcf0414497cc2f8cb488ba7217b07d7574f6d88"
+    },
+    {
       "file": "tests/execution-contract.test.ts",
       "normalizedLfSha256": "70c4cc8a5806cd20ddde60e3ae61fcc51f61e840099b46449b6147571370d33f"
+    },
+    {
+      "file": "tests/external-lifecycle.e2e.test.ts",
+      "normalizedLfSha256": "3e3f7a5a9690b17e06487ccd3e9a98c6ce88706c9efb975d5a8a2d67bf1f4901"
     },
     {
       "file": "tests/fencing-protocol.test.ts",
@@ -411,7 +481,7 @@
     },
     {
       "file": "tests/helpers/rc1-boundary-fixture.ts",
-      "normalizedLfSha256": "4bc9746c4da320a25a5fad017e71ac05ae307ea8330f1bd0c06f5de9275c5a7c"
+      "normalizedLfSha256": "46fdc871d9f437cb8655680d916d45a992c9a3d13db67eb2cfa150a56872a24d"
     },
     {
       "file": "tests/integration-adapter.test.ts",
@@ -419,7 +489,11 @@
     },
     {
       "file": "tests/iway-enforcement.e2e.test.ts",
-      "normalizedLfSha256": "69330ff4bd99369519a114e070f5b025f1797bbc01d1a682d6c1a3ddd8246964"
+      "normalizedLfSha256": "9803232866f7ea1a4404bc4234c324451af322f1968902ea979ee832b0fcca10"
+    },
+    {
+      "file": "tests/observation-freshness.e2e.test.ts",
+      "normalizedLfSha256": "d9de6feaea275493817c9dc8d17dad3c6857a1409c768bc7341e2a26fbe85ca2"
     },
     {
       "file": "tests/organization-assurance-regression.test.ts",
@@ -434,16 +508,24 @@
       "normalizedLfSha256": "b97da38beae08e89e9ec1735a0edbeeb1432ce217ea7e8f71cf173873380a9fd"
     },
     {
+      "file": "tests/rc1-browser.ts",
+      "normalizedLfSha256": "3c2331f4acf5d10ec6c508ddf67ba5245092efd130ee5e5865c4054de34033f3"
+    },
+    {
+      "file": "tests/rc1-capture.ts",
+      "normalizedLfSha256": "9886a6b0014e5ab61d7e283fa5cc5ac3bb97b5f76d6d2609aa23adc30e3f3933"
+    },
+    {
       "file": "tests/rc1-coordinated-fencing-sql.e2e.test.ts",
       "normalizedLfSha256": "6ac48fdddfa2e5bbe46020e5011a256b264f5285fb7e53c9626d658ba9474d13"
     },
     {
       "file": "tests/rc1-original-sql-cases.e2e.test.ts",
-      "normalizedLfSha256": "29ab3a23a43d44890aba704c69974343f6e509cf32252c2824d2334379a39c1f"
+      "normalizedLfSha256": "edd5d496e79f01482b227f04c69d54fe30b681fb58e89c2ea45f724c030d578f"
     },
     {
       "file": "tests/rc1-remaining-authority-cases.e2e.test.ts",
-      "normalizedLfSha256": "237f79cf5b86521499f2768c6c31f2cc96f92723712f3b61186c482b9dd21571"
+      "normalizedLfSha256": "652862d44e1d3b086e553d207e877a2fe51c7983dd02d40ceb88699521452ca2"
     },
     {
       "file": "tests/rc1-remaining-boundary-cases.e2e.test.ts",
@@ -451,7 +533,7 @@
     },
     {
       "file": "tests/rc1-remaining-observation-cases.e2e.test.ts",
-      "normalizedLfSha256": "540ac6140a3f44ed726330f649c8e1f065be0ca932f388293a4bf90374dbe73d"
+      "normalizedLfSha256": "664340c0b47ad57363f43784026053b48e571db5d875b22efcafed5d28405dd2"
     },
     {
       "file": "tests/reference-fencing.test.ts",
@@ -463,7 +545,7 @@
     },
     {
       "file": "tests/scoped-supabase-fixture.ts",
-      "normalizedLfSha256": "4454c2df6c76a0ac70409d9ad568ef53b032fceb4c739e6866dc8ef87079397d"
+      "normalizedLfSha256": "faf28c29440509eb2bead31c503c0017ce26d6a55db84bd32c73d140d79b6d5b"
     },
     {
       "file": "tests/security-operations.e2e.test.ts",
@@ -478,7 +560,7 @@
       "normalizedLfSha256": "a6ae8b08f424d20c8e60aeadf3dcd2ba3800ad90e882651299c82e633523ef6b"
     }
   ],
-  "changedSourceDigest": "7d27c5876452005e272933e4f7cb06e21081175841a70780c3763be07bf457a7",
+  "changedSourceDigest": "325ae989596abf41878a7c601b8540a2b61e234cbf39ada2aecc4b3f377072e2",
   "runtime": {
     "verifiedNode": "24.16.0 local; CI Node24",
     "iwayMinimum": "24.13.0",
@@ -490,7 +572,7 @@
   "deploymentOrder": [
     "Owner selects dedicated isolated Cybergents database/Auth and approved persistent I-WAY Operations runtime; no action is authorized by this package",
     "Stop new protected admissions in both applications; preserve unknown claims, receipts, holds and budget reservations",
-    "Backup then apply reviewed forty ordered additive migrations/privileges on explicitly authorized isolated target; legacy uncertainty stays quarantined",
+    "Backup then apply reviewed forty-two ordered additive migrations/privileges on explicitly authorized isolated target; legacy uncertainty stays quarantined",
     "Install the compatible contract3 pair and dedicated scoped HMAC keys/HTTPS targets while admissions remain held; no protocol2 fallback",
     "Verify actual authenticated binding readback and current identity/delegation/assignment/consent/independent MFA/posture controls on synthetic bindings; do not auto-unhold restored authority",
     "Execute hosted conformance only under separately applicable authorization; retain T32 and production gates"
@@ -505,26 +587,67 @@
   "verification": {
     "baselineCi": "https://github.com/olu3242/Cybergent/actions/runs/49424737634",
     "rc1Ci": {
-      "url": "https://github.com/olu3242/Cybergent/actions/runs/49448869162",
-      "runId": 49448869162,
-      "jobId": 152217017551,
+      "type": "source-paired-coordinated-ci",
+      "recordedAt": "2026-12-15T03:53:27.643Z",
+      "url": "https://github.com/olu3242/Cybergent/actions/runs/49457906521",
+      "runId": 49457906521,
+      "jobId": 152247445129,
       "conclusion": "success",
-      "sourceHead": "572a50ca3d80f2371165d9785782645bf1d07fdc",
+      "sourceHead": "e30e6114a66a3c6f88adffa13e4e43a504911042",
       "pinnedIway": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
-      "artifactId": 16835633637,
-      "artifactSha256": "sha256:7691092937435603b6924b8e185a26ddf83d8ad521fa496051be5bffd1929ad8",
-      "uploadedFiles": 5
+      "fullDefault": {
+        "passed": 315,
+        "skipped": 5,
+        "failed": 0
+      },
+      "fullPostgresql": {
+        "passed": 320,
+        "skipped": 0,
+        "failed": 0
+      },
+      "iway": {
+        "passed": 801,
+        "failed": 0
+      },
+      "migrations": 42,
+      "namedDatabaseChecks": 42,
+      "artifact": {
+        "id": 16840573102,
+        "name": "local-verification-results",
+        "size_in_bytes": 42214,
+        "url": "https://api.github.com/repos/olu3242/Cybergent/actions/artifacts/16840573102",
+        "archive_download_url": "https://api.github.com/repos/olu3242/Cybergent/actions/artifacts/16840573102/zip",
+        "expired": false,
+        "created_at": "2026-12-15T03:51:58Z",
+        "expires_at": "2027-03-15T03:48:08Z",
+        "updated_at": "2026-12-15T03:51:58Z",
+        "digest": "sha256:7eef4c0d315058e417934f803aba002b50f037da5a6ae16ab6d5a769bcefdf55",
+        "workflow_run": {
+          "id": 49457906521,
+          "repository_id": 1482695928,
+          "head_repository_id": 1482695928,
+          "head_branch": "b01-consolidated",
+          "head_sha": "e30e6114a66a3c6f88adffa13e4e43a504911042"
+        }
+      },
+      "uploadedFiles": 5,
+      "hosted": "NOT RUN",
+      "humanUat": "NOT RUN",
+      "t32Acceptance": "UNACCEPTED",
+      "independentExternalReview": "NOT RUN",
+      "verificationBoundary": "Actual GitHub Actions source/workflow and exact pinned second checkout; fixture Auth/MFA/model transports remain controlled. No merge or hosted/human/security-certification acceptance inferred.",
+      "rawJobLogSha256": "2e38ff5883a99428d6ec548958ce1e5c1d0f051004625a58680e12f11191ff1d"
     },
-    "local": "evidence/local-verification.json",
+    "local": "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/local-verification-scope.json",
     "reporters": [
-      "evidence/regression-default.json",
-      "evidence/regression-postgresql.json",
-      "evidence/rc1-case-capture-postgresql.json"
+      "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/regression-default.json",
+      "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/regression-postgresql.json",
+      "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/case-capture-postgresql.json"
     ],
-    "originalCases": "evidence/original-case-summary.json",
+    "originalCases": "gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/original-case-summary.json",
     "hosted": "BLOCKED by owner",
     "externalIndependent": "NOT PERFORMED",
-    "humanUat": "NOT RUN"
+    "humanUat": "NOT RUN; real local Auth/MFA and actual people pending"
   },
   "production": "NO-GO",
   "mergeAuthorization": "NOT GRANTED",
@@ -532,10 +655,19 @@
   "originalScenarioDispositions": {
     "preserved": 37,
     "receipted": 34,
-    "localPass": 31,
+    "localPass": 33,
     "partial": 1,
-    "unmet": 2,
+    "unmet": 0,
     "notRun": 3,
     "t32Acceptance": "UNACCEPTED"
+  },
+  "executionStartingHead": "1ae469a8d3e4140787bd1159d20dbf45324b7254",
+  "evidenceRoot": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01",
+  "evidencePackagingRevision": "The descendant documentation commit containing this manifest; exact SHA reported in final task delivery. Source pair and immutable raw receipts are independently identified here.",
+  "digestEncoding": "SHA256 of UTF-8 canonical sorted-key compact JSON inventory; each source file normalizes CRLF to LF. Raw evidence inventory hashes original bytes.",
+  "ownerApprovedScopeDeferrals": {
+    "T24": "Optional Ask deferred from RC1; NOT RUN; requirement preserved; not N/A",
+    "T30": "Governed MCP Option B deferred from RC1; NOT RUN; R05/R16 preserved; not N/A",
+    "receipt": "gap-closure/OWNER_SCOPE_DECISIONS.json"
   }
 }
