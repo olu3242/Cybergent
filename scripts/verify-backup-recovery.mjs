@@ -40,6 +40,11 @@ function run(name, commandArgs) {
 const chainSql = `select id::text,prev_hash,content_hash,
  encode(sha256(convert_to(coalesce(prev_hash,'genesis')||'|'||subject||'|'||source||'|'||assurance::text||'|'||coalesce(request_id::text,'')||'|'||payload::text||'|'||recorded_at::text,'UTF8')),'hex') recomputed
  from public.evidence e where workspace_id=$1 order by e.id`;
+const tickSql = "select id,worker_id,started_at,finished_at,status,registered_handlers,notifications_configured,summary from app.reliability_ticks where id=$1";
+const claimReceiptSql = "select tick_id,worker_id,workspace_id,run_id,step_id,lease_hash,observed_at from app.reliability_tick_steps where tick_id=$1 order by step_id,lease_hash";
+const canonical = (value) => value instanceof Date ? value.toISOString() : Array.isArray(value) ? value.map(canonical)
+  : value && typeof value === "object" ? Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonical(value[key])])) : value;
+const receiptDigest = (value) => createHash("sha256").update(JSON.stringify(canonical(value))).digest("hex");
 const owner = "81111111-1111-4111-8111-111111111111", outsider = "82222222-2222-4222-8222-222222222222";
 let restored;
 try {
@@ -66,10 +71,35 @@ try {
   assert.equal((await source.one("select app.evaluate_assignment_request($1,$2::jsonb) r", [ws, oldCanonicalIntent])).r.allowed, true);
   await ownerRpc("record_evidence_access", [ws, null, "export"]);
   for (let i = 0; i < 50; i++) await source.db.query("insert into public.evidence(workspace_id,subject,source,assurance,payload) values($1,$2,'Synthetic restoration rehearsal','reported',$3)", [ws, `Synthetic event ${i}`, JSON.stringify({ sequence: i, synthetic: true })]);
+  // Exercise real service RPCs and one real existing assessment lease before
+  // backing up their private operational receipts. No direct ledger rows or
+  // fabricated completion/provider results are inserted by the rehearsal.
+  const workerId = randomUUID();
+  const tick = (await source.service(() => source.one("select public.begin_reliability_tick($1,array['security_assessment.assess'],false) r", [workerId]))).r;
+  const expired = (await source.service(() => source.one("select public.expire_requests() n"))).n;
+  const pruned = (await source.service(() => source.one("select public.prune_rate_buckets() n"))).n;
+  const assessmentsScheduled = (await source.service(() => source.one("select public.schedule_security_assessments(1) n"))).n;
+  const workflowClaim = (await source.service(() => source.db.query("select * from public.claim_workflow_steps(1)"))).rows[0];
+  assert.ok(workflowClaim); assert.equal(workflowClaim.definition_key, "security_assessment"); assert.equal(workflowClaim.step_key, "assess");
+  const attribution = (await source.service(() => source.one("select public.record_workflow_claims($1,$2::jsonb) r", [tick.tick_id, JSON.stringify([{ step_id: workflowClaim.step_id, lease_token: workflowClaim.lease_token }])]))).r;
+  assert.equal(attribution.recorded, true); assert.equal(attribution.claims, 1); assert.equal(attribution.worker_id, workerId);
+  const assessed = (await source.service(() => source.one("select public.wf_security_assess($1,$2) r", [workflowClaim.step_id, workflowClaim.lease_token]))).r;
+  assert.equal(assessed.completed, true); assert.notEqual(assessed.fenced, true);
+  const tickSummary = { status: "succeeded", stages: { expiry: "ok", pruning: "ok", assessments: "ok", workflows: "ok", notifications: "disabled" },
+    expired, pruned, assessmentsScheduled, workflows: { claimed: 1, completed: 1, retried: 0, failed: 0, fenced: 0, unrecorded: 0 },
+    notifications: { mode: "disabled", claimed: 0, accepted: 0, rejected: 0, retryRequested: 0, unsaved: 0 } };
+  const finishedTick = (await source.service(() => source.one("select public.finish_reliability_tick($1,$2::jsonb) r", [tick.tick_id, JSON.stringify(tickSummary)]))).r;
+  assert.equal(finishedTick.recorded, true); assert.equal(finishedTick.status, "succeeded");
   await snapshot.query("begin isolation level repeatable read read only");
   const snap = (await snapshot.query("select pg_export_snapshot() snapshot,clock_timestamp() observed_at")).rows[0];
   const original = (await snapshot.query(chainSql, [ws])).rows;
-  assert.equal(original.length, 50);
+  assert.equal((await snapshot.query("select count(*)::int n from public.evidence where workspace_id=$1 and source='Synthetic restoration rehearsal'", [ws])).rows[0].n, 50);
+  assert.ok(original.length >= 50);
+  const originalTick = (await snapshot.query(tickSql, [tick.tick_id])).rows;
+  const originalClaimReceipts = (await snapshot.query(claimReceiptSql, [tick.tick_id])).rows;
+  assert.equal(originalTick.length, 1); assert.equal(originalClaimReceipts.length, 1);
+  assert.equal(originalClaimReceipts[0].lease_hash, createHash("sha256").update(workflowClaim.lease_token).digest("hex"));
+  assert.ok(!JSON.stringify(originalClaimReceipts).includes(workflowClaim.lease_token));
   assert.ok(original.every((row) => row.recomputed===row.content_hash), `source evidence hash mismatch: ${JSON.stringify(original.find((row)=>row.recomputed!==row.content_hash))}; writer timezone ${(await source.one('show timezone')).TimeZone}; verifier timezone ${(await snapshot.query('show timezone')).rows[0].TimeZone}`);
   const dumpPath = join(output, "synthetic-recovery.dump");
   const dumpStart = performance.now();
@@ -87,11 +117,27 @@ try {
   assert.ok(recovered.every((row, i) => row.recomputed === row.content_hash && (i === 0 ? row.prev_hash === null : row.prev_hash === recovered[i - 1].content_hash)));
   assert.equal((await restored.query("select count(*)::int n from evidence where id=$1", [postSnapshot.id])).rows[0].n, 0);
   await assert.rejects(restored.query("update public.evidence set subject='tampered' where workspace_id=$1", [ws]), /append-only/);
+  const restoredTick = (await restored.query(tickSql, [tick.tick_id])).rows;
+  const restoredClaimReceipts = (await restored.query(claimReceiptSql, [tick.tick_id])).rows;
+  assert.deepEqual(restoredTick, originalTick); assert.deepEqual(restoredClaimReceipts, originalClaimReceipts);
+  assert.equal(receiptDigest(restoredTick), receiptDigest(originalTick)); assert.equal(receiptDigest(restoredClaimReceipts), receiptDigest(originalClaimReceipts));
+  await assert.rejects(restored.query("update app.reliability_ticks set summary='{}' where id=$1", [tick.tick_id]), /append-only/);
+  await assert.rejects(restored.query("update app.reliability_tick_steps set worker_id=$1 where tick_id=$2", [randomUUID(), tick.tick_id]), /append-only/);
   await restored.query("set role authenticated");
   await restored.query("select set_config('request.jwt.claims',$1,false)", [JSON.stringify({ sub: outsider, role: "authenticated", aal: "aal1" })]);
   assert.equal((await restored.query("select count(*)::int n from public.evidence where workspace_id=$1", [ws])).rows[0].n, 0);
   assert.equal((await restored.query("select count(*)::int n from public.evidence_access_log where workspace_id=$1", [ws])).rows[0].n, 0);
+  await assert.rejects(restored.query("select * from app.reliability_ticks"), /permission denied/);
+  await assert.rejects(restored.query("select * from app.reliability_tick_steps"), /permission denied/);
+  assert.equal((await restored.query("select has_function_privilege(current_user,'public.record_workflow_claims(uuid,jsonb)','execute') allowed")).rows[0].allowed, false);
   await restored.query("reset role;select set_config('request.jwt.claims','',false)");
+  await restored.query("set role service_role");
+  await assert.rejects(restored.query("select * from app.reliability_ticks"), /permission denied/);
+  await assert.rejects(restored.query("select * from app.reliability_tick_steps"), /permission denied/);
+  const oldWorkflowLease = (await restored.query("select public.wf_security_assess($1,$2) r", [workflowClaim.step_id, workflowClaim.lease_token])).rows[0].r;
+  assert.equal(oldWorkflowLease.fenced, true);
+  await assert.rejects(restored.query("select public.record_workflow_claims($1,$2::jsonb)", [tick.tick_id, JSON.stringify([{ step_id: workflowClaim.step_id, lease_token: workflowClaim.lease_token }])]), /invocation is no longer current/);
+  await restored.query("reset role");
   // Recovery is a quarantined copy. Fence restored authority before declaring it ready for review.
   await restored.query("begin");
   await restored.query("update public.api_keys set revoked_at=clock_timestamp() where revoked_at is null");
@@ -122,14 +168,25 @@ try {
   await restored.query("update public.connections set status='active' where id=$1", [conn]);
   const oldIntentResult = (await restored.query("select app.evaluate_assignment_request($1,$2::jsonb) r", [ws, oldCanonicalIntent])).rows[0].r;
   assert.equal(oldIntentResult.allowed, false);
+  const receiptDecoratedIntent = JSON.parse(oldCanonicalIntent);
+  receiptDecoratedIntent.params = { ...receiptDecoratedIntent.params, runtimeTickId: tick.tick_id, runtimeWorkerId: workerId, workflowLeaseReceiptHash: originalClaimReceipts[0].lease_hash };
+  assert.equal((await restored.query("select app.evaluate_assignment_request($1,$2::jsonb) r", [ws, JSON.stringify(receiptDecoratedIntent)])).rows[0].r.allowed, false);
   await restored.query("rollback");
+  assert.deepEqual((await restored.query(tickSql, [tick.tick_id])).rows, originalTick);
+  assert.deepEqual((await restored.query(claimReceiptSql, [tick.tick_id])).rows, originalClaimReceipts);
   const recoveryMs = performance.now() - recoveryStart;
   const report = { measuredAt: new Date().toISOString(), environment: "isolated loopback PostgreSQL 18; synthetic data only", sourceDatabase: sourceName, restoredDatabase: restoredName,
     backup: { format: "pg_dump custom, exported repeatable-read snapshot", bytes: (await stat(dumpPath)).size, durationMs: dumpMs, snapshotObservedAt: snap.observed_at.toISOString(), archiveSha256: createHash("sha256").update(await readFile(dumpPath)).digest("hex") },
     recovery: { measuredRecoveryToFencedReviewMs: recoveryMs, evidenceRowsRecovered: recovered.length, hashChainAndRecomputedHashes: "passed", crossTenantRead: "denied", crossTenantEvidenceAccessLog: "denied", immutableEvidence: "passed", restoredAuthority: "fenced", assignmentStatus: "suspended", assignmentRunStatus: "reconciling", deploymentStatus: "revoked", assignmentAuthorizationGeneration: restoredAssignment.authorization_generation, oldCanonicalAssignmentIntentDeniedIndependentlyOfAgentHold: true, oldGatewayKeyDenied: true, originalArchivePreserved: true },
     recoveryPoint: { probeCommitObservedAt: postSnapshot.recorded_at.toISOString(), probeAbsentAfterRestore: true, observedSnapshotToProbeGapMs: postSnapshot.recorded_at.getTime() - snap.observed_at.getTime(), explanation: "Measured loss window for one deliberately post-snapshot commit. This is not a production RPO objective or a maximum loss guarantee." },
     restoredFencing:{hold:restoredFence.enforcement_hold,archivedEpochAdvancedTo:restoredFence.epoch,currentExternalEpoch:"not inferred from archive",automaticUnhold:false},
-    limitations: ["Single local run and tiny synthetic database; network, geographic failover and hosted key restoration not exercised.","External business systems and in-flight mutations require independent reconciliation and current authenticated downstream hold readback before activation.","Restoration stays fenced; owner review and fresh identities, credentials, delegation, posture and connector verification are required.","No production service objectives are established by this rehearsal."] };
+    operationalReceipts: { scope: "Actual service RPC tick, current lease attribution and SQL assessment before backup; synthetic Auth schema, no HTTP scheduler/provider/human acceptance claim",
+      tickId: tick.tick_id, workerId, tickStatus: originalTick[0].status, tickRowsRecovered: restoredTick.length, claimRowsRecovered: restoredClaimReceipts.length,
+      tickSha256Before: receiptDigest(originalTick), tickSha256After: receiptDigest(restoredTick), claimsSha256Before: receiptDigest(originalClaimReceipts), claimsSha256After: receiptDigest(restoredClaimReceipts),
+      storedLeaseSha256: originalClaimReceipts[0].lease_hash, rawLeaseExcludedFromReceipt: true, privateAuthenticatedReads: "denied", privateServiceRoleDirectReads: "denied",
+      immutableTickAndClaimReceipts: "passed", archivedWorkflowLeaseReplay: "fenced", archivedTickCannotAttributeNewClaims: true, receiptIdentifiersDoNotRestoreScopedAuthority: true,
+      originalSyntheticEvidenceRowsPreserved: 50, additionalEngineEvidenceRows: original.length - 50 },
+    limitations: ["Single local run and tiny synthetic database; network, geographic failover and hosted key restoration not exercised.","External business systems and in-flight mutations require independent reconciliation and current authenticated downstream hold readback before activation.","Restoration stays fenced; owner review and fresh identities, credentials, delegation, posture and connector verification are required.","Restored operational receipts are immutable history, not current scheduler readiness, a worker credential or protected execution authority.","The workflow lease was consumed before backup; the rehearsal does not claim that every kind of unconsumed restored workflow lease is globally invalidated.","No production service objectives are established by this rehearsal."] };
   await writeFile(join(output, "backup-recovery-report.json"), JSON.stringify(report, null, 2) + "\n");
   console.log(JSON.stringify(report, null, 2));
 } finally {

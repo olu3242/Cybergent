@@ -3,7 +3,8 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {basename,dirname} from 'node:path';
 const unit=new Set(['approval-freshness.test.ts','audit-classifications.test.ts','audit-route.test.ts','auth-callback.test.ts','engine.test.ts','execution-contract.test.ts','fencing-protocol.test.ts','reported-outcome-label.test.ts','governance-ingress.test.ts','handshake.test.ts','handshake-fetch.test.ts','installation-billing.test.ts','integration-adapter.test.ts','metadata-security.test.ts','personas.test.ts','supply-chain.test.ts']);
 function category(file,test){
- if(file==='iway-enforcement.e2e.test.ts')return 'crossApplication';
+ if(file==='iway-enforcement.e2e.test.ts'||file==='three-os-service.e2e.test.ts')return 'crossApplication';
+ if(file==='runtime-worker.test.ts'||file==='automation-operations.test.ts')return 'unit';
  if(file==='performance.e2e.test.ts')return 'performance';
  if(file==='workforce.test.ts')return 'controlledAiEvaluation';
  if(unit.has(file)||file==='passport-discovery.test.ts'&&test.fullName.includes('independently verifiable Security Passport')||file==='audit-package.test.ts'&&test.fullName.includes('signed accountability packages'))return 'unit';

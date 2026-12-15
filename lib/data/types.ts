@@ -32,13 +32,37 @@ export interface RequestDetail extends RequestRow {
 }
 
 export type WorkflowStepStatus = "scheduled" | "leased" | "done" | "skipped" | "cancelled" | "failed";
-export interface WorkflowStepView { key: string; status: WorkflowStepStatus; dueAt: string; attempts: number; output: Record<string, unknown>; }
+export interface WorkflowStepView { key: string; status: WorkflowStepStatus; dueAt: string; attempts: number; output: Record<string, unknown>; leaseUntil?: string | null; finishedAt?: string | null; hasError?: boolean; }
 export interface WorkflowRunView {
   id: string; definition: string; version: number; subjectRef: string | null; status: "running" | "completed" | "failed" | "cancelled";
   outcome: string | null; startedAt: string; finishedAt: string | null; steps: WorkflowStepView[];
+  subjectType?: string | null; subjectId?: string | null; parentRunId?: string | null; dependsOnRunId?: string | null;
+  correlationId?: string | null; causeKind?: string | null; causeId?: string | null;
+  waitingApproval?: { requiredApprovals: number; expiresAt: string | null } | null;
 }
 export interface WorkflowDefinitionView { key: string; version: number; name: string; description: string; trigger: string; steps: string[]; status: "active" | "planned" | "retired"; }
-export interface AutomationsView { definitions: WorkflowDefinitionView[]; runs: WorkflowRunView[]; }
+export type AutomationHealth = "healthy" | "degraded" | "blocked" | "unavailable" | "unobserved";
+export interface AutomationDefinitionState {
+  key: string; version: number; registered_handler: boolean; definition_state: string;
+  configuration_state: "configured" | "blocked" | "planned" | "unobserved"; blockers: string[];
+  queued: number; due: number; leased: number; retries: number; dead_letters: number;
+  last_started_at: string | null; last_finished_at: string | null; next_due_at: string | null; trigger_verified: boolean;
+}
+/** Staff-only operational observations. They never confer execution authority or independent outcome assurance. */
+export interface AutomationRuntimeState {
+  observed_at: string;
+  scheduler: { status: AutomationHealth; last_started_at: string | null; last_finished_at: string | null; last_success_at: string | null; last_tick_status: string | null; notification_mode: "disabled" | "configured" | "unavailable" | "unobserved"; stale_after_seconds: number; limitations: string[] };
+  runtime: { queue_depth: number; due: number; scheduled: number; leased: number; expired_leases: number; retries: number; dead_letters: number; oldest_due_at: string | null; oldest_lag_ms: number | null; approval_waiting: number; oldest_waiting_at: string | null; last_run_duration_ms: number | null };
+  definitions: AutomationDefinitionState[];
+  notifications?: { queued: number; failed: number; oldest_due_at: string | null };
+  limitations?: string[];
+}
+export interface AutomationsView {
+  definitions: WorkflowDefinitionView[]; runs: WorkflowRunView[]; runtime: AutomationRuntimeState | null; runtimeUnavailable: string | null;
+  approvalObservationAvailable: boolean;
+  advisoryPolicyState: "configured" | "unconfigured" | "unavailable";
+  advisoryPolicy?: { enabled: boolean; enabledUntil: string } | null;
+}
 
 export interface PolicyRuleRow { id: string; name: string; condition: string; response: "allow" | "review" | "block" | "monitor" | "restricted"; requiredApprovals: number; approverRoles: WorkspaceRole[]; }
 export interface PolicyView { version: number; status: "draft" | "active" | "retired"; name: string; rules: PolicyRuleRow[]; }

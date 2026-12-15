@@ -5,6 +5,7 @@ import { recordedOutcomeLabel as labelize } from "./status-label";
 import type { Check, WorkspaceRole } from "@/lib/engine/types";
 import type { WorkspaceRepo } from "./repo";
 import {readTemporalActivity,type OperationalState} from "./operational";
+import { readAutomationRuntime } from "./automation-state";
 import type {
   AgentDetail, AgentRow, AutomationsView, ConnectionRow, WorkflowRunView, IncidentView, PolicyFull, RequestDetail, RequestRow, SetupItem, WorkspaceSummary,
 } from "./types";
@@ -45,9 +46,12 @@ const byDue = (a: Row, b: Row) => a.due_at.localeCompare(b.due_at);
 const runView = (r: Row): WorkflowRunView => ({
   id: r.id, definition: r.definition_key, version: r.definition_version, subjectRef: r.subject_ref, status: r.status, outcome: r.outcome,
   startedAt: r.started_at, finishedAt: r.finished_at,
-  steps: ((r.workflow_steps ?? []) as Row[]).sort(byDue).map((s) => ({ key: s.step_key, status: s.status, dueAt: s.due_at, attempts: s.attempts, output: s.output ?? {} })),
+  subjectType: r.subject_type ?? null, subjectId: r.subject_id ?? null,
+  parentRunId: r.parent_run_id ?? null, dependsOnRunId: r.depends_on_run_id ?? null, correlationId: r.correlation_id ?? null,
+  causeKind: r.cause_kind ?? null, causeId: r.cause_id ?? null,
+  steps: ((r.workflow_steps ?? []) as Row[]).sort(byDue).map((s) => ({ key: s.step_key, status: s.status, dueAt: s.due_at, attempts: s.attempts, output: s.output ?? {}, leaseUntil: s.lease_until ?? null, finishedAt: s.finished_at ?? null, hasError: Boolean(s.last_error) })),
 });
-const RUN_SELECT = "*, workflow_steps(step_key, status, due_at, attempts, output)";
+const RUN_SELECT = "*, workflow_steps(step_key, status, due_at, attempts, output, lease_until, finished_at, last_error)";
 
 const connRow = (c: Row): ConnectionRow => ({
   id: c.id, name: c.name, kind: c.kind, capability: c.primary_capability ?? c.kind, primaryCapability: c.primary_capability ?? null,
@@ -132,13 +136,29 @@ export function createSupabaseRepo(db: SupabaseClient, ws: WorkspaceSummary): Wo
     },
 
     async automations(): Promise<AutomationsView> {
-      const [defs, runs] = await Promise.all([
+      const [defs, runs, observed, advisory] = await Promise.all([
         db.from("workflow_definitions").select("*").order("status").order("key"),
         db.from("workflow_runs").select(RUN_SELECT).eq("workspace_id", W).order("started_at", { ascending: false }).limit(50),
+        db.rpc("automation_runtime_state", { p_workspace: W }),
+        db.from("security_advisory_policies").select("enabled, enabled_until").eq("workspace_id", W).maybeSingle(),
       ]);
+      const runRows = must(runs) as Row[];
+      const requestIds = [...new Set(runRows.filter((run) => run.subject_type === "request" && typeof run.subject_id === "string").map((run) => run.subject_id as string))];
+      const readHolds = async () => {
+        if (!requestIds.length) return { data: [], error: null };
+        try { return await db.from("action_requests").select("id, required_approvals, expires_at").eq("workspace_id", W).eq("status", "on_hold").in("id", requestIds); }
+        catch { return { data: null, error: { message: "Approval observations unavailable" } }; }
+      };
+      const holds = await readHolds();
+      const runtime = observed.error ? null : readAutomationRuntime(observed.data);
+      const waiting = new Map(((holds.data ?? []) as Row[]).map((r) => [r.id, { requiredApprovals: r.required_approvals, expiresAt: r.expires_at }]));
       return {
         definitions: (must(defs) as Row[]).map((d) => ({ key: d.key, version: d.version, name: d.name, description: d.description, trigger: d.trigger, steps: d.steps, status: d.status })),
-        runs: (must(runs) as Row[]).map(runView),
+        runs: runRows.map((r) => ({ ...runView(r), waitingApproval: r.subject_type === "request" && r.status === "running" ? waiting.get(r.subject_id) ?? null : null })),
+        runtime, runtimeUnavailable: runtime ? null : "Operational observations are unavailable for this session. Staff access and the runtime observation migration are required. Unavailable data does not establish a healthy scheduler or an empty queue.",
+        approvalObservationAvailable: !holds.error,
+        advisoryPolicyState: advisory.error ? "unavailable" : advisory.data ? "configured" : "unconfigured",
+        advisoryPolicy: advisory.error || !advisory.data ? null : { enabled: advisory.data.enabled === true, enabledUntil: advisory.data.enabled_until },
       };
     },
 

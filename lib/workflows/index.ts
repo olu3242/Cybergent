@@ -8,5 +8,5 @@ import type { Registry } from "./runtime";
 export { runWorkflowSteps } from "./runtime";
 export type { RpcClient, RunSummary, StepHandler } from "./runtime";
 
-/** Every active workflow's handlers. Planned workflows (credential hygiene, incident containment) register here when built. */
+/** Every implemented workflow's handlers. Planned credential hygiene has no handler or activation. */
 export const WORKFLOWS: Registry = { ...approvalEscalation, ...securityOperations, ...specialistWorkflow, ...externalLifecycleProjection, ...observationFreshness };

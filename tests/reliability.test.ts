@@ -190,7 +190,9 @@ it("authenticates the scheduled invocation and runs expiry with email disabled",
   vi.stubEnv("CG_RELIABILITY_SECRET", "synthetic-scheduler-secret");
   vi.stubEnv("RESEND_API_KEY", "");
   vi.stubEnv("CG_NOTIFICATION_FROM", "");
-  const rpc = vi.fn(async (fn: string) => ({ data: fn === "claim_workflow_steps" ? [] : 2, error: null }));
+  const tickId="41000000-0000-4000-8000-000000000099";
+  const rpc = vi.fn(async (fn: string,args?:Record<string,unknown>) => ({ data: fn === "begin_reliability_tick" ? {tick_id:tickId}
+    :fn === "finish_reliability_tick"?{recorded:true,tick_id:tickId,status:(args!.p_summary as {status:string}).status}:fn === "claim_workflow_steps" ? [] : 2, error: null }));
   mocked.admin.mockReturnValue({ rpc });
   const post = (authorization: string) => runJobs(new Request("https://example.test/api/internal/reliability", {
     method: "POST", headers: { authorization },
@@ -201,8 +203,9 @@ it("authenticates the scheduled invocation and runs expiry with email disabled",
     const response = await post("Bearer synthetic-scheduler-secret");
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ expired: 2, pruned: 2, assessmentsScheduled: 2, notifications: "disabled",
-      workflows: { claimed: 0, completed: 0, retried: 0, failed: 0, fenced: 0, unrecorded: 0 } });
-    expect(rpc.mock.calls).toEqual([["expire_requests"], ["prune_rate_buckets"], ["schedule_security_assessments", { p_limit: 50 }], ["claim_workflow_steps", { p_limit: 20 }]]);
+      workflows: { claimed: 0, completed: 0, retried: 0, failed: 0, fenced: 0, unrecorded: 0 },tick:{recorded:true,tick_id:tickId,status:"succeeded"} });
+    expect(rpc.mock.calls.map(([name])=>name)).toEqual(["begin_reliability_tick","expire_requests","prune_rate_buckets","schedule_security_assessments","claim_workflow_steps","finish_reliability_tick"]);
+    expect(rpc.mock.calls[0]![1]).toMatchObject({p_notification_configured:false,p_registered_handlers:expect.arrayContaining(["security_assessment.assess"])});
   } finally {
     vi.unstubAllEnvs();
   }

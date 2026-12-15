@@ -9,7 +9,12 @@ export async function GET(_req: Request, { params }: { params: Promise<{ token: 
   const admin = supabaseAdmin();
   if (!admin) return problem(503, "Audit sharing is unavailable");
   const hash = await passportDigest(token);
-  const limited = await protectRateLimit("admin", `audit-share:${hash.slice(0, 24)}`, admin);
+  // The shared SQL limiter accepts UUID principals. Derive a stable, purpose-bound
+  // UUIDv8 from the share digest; it is a bucket identity, never authorization.
+  // Neither the bearer token nor its lookup digest enters the rate-limit key.
+  const bucket = await passportDigest(`cybergents:audit-share-rate-limit:v1:${hash}`);
+  const principal = `${bucket.slice(0, 8)}-${bucket.slice(8, 12)}-8${bucket.slice(13, 16)}-${((parseInt(bucket.charAt(16), 16) & 3) | 8).toString(16)}${bucket.slice(17, 20)}-${bucket.slice(20, 32)}`;
+  const limited = await protectRateLimit("admin", principal, admin);
   if (limited) return limited;
   const { data, error } = await admin.rpc("read_audit_share", { p_token_hash: hash });
   if (error) return problem(404, "Audit share unavailable");

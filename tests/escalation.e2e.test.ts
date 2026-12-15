@@ -222,7 +222,7 @@ describe("engine guarantees", () => {
 
     const failing = { "approval_escalation.remind": async () => { throw new Error("synthetic outage"); } };
     for (let i = 0; i < 4; i++) { await makeDue(r.id, "remind"); await runWorkflowSteps(db, failing); }
-    expect((await steps(r.id))[0]).toMatchObject({ status: "failed", attempts: 5, last_error: "synthetic outage" });
+    expect((await steps(r.id))[0]).toMatchObject({ status: "failed", attempts: 5, last_error: "handler_failed" });
     expect((await run(r.id)).status).toBe("running");  // escalate and settle are still scheduled
   });
 

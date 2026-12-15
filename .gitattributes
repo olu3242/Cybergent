@@ -10,3 +10,6 @@ docs/rc1/gap-closure/history/** -text
 supabase/migrations/*.sql text eol=lf
 docs/rc1/final-handoff/evidence/** -text
 docs/rc1/final-handoff/evidence/**/*.log -text -whitespace
+# Three-OS observations are write-once raw evidence, including browser PNGs.
+docs/rc1/three-os/evidence/** -text
+docs/rc1/three-os/evidence/**/*.log -text -whitespace

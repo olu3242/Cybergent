@@ -1,6 +1,9 @@
 -- Staging-only scheduler setup. NOT a migration: pg_cron/pg_net are environment features, and the local
 -- PGlite test database does not have them. Idempotent: safe to re-run (cron.schedule upserts by name).
--- Applied to the staging project fnihmhirznwmvdvbmkbe on 2026-12-04.
+-- Historical application to fnihmhirznwmvdvbmkbe was reported on 2026-12-04;
+-- that project is now inaccessible. This is a prepared package, NOT authorization
+-- to execute it. Dedicated Cybergents project/account selection and hosted GO are
+-- required first. Never use I-WAY-UAT or another application's infrastructure.
 
 create extension if not exists pg_cron;
 create extension if not exists pg_net with schema extensions;  -- not public: keeps the Data API surface clean
@@ -35,4 +38,7 @@ $job$);
 -- Observe:  select j.jobname, d.status, d.return_message, d.start_time
 --           from cron.job_run_details d join cron.job j using (jobid) order by d.start_time desc limit 10;
 --           select id, status_code, error_msg, created from net._http_response order by created desc limit 10;
+-- An enqueue or HTTP 200 alone does not prove operational readiness. Check the
+-- authenticated runtime tick receipt/stage results and own-workspace Automations
+-- view. The service returns 503 when required dependencies or work are degraded.
 -- Stop:     select cron.unschedule('cybergents-staging-reliability'); select cron.unschedule('cybergents-staging-expiry');

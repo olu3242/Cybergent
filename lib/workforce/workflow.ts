@@ -1,5 +1,5 @@
 import { analyzeEvidence, type Analyzer, type SpecialistCode, type SpecialistEvidence } from "./governance";
-import { defineWorkflow, type StepHandler } from "@/lib/workflows/runtime";
+import { atomicStepResult, defineWorkflow, type StepHandler } from "@/lib/workflows/runtime";
 
 export function specialistHandler(analyzer?: Analyzer): StepHandler {
   return async (db, step) => {
@@ -11,7 +11,7 @@ export function specialistHandler(analyzer?: Analyzer): StepHandler {
     const analysis = await analyzeEvidence(context.specialist, context.evidence, analyzer);
     const result = await db.rpc("complete_specialist_analysis", { p_step: step.stepId, p_lease: step.lease, p_output: analysis });
     if (result.error) throw new Error("Specialist result was not recorded");
-    return { completed: true, fenced: (result.data as { fenced?: boolean })?.fenced === true, output: result.data };
+    return atomicStepResult(result.data);
   };
 }
 

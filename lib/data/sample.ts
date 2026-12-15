@@ -30,8 +30,18 @@ export const WORKFLOW_DEFINITIONS: WorkflowDefinitionView[] = [
     description: "Reminds assigned reviewers before a hold expires, notifies an eligible backup reviewer when the policy allows it, and expires the hold at its original deadline. Never changes who may vote." },
   { key: "credential_hygiene", version: 1, name: "Credential and key hygiene", status: "planned", trigger: "Scheduled sweep", steps: ["scan", "notify", "revoke"],
     description: "Finds expiring or unused agent credentials and gateway keys, asks their owners to rotate, and revokes on schedule." },
-  { key: "incident_containment", version: 1, name: "Incident containment", status: "planned", trigger: "An incident is opened", steps: ["contain", "coordinate", "recover"],
-    description: "Coordinates containment steps for an incident opened by a blocked protected request." },
+  { key: "incident_containment", version: 1, name: "Incident containment", status: "active", trigger: "An incident is opened under an explicitly authorized response policy", steps: ["contain"],
+    description: "Coordinates authorized local quarantine with downstream fencing. A local stop does not establish acknowledged containment or provider revocation." },
+  { key: "security_assessment", version: 1, name: "Continuous security assessment", status: "active", trigger: "Material evidence changes or scheduled expiry", steps: ["assess"],
+    description: "Assess current evidence; record separate identity, authority, posture and confidence." },
+  { key: "specialist_analysis", version: 1, name: "Governed security specialist analysis", status: "active", trigger: "An authorized evidence review or configured advisory event", steps: ["analyze"],
+    description: "Bounded evidence-attributed advisory analysis. A specialist cannot approve or execute a protected operation." },
+  { key: "emergency_review", version: 1, name: "Emergency authorization review", status: "active", trigger: "A scoped emergency review is requested", steps: ["postreview"],
+    description: "Require independent evidence-backed review of necessity, normal procedure exhaustion, execution outcome and recovery." },
+  { key: "external_lifecycle_projection", version: 1, name: "External lifecycle projection", status: "active", trigger: "An authenticated external lifecycle event is accepted", steps: ["project"],
+    description: "Preserve source-reported external run observations without authorizing governed actions." },
+  { key: "observation_freshness", version: 1, name: "Authenticated observation freshness", status: "active", trigger: "Source observation or connector freshness configuration", steps: ["evaluate"],
+    description: "Record independent telemetry expiry without changing business or review state." },
 ];
 
 /** The run the database would start for a held request (same schedule as app.start_approval_escalation). */
@@ -42,7 +52,7 @@ function sampleEscalationRun(ref: string, decidedAt: string, expiresAt: string, 
     return { key, dueAt: new Date(due).toISOString(), attempts: due <= floor ? 0 : due <= now.getTime() ? 1 : 0, output: {},
       status: (due <= floor ? "skipped" : due <= now.getTime() ? "done" : "scheduled") as WorkflowRunView["steps"][number]["status"] };
   };
-  return { id: "run-" + ref, definition: "approval_escalation", version: 1, subjectRef: ref, status: "running", outcome: null, startedAt: decidedAt, finishedAt: null,
+  return { id: "run-" + ref, definition: "approval_escalation", version: 1, subjectType: "request", subjectRef: ref, status: "running", outcome: null, startedAt: decidedAt, finishedAt: null,
     steps: [step("remind", e.remindBeforeMinutes), ...(e.backupRole ? [step("escalate", e.escalateBeforeMinutes!)] : []), step("settle", 0)] };
 }
 
@@ -250,14 +260,14 @@ export function createSampleRepo(now = new Date()): WorkspaceRepo {
     },
 
     async automations(): Promise<AutomationsView> {
-      const live = (await details).flatMap((r) => (r.escalation ? [r.escalation] : []));
-      const past: WorkflowRunView = { id: "run-REQ-099", definition: "approval_escalation", version: 1, subjectRef: "REQ-099", status: "completed", outcome: "approved",
+      const live = (await details).flatMap((r) => (r.escalation ? [{ ...r.escalation, waitingApproval: r.status === "on_hold" ? { requiredApprovals: r.requiredApprovals, expiresAt: r.expiresAt } : null }] : []));
+      const past: WorkflowRunView = { id: "run-REQ-099", definition: "approval_escalation", version: 1, subjectType: "request", subjectRef: "REQ-099", status: "completed", outcome: "approved",
         startedAt: at(now, 60 * 5), finishedAt: at(now, 60 * 5 - 12), steps: [
           { key: "remind", status: "done", dueAt: at(now, 60 * 5 - 15), attempts: 1, output: { reminded: 2 } },
           { key: "escalate", status: "cancelled", dueAt: at(now, 60 * 5 - 25), attempts: 0, output: { reason: "request approved" } },
           { key: "settle", status: "cancelled", dueAt: at(now, 60 * 5 - 30), attempts: 0, output: { reason: "request approved" } },
         ] };
-      return { definitions: WORKFLOW_DEFINITIONS, runs: [...live, past] };
+      return { definitions: WORKFLOW_DEFINITIONS, runs: [...live, past], runtime: null, runtimeUnavailable: "Sample mode has no connected scheduler or live configuration observations. Runs below are illustrative.", approvalObservationAvailable: true, advisoryPolicyState: "unavailable" };
     },
 
     async people(): Promise<MemberRow[]> {

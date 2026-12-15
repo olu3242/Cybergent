@@ -1,6 +1,78 @@
 # Cybergents architecture
 
-Current operational contract (2026-12-14): [W01–W10 control/threat/engine contracts](W01-W10_CONTROL_THREAT_ENGINE_CONTRACTS.md) and the [unified implementation register](B01-B20_IMPLEMENTATION_REGISTER.md) govern the new revision. Historical hosted rollout statements below describe earlier commits only; they have not been promoted to verification of the new migrations. Every API decision now requires a fresh one-use execution claim. Gateway receipt submissions are source-reported until independently reconciled.
+Current operational contract (2026-12-15, America/Chicago): the three logical operating layers below share the existing PostgreSQL state and Workflow OS execution infrastructure. The [W01–W10 control/threat/engine contracts](W01-W10_CONTROL_THREAT_ENGINE_CONTRACTS.md), [contract3 release contract](rc1/RC04_COMPATIBILITY_AND_SEQUENCE.md) and [single implementation register](B01-B20_IMPLEMENTATION_REGISTER.md) own security invariants, exact source/evidence and release status. The older architecture and rollout descriptions later in this document are retained historical design context; they do not supersede contract3 final online admission or prove hosted operation. Runtime receipts remain reported until independently reconciled.
+
+## Unified three-OS ownership and contracts
+
+| Logical operating layer | Existing implementation and authoritative responsibility | Boundary |
+|---|---|---|
+| Workflow OS | Versioned `workflow_definitions`, durable `workflow_runs`/`workflow_steps`, domain assignment/request states, approval expiry/cancellation and immutable history. SQL domain functions own valid transitions. | External lifecycle, business execution, human approval and observation freshness are separate state dimensions. A workflow cannot grant itself business authority. |
+| Runtime OS | `lib/workflows/runtime.ts`, registered handlers and authenticated reliability POST claim the one existing PostgreSQL queue. Database leases, bounded attempts, fairness, idempotency and atomic final completion fence stale workers. | A worker/lease is not an execution capability. Contract3 rechecks current action authority and downstream hold/epoch at the actual protected mutation boundary. |
+| Flow Orchestration OS | Existing typed triggers and domain transitions select assessment, containment, advisory, lifecycle/freshness and approval jobs. Trusted parent/correlation/cause/dependency metadata links actual existing runs. | No separate scheduler engine, queue, database, generic workflow designer or unrestricted compensation system is introduced. |
+
+```mermaid
+flowchart TD
+  Input[Authenticated telemetry or material security evidence] --> Inventory[Canonical inventory and findings]
+  Inventory --> Assessment[Existing security_assessment workflow]
+  Tick[Authenticated reliability scheduler tick] --> Queue[Existing PostgreSQL workflow_steps queue]
+  Assessment --> Queue
+  Queue --> Worker[Registered leased handlers]
+  Worker --> Posture[Deterministic assessment and restriction]
+  Posture --> Incident[Incident / expiring response authority]
+  Incident --> Contain[Existing containment workflow]
+  Contain --> Hold[Downstream durable epoch / hold]
+  Hold --> Ack[Authenticated scoped ACK]
+  Ack --> Outbox[Notification outbox / attributable evidence]
+  Posture --> OptIn{Current explicit advisory policy?}
+  OptIn -->|Yes, material non-specialist source| Advisory[Six existing read-only specialist identities]
+  Advisory --> Queue
+  Worker --> Recommendation[Attributed advisory output; no security authority]
+  Request[Protected action proposal] --> Human[Exact independent approval / fresh MFA when required]
+  Human --> Admission[Current deterministic final admission]
+  Admission --> Mutation[One synchronous downstream transaction + receipt]
+  Mutation --> Evidence[Reported receipt / independent reconciliation]
+  Outbox --> Evidence
+  Recommendation --> Evidence
+  Evidence --> Review[Authorized Passport / signed audit / controlled sharing]
+  Review --> Input
+```
+
+The diagram's feedback arrow represents new attributable source evidence or authorized reassessment; it does not recursively schedule specialist output as a security finding, automatically approve a recommendation, or clear containment. Committed operations remain completed facts; recovery never claims they were retroactively reversed.
+
+| Shared contract | Ownership and concrete fields |
+|---|---|
+| Identity and scope | Workspace, permanent `agent_id`, workload credential, connection, deployment, assignment revision/run, request, attempt, final admission and receipt remain distinct. Composite tenant foreign keys and current authorization checks bind them. |
+| Version and instance | Definition key/version and immutable subject identity determine a durable run; `app.wf_start` deduplicates `(workspace_id, definition_key, subject_id)`. Existing business/approval projections remain canonical. |
+| Causation and dependency | `workflow_runs.parent_run_id`, `correlation_id`, `cause_kind/cause_id` and `depends_on_run_id` are populated only by trusted domain orchestration. Advisory and containment children wait for the actual completed deterministic assessment. These metadata grant no authority and do not accept a client-programmable DAG. |
+| Errors and completion | Explicit atomic `completed`, `rescheduled` or `fenced` acknowledgment is required. Final SQL lease-completion failure raises SQLSTATE40001 and rolls back that transaction's database effects. A separately committed downstream hold remains held and is reconciled on retry. Secrets/provider payloads never become operational error text. |
+| Evidence | Immutable source records, step/run outputs, private authenticated fencing and advisory dispatch receipts, events and hash-chained evidence preserve attribution. External events keep source occurrence and platform receipt clocks; source reports never become independently verified outcomes by assertion. |
+
+## Existing-scope autonomous service boundaries
+
+The categories are A: deterministic approved automation, B: reversible containment under explicit expiring authority, C: independent human authorization/MFA where applicable, and D: external provider/operator dependency. Category C/D boundaries remain deliberate, rather than missing permission to run unattended.
+
+| Mandated integrated flow | Actual automatic chain and retained handoff |
+|---|---|
+| A. Telemetry to inventory/Passport/assessment/findings | A: authenticated ingestion reconciles inventory, findings and assessment jobs. Passport content reads canonical records; trusted signed export remains an authorized C operation with configured signing custody. |
+| B. Material/scheduled change to restriction/evidence | A: typed evidence/policy/credential/connection triggers invalidate posture; scheduler creates due reassessments; deterministic current posture restricts admission without depending only on polling. |
+| C. Proposal to approval/admission/mutation/receipt | A/C: exact proposal waits for actual distinct approved identities and fresh MFA. Current final admission and the independent business transaction remain mandatory after the pause; no automation self-approval. |
+| D. Finding to incident/containment/ACK/notification | A/B: deterministic assessment creates an incident; current response policy or authorized manual suspension controls reversible quarantine. Only authenticated downstream held-binding acknowledgment establishes containment. Actual provider delivery is D and separately evidenced. |
+| E. Revocation to subsequent denial | A/C: authorized credential/delegation change invalidates current authority and posture immediately; a new claim/final admission cannot reuse revoked authority. |
+| F. Interruption to recovery | A: durable leases, bounded retries and atomic final completion prevent stale publication; an uncertain downstream effect uses receipt reconciliation, never blind redispatch. |
+| G. Waiting to stale/restriction/recovery | A: source-bound freshness timers and admission checks independently mark/restrict stale observations; fresh authenticated telemetry recovers freshness without changing business waiting or human review status. |
+| H. Evidence to accountability/signed audit/sharing | A: deterministic assessments and immutable evidence accumulate automatically. C: authorized server signing, redaction, distribution and controlled sharing remain role-bound; public-key verification is independent of report generation. |
+| I. Security event to specialist recommendation/outcome | A/C: explicit fresh-MFA advisory-policy opt-in enables bounded fixed six-specialist routing from material high/critical assessments. The recommendation is attributed and read-only. Any consequential response still follows deterministic policy and its B/C authority; model output grants none. |
+| J. SMB setup to verified enforcement/monitoring | C/D setup creates narrow policy, scoped connector/deployment/assignment and approved participants; A telemetry/assessment follows automatically. Actual application conformance, human acceptance and monitoring activation remain explicit owner/provider gates, never inferred from installation reachability. |
+
+## Governed specialist execution
+
+SENTINEL, VERITAS, GUARDIAN, TRACE, AUDITOR and ORACLE retain their existing persistent tenant agent identities and responsibilities. The same `specialist_analysis.analyze` handler and Analyzer seam serve manual and automatic requests. Default execution remains deterministic fallback; no model account, provider wiring or paid activation is added.
+
+`configure_security_advisory(workspace, enabled, until)` requires owner/security_admin and fresh MFA, with expiry within30days. A material high/critical assessment of an active non-specialist source agent can create at most six child jobs. Every job binds a private trusted dispatch receipt, canonical assessment evidence, tenant/source/security revision, specialist scope revision and policy revision. Unchanged material findings deduplicate across routine reassessment within the policy revision; all jobs share the existing10 concurrent/100daily specialist limits. Disabled/expired policy, missing authorizer, paused/retired identity and quota branches are explicitly recorded. No policy record means automatic advisory routing is unconfigured.
+
+Automatic analyses use `requested_by=NULL` and `request_origin=automatic_security_event`; an authorized policy is recorded separately and never masquerades as a person's request or sign-off. Manual reviewer-role checks remain intact. Execution rechecks current specialist/policy/source binding and lease after provider work. Source-specialist assessments and generated advisory evidence cannot fan out recursively. Signing Passport/audit documents, human approvals, real provider delivery and final release remain separate boundaries.
+
+Confirmed remediation in this revision uses the existing queue: automatic material-event specialist routing, trusted causal/dependency metadata and final-lease rollback checks. Actual scheduler HTTP, failure/recovery and UI evidence belong in the coordinating verification package. Hosted automation, live model/issuer operation, independent review and human UAT are not established by architecture or local fixtures. T32 remains UNACCEPTED; T28 remains NOT RUN; T24/T30 remain approved deferrals; hosted validation stays BLOCKED and production NO-GO.
 
 ## 1. What the system does
 Cybergents sits between AI agents and a business's protected systems. For each protected action it answers four questions separately: **identity assurance**, **authorization**, **security posture**, and **evidence confidence**. It enforces deterministic rules, gets the required human approvals, and keeps tamper-evident evidence.
