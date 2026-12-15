@@ -1,8 +1,21 @@
 # RC1 operational assurance and evidence index
 
-## B21–B50 candidate preparation boundary
+## Current B21–B50 local assurance and remaining evidence
 
-December 15, 2026 (America/Chicago). The current B21–B50 working tree extends `ae83d0145a012f1e9c03dc5dd1576e2165212e70`; it is not yet an ending-source verified release. The [single register's B41–B45/B50 assurance preparation](../B01-B20_IMPLEMENTATION_REGISTER.md#b21b50-development-external-assurance-and-certification-preparation) records all 18 required fields per package. The source-specific807/I-WAY92 reports below remain preserved historical receipts. Final raw counts, compatible source pins, CI and integrated generation/recovery results must be populated after the coordinated freeze; focused overlapping tests are not added into acceptance totals.
+December 15, 2026 (America/Chicago). Current candidate **`d8d7b203eccc83a27544fc6523fcd74a45794741`** / I-WAY **`9e5b44d4773c8cc8d347018cb82ff783a5ba12a1`**. Actual full local suites, lint/build and native restore ran at `ce0514cd685142fd5b4d085c3f8f6109bf07db25`; the only subsequent source delta changes the optional browser-capture allowance, retaining the120-second normal test and all production deadlines. Current full [CI49661506727](https://github.com/olu3242/Cybergent/actions/runs/49661506727) passed at merge af343c8 whose whole tree equals d8d7b20. [Source equivalence](b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-02/source-equivalence.json) records both pins; local receipts retain ce0514c.
+
+| Actual verification | Result |
+| --- | --- |
+| Default / native PostgreSQL | 454 passed+6 PG-only skips /460 passed;0 failures; overlapping runs |
+| I-WAY / migrations / named DB checks | 807 passed /51 additive migrations /42 checks on both backends |
+| Lint / typecheck / SDK / build | Passed; SDK0.4.0/execution3/fencing3/control1; exact vendor digests |
+| Current dependency advisory snapshot | Both read-only npm audit commands exited0 and reported0 known vulnerabilities; [8-artifact supplement](b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-03/artifact-inventory.json); no upgrade or independent certification |
+| Native restore |66 immutable evidence rows preserved;8 archived live leases denied; unresolved effects/budgets retained; original1,483,163-byte archive preserved |
+| Integrated business assertions | B50 passed in actual local default/PG suites and twice in current full CI; synthetic identities and real loopback/native business stores |
+| New B49 browser/phase-level golden package | **BLOCKED**; two timed-out capture attempts retained as failed evidence; no new completed view/axe/font/overflow or per-phase package |
+| External gates | T32 UNACCEPTED; T28 NOT RUN; T24/T30 deferred NOT RUN; hosted BLOCKED; pilot/live/production NO-GO |
+
+The [single implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md) owns all30 package cards and capability limits. The new write-once package contains **54 artifacts**, plus its self-excluded inventory: [raw inventory](b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-02/artifact-inventory.json), [verification scope](b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-02/verification-scope.json), [source hashes](b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-02/source-hashes.json), [historical integrity](b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-02/historical-integrity.json), [local assurance summary](b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-02/RC10_CURRENT_SUMMARY.md), and the [RC04 v5 manifest](RC04_RELEASE_MANIFEST.json). Failed capture collections retain their own [ce0514c inventory](b21-b50/evidence/ce0514cd685142fd5b4d085c3f8f6109bf07db25/run-01/artifact-inventory.json) and [d8d7b20 inventory](b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-01/artifact-inventory.json). No B49 deferral or acceptance is approved. [EXT-14 and all owner actions](EXTERNAL_BLOCKERS.md) remain actionable; the resource question is pending at packaging. The earlier807/I-WAY92 receipts below remain historical and are never relabeled. A later documentation/evidence-only commit packages this source chain without changing functional files.
 
 | Current package | Review source / precise evidence boundary |
 | --- | --- |
@@ -18,9 +31,9 @@ December 15, 2026 (America/Chicago). The current B21–B50 working tree extends 
 
 T32 remains PARTIAL/UNACCEPTED and a release blocker; T28 NOT RUN; approved T24/T30 deferrals remain NOT RUN. Hosted validation BLOCKED; independent commercial pilot, live enforcement and production NO-GO. No real provider, mail, paid model/billing, reviewer/customer outreach, hosted deployment or merge is activated by package preparation.
 
-## Current three-OS local implementation evidence
+## Historical three-OS local implementation evidence
 
-December 15, 2026 (America/Chicago). The [single implementation/feature/automation/release register](../B01-B20_IMPLEMENTATION_REGISTER.md#current-os01os10-architecture-feature-and-automation-assessment) owns current decisions. Exact new compatible application source: **`807621f376164b2bf61c737dd5b3625edd43f321`** / I-WAY `92a93a6c03c53384b2cdce429be16c1decacbcc3`; focused807 capture and full exact807 coordinated CI are **SUCCESS**; inherited complete local suites/native restore retain623 execution provenance, retained in [source CI](https://github.com/olu3242/Cybergent/actions/runs/49586895087) and [local scope](three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json). The old source-specific sections below remain history, not new-source verification.
+December 15, 2026 (America/Chicago). This preserved section describes the earlier **`807621f376164b2bf61c737dd5b3625edd43f321`** / I-WAY `92a93a6c03c53384b2cdce429be16c1decacbcc3` source pair. Its “current” labels below refer to that historical snapshot; the B21–B50 section above owns later evidence. Focused807 capture and full exact807 coordinated CI were **SUCCESS**; inherited complete local suites/native restore retain623 execution provenance, retained in [source CI](https://github.com/olu3242/Cybergent/actions/runs/49586895087) and [local scope](three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json). These source-specific sections do not verify the later source.
 
 | Requested deliverable | Artifact / evidence boundary |
 |---|---|

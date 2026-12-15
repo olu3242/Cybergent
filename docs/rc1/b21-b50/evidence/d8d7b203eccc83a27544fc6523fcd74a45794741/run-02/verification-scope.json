@@ -1,0 +1,336 @@
+{
+  "recordedAt": "2026-12-15T22:46:40.157Z",
+  "cybergentsSource": "d8d7b203eccc83a27544fc6523fcd74a45794741",
+  "iwaySource": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "runtimeFreeze": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+  "fullLocalSuiteSource": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+  "nativeRestoreSource": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+  "goldenBrowserSource": null,
+  "ciRequestedSource": "d8d7b203eccc83a27544fc6523fcd74a45794741",
+  "ciExecutionCommit": "af343c8ffd1b697f664f78317da376136314b177",
+  "ciExecutionTree": "d63f3a767cf60a8760f17d37c3bc6f17d2dd0413",
+  "ciSourceTree": "d63f3a767cf60a8760f17d37c3bc6f17d2dd0413",
+  "ciFullTreeEquivalent": true,
+  "localSuiteSourceEquivalence": {
+    "localSuiteSource": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+    "candidateSource": "d8d7b203eccc83a27544fc6523fcd74a45794741",
+    "runtimeFreeze": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+    "classification": "Reviewed test capture deadline only; actual local full suites/native restore were not rerun at the candidate",
+    "changedFiles": [
+      "tests/b21-b50-service.e2e.test.ts"
+    ],
+    "entireGitDeltaValidated": true,
+    "allOtherGitFilesByteIdentical": true,
+    "runtimeUiSqlSdkByteIdentical": true,
+    "fileModesUnchanged": true,
+    "beforeBlobSha256": "f885396addf06bd75a69df18b10a242704402b6b519d2ce9b429c4be5836f3d3",
+    "afterBlobSha256": "a7ccaf80a84d3aca110310e37aa0701e77fb3ae838719a0d393d28cf88f47fde",
+    "actualDiffSha256": "2b019a297fac418892314cd7fe33376a1f9700690f6365b51b76a8599dd2755a",
+    "noncaptureAllowanceMs": 120000,
+    "captureAllowanceMs": 300000,
+    "productionDeadlinesChanged": false,
+    "receiptAuthority": "Source-equivalence establishes reuse scope, not a new local execution, independent acceptance or release permission"
+  },
+  "localExecutionLimit": "Five actual predecessor local checks retain original pins. Current full CI passed separately; optional browser captures failed and no completed current per-phase/browser package exists. Runtime/UI/SQL/SDK and all other Git files are byte-identical; only the reviewed conditional test capture deadline changed.",
+  "default": {
+    "total": 460,
+    "passed": 454,
+    "failed": 0,
+    "skipped": 6,
+    "skippedNames": [
+      "shared advisory quotas and admission lock ordering finishes assessment and admission-order reads concurrently, preserving joint 10/100 quotas",
+      "R02/R06 governed assignments, immutable revisions and ancestor hard budgets admits only the parent action budget across eight independent PostgreSQL claims",
+      "real PostgreSQL concurrent replay commits exactly one credential across eight independent database sessions",
+      "real PostgreSQL concurrent replay issues exactly one protected execution grant across eight independent sessions",
+      "W04 cumulative transaction admission (synthetic PostgreSQL records) serializes cumulative action reservations across eight independent PostgreSQL sessions",
+      "W09 fair, prioritized durable workflow admission preserves SKIP LOCKED fencing across independent concurrent PostgreSQL workers"
+    ]
+  },
+  "postgresql": {
+    "total": 460,
+    "passed": 460,
+    "failed": 0,
+    "skipped": 0,
+    "skippedNames": []
+  },
+  "iway": {
+    "total": 807,
+    "passed": 807,
+    "failed": 0,
+    "skipped": 0
+  },
+  "migrations": 51,
+  "namedDatabaseChecks": 42,
+  "browser": {
+    "status": "BLOCKED",
+    "reason": "Two optional capture attempts exceeded120/300-second overall test deadlines. Windows free physical memory was observed at79368KiB and23760KiB of16453048KiB. No completed new browser or per-phase golden package exists; owner resource question pending. Full non-capture local and current CI B50 assertions passed separately.",
+    "completedViews": 0,
+    "completedGoldenOrPhasePackage": false,
+    "desktopAxe": "NO COMPLETED PACKAGE",
+    "mobileAxe": "NO COMPLETED PACKAGE",
+    "fonts": "NO COMPLETED PACKAGE",
+    "horizontalOverflow": "NO COMPLETED PACKAGE",
+    "failedCaptureInventories": [
+      {
+        "inventory": "docs/rc1/b21-b50/evidence/ce0514cd685142fd5b4d085c3f8f6109bf07db25/run-01/artifact-inventory.json",
+        "inventorySha256": "023d8afaf1755398adbf74a26dbe7b6d83af63df5ca3355d1eb7ee81f0cadf48",
+        "source": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+        "iwaySource": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+        "status": "FAILED; retained diagnostic only",
+        "selfExcluded": true,
+        "verifiedArtifacts": 9,
+        "completedServiceJsonPresent": false,
+        "failedAssertion": "B50 synthetic SMB onboarding and two-application governed service runs scoped onboarding, signed initial audit, business mutations and acknowledged containment through actual HTTP scheduler ticks",
+        "execution": {
+          "name": "golden:browser",
+          "command": "npx vitest run tests/b21-b50-service.e2e.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile=.verification/b21-b50-golden-final.json",
+          "cybergentsSha": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+          "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+          "startedAt": "2026-12-15T22:12:50.8123660Z",
+          "finishedAt": "2026-12-15T22:15:31.8241504Z",
+          "exitCode": 1,
+          "log": "raw/golden-browser-failed.log",
+          "backend": "PostgreSQL"
+        },
+        "assurance": "Partial screenshots/HTML do not prove a completed browser, axe, font, overflow or phase package"
+      },
+      {
+        "inventory": "docs/rc1/b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-01/artifact-inventory.json",
+        "inventorySha256": "6636b69b4f4983f835a240cff7e3023b42859c76594f54dc6aeb376b505bde46",
+        "source": "d8d7b203eccc83a27544fc6523fcd74a45794741",
+        "iwaySource": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+        "status": "FAILED; retained diagnostic only",
+        "selfExcluded": true,
+        "verifiedArtifacts": 4,
+        "completedServiceJsonPresent": false,
+        "failedAssertion": "B50 synthetic SMB onboarding and two-application governed service runs scoped onboarding, signed initial audit, business mutations and acknowledged containment through actual HTTP scheduler ticks",
+        "execution": {
+          "name": "golden:browser",
+          "command": "npx vitest run tests/b21-b50-service.e2e.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile=.verification/b21-b50-golden-final.json",
+          "cybergentsSha": "d8d7b203eccc83a27544fc6523fcd74a45794741",
+          "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+          "startedAt": "2026-12-15T22:18:29.1725771Z",
+          "finishedAt": "2026-12-15T22:24:06.9774674Z",
+          "exitCode": 1,
+          "log": "raw/golden-browser-failed.log",
+          "backend": "PostgreSQL"
+        },
+        "assurance": "Partial screenshots/HTML do not prove a completed browser, axe, font, overflow or phase package"
+      }
+    ],
+    "assurance": "Partial capture files are diagnostic only; full-suite B50 assertions are a separate proof type"
+  },
+  "b50FullSuiteProof": {
+    "localDefault": {
+      "source": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+      "status": "passed",
+      "assertion": "B50 synthetic SMB onboarding and two-application governed service runs scoped onboarding, signed initial audit, business mutations and acknowledged containment through actual HTTP scheduler ticks",
+      "sourceFile": "tests/b21-b50-service.e2e.test.ts",
+      "durationMs": 19674.363999999994
+    },
+    "localPostgresql": {
+      "source": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+      "status": "passed",
+      "assertion": "B50 synthetic SMB onboarding and two-application governed service runs scoped onboarding, signed initial audit, business mutations and acknowledged containment through actual HTTP scheduler ticks",
+      "sourceFile": "tests/b21-b50-service.e2e.test.ts",
+      "durationMs": 30197.300900000002
+    },
+    "currentCi": {
+      "status": "passed",
+      "assertion": "B50 synthetic SMB onboarding and two-application governed service runs scoped onboarding, signed initial audit, business mutations and acknowledged containment through actual HTTP scheduler ticks",
+      "requestedSource": "d8d7b203eccc83a27544fc6523fcd74a45794741",
+      "actualExecutionCheckout": "af343c8ffd1b697f664f78317da376136314b177",
+      "observedFullSuitePasses": 2,
+      "assurance": "Actual current job log assertion lines; not a completed capture/per-phase JSON, hydrated browser result or independent acceptance"
+    }
+  },
+  "nativeRestore": {
+    "archiveSha256": "955f65fd22b64b73aaa8e74b8683c281d03525c8582200d2616d6f950d884c86",
+    "archiveBytesVerification": "Original archive bytes/size/digest validated and copied",
+    "quarantine": {
+      "summary": {
+        "cancelled_runs": 30,
+        "cancelled_steps": 31,
+        "automatic_resume": false,
+        "external_fencing": "NOT_VERIFIED; independent current downstream hold/readback required",
+        "historical_proofs": "preserved; not current authority",
+        "held_provider_tokens": 4096,
+        "remaining_old_leases": 0,
+        "remaining_active_keys": 0,
+        "held_provider_cost_micros": 100,
+        "unresolved_provider_calls": 1,
+        "remaining_provider_controls": 0,
+        "held_assignment_reservations": 1,
+        "remaining_active_credentials": 0,
+        "remaining_unconsumed_invites": 0,
+        "unconfirmed_execution_requests": 1,
+        "remaining_domain_authorizations": 0,
+        "reserved_provider_calls_held_uncertain": 1
+      },
+      "database_name": "cg_restore_a9a6e10eaf0f47efaf657aac90759a62",
+      "quarantine_id": "d4590ce1-bdc2-41c1-863e-e85dede75c17",
+      "archive_sha256": "955f65fd22b64b73aaa8e74b8683c281d03525c8582200d2616d6f950d884c86"
+    },
+    "readbacks": {
+      "scopedGrantFamiliesInvalidated": 8,
+      "archivedUnconsumedLeasesDenied": 8,
+      "oldInvitationDenied": true,
+      "ownerOnlyInvocation": true,
+      "executionAmbiguity": {
+        "allocatedClaimBefore": {
+          "requestStatus": "decided",
+          "confirmed": null,
+          "protocol": 3,
+          "validUntil": "2026-12-15T16:11:39.731791-06:00"
+        },
+        "afterStatus": "outcome_unknown",
+        "unconfirmedAttemptBytesPreserved": true,
+        "unclaimedRequest": "voided",
+        "existingReportedOutcomeBytesPreserved": true,
+        "budgetRowsRetained": 2,
+        "reservedBudgetAfter": "unknown; never released",
+        "externalBusinessMutation": "NOT ASSERTED"
+      },
+      "immutableProposalActivationHistoryPreserved": true,
+      "unresolvedProviderBudget": {
+        "status": "uncertain",
+        "heldTokens": 4096,
+        "heldCostMicros": 100,
+        "transportInvoked": false
+      },
+      "automaticResume": false
+    },
+    "externalEpoch": "not inferred from archive; fresh authenticated downstream hold/readback required"
+  },
+  "ci": {
+    "requestedSourceHead": "d8d7b203eccc83a27544fc6523fcd74a45794741",
+    "actualExecutionCheckout": {
+      "commit": "af343c8ffd1b697f664f78317da376136314b177",
+      "kind": "pull_request_merge",
+      "tree": "d63f3a767cf60a8760f17d37c3bc6f17d2dd0413",
+      "sourceTree": "d63f3a767cf60a8760f17d37c3bc6f17d2dd0413",
+      "treeEquivalent": true,
+      "parents": [
+        "a6ca14f7730633bbfa665bd15ae6e5d19c6eea2c",
+        "d8d7b203eccc83a27544fc6523fcd74a45794741"
+      ]
+    },
+    "pinnedIway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+    "runId": 49661506727,
+    "url": "https://github.com/olu3242/Cybergent/actions/runs/49661506727",
+    "conclusion": "success",
+    "sourceEquivalence": "Actions checked out the observed PR merge commit, not the requested source head; both complete Git trees are identical and the requested source is the merge head parent",
+    "receiptAssurance": "Provided GitHub response/job/artifact and actual checkout-log metadata, with local commit/parent/full-tree validation; no independent reviewer or artifact-ZIP download is inferred"
+  },
+  "rawReports": {
+    "default": "raw/default.json",
+    "postgresql": "raw/postgresql.json",
+    "iwayLog": "raw/iwayLog.log",
+    "verifyLog": "raw/verifyLog.log",
+    "postgresqlLog": "raw/postgresqlLog.log",
+    "lintLog": "raw/lintLog.log",
+    "restore": "raw/restore.json",
+    "recoveryLog": "raw/recoveryLog.log",
+    "ci": "raw/ci.json",
+    "ciLog": "raw/ciLog.log",
+    "archive": "raw/archive.dump"
+  },
+  "overlap": "Backend/focused/golden/CI repeats overlap and are never added as unique tests; original37 case acceptance is separate",
+  "executionProvenance": {
+    "assurance": "Explicit root/operator paired-source command receipts; source files compared locally to pinned Git blobs, not an external independent attestation",
+    "receipts": [
+      {
+        "name": "lint",
+        "command": "npm run lint",
+        "cybergentsSha": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+        "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+        "startedAt": "2026-12-15T22:02:56.7403793Z",
+        "finishedAt": "2026-12-15T22:04:08.7043440Z",
+        "exitCode": 0,
+        "log": "raw/lintLog.log",
+        "backend": "not applicable",
+        "bytes": 41,
+        "sha256": "d1223270d23621c0ccb9868a1b33d30044dce08a922829aa0142b3816008c957"
+      },
+      {
+        "name": "verify",
+        "command": "npm run verify",
+        "cybergentsSha": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+        "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+        "startedAt": "2026-12-15T21:46:45.1262779Z",
+        "finishedAt": "2026-12-15T21:55:49.2868786Z",
+        "exitCode": 0,
+        "log": "raw/verifyLog.log",
+        "backend": "PGlite",
+        "bytes": 38893,
+        "sha256": "bbaf9aa4311bbc34b1ba680cbbf734763f723fd4104792d6855cfa3785d23f77"
+      },
+      {
+        "name": "test:pg",
+        "command": "npm run test:pg",
+        "cybergentsSha": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+        "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+        "startedAt": "2026-12-15T21:56:08.2322370Z",
+        "finishedAt": "2026-12-15T22:02:26.3898625Z",
+        "exitCode": 0,
+        "log": "raw/postgresqlLog.log",
+        "backend": "PostgreSQL",
+        "bytes": 39988,
+        "sha256": "ac4914f207658453fcbe49bcd0183ef4c98e7b72e03bd0b4e647d3b2a9d566f5"
+      },
+      {
+        "name": "iway:verify",
+        "command": "npm run verify (I-WAY)",
+        "cybergentsSha": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+        "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+        "startedAt": "2026-12-15T22:04:12.3445072Z",
+        "finishedAt": "2026-12-15T22:10:17.4110216Z",
+        "exitCode": 0,
+        "log": "raw/iwayLog.log",
+        "backend": "not applicable",
+        "bytes": 68372,
+        "sha256": "53542611f667da3efd0880f13b2dde99d09aaa9aea3ccebe0844b3fcd2b19a61"
+      },
+      {
+        "name": "test:recovery",
+        "command": "npm run test:recovery",
+        "cybergentsSha": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+        "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+        "startedAt": "2026-12-15T22:10:53.7611675Z",
+        "finishedAt": "2026-12-15T22:12:19.3706875Z",
+        "exitCode": 0,
+        "log": "raw/recoveryLog.log",
+        "backend": "PostgreSQL",
+        "bytes": 6163,
+        "sha256": "38bfec1cc94cd1343812b8bfd724378e36b2151da52526c62d2d98f9f134e2a2"
+      }
+    ]
+  },
+  "restrictions": {
+    "t32": "UNACCEPTED; RC1 RELEASE BLOCKER",
+    "t28": "NOT RUN; actual humans/Auth/MFA pending",
+    "t24t30": "Owner-approved deferrals; both original cases NOT RUN",
+    "hosted": "BLOCKED",
+    "live": "NO-GO",
+    "customerPilot": "NO-GO",
+    "production": "NO-GO",
+    "merge": "NOT AUTHORIZED by this work; remote PR status needs its own observed receipt",
+    "liveAiProvider": "UNVERIFIED; no paid activation",
+    "commercialValidation": "UNVERIFIED; no actual customer willingness-to-pay evidence"
+  },
+  "observedLimitations": {
+    "golden": [
+      "No completed source-paired golden/per-phase JSON was written by either failed capture"
+    ],
+    "nativeRestore": [
+      "Single local run and tiny synthetic database; network, geographic failover and hosted key restoration not exercised.",
+      "External business systems and in-flight mutations require independent reconciliation and current authenticated downstream hold readback before activation.",
+      "Restoration stays fenced; owner review and fresh identities, credentials, delegation, posture and connector verification are required.",
+      "Restored operational receipts are immutable history, not current scheduler readiness, a worker credential or protected execution authority.",
+      "One already-consumed and all deliberately archived unconsumed fixture leases were denied after quarantine. This is not an external anti-rollback guarantee.",
+      "Scoped proposal/validation records are incomplete diagnostic fixtures, not actual human acceptance, provider billing or independent conformance.",
+      "No production service objectives are established by this rehearsal."
+    ],
+    "browser": "BLOCKED; no completed current browser/axe/font/overflow package. Partial files remain failed diagnostics. Full-suite assertion passes do not establish a completed UI capture."
+  }
+}

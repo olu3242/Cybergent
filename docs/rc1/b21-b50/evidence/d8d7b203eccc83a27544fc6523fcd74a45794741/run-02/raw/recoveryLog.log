@@ -1,0 +1,129 @@
+
+> cybergents@0.2.0 test:recovery
+> node scripts/verify-backup-recovery.mjs
+
+{
+  "measuredAt": "2026-12-15T22:11:27.601Z",
+  "environment": "isolated loopback PostgreSQL 18; synthetic data only",
+  "sourceDatabase": "cg_test_79cbd467b65d43e2b509d10fc1966082",
+  "restoredDatabase": "cg_restore_a9a6e10eaf0f47efaf657aac90759a62",
+  "backup": {
+    "format": "pg_dump custom, exported repeatable-read snapshot",
+    "bytes": 1483163,
+    "durationMs": 3675.0465000000004,
+    "snapshotObservedAt": "2026-12-15T22:11:10.175Z",
+    "archiveSha256": "955f65fd22b64b73aaa8e74b8683c281d03525c8582200d2616d6f950d884c86"
+  },
+  "recovery": {
+    "measuredRecoveryToFencedReviewMs": 10205.2036,
+    "evidenceRowsRecovered": 66,
+    "hashChainAndRecomputedHashes": "passed",
+    "crossTenantRead": "denied",
+    "crossTenantEvidenceAccessLog": "denied",
+    "immutableEvidence": "passed",
+    "restoredAuthority": "fenced",
+    "assignmentStatus": "suspended",
+    "assignmentRunStatus": "reconciling",
+    "deploymentStatus": "revoked",
+    "assignmentAuthorizationGeneration": "3",
+    "oldCanonicalAssignmentIntentDeniedIndependentlyOfAgentHold": true,
+    "oldGatewayKeyDenied": true,
+    "originalArchivePreserved": true
+  },
+  "recoveryPoint": {
+    "probeCommitObservedAt": "2026-12-15T22:11:13.933Z",
+    "probeAbsentAfterRestore": true,
+    "observedSnapshotToProbeGapMs": 3758,
+    "explanation": "Measured loss window for one deliberately post-snapshot commit. This is not a production RPO objective or a maximum loss guarantee."
+  },
+  "restoredFencing": {
+    "hold": true,
+    "archivedEpochAdvancedTo": "2",
+    "currentExternalEpoch": "not inferred from archive",
+    "automaticUnhold": false,
+    "quarantine": {
+      "summary": {
+        "cancelled_runs": 30,
+        "cancelled_steps": 31,
+        "automatic_resume": false,
+        "external_fencing": "NOT_VERIFIED; independent current downstream hold/readback required",
+        "historical_proofs": "preserved; not current authority",
+        "held_provider_tokens": 4096,
+        "remaining_old_leases": 0,
+        "remaining_active_keys": 0,
+        "held_provider_cost_micros": 100,
+        "unresolved_provider_calls": 1,
+        "remaining_provider_controls": 0,
+        "held_assignment_reservations": 1,
+        "remaining_active_credentials": 0,
+        "remaining_unconsumed_invites": 0,
+        "unconfirmed_execution_requests": 1,
+        "remaining_domain_authorizations": 0,
+        "reserved_provider_calls_held_uncertain": 1
+      },
+      "database_name": "cg_restore_a9a6e10eaf0f47efaf657aac90759a62",
+      "quarantine_id": "d4590ce1-bdc2-41c1-863e-e85dede75c17",
+      "archive_sha256": "955f65fd22b64b73aaa8e74b8683c281d03525c8582200d2616d6f950d884c86"
+    },
+    "scopedQuarantine": {
+      "scopedGrantFamiliesInvalidated": 8,
+      "archivedUnconsumedLeasesDenied": 8,
+      "oldInvitationDenied": true,
+      "ownerOnlyInvocation": true,
+      "executionAmbiguity": {
+        "allocatedClaimBefore": {
+          "requestStatus": "decided",
+          "confirmed": null,
+          "protocol": 3,
+          "validUntil": "2026-12-15T16:11:39.731791-06:00"
+        },
+        "afterStatus": "outcome_unknown",
+        "unconfirmedAttemptBytesPreserved": true,
+        "unclaimedRequest": "voided",
+        "existingReportedOutcomeBytesPreserved": true,
+        "budgetRowsRetained": 2,
+        "reservedBudgetAfter": "unknown; never released",
+        "externalBusinessMutation": "NOT ASSERTED"
+      },
+      "immutableProposalActivationHistoryPreserved": true,
+      "unresolvedProviderBudget": {
+        "status": "uncertain",
+        "heldTokens": 4096,
+        "heldCostMicros": 100,
+        "transportInvoked": false
+      },
+      "automaticResume": false
+    }
+  },
+  "operationalReceipts": {
+    "scope": "Actual service RPC tick, current lease attribution and SQL assessment before backup; synthetic Auth schema, no HTTP scheduler/provider/human acceptance claim",
+    "tickId": "28b434a0-bd93-48e2-94cd-35431dfca832",
+    "workerId": "5acd22bd-0909-461b-9055-a392112a016e",
+    "tickStatus": "succeeded",
+    "tickRowsRecovered": 1,
+    "claimRowsRecovered": 1,
+    "tickSha256Before": "53511827dafcdd363b2e15e6d0d1ac6ebedb81741780f3f1656b2bb8bdcfb859",
+    "tickSha256After": "53511827dafcdd363b2e15e6d0d1ac6ebedb81741780f3f1656b2bb8bdcfb859",
+    "claimsSha256Before": "3385a1d8036863253e0e7c0aea54e6a9938732fd041f6e731b8b3c3f1beb6e39",
+    "claimsSha256After": "3385a1d8036863253e0e7c0aea54e6a9938732fd041f6e731b8b3c3f1beb6e39",
+    "storedLeaseSha256": "171fa07093dd143bbf4266721823d4e3f53eca8e9dca8da5373aae7243998d48",
+    "rawLeaseExcludedFromReceipt": true,
+    "privateAuthenticatedReads": "denied",
+    "privateServiceRoleDirectReads": "denied",
+    "immutableTickAndClaimReceipts": "passed",
+    "archivedWorkflowLeaseReplay": "fenced",
+    "archivedTickCannotAttributeNewClaims": true,
+    "receiptIdentifiersDoNotRestoreScopedAuthority": true,
+    "originalSyntheticEvidenceRowsPreserved": 50,
+    "additionalEngineEvidenceRows": 16
+  },
+  "limitations": [
+    "Single local run and tiny synthetic database; network, geographic failover and hosted key restoration not exercised.",
+    "External business systems and in-flight mutations require independent reconciliation and current authenticated downstream hold readback before activation.",
+    "Restoration stays fenced; owner review and fresh identities, credentials, delegation, posture and connector verification are required.",
+    "Restored operational receipts are immutable history, not current scheduler readiness, a worker credential or protected execution authority.",
+    "One already-consumed and all deliberately archived unconsumed fixture leases were denied after quarantine. This is not an external anti-rollback guarantee.",
+    "Scoped proposal/validation records are incomplete diagnostic fixtures, not actual human acceptance, provider billing or independent conformance.",
+    "No production service objectives are established by this rehearsal."
+  ]
+}

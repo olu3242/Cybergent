@@ -8,9 +8,40 @@ Mandate source: [owner supplied B21–B50 source snapshot](mandates/B21-B50_CONS
 
 December 15, 2026 (America/Chicago). This section covers the 24 implementation packages B21–B40/B46–B49; the six B41–B45/B50 assurance packages immediately below complete the explicit 30-package denominator. A package can have implemented local mechanisms and still have partial provider coverage or blocked external acceptance. No completion/readiness percentage is inferred. The historical ~80/85/89/93/96/98/100% figures are planning estimates, not measured readiness.
 
-Current development source: `B21_B50_SOURCE_PENDING`; paired I-WAY source: `B21_B50_IWAY_PENDING`. Focused local results are recorded during development; a final exact-source full-suite/CI/browser/restore replay remains pending until frozen receipts replace these markers. Earlier evidence remains immutable and supports only its named source pair. The starting handoff is ae83d0145a012f1e9c03dc5dd1576e2165212e70, with historical application807/I-WAY92 and CI49590474522. The initial local baseline rerun applied two then-empty additive migration scaffolds, so it is a local sanity probe rather than a pristine44-migration replay; the historical frozen CI supplies the exact baseline evidence.
+Current controlled-local candidate: `d8d7b203eccc83a27544fc6523fcd74a45794741`; compatible I-WAY `9e5b44d4773c8cc8d347018cb82ff783a5ba12a1`. Full local suites, lint/build and native PostgreSQL restore actually ran at `ce0514cd685142fd5b4d085c3f8f6109bf07db25`. The sole later source change is the optional capture-mode test allowance (300 seconds; normal mode remains120); all application, database and SDK bytes remain identical. [Source equivalence and exact diff](rc1/b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-02/source-equivalence.json) preserve that boundary. Current full [CI49661506727](https://github.com/olu3242/Cybergent/actions/runs/49661506727) passed at PR merge `af343c8ffd1b697f664f78317da376136314b177`; its complete Git tree equals candidate d8d7b20 (`d63f3a767cf60a8760f17d37c3bc6f17d2dd0413`). No local receipt is relabeled as a later execution.
 
-Existing24 active requirement IDs, inactive R22 cross-reference and original37 T identifiers/wording remain preserved. Original case dispositions remain33 LOCAL PASS /1 PARTIAL /3 NOT RUN. T32 is PARTIAL/UNACCEPTED; T28 NOT RUN; T24/T30 approved deferrals NOT RUN. Hosted BLOCKED; live AI UNVERIFIED; customer pilot/live enforcement/production NO-GO. No additional infrastructure, paid calls, reviewer outreach, PR metadata publication, merging or deployment is performed.
+| Measured check | Result and source limit |
+| --- | --- |
+| Default full suite | 454 passed,6 PG-only skips,0 failed at ce0514c; same counts in current d8d7b20 CI |
+| Native PostgreSQL full suite | 460/460 passed at ce0514c; same counts in current d8d7b20 CI |
+| Compatible I-WAY | 807/807 passed at9e5b44d locally and in current coordinated CI |
+| Migrations / named database checks | 51 additive migrations and42 named checks passed on both backends |
+| SDK / wire protocols | SDK0.4.0; execution3/fencing3; additive conformance/recovery control1; generated vendor provenance matched |
+| Lint / typecheck / production build | Passed locally at ce0514c and in current d8d7b20 CI |
+| Current dependency advisory snapshot | Both npm audit commands exited0;0 known vulnerabilities reported; [raw source/lock/time receipts](rc1/b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-03/artifact-inventory.json) |
+| Native physical restore | Preserved66 evidence rows, immutable receipts and ambiguous budgets; denied8 archived live leases; owner-only quarantine; no automatic resume |
+| Integrated SMB lifecycle | Full-suite B50 assertions passed on both backends locally and in current CI; actual HTTP scheduler and both local native applications; synthetic identities/transport boundaries remain explicit |
+| New browser / phase-level golden package | **BLOCKED.** Capture attempts failed at120/300 seconds under observed workstation memory pressure. Partial files are diagnostics; no completed new nine-view, axe/font/overflow or phase-level golden package is claimed |
+| Historical integrity | Four earlier collections remain hash-checked; source-specific receipts remain history |
+
+[Current scope and raw receipts](rc1/b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-02/verification-scope.json), [write-once artifact inventory](rc1/b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-02/artifact-inventory.json), [source hashes](rc1/b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-02/source-hashes.json), [historical integrity](rc1/b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-02/historical-integrity.json), and the canonical [RC04 v5 manifest](rc1/RC04_RELEASE_MANIFEST.json) contain actual pins, command exits, CI provenance and limits. Backend/focused/CI repetitions overlap and are never added as unique tests. Failed ce0514c/d8d7b20 capture collections remain under their own run-01 inventories; EXT-14 remains a local engineering blocker, with no approved B49 deferral.
+
+| Package group | Completed local mechanisms / remaining partial or blocked scope |
+| --- | --- |
+| B21–B25 | Confirmed onboarding, durable setup, baseline, reviewed activation and signed initial audit implemented/tested; real provider/OAuth/customer installation remains partial/unverified |
+| B26–B30 | Twelve logical responsibilities on six existing identities, tasks/handoffs, provider budgets, supervision and controlled evaluation implemented/tested; live AI and real quality/cost evidence unverified |
+| B31–B35 | Discovery, posture, response and reviewed native recovery implemented/tested; actual provider-side remediation remains partial; T32 unaccepted |
+| B36–B40 | Versioned SDK and two native mutation boundaries plus seven installation recipes; M365/Google candidates, QBO/Salesforce connectivity and runtime telemetry are bounded partial coverage; governed MCP remains deferred |
+| B41–B45 | Configuration, rollout/rollback and reviewer packages prepared; hosted, actual-human and independent acceptance BLOCKED |
+| B46–B48 | Unpriced plans, ordered authenticated billing fixtures and in-app customer support/monitoring implemented/tested; live payment, outbound services and customer outcomes unverified |
+| B49 | Actual scoped SSR workspace implemented/tested; completed new Chromium evidence BLOCKED by EXT-14 |
+| B50 | Local verification/CI/restore and pilot measurement preparation completed; browser/phase-level package remains blocked; consenting SMB, economics and willingness-to-pay validation NOT RUN |
+
+Measured documentation coverage is30/30 package cards (100%) and24/24 active requirement rows mapped (100% traceability). These denominators measure register/mapping completeness. A product functional-completion percentage is **not established**; partial provider coverage and external acceptance cannot be converted to completion by test counts. Original37 contracts remain33 LOCAL_PASS,1 PARTIAL(T32),3 NOT RUN(T24/T28/T30). No scenario acceptance is added.
+
+**GO:** authorized development, controlled local verification when resources permit and stakeholder demonstrations with these limits. **NO-GO:** independent commercial pilot, live enforcement and production. Hosted remains BLOCKED; actual humans/Auth/MFA, independent security review, live AI and customer willingness to pay remain unverified. The starting handoff is ae83d0145a012f1e9c03dc5dd1576e2165212e70. The initial baseline rerun included two then-empty migration scaffolds and is a sanity probe rather than pristine44-migration evidence; the frozen historical CI remains authoritative for that earlier baseline.
+
+Existing 24 active requirement IDs, inactive R22 cross-reference and original37 T identifiers/wording remain preserved. Original case dispositions remain33 LOCAL PASS /1 PARTIAL /3 NOT RUN. T32 is PARTIAL/UNACCEPTED; T28 NOT RUN; T24/T30 approved deferrals NOT RUN. Hosted BLOCKED; live AI UNVERIFIED; customer pilot/live enforcement/production NO-GO. No additional infrastructure, paid calls, reviewer outreach, PR metadata publication, merging or deployment is performed.
 
 ### B21 — Confirmed organization registration and accountable administrators
 
@@ -26,9 +57,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** tenant_onboarding; onboarding_invitations; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Current owner/security administrator; finite DNS grant and exact terms.
 - **Actual effect:** Resumable checkpoints, one-use email-bound invitations and current DNS proof.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: onboarding.e2e; b21-b50-service.e2e; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: onboarding.e2e; b21-b50-service.e2e; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** Real organization/legal ownership, human Auth/UAT remain external.
@@ -47,9 +78,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** tenant_onboarding.profile; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Owner/security administrator; declared assets/actions do not grant execution.
 - **Actual effect:** Versioned inventory/classification and evidence-derived setup blockers.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: onboarding.e2e; b21-b50-service.e2e; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: onboarding.e2e; b21-b50-service.e2e; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** Unconfigured environments remain explicit coverage gaps.
@@ -68,9 +99,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** connector_installations; connector_sync_receipts; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Current owner/integration administrator; optional service entitlement.
 - **Actual effect:** Versioned manifests, tenant-scoped credential references, actual bounded source reads.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: connectors.e2e; connector-conformance.e2e; b21-b50-service.e2e; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: connectors.e2e; connector-conformance.e2e; b21-b50-service.e2e; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** SaaS OAuth/account/custody activation remains EXT-13; no universal installation claim.
@@ -89,9 +120,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** connector_candidates; agents; security_assessments; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Existing source scopes; human identity evidence remains distinct.
 - **Actual effect:** Candidate inventory, explicitly linked workload findings, Passport/posture and review recommendations.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: connectors.e2e; onboarding.e2e; b21-b50-service.e2e; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: connectors.e2e; onboarding.e2e; b21-b50-service.e2e; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** Workload candidates are not verified AI identities; real provider evidence remains unverified.
@@ -110,9 +141,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** onboarding_activation_proposals/votes/activations; onboarding_initial_audits; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Fresh MFA, current scope, strict identity and current route-specific conformance for protection.
 - **Actual effect:** Monitoring/protection checkpoint never grants per-action authority; signed redacted audit stored automatically.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: onboarding.e2e; connector-conformance.e2e; b21-b50-service.e2e; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: onboarding.e2e; connector-conformance.e2e; b21-b50-service.e2e; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** Missing signer/conformance blocks success; hosted and human acceptance remain blocked.
@@ -131,9 +162,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** workforce_responsibilities; security_specialists; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Current owner/security administrator; advisory responsibilities only.
 - **Actual effect:** ONBOARD through EVOLVE mapped without duplicate agents.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: workforce-program.e2e; workforce-provider; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: workforce-program.e2e; workforce-provider; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** No live provider operation or independent workforce quality certification.
@@ -152,9 +183,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** app.workforce_provider_calls; app.workforce_provider_health; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Scoped read-only tools, worst-case token/cost reservation, finite policy.
 - **Actual effect:** Sanitized provenance/usage, circuit state and deterministic fallback.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: workforce-provider; workforce-program.e2e; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: workforce-provider; workforce-program.e2e; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** Paid calls disabled; live model availability/quality and actual costs unverified.
@@ -173,9 +204,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** workforce_tasks; app.workforce_handoffs; workflow_runs; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Current parent scope, dependency, evidence set and maximum depth.
 - **Actual effect:** Durable same-queue work and evidence-linked child execution.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: workforce-program.e2e; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: workforce-program.e2e; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** Handoffs cannot confer human approval or publish policy.
@@ -194,9 +225,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** workforce_health; workforce_controls; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Current expiring policy; fresh-MFA reinstatement.
 - **Actual effect:** Quarantine, open circuit, persistent reservation and bounded recovery.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: workforce-provider; workforce-program.e2e; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: workforce-provider; workforce-program.e2e; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** Ambiguous paid usage stays reserved; no blind paid retry.
@@ -215,9 +246,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** workforce_feedback; workforce_policy_proposals; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Current scoped reviewer; evidence citations required.
 - **Actual effect:** Injection/unsafe output rejection and review-only policy proposals.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: workforce-provider; workforce-program.e2e; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: workforce-provider; workforce-program.e2e; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** No autonomous publication or claim of real-world model quality.
@@ -236,9 +267,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** connector_candidates; connector_sync_receipts; security_findings; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Current installer role and optional source grant; bounded approved users/scopes.
 - **Actual effect:** Shadow candidates, explicit ownership/linking and per-candidate expiry.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: connectors.e2e; connectors; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: connectors.e2e; connectors; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** Provider transport is fixture-backed until EXT-13; unknown candidates remain unverified.
@@ -257,9 +288,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** security_findings; security_assessments; intelligence source tables; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Existing deterministic policy and current source controls.
 - **Actual effect:** New high findings restrict affected mapped agent and queue reassessment.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: connectors.e2e; security-operations.e2e; existing intelligence tests; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: connectors.e2e; security-operations.e2e; existing intelligence tests; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** M365 grant enumeration is not implemented; QBO/Salesforce are connectivity only.
@@ -278,9 +309,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** incidents; app.binding_fence_requests; evidence; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Finite response grant; separate connector MAC; current mandatory gate.
 - **Actual effect:** Local hold, monotonic epoch, signed downstream ACK, notification and evidence.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: rc1-coordinated-fencing-sql.e2e; b21-b50-service.e2e; I-WAY fencing; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: rc1-coordinated-fencing-sql.e2e; b21-b50-service.e2e; I-WAY fencing; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** T32 remains PARTIAL/UNACCEPTED; provider revocation is a separate fact.
@@ -299,9 +330,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** agent_recovery_proposals/votes; app.agent_remediation_validations; evidence; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Two independent exact current fresh-MFA reviews; complete receiver generation set.
 - **Actual effect:** Held readback validation, greater epoch, acknowledged release, new assignment and reassessment.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: reviewed-recovery.e2e; recovery-protocol; b21-b50-service.e2e; native I-WAY recovery; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: reviewed-recovery.e2e; recovery-protocol; b21-b50-service.e2e; native I-WAY recovery; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** Pending release remains unconfirmed; real remediation, hosted and T32 acceptance are external.
@@ -320,9 +351,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** security_assessments; specialist_analyses; workforce_policy_proposals; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Existing read-only specialist grant; immutable evidence context.
 - **Actual effect:** Reassessment, cited feedback and review-only policy proposals.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: workforce-program.e2e; three-os-service.e2e; b21-b50-service.e2e; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: workforce-program.e2e; three-os-service.e2e; b21-b50-service.e2e; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** No self-published policy or escalation of agent authority.
@@ -341,9 +372,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** connector_manifests; connector_installations; connector_conformance_receipts; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Current owner/integration role; separate proof/recovery/fence keys.
 - **Actual effect:** SDK0.4 execution/fencing3 plus control1 and source digests.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: connectors; connector-conformance; fencing-protocol; recovery-protocol; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: connectors; connector-conformance; fencing-protocol; recovery-protocol; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** Contract compliance is route/environment-specific; no provider-wide guarantee.
@@ -362,9 +393,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** connector_manifests; connector_candidates; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Workspace+connection+reference-bound credentials and tenant/scopes/user list.
 - **Actual effect:** M365/Google workload candidates; QBO/Salesforce authenticated resource connectivity.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: connectors; connectors.e2e; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: connectors; connectors.e2e; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** PARTIAL: fixtures only; no live OAuth, broad M365 grants, SaaS mutations or governed MCP.
@@ -383,9 +414,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** trusted_identity_issuers; external_handshakes; delegations; passport_exports; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Pinned issuer/audience/algorithm, PoP/replay and signed constrained delegation.
 - **Actual effect:** Preserved existing W02 trust, rotation, revocation and authority checks.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: handshake; handshake-fetch; handshake-db.e2e; handshake-route.e2e; b21-b50-service.e2e; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: handshake; handshake-fetch; handshake-db.e2e; handshake-route.e2e; b21-b50-service.e2e; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** Cryptographic identity grants no business authority; hosted independent proof absent.
@@ -404,9 +435,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** connector_installations; connector_sync_receipts; security_findings; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Current role/optional entitlement; revoke-before-regrant semantics.
 - **Actual effect:** Bounded retry, stale-source restriction and safe disable; mandatory gates preserved.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: connectors.e2e; connector-current-authority.e2e; commercial-operations.e2e; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: connectors.e2e; connector-current-authority.e2e; commercial-operations.e2e; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** Real provider rate/outage/revocation remains EXT-13.
@@ -425,9 +456,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** Installed native business stores and scoped connector records; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Existing customer scopes; separate application stores and credentials.
 - **Actual effect:** I-WAY plus existing independent ReferenceLedger, scoped diagnostics and SOP.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: b21-b50-service.e2e; I-WAY native tests; reference-fencing; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: b21-b50-service.e2e; I-WAY native tests; reference-fencing; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** No second ledger, new hosted project or unsupported interoperability claim.
@@ -446,9 +477,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** service_plan_versions; tenant_subscriptions; service_usage; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Platform-admin fresh MFA publishes; tenant owner requests exact version.
 - **Actual effect:** Pinned quota/trial transition; mandatory protection/evidence/export unaffected.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: commercial-operations.e2e; commercial.e2e; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: commercial-operations.e2e; commercial.e2e; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** No actual offer, charge, activation or willingness-to-pay evidence.
@@ -467,9 +498,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** commercial_billing_receipts; customer_invoice_history; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Current exact owner authorization, event identity and trusted webhook key.
 - **Actual effect:** Idempotent order/gap/stale checks, no period shortening, sanitized invoice records.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: commercial-billing-route; commercial-operations.e2e; commercial.e2e; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: commercial-billing-route; commercial-operations.e2e; commercial.e2e; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** No payment provider activation, charges or customer subscription creation.
@@ -488,9 +519,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** customer_support_cases/history; customer_service_messages; customer_success_controls; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Current owner/security role, support role/SLA checks; in-app channel only.
 - **Actual effect:** Deduped reminders, diagnostics, posture/incidents, education/renewals and SLA routing.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: commercial-operations.e2e; commercial.e2e; b21-b50-service.e2e; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: commercial-operations.e2e; commercial.e2e; b21-b50-service.e2e; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** No external customer communications or actual SLA acceptance.
@@ -509,9 +540,9 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 - **Dependencies:** Existing scoped readers and feature RPCs; existing Auth/RLS, signing keys and installed source runtime.
 - **Authority / consent:** Tenant RLS, role-gated controls, explicit sample labels.
 - **Actual effect:** Setup, integrations, registry, Passports, posture, approvals, activity, incidents, workforce, audit, billing/support/settings.
-- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Receipt:** Existing immutable evidence/business receipts; source-bound full-suite/CI/native-restore records indexed above.
 - **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
-- **Local E2E:** Focused tests: personas; b21-b50-service.e2e; actual Chromium B49 capture; final frozen-candidate full replay pending.
+- **Local E2E:** Focused tests: personas; b21-b50-service.e2e; actual scoped SSR assertions pass; Chromium B49 attempts FAILED; full local/CI results and their source chain are indexed above; new browser evidence remains blocked.
 - **Hosted E2E:** BLOCKED; no hosted claim.
 - **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
 - **Blocker:** SSR/browser fixture proof is not hydrated Auth, human UAT or hosted acceptance.
@@ -522,7 +553,7 @@ Existing24 active requirement IDs, inactive R22 cross-reference and original37 T
 <!-- B21_B50_ASSURANCE_PREP_START -->
 ## B21–B50 development: external assurance and certification preparation
 
-December 15, 2026 (America/Chicago). Development continues from `ae83d0145a012f1e9c03dc5dd1576e2165212e70` on `b01-consolidated`. The B21–B50 working tree is not yet a frozen verified release candidate. The exact807/I-WAY92 receipts below remain historical evidence for that source pair; they do not certify subsequent source, migrations, provider adapters or recovery controls. Final commit pins, raw test/migration totals, CI and source-paired evidence must be recorded after the coordinated freeze. No completion percentage is inferred from implementation or overlapping test counts.
+December 15, 2026 (America/Chicago). Development continues from `ae83d0145a012f1e9c03dc5dd1576e2165212e70` on `b01-consolidated`. The controlled-local candidate is frozen at d8d7b20 with full ce0514c local receipts and source-equivalent current full CI; completed new browser/phase-level evidence remains BLOCKED. This is not release acceptance. The exact807/I-WAY92 receipts below remain historical evidence for that source pair; they do not certify subsequent source, migrations, provider adapters or recovery controls. Actual pins, totals, CI checkout/equivalence and raw inventories are recorded in the verification table above. No completion percentage is inferred from implementation or overlapping test counts.
 
 This section prepares B41–B45/B50 within this single register. It does not duplicate the [one external blocker register](rc1/EXTERNAL_BLOCKERS.md), create infrastructure, contact reviewers/customers, supply human signatures or authorize hosted work. The [connector installation guide](connectors/CONNECTOR_INSTALLATION_GUIDE.md) identifies actual provider capabilities, fixture transport, credential isolation, current source restrictions and the scoped trusted-proof boundary. The original 24 active requirement IDs and T01–T37 remain unchanged. T32 is PARTIAL/UNACCEPTED and a release blocker; T28 is NOT RUN; approved T24/T30 deferrals remain NOT RUN. Hosted validation is BLOCKED; independent pilot, live enforcement and production remain NO-GO.
 
@@ -540,7 +571,7 @@ This section prepares B41–B45/B50 within this single register. It does not dup
 - Orchestration dependencies: EXT-01/EXT-02/EXT-04; compatible downstream runtime and key custody.
 - Authority/consent: No staging write, deployment, project creation or costs authorized; supplied hosted-blocked decision persists.
 - Actual effect: Repository preparation only; no hosted infrastructure changed.
-- Receipt: [RC05 migration/rollback package](rc1/RC05_STAGING_MIGRATION_ROLLBACK.md), [names-only inventory](rc1/RC05_ENVIRONMENT_INVENTORY.csv); final candidate ledger pending freeze.
+- Receipt: [RC05 migration/rollback package](rc1/RC05_STAGING_MIGRATION_ROLLBACK.md), [names-only inventory](rc1/RC05_ENVIRONMENT_INVENTORY.csv); the51-migration frozen source ledger and actual local receipts indexed above.
 - Retry/recovery: Preserve holds and evidence on partial rollout; approved forward repair or compatible rollback, never schema/epoch downgrade.
 - Local E2E: Isolated migration/recovery checks can run independently; current final coordinated result must come from the ending-source reporters.
 - Hosted E2E: BLOCKED.
@@ -612,6 +643,8 @@ This section prepares B41–B45/B50 within this single register. It does not dup
 
 ### B45 — Independent security review package
 
+Current source-qualified [dependency advisory snapshot](rc1/b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-03/dependency-review.json): both read-only npm audit commands exited0 and reported0 known vulnerabilities at their recorded times. Committed package/lock Git blobs are byte-identical to the prior baselines. Receipt hashes describe the actual scanned working copies: I-WAY’s CRLF lock hash `2d267000bcdd0df61cd49da48cdfbc6aa188860bdd80d085f69f214bcbd4907d` normalizes to Git’s LF hash `59042a057a24846326dba7032b3332eeabb05ffe9f644adfc4066737908de696`; parsed dependency content is identical. This is registry advisory coverage; independent security review remains unperformed.
+
 - Requirement ID: R01–R21/R23–R25 as applicable; B45.
 - Feature: Exact-source threat model, boundary tests, penetration-test scope, isolation/recovery/dependency evidence and residual-risk review.
 - Implemented: [Existing reviewer handoff](rc1/RC09_INDEPENDENT_REVIEW_HANDOFF.md), findings register and unsigned charter; candidate-specific appendices require final freeze/evidence.
@@ -654,9 +687,10 @@ This section prepares B41–B45/B50 within this single register. It does not dup
 <!-- B21_B50_ASSURANCE_PREP_END -->
 
 <!-- THREE_OS_CURRENT_START -->
-## Current OS01–OS10 architecture, feature and automation assessment
+<a id="current-os01os10-architecture-feature-and-automation-assessment"></a>
+## Historical OS01–OS10 architecture, feature and automation assessment
 
-This is the current single feature, automation and release register for the three-OS mandate. It supersedes the **current-status interpretation** of all older checkpoints below; their headings, source-specific results and evidence remain preserved history. Existing R01–R21/R23–R25 wording, inactive consolidated R22 and T01–T37 acceptance contracts remain authoritative. Catalogue identifiers below identify existing implementation surfaces and do not add or renumber requirements.
+This preserved three-OS snapshot describes the earlier807/I-WAY92 source pair. Its source-specific counts, timing observations and uses of “current” below are historical; the B21–B50 section at the top of this same register owns the later implementation and verification status. Existing R01–R21/R23–R25 wording, inactive consolidated R22 and T01–T37 acceptance contracts remain authoritative. Catalogue identifiers below identify implementation surfaces and do not add or renumber requirements.
 
 **Final local capture and exact-source coordinated CI passed.** Runtime/UI/SQL freeze `4d2d349fbf62b600fde89d2bc00b69b9ba896895`; exact capture-compatible source `807621f376164b2bf61c737dd5b3625edd43f321`. Complete local suites and native restore ran at `623df3dca4d277e55dd841f0bcb7ebdb270f72f7`. Exact `807621f376164b2bf61c737dd5b3625edd43f321` reran the focused flagship/font capture and full coordinated CI. Only capture-helper font delivery/load assertions changed after623; runtime/UI/SQL/SDK remain at `4d2d349fbf62b600fde89d2bc00b69b9ba896895`. Repeated suites overlap and actual customer/onboarding acceptance remains NOT RUN. These results preserve every external release gate. Refer to the [release manifest](rc1/RC04_RELEASE_MANIFEST.json), [RC10 evidence index](rc1/RC10_EVIDENCE_INDEX.md), [architecture and responsibility contracts](ARCHITECTURE.md#unified-three-os-ownership-and-contracts) and [one external-blocker/owner action center](rc1/EXTERNAL_BLOCKERS.md). Versioned evidence: [807621f raw artifacts](rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/artifact-inventory.json); includes the retained failed4d2d349 browser-context capture and diagnostic runs. A descendant documentation-only handoff commit packages these receipts; its SHA is reported at delivery.
 
