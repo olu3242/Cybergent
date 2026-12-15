@@ -13,3 +13,10 @@ docs/rc1/final-handoff/evidence/**/*.log -text -whitespace
 # Three-OS observations are write-once raw evidence, including browser PNGs.
 docs/rc1/three-os/evidence/** -text
 docs/rc1/three-os/evidence/**/*.log -text -whitespace
+# B21–B50 observations are a separate write-once evidence generation.
+docs/rc1/b21-b50/evidence/** -text
+docs/rc1/b21-b50/evidence/**/*.log -text -whitespace
+
+# Owner mandate source and prior manifest are immutable provenance snapshots.
+docs/mandates/B21-B50_CONSOLIDATED_IMPLEMENTATION_MANDATE.md -text -whitespace
+docs/rc1/b21-b50/history/** -text

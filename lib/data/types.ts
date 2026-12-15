@@ -71,6 +71,7 @@ export interface ActivityRow { id: string; at: string; summary: string; outcome:
 
 export interface IncidentStep { step: "intake" | "containment" | "partner_coordination" | "recovery"; evidence: string; status: "pending" | "complete" | "blocked" | "on_hold" | "review_required"; }
 export interface IncidentView {
+  recoveryState?: "none" | "review" | "pending_ack" | "reinstated";
   id: string; ref: string; title: string; severity: string; status: string; openedAt: string;
   facts: { localBlockAt: string | null; connectorAckAt: string | null; providerRevokedAt: string | null; outcomeReconciledAt: string | null };
   steps: IncidentStep[];

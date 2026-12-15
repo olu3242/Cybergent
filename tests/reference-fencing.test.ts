@@ -48,6 +48,6 @@ describe("Independent reference application's actual SQLite fencing boundary (fi
   const directory=await mkdtemp(join(tmpdir(),"cybergents-ledger-fencing-")),path=join(directory,"ledger.sqlite");
   try{const original=new ReferenceLedger(path,adapter(),identity,control);original.seed("synthetic-account");original.close();
    const restored=new ReferenceLedger(path,adapter(),identity,control);try{expect((await restored.credit(command())).confirmed).toBe(false);expect(restored.account("synthetic-account")).toMatchObject({balance_cents:0,version:1});}finally{restored.close();}
-  }finally{if(!resolve(directory).startsWith(resolve(tmpdir())+sep))throw new Error("Unsafe fixture cleanup");await rm(directory,{recursive:true,force:true});}
+  }finally{if(!resolve(directory).startsWith(resolve(tmpdir())+sep))throw new Error("Unsafe fixture cleanup");await rm(directory,{recursive:true,force:true,maxRetries:10,retryDelay:100});}
  });
 });

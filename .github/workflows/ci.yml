@@ -28,9 +28,9 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           git init iway-integration
-          git -C iway-integration fetch --depth=1 https://github.com/olu3242/I-WAY.git 92a93a6c03c53384b2cdce429be16c1decacbcc3
+          git -C iway-integration fetch --depth=1 https://github.com/olu3242/I-WAY.git 9e5b44d4773c8cc8d347018cb82ff783a5ba12a1
           git -C iway-integration checkout --detach FETCH_HEAD
-          test "$(git -C iway-integration rev-parse HEAD)" = "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+          test "$(git -C iway-integration rev-parse HEAD)" = "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1"
       - uses: actions/setup-node@v4
         with:
           node-version: 24

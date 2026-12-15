@@ -1,14 +1,19 @@
 import { ButtonLink } from "@/components/ui/button";
 import { StatusChip } from "@/components/ui/status-chip";
 import { PageHeader } from "@/components/workspace/page-header";
+import { OnboardingOperations } from "@/components/workspace/onboarding-operations";
 import { ServiceOperations } from "@/components/admin/service-operations";
 import { getMyRoles, getRepo } from "@/lib/data";
+import { readOnboardingState } from "@/lib/onboarding/read";
+import { supabaseServer } from "@/lib/supabase/server";
 
 type P = { params: Promise<{ workspace: string }> };
 export default async function Setup({ params }: P) {
   const repo = await getRepo((await params).workspace), s = repo.workspace.slug;
   const items = await repo.setup(), done = items.filter((i) => i.status === "Complete").length;
   const roles = await getMyRoles(repo.workspace.id);
+  const db = repo.workspace.mode === "live" ? await supabaseServer() : null;
+  const onboarding = db ? await readOnboardingState(db, repo.workspace.id) : null;
   return (
     <>
       <PageHeader k="setup" mode={repo.workspace.mode} actions={<><ButtonLink variant="primary" href={`/w/${s}/policies`}>Review policy modes</ButtonLink><ButtonLink href={`/w/${s}/integrations`}>Inspect connections</ButtonLink></>} />
@@ -31,8 +36,9 @@ export default async function Setup({ params }: P) {
             </li>
           ))}
         </ol>
-        <p className="mt-4 text-sm text-ink-faint">Enforcement stays off until every route is validated. Until then, decisions on unvalidated routes are recorded as monitor-only.</p>
+        <p className="mt-4 text-sm text-ink-faint">The checklist summarizes current evidence. Every protected operation still requires current gateway admission. Reachability cannot establish enforcement conformance; hosted validation, T32 acceptance, live enforcement and production remain blocked.</p>
       </section>
+      <OnboardingOperations slug={s} roles={roles} sample={repo.workspace.mode === "sample"} initialState={onboarding?.data ?? null} />
       <ServiceOperations slug={s} canManage={roles.includes("owner")} sample={repo.workspace.mode === "sample"} />
     </>
   );

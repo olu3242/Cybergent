@@ -15,6 +15,7 @@ const FACTS = [
 /** Four separate facts. A local stop is never presented as provider confirmation. */
 export function IncidentFacts({ incident, mode }: { incident: IncidentView; mode: DataMode }) {
   const [facts, setFacts] = useState(incident.facts), [msg, setMsg] = useState("");
+  const historical=incident.recoveryState === "pending_ack" || incident.recoveryState === "reinstated";
   const simulate = () => {
     if (facts.providerRevokedAt) { setFacts(incident.facts); setMsg("Simulation reset."); return; }
     setFacts({ ...facts, providerRevokedAt: new Date().toISOString() });
@@ -22,13 +23,13 @@ export function IncidentFacts({ incident, mode }: { incident: IncidentView; mode
   };
   return (
     <div>
-      <p className="mb-3 text-sm text-ink-muted" role="status">{facts.connectorAckAt ? "Downstream containment acknowledged. Previously committed operations still require reconciliation." : facts.localBlockAt ? "Local block active. Downstream containment is pending acknowledgment." : "Containment has not been acknowledged."}</p>
+      <p className="mb-3 text-sm text-ink-muted" role="status">{incident.recoveryState === "pending_ack" ? "Reviewed recovery is pending. Downstream hold status is unconfirmed after release dispatch; local admission remains closed." : incident.recoveryState === "reinstated" ? "Reviewed downstream recovery acknowledged. The containment timestamps below are historical; every new action still requires current posture and authority." : facts.connectorAckAt ? "Downstream containment acknowledged. Previously committed operations still require reconciliation." : facts.localBlockAt ? "Local block active. Downstream containment is pending acknowledgment." : "Containment has not been acknowledged."}</p>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {FACTS.map(([k, label, hint]) => {
           const v = facts[k];
           return (
             <div key={k} className={`glass p-4 ${v ? "border-ok/30" : ""}`}>
-              <div className="flex items-center justify-between gap-2"><span className="text-sm font-semibold">{label}</span><StatusChip label={v ? "Complete" : "Pending"} /></div>
+              <div className="flex items-center justify-between gap-2"><span className="text-sm font-semibold">{label}</span><StatusChip label={v ? historical ? "Recorded" : "Complete" : "Pending"} /></div>
               <p className="mt-2 text-sm text-ink-muted">{hint}</p>
               <p className="mt-2 font-mono text-xs text-ink-faint">{v ? dateTime(v) : "Not yet confirmed"}</p>
             </div>

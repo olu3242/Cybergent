@@ -19,7 +19,7 @@ export function renderActualPage(node:ReactNode){
 export async function captureActualBrowser(caseId:string,pages:{name:string;html:string;requiredText:string[]}[],options?:{outputRoot:string;enabled:boolean}){
  if(!(options?.enabled??process.env.CG_CAPTURE_RC1_EVIDENCE==="1"))return [];
  const root=resolve(import.meta.dirname,".."),outputRoot=options?resolve(root,options.outputRoot):rc1CaptureRoot();
- if(options&&!relative(root,outputRoot).replaceAll("\\","/").startsWith("docs/rc1/three-os/evidence/"))throw new Error("Operational browser evidence requires a versioned workspace evidence directory");
+ if(options&&![/^docs\/rc1\/three-os\/evidence\//,/^docs\/rc1\/b21-b50\/evidence\//].some(pattern=>pattern.test(relative(root,outputRoot).replaceAll("\\","/"))))throw new Error("Operational browser evidence requires a versioned workspace evidence directory");
  const directory=resolve(outputRoot,"browser",caseId);await mkdir(directory,{recursive:true});
  const cssDirectory=resolve(root,".next/static/css"),cssFiles=(await readdir(cssDirectory)).filter(name=>name.endsWith(".css"));
  if(!cssFiles.length)throw new Error("Build the actual application CSS before browser evidence capture");
@@ -48,19 +48,22 @@ export async function captureActualBrowser(caseId:string,pages:{name:string;html
    await writeFile(htmlPath,document(item.html),{flag:"wx"});
    // Never silently overwrite an earlier screenshot.
    await writeFile(pngPath,await page.screenshot({fullPage:true}),{flag:"wx"});
-   let responsive:unknown=null;
+   let responsive:unknown=null,desktopAccessibility:unknown=null;
    if(options){
     const axe=await new AxeBuilder({page:page as unknown as ConstructorParameters<typeof AxeBuilder>[0]["page"]}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
     if(axe.violations.length)throw new Error(`Operational accessibility violations: ${axe.violations.map(v=>v.id).join(",")}`);
+    desktopAccessibility={viewport:{width:1440,height:1050},axeViolations:axe.violations.length,axePasses:axe.passes.length,tags:["wcag2a","wcag2aa","wcag21a","wcag21aa"]};
     await page.setViewportSize({width:390,height:844});
     const overflow=await page.evaluate(()=>globalThis.document.documentElement.scrollWidth>window.innerWidth);
     if(overflow)throw new Error("Operational workspace has horizontal mobile overflow");
+    const mobileAxe=await new AxeBuilder({page:page as unknown as ConstructorParameters<typeof AxeBuilder>[0]["page"]}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+    if(mobileAxe.violations.length)throw new Error(`Operational mobile accessibility violations: ${mobileAxe.violations.map(v=>v.id).join(",")}`);
     const mobile=resolve(directory,item.name+"-mobile.png");
     await writeFile(mobile,await page.screenshot({fullPage:true}),{flag:"wx"});
-    responsive={viewport:{width:390,height:844},horizontalOverflow:overflow,screenshot:relative(root,mobile).replaceAll("\\","/"),sha256:createHash("sha256").update(await readFile(mobile)).digest("hex"),axeViolations:axe.violations.length,axePasses:axe.passes.length,tags:["wcag2a","wcag2aa","wcag21a","wcag21aa"]};
+    responsive={viewport:{width:390,height:844},horizontalOverflow:overflow,screenshot:relative(root,mobile).replaceAll("\\","/"),sha256:createHash("sha256").update(await readFile(mobile)).digest("hex"),axeViolations:mobileAxe.violations.length,axePasses:mobileAxe.passes.length,tags:["wcag2a","wcag2aa","wcag21a","wcag21aa"]};
     await page.setViewportSize({width:1440,height:1050});
    }
-   results.push({name:item.name,urlPath:`/${item.name}`,html:relative(root,htmlPath).replaceAll("\\","/"),screenshot:relative(root,pngPath).replaceAll("\\","/"),sha256:createHash("sha256").update(await readFile(pngPath)).digest("hex"),assertedText:item.requiredText,...(options?{responsive,fontsLoaded,fontAssets:[...fontAssets].map(([url,bytes])=>({url,sha256:createHash("sha256").update(bytes).digest("hex")}))}:{}),transport:"real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"});
+   results.push({name:item.name,urlPath:`/${item.name}`,html:relative(root,htmlPath).replaceAll("\\","/"),screenshot:relative(root,pngPath).replaceAll("\\","/"),sha256:createHash("sha256").update(await readFile(pngPath)).digest("hex"),assertedText:item.requiredText,...(options?{desktopAccessibility,responsive,fontsLoaded,fontAssets:[...fontAssets].map(([url,bytes])=>({url,sha256:createHash("sha256").update(bytes).digest("hex")}))}:{}),transport:"real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"});
   }
   return results;
  }finally{await browser.close();await new Promise<void>((done,reject)=>server.close(error=>error?reject(error):done()));}

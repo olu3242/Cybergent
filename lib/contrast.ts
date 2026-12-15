@@ -14,7 +14,7 @@ export const mix = (h: string, t: string, p: number) => { const a = hex(h), b = 
 export const rgbTriplet = (h: string) => hex(h).join(" ");
 
 /** Surfaces the accent must read on, and the dark text used on accent-filled buttons. */
-export const SURFACES = { void: "#05080F", surface: "#0A1120", raised: "#0F1A2E", onAccent: "#04110F" } as const;
+export const SURFACES = { void: "#000000", surface: "#0A1120", raised: "#0F1A2E", onAccent: "#04110F" } as const;
 
 export function deriveAccent(base: string, min = 4.5) {
   let c = base.toUpperCase(), steps = 0;

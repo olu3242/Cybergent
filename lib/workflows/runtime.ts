@@ -21,7 +21,7 @@ export interface StepContext {
 /** A handler either reports a result for the runtime to record, or completed the step itself in the same transaction as its work. */
 export type StepOutcome =
   | { result: "done" | "skipped" | "retry" | "failed"; output?: Record<string, unknown>; error?: string }
-  | { completed: true; fenced?: boolean; output?: unknown };
+  | { completed: true; fenced?: boolean; retryScheduled?: boolean; retryExhausted?: boolean; output?: unknown };
 
 export type StepHandler = (db: RpcClient, ctx: StepContext) => Promise<StepOutcome>;
 export type Registry = Record<string, StepHandler>;
@@ -35,7 +35,9 @@ export function atomicStepResult(data: unknown): StepOutcome {
   if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("Invalid atomic workflow acknowledgment");
   const out = data as Record<string, unknown>;
   if (out.fenced !== true && out.completed !== true && out.rescheduled !== true) throw new Error("Invalid atomic workflow acknowledgment");
-  return { completed: true, fenced: out.fenced === true, output: out };
+  return { completed: true, fenced: out.fenced === true,
+    ...(out.retry_scheduled === true ? {retryScheduled:true} : {}),
+    ...(out.retry_exhausted === true ? {retryExhausted:true} : {}),output: out };
 }
 
 /** A step implemented as one function that verifies and commits its current lease atomically. */
@@ -94,7 +96,10 @@ export async function runWorkflowSteps(db: RpcClient, registry: Registry, { limi
       outcome = { result: "retry", error: "handler_failed" };
     }
     if ("completed" in outcome) {
-      if (outcome.fenced) summary.fenced++; else summary.completed++;
+      if (outcome.fenced) summary.fenced++;
+      else if(outcome.retryExhausted) summary.failed++;
+      else if(outcome.retryScheduled) summary.retried++;
+      else summary.completed++;
       return;
     }
     let saved: unknown;

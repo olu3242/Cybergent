@@ -6,7 +6,7 @@ export default {
     container: { center: true, padding: "1.25rem", screens: { "2xl": "1200px" } },
     extend: {
       colors: {
-        void: "#05080F",
+        void: "#000000",
         surface: "#0A1120",
         raised: "#0F1A2E",
         line: "rgba(148,180,210,0.12)",

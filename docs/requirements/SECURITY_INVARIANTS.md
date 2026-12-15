@@ -1,5 +1,9 @@
 # Security invariants
 
+## Permanent containment and reinstatement application
+
+Requesting containment is distinct from proving containment. A local stop cannot establish downstream or provider containment. After release dispatch, an earlier hold acknowledgment is historical. Missing or partial release acknowledgment means pending recovery with local admission closed. Reinstatement requires exact independent current authority, fresh material-bound evidence, a monotonic epoch, the complete inspected receiver-generation set and authenticated readback. Restoration cannot resurrect old claims, reviews, optional grants or release commands. Committed operations retain immutable receipts and reconcile without duplication. See [reviewed recovery](../security/REVIEWED_RECOVERY.md). Original IDs and normative wording below are preserved. This application does not accept T32 or authorize release.
+
 Date: 2026-12-14. This is a requirements/source reconciliation, not a second implementation-status register. [authoritative implementation register](../B01-B20_IMPLEMENTATION_REGISTER.md) owns actual local, CI, hosted and UAT dispositions and ending commit evidence. [authoritative traceability CSV](../REQUIREMENTS_TRACEABILITY.csv) remains the single detailed requirement-to-code traceability table. Production remains NO-GO until functional release gates, independent external review, UAT and explicit owner approval are satisfied. Historical count discrepancies do not stop independently executable engineering.
 
 Owner documentation decision, 2026-12-14: **24 active requirement IDs** — original R01–R19 plus adopted R20, R21, R23, R24 and R25. R22 is an inactive consolidation cross-reference; its W02 criteria are normative under R01/R16 with R05/R06 links. See [session approval and governance](../rc1/RC03_OWNER_DECISIONS.md). This documentation approval does not close original T/BV/GS acceptance, hosted validation or UAT.

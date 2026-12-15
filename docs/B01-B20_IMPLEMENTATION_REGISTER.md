@@ -1,4 +1,657 @@
-# B01–B20 / H01–H10 / W01–W10 implementation and release register
+# B01–B50 / H01–H10 / W01–W10 implementation and release register
+
+<!-- B21_B50_FUNCTIONAL_START -->
+## B21–B50 functional implementation and automation trace
+
+Mandate source: [owner supplied B21–B50 source snapshot](mandates/B21-B50_CONSOLIDATED_IMPLEMENTATION_MANDATE.md), SHA-256 `01f5377a32fffdcf324657afd5a1d22372d72179a99148018662403af5e76a6b`. This archived instruction is provenance; this register owns current implementation and verification status.
+
+
+December 15, 2026 (America/Chicago). This section covers the 24 implementation packages B21–B40/B46–B49; the six B41–B45/B50 assurance packages immediately below complete the explicit 30-package denominator. A package can have implemented local mechanisms and still have partial provider coverage or blocked external acceptance. No completion/readiness percentage is inferred. The historical ~80/85/89/93/96/98/100% figures are planning estimates, not measured readiness.
+
+Current development source: `B21_B50_SOURCE_PENDING`; paired I-WAY source: `B21_B50_IWAY_PENDING`. Focused local results are recorded during development; a final exact-source full-suite/CI/browser/restore replay remains pending until frozen receipts replace these markers. Earlier evidence remains immutable and supports only its named source pair. The starting handoff is ae83d0145a012f1e9c03dc5dd1576e2165212e70, with historical application807/I-WAY92 and CI49590474522. The initial local baseline rerun applied two then-empty additive migration scaffolds, so it is a local sanity probe rather than a pristine44-migration replay; the historical frozen CI supplies the exact baseline evidence.
+
+Existing24 active requirement IDs, inactive R22 cross-reference and original37 T identifiers/wording remain preserved. Original case dispositions remain33 LOCAL PASS /1 PARTIAL /3 NOT RUN. T32 is PARTIAL/UNACCEPTED; T28 NOT RUN; T24/T30 approved deferrals NOT RUN. Hosted BLOCKED; live AI UNVERIFIED; customer pilot/live enforcement/production NO-GO. No additional infrastructure, paid calls, reviewer outreach, PR metadata publication, merging or deployment is performed.
+
+### B21 — Confirmed organization registration and accountable administrators
+
+- **Requirement ID:** B21; R25 R21 R04 R10.
+- **Feature:** Confirmed organization registration and accountable administrators.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Confirmed-account registration/profile or approved DNS challenge.
+- **Responsible handler:** lib/onboarding; app/api/v1/onboarding; components/onboarding; organization_onboarding; domain_control_check.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** tenant_onboarding; onboarding_invitations; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Current owner/security administrator; finite DNS grant and exact terms.
+- **Actual effect:** Resumable checkpoints, one-use email-bound invitations and current DNS proof.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: onboarding.e2e; b21-b50-service.e2e; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** Real organization/legal ownership, human Auth/UAT remain external.
+
+### B22 — Scoped environment inventory and security objectives
+
+- **Requirement ID:** B22; R20 R23 R25.
+- **Feature:** Scoped environment inventory and security objectives.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Current approved application/environment profile.
+- **Responsible handler:** lib/onboarding; components/onboarding; organization_onboarding.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** tenant_onboarding.profile; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Owner/security administrator; declared assets/actions do not grant execution.
+- **Actual effect:** Versioned inventory/classification and evidence-derived setup blockers.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: onboarding.e2e; b21-b50-service.e2e; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** Unconfigured environments remain explicit coverage gaps.
+
+### B23 — Supported SDK/API/webhook installation and diagnostics
+
+- **Requirement ID:** B23; R12 R16 R20 R25.
+- **Feature:** Supported SDK/API/webhook installation and diagnostics.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Fresh-MFA scoped installation or reconnect.
+- **Responsible handler:** lib/connectors; lib/integrations; examples/connectors; connector_sync; connector_conformance.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** connector_installations; connector_sync_receipts; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Current owner/integration administrator; optional service entitlement.
+- **Actual effect:** Versioned manifests, tenant-scoped credential references, actual bounded source reads.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: connectors.e2e; connector-conformance.e2e; b21-b50-service.e2e; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** SaaS OAuth/account/custody activation remains EXT-13; no universal installation claim.
+
+### B24 — Automatic baseline discovery, identity and posture evaluation
+
+- **Requirement ID:** B24; R01 R20 R21 R23.
+- **Feature:** Automatic baseline discovery, identity and posture evaluation.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Authenticated current-source observations.
+- **Responsible handler:** lib/connectors; lib/onboarding; lib/workflows; connector_sync; security_assessment; organization_onboarding.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** connector_candidates; agents; security_assessments; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Existing source scopes; human identity evidence remains distinct.
+- **Actual effect:** Candidate inventory, explicitly linked workload findings, Passport/posture and review recommendations.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: connectors.e2e; onboarding.e2e; b21-b50-service.e2e; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** Workload candidates are not verified AI identities; real provider evidence remains unverified.
+
+### B25 — Independent activation review and automatic initial audit
+
+- **Requirement ID:** B25; R04 R05 R09 R12 R16 R25.
+- **Feature:** Independent activation review and automatic initial audit.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Two independent exact owner/security reviews.
+- **Responsible handler:** lib/onboarding; lib/audit/onboarding-workflow; lib/connectors/conformance; organization_onboarding; onboarding_audit; connector_conformance.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** onboarding_activation_proposals/votes/activations; onboarding_initial_audits; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Fresh MFA, current scope, strict identity and current route-specific conformance for protection.
+- **Actual effect:** Monitoring/protection checkpoint never grants per-action authority; signed redacted audit stored automatically.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: onboarding.e2e; connector-conformance.e2e; b21-b50-service.e2e; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** Missing signer/conformance blocks success; hosted and human acceptance remain blocked.
+
+### B26 — Twelve logical responsibilities on six governed identities
+
+- **Requirement ID:** B26; R24.
+- **Feature:** Twelve logical responsibilities on six governed identities.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Existing six specialists and enabled bounded workforce controls.
+- **Responsible handler:** lib/workforce/responsibilities; components/workspace/security-workforce-program; specialist_analysis.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** workforce_responsibilities; security_specialists; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Current owner/security administrator; advisory responsibilities only.
+- **Actual effect:** ONBOARD through EVOLVE mapped without duplicate agents.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: workforce-program.e2e; workforce-provider; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** No live provider operation or independent workforce quality certification.
+
+### B27 — Structured provider boundary with conservative cost reservations
+
+- **Requirement ID:** B27; R07 R11 R19 R24.
+- **Feature:** Structured provider boundary with conservative cost reservations.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Current explicit provider policy and bounded task.
+- **Responsible handler:** lib/workforce/provider; lib/workforce/governance; specialist_analysis.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** app.workforce_provider_calls; app.workforce_provider_health; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Scoped read-only tools, worst-case token/cost reservation, finite policy.
+- **Actual effect:** Sanitized provenance/usage, circuit state and deterministic fallback.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: workforce-provider; workforce-program.e2e; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** Paid calls disabled; live model availability/quality and actual costs unverified.
+
+### B28 — Persistent bounded tasks and trusted handoffs
+
+- **Requirement ID:** B28; R02 R06 R24.
+- **Feature:** Persistent bounded tasks and trusted handoffs.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Authorized task request or bounded predecessor handoff.
+- **Responsible handler:** lib/workforce/workflow; lib/workforce/data; specialist_analysis.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** workforce_tasks; app.workforce_handoffs; workflow_runs; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Current parent scope, dependency, evidence set and maximum depth.
+- **Actual effect:** Durable same-queue work and evidence-linked child execution.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: workforce-program.e2e; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** Handoffs cannot confer human approval or publish policy.
+
+### B29 — Workforce health, quotas and suspicious-output containment
+
+- **Requirement ID:** B29; R10 R24.
+- **Feature:** Workforce health, quotas and suspicious-output containment.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Validated output, failed invocation, quota or current lifecycle request.
+- **Responsible handler:** lib/workforce/provider; lib/workforce/workflow; specialist_analysis.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** workforce_health; workforce_controls; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Current expiring policy; fresh-MFA reinstatement.
+- **Actual effect:** Quarantine, open circuit, persistent reservation and bounded recovery.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: workforce-provider; workforce-program.e2e; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** Ambiguous paid usage stays reserved; no blind paid retry.
+
+### B30 — Versioned evaluations and governed learning
+
+- **Requirement ID:** B30; R19 R24.
+- **Feature:** Versioned evaluations and governed learning.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Validated structured result or attributable feedback.
+- **Responsible handler:** lib/workforce/governance; lib/workforce/provider; specialist_analysis.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** workforce_feedback; workforce_policy_proposals; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Current scoped reviewer; evidence citations required.
+- **Actual effect:** Injection/unsafe output rejection and review-only policy proposals.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: workforce-provider; workforce-program.e2e; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** No autonomous publication or claim of real-world model quality.
+
+### B31 — Continuous inventory and candidate freshness reconciliation
+
+- **Requirement ID:** B31; R20 R23.
+- **Feature:** Continuous inventory and candidate freshness reconciliation.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Configured due poll or authenticated source event.
+- **Responsible handler:** lib/connectors/providers; lib/connectors/workflow; connector_sync; observation_freshness.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** connector_candidates; connector_sync_receipts; security_findings; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Current installer role and optional source grant; bounded approved users/scopes.
+- **Actual effect:** Shadow candidates, explicit ownership/linking and per-candidate expiry.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: connectors.e2e; connectors; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** Provider transport is fixture-backed until EXT-13; unknown candidates remain unverified.
+
+### B32 — Current permission, credential, source and supply-chain risk
+
+- **Requirement ID:** B32; R10 R16 R23.
+- **Feature:** Current permission, credential, source and supply-chain risk.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Fresh source, permission drift, expiry or authenticated intelligence.
+- **Responsible handler:** lib/connectors; lib/workflows/security-operations; connector_sync; security_assessment.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** security_findings; security_assessments; intelligence source tables; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Existing deterministic policy and current source controls.
+- **Actual effect:** New high findings restrict affected mapped agent and queue reassessment.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: connectors.e2e; security-operations.e2e; existing intelligence tests; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** M365 grant enumeration is not implemented; QBO/Salesforce are connectivity only.
+
+### B33 — Automated incidents and acknowledged containment
+
+- **Requirement ID:** B33; R05 R10 R16 R17.
+- **Feature:** Automated incidents and acknowledged containment.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Current risk and approved automatic/manual containment policy.
+- **Responsible handler:** lib/workflows/security-operations; lib/integrations/fencing-dispatch; security_assessment; incident_containment.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** incidents; app.binding_fence_requests; evidence; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Finite response grant; separate connector MAC; current mandatory gate.
+- **Actual effect:** Local hold, monotonic epoch, signed downstream ACK, notification and evidence.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: rc1-coordinated-fencing-sql.e2e; b21-b50-service.e2e; I-WAY fencing; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** T32 remains PARTIAL/UNACCEPTED; provider revocation is a separate fact.
+
+### B34 — Material-bound reviewed coordinated recovery
+
+- **Requirement ID:** B34; R04 R07 R10 R17 R18.
+- **Feature:** Material-bound reviewed coordinated recovery.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Current rotated material, fresh source and explicit recovery request.
+- **Responsible handler:** lib/workflows/agent-recovery; lib/integrations/recovery-dispatch; recovery API/console; agent_remediation_validation; agent_recovery; security_assessment.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** agent_recovery_proposals/votes; app.agent_remediation_validations; evidence; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Two independent exact current fresh-MFA reviews; complete receiver generation set.
+- **Actual effect:** Held readback validation, greater epoch, acknowledged release, new assignment and reassessment.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: reviewed-recovery.e2e; recovery-protocol; b21-b50-service.e2e; native I-WAY recovery; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** Pending release remains unconfirmed; real remediation, hosted and T32 acceptance are external.
+
+### B35 — Event-driven assessment and governed recommendations
+
+- **Requirement ID:** B35; R09 R19 R23 R24.
+- **Feature:** Event-driven assessment and governed recommendations.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** New attributable evidence or material security event.
+- **Responsible handler:** lib/workforce/workflow; lib/workflows/security-operations; security_assessment; specialist_analysis.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** security_assessments; specialist_analyses; workforce_policy_proposals; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Existing read-only specialist grant; immutable evidence context.
+- **Actual effect:** Reassessment, cited feedback and review-only policy proposals.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: workforce-program.e2e; three-os-service.e2e; b21-b50-service.e2e; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** No self-published policy or escalation of agent authority.
+
+### B36 — Versioned connector manifests and portable execution SDK
+
+- **Requirement ID:** B36; R12 R16 R21 R25.
+- **Feature:** Versioned connector manifests and portable execution SDK.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Reviewed installation manifest and scoped proof request.
+- **Responsible handler:** lib/connectors/contracts; lib/integrations; sdk; connector_sync; connector_conformance.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** connector_manifests; connector_installations; connector_conformance_receipts; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Current owner/integration role; separate proof/recovery/fence keys.
+- **Actual effect:** SDK0.4 execution/fencing3 plus control1 and source digests.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: connectors; connector-conformance; fencing-protocol; recovery-protocol; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** Contract compliance is route/environment-specific; no provider-wide guarantee.
+
+### B37 — Bounded mainstream provider connectivity
+
+- **Requirement ID:** B37; R12 R20 R23 R25.
+- **Feature:** Bounded mainstream provider connectivity.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Approved provider read configuration.
+- **Responsible handler:** lib/connectors/catalogue; lib/connectors/providers; connector_sync.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** connector_manifests; connector_candidates; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Workspace+connection+reference-bound credentials and tenant/scopes/user list.
+- **Actual effect:** M365/Google workload candidates; QBO/Salesforce authenticated resource connectivity.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: connectors; connectors.e2e; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** PARTIAL: fixtures only; no live OAuth, broad M365 grants, SaaS mutations or governed MCP.
+
+### B38 — Preserved external cryptographic trust and delegation
+
+- **Requirement ID:** B38; R01 R02 R16 R21.
+- **Feature:** Preserved external cryptographic trust and delegation.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Authenticated issuer/Passport interaction or scoped gateway action.
+- **Responsible handler:** lib/identity/handshake; lib/identity/passport; lib/engine; Existing external lifecycle and gateway admission.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** trusted_identity_issuers; external_handshakes; delegations; passport_exports; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Pinned issuer/audience/algorithm, PoP/replay and signed constrained delegation.
+- **Actual effect:** Preserved existing W02 trust, rotation, revocation and authority checks.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: handshake; handshake-fetch; handshake-db.e2e; handshake-route.e2e; b21-b50-service.e2e; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** Cryptographic identity grants no business authority; hosted independent proof absent.
+
+### B39 — Connector health, safe reconnect and offboarding
+
+- **Requirement ID:** B39; R10 R12 R20 R23 R25.
+- **Feature:** Connector health, safe reconnect and offboarding.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Current poll, source outage, scope expiry or explicit offboarding.
+- **Responsible handler:** lib/connectors/workflow; connector API/console; connector_sync; observation_freshness.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** connector_installations; connector_sync_receipts; security_findings; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Current role/optional entitlement; revoke-before-regrant semantics.
+- **Actual effect:** Bounded retry, stale-source restriction and safe disable; mandatory gates preserved.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: connectors.e2e; connector-current-authority.e2e; commercial-operations.e2e; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** Real provider rate/outage/revocation remains EXT-13.
+
+### B40 — Repeatable integration packages and native reference proof
+
+- **Requirement ID:** B40; R12 R16 R25.
+- **Feature:** Repeatable integration packages and native reference proof.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Approved local installation and declared test dataset.
+- **Responsible handler:** docs/connectors/CONNECTOR_INSTALLATION_GUIDE; examples/connectors; sdk; Existing runtime and adapter callbacks.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** Installed native business stores and scoped connector records; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Existing customer scopes; separate application stores and credentials.
+- **Actual effect:** I-WAY plus existing independent ReferenceLedger, scoped diagnostics and SOP.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: b21-b50-service.e2e; I-WAY native tests; reference-fencing; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** No second ledger, new hosted project or unsupported interoperability claim.
+
+### B46 — Versioned unpriced plans and protection-safe entitlements
+
+- **Requirement ID:** B46; R25.
+- **Feature:** Versioned unpriced plans and protection-safe entitlements.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Platform plan publication or exact owner plan request.
+- **Responsible handler:** lib/commercial; components/admin/commercial-console; customer_success.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** service_plan_versions; tenant_subscriptions; service_usage; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Platform-admin fresh MFA publishes; tenant owner requests exact version.
+- **Actual effect:** Pinned quota/trial transition; mandatory protection/evidence/export unaffected.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: commercial-operations.e2e; commercial.e2e; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** No actual offer, charge, activation or willingness-to-pay evidence.
+
+### B47 — Ordered authenticated billing and immutable invoice history
+
+- **Requirement ID:** B47; R10 R11 R25.
+- **Feature:** Ordered authenticated billing and immutable invoice history.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Signed version2 provider event with monotonic subscription sequence.
+- **Responsible handler:** lib/commercial/billing; app/api/v1/billing/events; Existing authenticated inbound event handling.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** commercial_billing_receipts; customer_invoice_history; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Current exact owner authorization, event identity and trusted webhook key.
+- **Actual effect:** Idempotent order/gap/stale checks, no period shortening, sanitized invoice records.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: commercial-billing-route; commercial-operations.e2e; commercial.e2e; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** No payment provider activation, charges or customer subscription creation.
+
+### B48 — Scoped support and customer-success automation
+
+- **Requirement ID:** B48; R25.
+- **Feature:** Scoped support and customer-success automation.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Explicit finite controls or authorized enabled onboarding profile.
+- **Responsible handler:** lib/commercial/workflow; service API/console; customer_success.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** customer_support_cases/history; customer_service_messages; customer_success_controls; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Current owner/security role, support role/SLA checks; in-app channel only.
+- **Actual effect:** Deduped reminders, diagnostics, posture/incidents, education/renewals and SLA routing.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: commercial-operations.e2e; commercial.e2e; b21-b50-service.e2e; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** No external customer communications or actual SLA acceptance.
+
+### B49 — Cohesive pure-black scoped customer workspace
+
+- **Requirement ID:** B49; R08 R11 R25.
+- **Feature:** Cohesive pure-black scoped customer workspace.
+- **Implemented:** Implemented local mechanisms; coverage limits below.
+- **Configured:** Controlled local PostgreSQL/SQLite and explicitly named synthetic fixtures only.
+- **Enabled:** Optional grants disabled unless current finite authorization exists; mandatory protection retained.
+- **Trigger:** Authenticated navigation and current scoped reader state.
+- **Responsible handler:** lib/nav; tailwind.config; app/w; workspace/admin components; Existing workflow status readers; no extra execution engine.
+- **States:** Durable queued/leased/retried/completed/skipped/failed; domain states in scoped API.
+- **Runtime controls:** Existing PostgreSQL leases, current scope/revision checks, bounded retries, idempotency and atomic completion.
+- **Dependencies:** Existing scoped readers and feature RPCs; existing Auth/RLS, signing keys and installed source runtime.
+- **Authority / consent:** Tenant RLS, role-gated controls, explicit sample labels.
+- **Actual effect:** Setup, integrations, registry, Passports, posture, approvals, activity, incidents, workforce, audit, billing/support/settings.
+- **Receipt:** Immutable evidence/source or business receipts; source-bound raw verification package after freeze.
+- **Retry / recovery:** Existing same-queue retry/fencing; ambiguous effects/budgets retained pending reconciliation.
+- **Local E2E:** Focused tests: personas; b21-b50-service.e2e; actual Chromium B49 capture; final frozen-candidate full replay pending.
+- **Hosted E2E:** BLOCKED; no hosted claim.
+- **Human acceptance:** NOT ACCEPTED; actual humans/independent evidence remain separate.
+- **Blocker:** SSR/browser fixture proof is not hydrated Auth, human UAT or hosted acceptance.
+
+<!-- B21_B50_FUNCTIONAL_END -->
+
+
+<!-- B21_B50_ASSURANCE_PREP_START -->
+## B21–B50 development: external assurance and certification preparation
+
+December 15, 2026 (America/Chicago). Development continues from `ae83d0145a012f1e9c03dc5dd1576e2165212e70` on `b01-consolidated`. The B21–B50 working tree is not yet a frozen verified release candidate. The exact807/I-WAY92 receipts below remain historical evidence for that source pair; they do not certify subsequent source, migrations, provider adapters or recovery controls. Final commit pins, raw test/migration totals, CI and source-paired evidence must be recorded after the coordinated freeze. No completion percentage is inferred from implementation or overlapping test counts.
+
+This section prepares B41–B45/B50 within this single register. It does not duplicate the [one external blocker register](rc1/EXTERNAL_BLOCKERS.md), create infrastructure, contact reviewers/customers, supply human signatures or authorize hosted work. The [connector installation guide](connectors/CONNECTOR_INSTALLATION_GUIDE.md) identifies actual provider capabilities, fixture transport, credential isolation, current source restrictions and the scoped trusted-proof boundary. The original 24 active requirement IDs and T01–T37 remain unchanged. T32 is PARTIAL/UNACCEPTED and a release blocker; T28 is NOT RUN; approved T24/T30 deferrals remain NOT RUN. Hosted validation is BLOCKED; independent pilot, live enforcement and production remain NO-GO.
+
+### B41 — Isolated infrastructure package
+
+- Requirement ID: R11/R16/R18/R25; B41.
+- Feature: Dedicated Cybergents database/Auth/credentials plus a compatible persistent I-WAY Operations runtime; prepared configuration, migration and rollback procedure.
+- Implemented: Local package/runbooks exist; no hosted project or account is provisioned by this work.
+- Configured: Isolated loopback PostgreSQL and synthetic local fixtures only; historical `fnihmhirznwmvdvbmkbe` remains inaccessible.
+- Enabled: No hosted activation; I-WAY-UAT and every other application's data/Auth remain independent.
+- Trigger/subscription: Explicit owner environment selection and subsequent authorized operator action; never automatic project creation.
+- Responsible handler/specialist: Platform/security owner; deterministic readiness checks. No AI infrastructure authority.
+- Workflow states: Prepared → blocked on target/authorization → identified/held → separately authorized validation; these are runbook checkpoints, not proof of execution.
+- Runtime controls: Exact source/migration ledger, isolated credentials, held admission, least privilege and fail-closed missing dependencies.
+- Orchestration dependencies: EXT-01/EXT-02/EXT-04; compatible downstream runtime and key custody.
+- Authority/consent: No staging write, deployment, project creation or costs authorized; supplied hosted-blocked decision persists.
+- Actual effect: Repository preparation only; no hosted infrastructure changed.
+- Receipt: [RC05 migration/rollback package](rc1/RC05_STAGING_MIGRATION_ROLLBACK.md), [names-only inventory](rc1/RC05_ENVIRONMENT_INVENTORY.csv); final candidate ledger pending freeze.
+- Retry/recovery: Preserve holds and evidence on partial rollout; approved forward repair or compatible rollback, never schema/epoch downgrade.
+- Local E2E: Isolated migration/recovery checks can run independently; current final coordinated result must come from the ending-source reporters.
+- Hosted E2E: BLOCKED.
+- Human acceptance: NOT SIGNED OFF.
+- Blocker: Dedicated project reference/account, approved persistent runtime, access/custody and explicit staging authorization.
+
+### B42 — Hosted automation verification package
+
+- Requirement ID: R13/R16/R18/R20/R23/R24/R25; B42.
+- Feature: Existing authenticated HTTP scheduler and one PostgreSQL queue execute due source, assessment, workforce, incident, onboarding and service work.
+- Implemented: Durable workflow/runtime controls and scoped source workers exist; hosted operation remains unverified.
+- Configured: Per-tenant current fixture policies and opaque bindings in local tests; a definition/handler is not enabled customer service.
+- Enabled: Explicit local test authority only; no hosted schedule, provider or mail activation.
+- Trigger/subscription: Authenticated reliability POST and existing typed event/due-time hooks; actual persisted invocation/run evidence required.
+- Responsible handler/specialist: Registered deterministic handlers; fixed specialists remain advisory and cannot mint authority.
+- Workflow states: Scheduled/leased/done/skipped/retry/failed/cancelled with domain-specific holds, receipts and pending external outcomes.
+- Runtime controls: Current lease, atomic completion, bounded concurrency/fairness, backoff, dead letters, expiry and stale-worker fencing.
+- Orchestration dependencies: Current policy, approved configuration, dependency predecessor and live authority; EXT-01/EXT-02/EXT-04/EXT-06.
+- Authority/consent: Source observation, advisory AI, containment, human approval and business execution retain separate authority.
+- Actual effect: Local connector tests execute the authenticated scheduler route and persist sanitized dependency-failure/retry/exhaustion ticks; this does not prove hosted triggers or mail delivery.
+- Receipt: `tests/connectors.e2e.test.ts`, existing `tests/runtime-operations.e2e.test.ts` and the final coordinated reporter to be indexed in RC10.
+- Retry/recovery: Failed/unavailable dependencies report degraded HTTP503; interruption retains current queue history and requires fresh leases/current authority.
+- Local E2E: Focused synthetic SQL/HTTP checks exist; ending-source full integrated verification remains a separate required checkpoint.
+- Hosted E2E: BLOCKED.
+- Human acceptance: NOT SIGNED OFF.
+- Blocker: Actual isolated environment, enabled schedule, current provider credentials/authorization, approved recipients and observed unattended receipts.
+
+### B43 — T32 coordinated enforcement and recovery review
+
+- Requirement ID: R05/R10/R16–R18; B43; original T32 preserved.
+- Feature: Contract3 one-use final admission, monotonic downstream fencing, authenticated ACK and governed reviewed recovery.
+- Implemented: Existing coordinated mutation gates plus current recovery/conformance remediation; final source is under coordinated verification.
+- Configured: Pinned synthetic local downstream identities/control keys in tests; no hosted target configured by this package.
+- Enabled: Controlled local remediation only, under the approved Option1 decision.
+- Trigger/subscription: Actual incident/manual suspension workflow; independent current human recovery reviews precede the service worker.
+- Responsible handler/specialist: Deterministic containment/recovery handlers and installed I-WAY/reference gates; AI cannot approve or release a hold.
+- Workflow states: Pending containment → authenticated acknowledged hold; committed/unknown effects reconcile separately; reviewed recovery remains pending until verified downstream release and fresh reassessment.
+- Runtime controls: Current admission/lease, exact epochs/bindings, nonce/MAC, per-open receiver generation, replay protection and atomic business receipt.
+- Orchestration dependencies: Remediation evidence, revoked old material, reconciled attempts/budgets, current rotated credential, independent reviews, exact inspected downstream set and current release authority.
+- Authority/consent: Two distinct current eligible human reviewers with fresh MFA; exact proposal and short expiry; no stale reviews or autonomous AI authority.
+- Actual effect: Local actual mutation/fencing history is retained; new recovery/restore adversarial results must be captured for the final compatible pair. Trusted MAC verification is not independent certification.
+- Receipt: [original-predicate review kit](rc1/gap-closure/T32_PREDICATE_REVIEW.md), current recovery/protocol tests, native `tests/cybergents-recovery-adversarial.test.mjs` in I-WAY and ending-source reporter.
+- Retry/recovery: Pending ACK never counts as success; stale restoration/release must fail closed; committed effects are never repeated or rewritten.
+- Local E2E: Engineering tests supplement the original predicate package; exact-source current integrated execution is recorded separately.
+- Hosted E2E: BLOCKED.
+- Human acceptance: T32 UNACCEPTED; formal owner acceptance and independent review absent.
+- Blocker: EXT-11/EXT-08 plus hosted/human dependencies; no internal test, signed fixture or conformance receipt accepts T32.
+
+### B44 — Actual human Auth/MFA and T28 package
+
+- Requirement ID: R08/R09/R11/R17; B44; original T28 preserved.
+- Feature: Real independent participant roles, fresh MFA, layered approval journeys and attributable sign-off.
+- Implemented: Existing real-Auth preflight, operator/owner runbooks and blank result forms; human execution is not automated away.
+- Configured: Local SQL JWT/MFA claims remain explicit fixtures; no healthy real Auth stack/actual roster is inferred.
+- Enabled: Preparation only; no account invitations or external communications sent.
+- Trigger/subscription: Authorized real participant sign-in and exact approval proposal, followed by the existing durable workflow.
+- Responsible handler/specialist: Actual business owner, security reviewer and authorized environment operator; AI supplies no signature.
+- Workflow states: Preflight blocked/ready → actual attempted journeys → findings/retest → signed disposition.
+- Runtime controls: Exact proposal binding, distinct users/roles, MFA freshness, expiry, role removal and current final admission.
+- Orchestration dependencies: Existing T28 preflight and approved isolated Auth/PostgREST/TOTP stack; EXT-07.
+- Authority/consent: Real tester consent, scoped access and independence declarations; no reuse of another application's accounts or credentials.
+- Actual effect: Runbooks/forms prepared; no actual human scenario execution or approval fabricated.
+- Receipt: [local sandbox](rc1/gap-closure/T28_LOCAL_SANDBOX.md), [owner runbook](rc1/gap-closure/T28_BUSINESS_OWNER_RUNBOOK.md), [operator runbook](rc1/gap-closure/T28_OPERATOR_RUNBOOK.md), [unsigned form](rc1/gap-closure/T28_SIGNOFF_TEMPLATE.md).
+- Retry/recovery: Record actual failures, preserve unchanged original criteria, independently rerun corrections at the same exact candidate.
+- Local E2E: Automated role/MFA fixtures are engineering support only; actual T28 remains NOT RUN.
+- Hosted E2E: BLOCKED.
+- Human acceptance: NOT RUN / NOT SIGNED OFF.
+- Blocker: Real participants, working approved Auth stack, current role assignment and attributable signatures.
+
+### B45 — Independent security review package
+
+- Requirement ID: R01–R21/R23–R25 as applicable; B45.
+- Feature: Exact-source threat model, boundary tests, penetration-test scope, isolation/recovery/dependency evidence and residual-risk review.
+- Implemented: [Existing reviewer handoff](rc1/RC09_INDEPENDENT_REVIEW_HANDOFF.md), findings register and unsigned charter; candidate-specific appendices require final freeze/evidence.
+- Configured: No external reviewer engagement, account access or authorized target list supplied.
+- Enabled: Internal local assurance only; no third-party probing/contact initiated.
+- Trigger/subscription: Explicit owner-approved engagement and reviewer-controlled independent execution.
+- Responsible handler/specialist: Actual independent cybersecurity professional; internal engineering/AI review remains separately attributed.
+- Workflow states: Package prepared → reviewer/authorization blocked → independent execution → signed findings → remediation/retest → owner disposition.
+- Runtime controls: Synthetic authorized scope, fixed target/rate window, evidence custody, redaction, version pins and stop contacts.
+- Orchestration dependencies: Final compatible source/SDK/manifest, actual accessible targets, independent reviewer and evidence custody; EXT-08/EXT-11.
+- Authority/consent: Engagement/contact and testing scope require explicit external authorization; none is inferred from this mandate.
+- Actual effect: Local review exposes defects for remediation; no external report, reviewer identity or certification is manufactured.
+- Receipt: [review handoff](rc1/RC09_INDEPENDENT_REVIEW_HANDOFF.md), [findings register](rc1/RC01_FINDINGS_REGISTER.csv), [residual risks](rc1/RESIDUAL_RISKS.md), final source/evidence index.
+- Retry/recovery: Independently retest corrected findings against the exact frozen pair; retain failed evidence and exclusions.
+- Local E2E: Internal adversarial/restore/tenant tests are supporting material, not independent assessment.
+- Hosted E2E: BLOCKED.
+- Human acceptance: Independent signed report NOT PROVIDED.
+- Blocker: Named qualified reviewer, approved scope/access/engagement and attributable report/retest.
+
+### B50 — Commercial certification and SMB pilot package
+
+- Requirement ID: R20/R23/R25; B50; BV-11/BV-12 preserved.
+- Feature: Repeatable SMB installation/operations, measured onboarding effort/costs/outcomes, configurable plans and actual willingness-to-pay validation.
+- Implemented: Local onboarding/service/connector packages and pilot measurement/runbooks; paid/provider/customer activation is not implied.
+- Configured: Synthetic local businesses; configurable unapproved pricing/provider settings.
+- Enabled: Local demonstration only; no independent commercial pilot, charges or outreach.
+- Trigger/subscription: Approved customer onboarding and current explicit service configuration; actual consent required before any real monitoring.
+- Responsible handler/specialist: Customer/business owner plus product/commercial/security owners; advisory specialists cannot bind a customer or payment.
+- Workflow states: Prepared → actual consenting pilot blocked → measured installation/service outcomes → independent feedback → explicit commercial/release decision.
+- Runtime controls: Tenant isolation, bounded entitlements/usage, current approval, safe cancellation/offboarding and retained mandatory enforcement.
+- Orchestration dependencies: B41–B45 external gates, approved provider scope, consenting SMB, operating/support model and actual commercial evidence.
+- Authority/consent: No live charges, provider activation, customer contact or production authority supplied.
+- Actual effect: Local capability and operational evidence can be measured; no customer effort acceptance, paid subscription or willingness-to-pay result exists.
+- Receipt: [monitor-only pilot package](rc1/RC09_MONITOR_ONLY_PILOT.md), [business validation register](requirements/BUSINESS_VALIDATION_SCENARIOS.md), connector guide and ending-source local reporters.
+- Retry/recovery: Preserve security on trial expiry, payment failure, plan change or cancellation; reconcile idempotent billing events without duplicate execution.
+- Local E2E: Synthetic lifecycle tests cannot satisfy BV-12; final measured local results remain source-bound.
+- Hosted E2E: BLOCKED.
+- Human acceptance: Actual SMB/customer acceptance and willingness to pay NOT RUN.
+- Blocker: EXT-09/EXT-10 plus provider/environment/reviewer gates; no production-readiness percentage from automated tests.
+<!-- B21_B50_ASSURANCE_PREP_END -->
 
 <!-- THREE_OS_CURRENT_START -->
 ## Current OS01–OS10 architecture, feature and automation assessment

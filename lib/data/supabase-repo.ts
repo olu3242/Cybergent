@@ -93,20 +93,26 @@ export function createSupabaseRepo(db: SupabaseClient, ws: WorkspaceSummary): Wo
     },
 
     async setup() {
-      const [pol, conns, people, keys] = await Promise.all([
+      const [pol, conns, people, keys, onboarding] = await Promise.all([
         db.from("policies").select("version, name").eq("workspace_id", W).eq("status", "active").maybeSingle(),
-        db.from("connections").select("name, can_discover, can_enforce, last_seen_at").eq("workspace_id", W),
+        db.from("connections").select("name, can_discover, can_enforce").eq("workspace_id", W),
         repo.people(),
         db.from("api_keys").select("id", { count: "exact", head: true }).eq("workspace_id", W).is("revoked_at", null),
+        db.rpc("onboarding_state", { p_workspace: W }),
       ]);
       const p = pol.data as Row | null, c = (conns.data ?? []) as Row[];
       const admins = people.filter((m) => m.roles.some((r) => r === "owner" || r === "security_admin"));
-      const routes = c.filter((x) => x.can_enforce), live = routes.filter((x) => x.last_seen_at);
+      const routes = c.filter((x) => x.can_enforce);
+      const current = !onboarding.error && onboarding.data && typeof onboarding.data === "object" ? onboarding.data.current : null;
+      const locallyVerified = current?.state === "protection_verified_locally" && current?.protection_ready === true;
+      const enforcementEvidence = locallyVerified ? "Current scoped local conformance and independent setup reviews recorded; hosted validation remains blocked"
+        : current ? `${routes.length} enforcement-capable route(s); current independent protection verification is pending`
+          : "Current enforcement evidence unavailable; reachability does not establish protection";
       const items: SetupItem[] = [
         { key: "policy", requirement: "Select starter policy", evidence: p ? `${p.name} · v${p.version}` : "No active policy", status: p ? "Complete" : "Required" },
         { key: "mfa", requirement: "Enroll administrator MFA", evidence: `${admins.filter((m) => m.mfaEnrolled).length} of ${admins.length} administrators enrolled`, status: admins.length && admins.every((m) => m.mfaEnrolled) ? "Complete" : "Required" },
         { key: "telemetry", requirement: "Connect a telemetry source", evidence: c.filter((x) => x.can_discover).map((x) => x.name).join(", ") || "None connected", status: c.some((x) => x.can_discover) ? "Complete" : "Pending" },
-        { key: "enforce", requirement: "Validate the enforcement route", evidence: `Protected API checks: ${live.length} of ${routes.length} routes seen`, status: routes.length && live.length === routes.length ? "Complete" : "Pending" },
+        { key: "enforce", requirement: "Verify local enforcement conformance", evidence: enforcementEvidence, status: locallyVerified ? "Complete" : "Pending" },
         { key: "gateway", requirement: "Issue a gateway API key", evidence: keys.count ? `${keys.count} active key(s)` : "Create a key for your API gateway or agent runtime", status: keys.count ? "Complete" : "Pending" },
       ];
       return items;
@@ -187,7 +193,7 @@ export function createSupabaseRepo(db: SupabaseClient, ws: WorkspaceSummary): Wo
 
     async incidents() {
       return (must(await db.from("incidents").select("*, incident_steps(step, evidence, status)").eq("workspace_id", W).order("opened_at", { ascending: false }).limit(20)) as Row[]).map((i): IncidentView => ({
-        id: i.id, ref: i.ref, title: i.title, severity: i.severity, status: i.status, openedAt: i.opened_at,
+        id: i.id, ref: i.ref, title: i.title, severity: i.severity, status: i.status, openedAt: i.opened_at, recoveryState: i.recovery_state ?? "none",
         facts: { localBlockAt: i.local_block_at, connectorAckAt: i.connector_ack_at, providerRevokedAt: i.provider_revoked_at, outcomeReconciledAt: i.outcome_reconciled_at },
         steps: ORDER.map((s) => (i.incident_steps as Row[]).find((x) => x.step === s) ?? { step: s, evidence: "", status: "pending" }) as IncidentView["steps"],
       }));

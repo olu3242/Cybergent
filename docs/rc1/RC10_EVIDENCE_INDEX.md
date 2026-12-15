@@ -1,5 +1,23 @@
 # RC1 operational assurance and evidence index
 
+## B21–B50 candidate preparation boundary
+
+December 15, 2026 (America/Chicago). The current B21–B50 working tree extends `ae83d0145a012f1e9c03dc5dd1576e2165212e70`; it is not yet an ending-source verified release. The [single register's B41–B45/B50 assurance preparation](../B01-B20_IMPLEMENTATION_REGISTER.md#b21b50-development-external-assurance-and-certification-preparation) records all 18 required fields per package. The source-specific807/I-WAY92 reports below remain preserved historical receipts. Final raw counts, compatible source pins, CI and integrated generation/recovery results must be populated after the coordinated freeze; focused overlapping tests are not added into acceptance totals.
+
+| Current package | Review source / precise evidence boundary |
+| --- | --- |
+| B31/B32/B36–B40 connector capabilities/install | [Provider capabilities, limits, repeatable configuration, safe source lifecycle and ten-control review](../connectors/CONNECTOR_INSTALLATION_GUIDE.md); [synthetic provider fixtures](../../tests/fixtures/connector-providers.json); no live OAuth or SaaS mutation gate claimed |
+| Existing-queue source operation | `tests/connectors.e2e.test.ts`: actual authenticated local reliability route, durable SQL observations, drift, stale mapped sources, paused in-flight fencing and truthful retry/exhaustion; synthetic identities/transport, not hosted/customer evidence |
+| Scoped trusted conformance | `tests/connector-conformance.test.ts` / `.e2e.test.ts`, versioned manifest digests, nonce/MAC dispatcher and current-authority service RPC; negative fixtures do not manufacture passing business predicates or independent certification |
+| B34/B43 governed recovery | Current recovery/protocol SQL tests and native I-WAY adversarial backup/restore test; exact receiver generation and inspected binding set must be retained in ending-source evidence; pending test is never promoted to PASS |
+| B41/B42 staging configuration/rollback | [Existing RC05 package](RC05_STAGING_MIGRATION_ROLLBACK.md) and [names-only environment inventory](RC05_ENVIRONMENT_INVENTORY.csv); later candidate migration/configuration ledger must be reconciled, no hosted writes performed |
+| B44 actual humans | [Existing T28 sandbox/runbooks/forms](gap-closure/T28_LOCAL_SANDBOX.md); real humans/Auth/MFA and attributable acceptance remain NOT RUN |
+| B45 independent review | [Existing reviewer handoff](RC09_INDEPENDENT_REVIEW_HANDOFF.md), [findings](RC01_FINDINGS_REGISTER.csv), [risks](RESIDUAL_RISKS.md); no independent review report supplied |
+| B50 commercial certification | [Existing pilot package](RC09_MONITOR_ONLY_PILOT.md) and [BV register](../requirements/BUSINESS_VALIDATION_SCENARIOS.md); actual customer installation effort and willingness to pay remain unverified |
+| All external prerequisites | [One external-blocker/owner action register](EXTERNAL_BLOCKERS.md); supplied owner decisions persist and are not requested again |
+
+T32 remains PARTIAL/UNACCEPTED and a release blocker; T28 NOT RUN; approved T24/T30 deferrals remain NOT RUN. Hosted validation BLOCKED; independent commercial pilot, live enforcement and production NO-GO. No real provider, mail, paid model/billing, reviewer/customer outreach, hosted deployment or merge is activated by package preparation.
+
 ## Current three-OS local implementation evidence
 
 December 15, 2026 (America/Chicago). The [single implementation/feature/automation/release register](../B01-B20_IMPLEMENTATION_REGISTER.md#current-os01os10-architecture-feature-and-automation-assessment) owns current decisions. Exact new compatible application source: **`807621f376164b2bf61c737dd5b3625edd43f321`** / I-WAY `92a93a6c03c53384b2cdce429be16c1decacbcc3`; focused807 capture and full exact807 coordinated CI are **SUCCESS**; inherited complete local suites/native restore retain623 execution provenance, retained in [source CI](https://github.com/olu3242/Cybergent/actions/runs/49586895087) and [local scope](three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/verification-scope.json). The old source-specific sections below remain history, not new-source verification.

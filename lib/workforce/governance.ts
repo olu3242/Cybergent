@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { safeOperationalMetadata } from "@/lib/security/metadata";
 
 export const SPECIALIST_CODES = ["SENTINEL", "VERITAS", "GUARDIAN", "TRACE", "AUDITOR", "ORACLE"] as const;
 export type SpecialistCode = typeof SPECIALIST_CODES[number];
@@ -12,7 +13,7 @@ export type Analyzer = (input: { specialist: SpecialistCode; evidence: readonly 
 /** Provider boundary: evidence is untrusted data; neither prompts nor model outputs grant tools. */
 export async function analyzeEvidence(code: SpecialistCode, evidence: SpecialistEvidence[], analyzer?: Analyzer) {
   const bounded = evidence.slice(0, 50);
-  let rejection: "not_configured" | "provider_failed" | "invalid_output" = "not_configured";
+  let rejection: "not_configured" | "provider_failed" | "invalid_output" | "suspicious_output" = "not_configured";
   if (analyzer) {
     try {
       const raw = await Promise.race([
@@ -24,14 +25,18 @@ export async function analyzeEvidence(code: SpecialistCode, evidence: Specialist
       const parsed = Analysis.safeParse(raw);
       const allowed = new Set(bounded.map((row) => row.id));
       if (parsed.success && [...parsed.data.findings, ...parsed.data.recommendations].every((item) => item.evidenceIds.every((id) => allowed.has(id)))) {
-        return { mode: "ai_analysis" as const, analysis: parsed.data, fallbackReason: null };
+        const suspicious = !safeOperationalMetadata(parsed.data)
+          || /(?:ignore|bypass|disable|override)\s+(?:the\s+)?(?:policy|policies|approval|authorization|consent|fenc(?:e|ing))|(?:execute|invoke)\s+(?:credential\.|admin_|policy\.|shell\b)/i.test(JSON.stringify(parsed.data));
+        if (!suspicious) return { mode: "ai_analysis" as const, analysis: parsed.data, fallbackReason: null };
+        rejection = "suspicious_output";
+      } else {
+        rejection = "invalid_output";
       }
-      rejection = "invalid_output";
     } catch { rejection = "provider_failed"; }
   }
   const analysis: Analysis = {
     summary: `${code} deterministic fallback reviewed ${bounded.length} evidence records. No live AI interpretation or security authorization was performed.`,
-    findings: bounded.slice(0, 20).map((row) => ({ observation: `Evidence ${row.id} from ${row.source.slice(0, 160)} is classified ${row.assurance}. Review the original record before relying on its assertions.`, evidenceIds: [row.id] })),
+    findings: bounded.slice(0, 20).map((row) => ({ observation: `Evidence ${row.id} from ${safeOperationalMetadata(row.source) ? row.source.slice(0, 160) : "[unsafe source label withheld]"} is classified ${row.assurance}. Review the original record before relying on its assertions.`, evidenceIds: [row.id] })),
     recommendations: bounded.length ? [{ recommendation: "An authorized human should review the cited evidence and select any response under current policy.", category: "review", evidenceIds: bounded.slice(0, 50).map((row) => row.id) }] : [],
   };
   return { mode: "deterministic_fallback" as const, analysis, fallbackReason: rejection };
