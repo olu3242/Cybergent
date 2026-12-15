@@ -1,0 +1,13 @@
+{
+  "recordedAt": "2026-12-15T01:38:17.776Z",
+  "ownerDate": "2026-12-14",
+  "decision": "APPROVED_OPTION_1_ACKNOWLEDGED_DOWNSTREAM_FENCING",
+  "authorization": "coordinated local remediation only",
+  "reviewBasis": "Owner supplied decision following characterization and three choices; owner could not retrieve previously uncommitted decision document from GitHub (404); no independent review of full document claimed",
+  "invariant": "Requesting containment is distinct from proving containment",
+  "t32Acceptance": "UNACCEPTED_PENDING_COORDINATED_PROOF",
+  "rc1Release": "BLOCKED",
+  "hostedTesting": "NO-GO",
+  "liveEnforcement": "NO-GO",
+  "production": "NO-GO"
+}
