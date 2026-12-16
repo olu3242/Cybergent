@@ -162,7 +162,7 @@ export default function Home() {
         <Section id="evidence" eyebrow="Evidence and honest coverage" title="We show what each connection can see, and what it cannot."
           lead="A system that only watches is never counted as protection. Every connection is labeled by what it can discover, verify, enforce, and confirm, so gaps are visible before they matter.">
           <Reveal>
-            <div className="glass overflow-x-auto p-2">
+            <div role="region" aria-label="Illustrative connection coverage" tabIndex={0} className="glass overflow-x-auto p-2">
               <table className="w-full min-w-[640px] text-left text-[0.95rem]">
                 <thead><tr className="font-mono text-[0.72rem] uppercase tracking-wider text-ink-faint">
                   {["Connection (illustrative)", "Discover", "Verify", "Enforce", "Confirm outcome", "Coverage"].map((h) => <th key={h} scope="col" className="px-4 py-3 font-semibold">{h}</th>)}

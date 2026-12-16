@@ -58,15 +58,15 @@ export async function governedProviderAnalysis(db: RpcClient, step: StepContext,
   if(authorityRemaining()<=0)return fallback("provider_authority_expired");
   const holdUncertain = async () => {
     // Losing the receipt channel cannot release a reservation or authorize a retry.
-    try { await db.rpc("record_workforce_provider_result", { p_step: step.stepId, p_lease: step.lease, p_call: claim.call_id,
-      p_result: "uncertain", p_usage: null }); } catch { /* the existing reservation remains held */ }
+    try { await withTransportDeadline(8_000,()=>Promise.resolve(db.rpc("record_workforce_provider_result", { p_step: step.stepId, p_lease: step.lease, p_call: claim.call_id,
+      p_result: "uncertain", p_usage: null }))); } catch { /* the existing reservation remains held */ }
   };
   // Conservatively bound context bytes before any transport. Vendor adapters
   // must additionally enforce their real tokenizer/total-token and account caps;
   // no vendor tokenizer, price or live billing verification is inferred here.
   if (Buffer.byteLength(JSON.stringify(evidence.slice(0, 50)), "utf8") + 512 > claim.max_tokens) {
-    try { await db.rpc("record_workforce_provider_result", { p_step: step.stepId, p_lease: step.lease, p_call: claim.call_id,
-      p_result: "not_dispatched", p_usage: { input_tokens: 0, output_tokens: 0, cost_micros: 0, request_id: "context-budget-refused" } }); }
+    try { await withTransportDeadline(8_000,()=>Promise.resolve(db.rpc("record_workforce_provider_result", { p_step: step.stepId, p_lease: step.lease, p_call: claim.call_id,
+      p_result: "not_dispatched", p_usage: { input_tokens: 0, output_tokens: 0, cost_micros: 0, request_id: "context-budget-refused" } }))); }
     catch { /* held reservation is safer than inferring an unrecorded refund */ }
     return fallback("context_budget_exceeded");
   }
@@ -86,10 +86,10 @@ export async function governedProviderAnalysis(db: RpcClient, step: StepContext,
       return fallback("invalid_provider_receipt");
     }
     const analysis = await analyzeEvidence(code, evidence, async () => receipt.data.output);
-    const saved = await db.rpc("record_workforce_provider_result", { p_step: step.stepId, p_lease: step.lease, p_call: claim.call_id,
+    const saved = await withTransportDeadline(8_000,()=>Promise.resolve(db.rpc("record_workforce_provider_result", { p_step: step.stepId, p_lease: step.lease, p_call: claim.call_id,
       p_result: analysis.mode === "ai_analysis" ? "accepted" : "rejected",
       p_usage: { input_tokens: receipt.data.inputTokens, output_tokens: receipt.data.outputTokens,
-        cost_micros: receipt.data.costMicros, request_id: receipt.data.requestId, analysis: analysis.analysis } });
+        cost_micros: receipt.data.costMicros, request_id: receipt.data.requestId, analysis: analysis.analysis } })));
     if (saved.error || !saved.data || typeof saved.data !== "object" || (saved.data as Record<string, unknown>).recorded !== true)
       return fallback("provider_receipt_unrecorded");
     return { ...analysis, provenance: { adapterVersion: provider.adapterVersion, providerId: provider.providerId,

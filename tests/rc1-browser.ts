@@ -95,7 +95,7 @@ export async function captureActualBrowser(caseId:string,pages:{name:string;html
     }
     const desktopOverflow=await page.evaluate(()=>globalThis.document.documentElement.scrollWidth>window.innerWidth);if(desktopOverflow)throw new Error("Operational workspace has horizontal desktop overflow");
     desktopAccessibility={viewport:{width:1440,height:1050},horizontalOverflow:desktopOverflow,axeViolations:axe.violations.length,axePasses:axe.passes.length,axeIncomplete:axe.incomplete.length,tags:["wcag2a","wcag2aa","wcag21a","wcag21aa"]};
-    await page.setViewportSize({width:390,height:844});
+    phase="mobile layout";await page.setViewportSize({width:390,height:844});
     const overflow=await page.evaluate(()=>globalThis.document.documentElement.scrollWidth>window.innerWidth);
     if(overflow)throw new Error("Operational workspace has horizontal mobile overflow");
     phase="mobile accessibility";
