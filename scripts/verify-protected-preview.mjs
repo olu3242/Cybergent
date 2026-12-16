@@ -20,7 +20,7 @@ export function recognizeVercelProtection(status,location,expectedOrigin){
  if(entries.some(([key,value])=>!['url','nonce'].includes(key)||!value||value.length>8192||/[\u0000-\u001f\u007f]/.test(value))||new Set(entries.map(([key])=>key)).size!==entries.length||redirect.searchParams.getAll('url').length!==1||redirect.searchParams.get('url')!==expectedOrigin+'/')return rejected;
  return{anonymousHttpStatus:status,barrierObserved:true,barrierKind:'vercel_sso_redirect',redirectOrigin:redirect.origin,redirectPath:redirect.pathname,targetOrigin:expected.origin};
 }
-const harnessPaths=new Set(['scripts/verify-protected-preview.mjs','scripts/verify-protected-preview.d.mts','tests/protected-preview-verifier.test.ts','scripts/summarize-verification.mjs']);
+const harnessPaths=new Set(['scripts/verify-protected-preview.mjs','scripts/verify-protected-preview.d.mts','tests/protected-preview-verifier.test.ts','scripts/summarize-verification.mjs','scripts/operating-assurance.mjs','scripts/operating-assurance.d.mts','tests/operating-assurance.test.ts']);
 /** A new verifier may inspect an unchanged deployed app; all other deltas fail closed. */
 export function reviewVerifierDelta(paths){
  if(!Array.isArray(paths)||paths.some(path=>typeof path!=='string'||!path||path.includes('\\')||/(?:^|\/)\.{1,2}(?:\/|$)/.test(path)||!(path.startsWith('docs/')&&path.length>5||harnessPaths.has(path))))throw new Error('Verifier revision changes files outside the approved documentation and verifier harness');

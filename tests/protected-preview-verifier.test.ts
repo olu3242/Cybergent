@@ -26,10 +26,17 @@ describe("protected preview verifier boundaries",()=>{
   for(const status of [302,303,307,308])expect(recognizeVercelProtection(status,undefined,origin).barrierObserved).toBe(false);
   expect(recognizeVercelProtection(302,sso(),"https://other.invalid").barrierObserved).toBe(false);
  });
- it("allows only documentation and the four exact reviewed harness paths between source pins",()=>{
+ it("allows documentation and the four original reviewed harness paths between source pins",()=>{
   const paths=["docs/rc1/b51-b75/HANDOFF.md","scripts/verify-protected-preview.mjs","scripts/verify-protected-preview.d.mts","tests/protected-preview-verifier.test.ts","scripts/summarize-verification.mjs"];
   expect(reviewVerifierDelta(paths)).toEqual({applicationRuntimeByteIdentical:true,reviewedHarnessDelta:paths.map(path=>({path,kind:path.startsWith("docs/")?"documentation":"verifier_harness"}))});
   expect(reviewVerifierDelta([])).toEqual({applicationRuntimeByteIdentical:true,reviewedHarnessDelta:[]});
+ });
+ it("permits the three exact reviewed operating measurement tool paths without granting runtime changes",()=>{
+  const paths=["scripts/operating-assurance.mjs","scripts/operating-assurance.d.mts","tests/operating-assurance.test.ts"];
+  expect(reviewVerifierDelta(paths)).toEqual({applicationRuntimeByteIdentical:true,reviewedHarnessDelta:paths.map(path=>({path,kind:"verifier_harness"}))});
+  for(const path of ["scripts/operating-assurance-other.mjs","scripts/operating-assurance.ts","tests/operating-assurance-extra.test.ts","lib/operating-assurance.ts"]){
+   expect(()=>reviewVerifierDelta([...paths,path]),path).toThrow(/outside the approved/);
+  }
  });
  it("rejects application, SQL, environment, workflow and disguised source changes",()=>{
   for(const path of ["app/page.tsx","lib/env.ts","supabase/migrations/055.sql",".env.example",".github/workflows/browser-assurance.yml","scripts/other.mjs","tests/other.test.ts","vercel.json","docs-other/fake.md","docs/../app/page.tsx","docs\\fake.md",""]){

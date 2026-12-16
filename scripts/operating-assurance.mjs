@@ -82,20 +82,38 @@ export function sampleStats(values){
  if(!n)return {n:0,min:null,median:null,p95:null,max:null,mean:null};
  return {n,min:sorted[0],median:n%2?sorted[(n-1)/2]:(sorted[n/2-1]+sorted[n/2])/2,p95:sorted[Math.ceil(n*.95)-1],max:sorted[n-1],mean:sorted.reduce((a,b)=>a+b,0)/n};
 }
-const observed=(values)=>values===undefined?{recorded:false,...sampleStats([])}:{recorded:true,...sampleStats(values)};
+const observed=(values)=>({recorded:values!==undefined&&values.length>0,inputRecorded:values!==undefined,inputRows:values?.length??0,eligible:values?.length??0,excludedMissing:0,excludedRescheduled:0,exclusionReasons:{},...sampleStats(values??[])});
 function duration(start,end,label){
  if(start===undefined||end===undefined||start===null||end===null)return null;
  assert.ok(typeof start==='string'&&typeof end==='string',label+': timestamp strings required');const value=Date.parse(end)-Date.parse(start);return number(value,label);
 }
 function recordedTime(value,label){if(value===undefined||value===null)return null;assert.ok(typeof value==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})$/.test(value)&&Number.isFinite(Date.parse(value)),label+': ISO timestamp required');return value;}
-function fieldSamples(rows,key){
- if(rows===undefined||rows===null)return undefined;assert.ok(Array.isArray(rows),'Measurement rows required');return rows.map(row=>{
-  const value=object(row,'measurement')[key];
-  // PostgreSQL NUMERIC is intentionally serialized as a decimal string by pg.
-  // Only that explicit representation is accepted; null/empty never become zero.
-  if(typeof value==='string'){assert.ok(value.length<=40&&/^(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$/.test(value),key+': canonical nonnegative decimal required');return number(Number(value),key);}
-  return number(value,key);
- });
+function fieldObservation(rows,key,timestamps,{rescheduledQueue=false}={}){
+ if(rows===undefined||rows===null)return observed(undefined);
+ assert.ok(Array.isArray(rows),'Measurement rows required');const values=[],exclusionReasons={};let excludedMissing=0,excludedRescheduled=0;
+ const exclude=reason=>{exclusionReasons[reason]=(exclusionReasons[reason]??0)+1;};
+ for(const raw of rows){
+  const row=object(raw,'measurement'),value=row[key];let parsed=null;
+  // PostgreSQL NUMERIC may be signed when a reschedule moved current due_at
+  // beyond the prior claim. Parse strictly before deciding sample eligibility.
+  if(value!==undefined&&value!==null){
+   if(typeof value==='string')assert.ok(value.length<=40&&/^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$/.test(value)&&!/^\-0(?:\.0+)?$/.test(value),key+': canonical decimal required');
+   else assert.equal(typeof value,'number',key+': finite numeric sample required');
+   parsed=typeof value==='string'?Number(value):value;assert.ok(Number.isFinite(parsed),key+': finite numeric sample required');
+  }
+  const times=timestamps.map(field=>recordedTime(row[field],key+'.'+field));
+  if(parsed!==null&&parsed<0){
+   if(rescheduledQueue&&row.status==='scheduled'&&(row.finished_at===null||row.finished_at===undefined)&&times.every(time=>time!==null)&&Date.parse(times[0])>Date.parse(times[1])){
+    excludedRescheduled++;exclude('rescheduled_current_due_after_prior_claim');continue;
+   }
+   number(parsed,key); // Every other negative value remains a schema failure.
+  }
+  if(parsed===null||times.some(time=>time===null)){
+   excludedMissing++;exclude(parsed===null?(times.some(time=>time===null)?'missing_value_and_timestamp':'missing_value'):'missing_timestamp');continue;
+  }
+  values.push(number(parsed,key));
+ }
+ return {...observed(values),inputRows:rows.length,excludedMissing,excludedRescheduled,exclusionReasons};
 }
 function tenantFootprint(value){
  if(value===undefined||value===null)return null;object(value,'tenant footprint');assert.ok(Array.isArray(value.tables)&&value.tables.length<=5,'Bounded logical footprint required');const seen=new Set(),allowed=['agents','events','evidence','workflow_runs','workflow_steps'];
@@ -124,10 +142,10 @@ export function summarizeOperationalEvidence(golden,restore,options={}){
     observedRuntimeCompletionsPerSecond:windowMs>0&&known.length===authenticated.length?completions/(windowMs/1000):null,
     meaning:'Existing runtime acknowledgments, including rescheduling semantics; not business transactions or capacity. Denominator is the explicitly recorded monotonic journey duration, including fixture-human waits/faults.'},
    decisionHttpMs:observed(nonBarrier.map(r=>number(r.durationMs,'decision duration'))),excludedDeliberateDecisionBarriers:gateway.length-nonBarrier.length,
-   queueLagMs:observed(fieldSamples(m.stepTimings,'queue_lag_ms')),claimExecutionMs:observed(fieldSamples(m.stepTimings,'observed_execution_ms')),
-   containmentAckMs:observed(fieldSamples(m.containmentTimings,'ack_latency_ms')),notificationQueueToFixtureAcceptanceMs:observed(fieldSamples(m.notificationTimings,'queueToProviderAcceptanceMs')),
+   queueLagMs:fieldObservation(m.stepTimings,'queue_lag_ms',['due_at','last_claim_at'],{rescheduledQueue:true}),claimExecutionMs:fieldObservation(m.stepTimings,'observed_execution_ms',['last_claim_at','finished_at']),
+   containmentAckMs:fieldObservation(m.containmentTimings,'ack_latency_ms',['local_block_at','connector_ack_at']),notificationQueueToFixtureAcceptanceMs:fieldObservation(m.notificationTimings,'queueToProviderAcceptanceMs',['queuedAt','acceptedAt']),
    lifecycleElapsedMs:{recordedJourney:duration(m.startedAt,m.completedAt,'journey'),onboardingToMonitoring:duration(m.onboardingStartedAt,m.monitoringReadyAt,'monitoring'),onboardingToReviewedProtection:duration(m.onboardingStartedAt,m.protectionReadyAt,'protection'),onboardingToSignedAudit:duration(m.onboardingStartedAt,m.auditCompletedAt,'audit')},
-   finalQueue:m.finalQueue===undefined||m.finalQueue===null?null:Object.fromEntries(['queue_depth','due','scheduled','leased','expired_leases','retries','dead_letters','approval_waiting'].map(key=>[key,m.finalQueue[key]===undefined?null:safe(m.finalQueue[key],key)])),
+   finalQueue:m.finalQueue===undefined||m.finalQueue===null?null:Object.fromEntries(['queue_depth','due','scheduled','leased','expired_leases','retries','dead_letters','approval_waiting'].map(key=>{const runtime=m.finalQueue.runtime??m.finalQueue;return [key,runtime[key]===undefined||runtime[key]===null?null:safe(runtime[key],key)];})),
    scheduledHarnessDelayMs:m.scheduledHarnessDelayMs===undefined?null:number(m.scheduledHarnessDelayMs,'harness interval'),tenantFootprint:tenantFootprint(m.tenantFootprint),providerChargedCost:null,customerEffortMinutes:null};
  }
  if(restore!==undefined&&restore!==null){

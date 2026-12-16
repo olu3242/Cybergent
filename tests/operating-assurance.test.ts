@@ -52,10 +52,42 @@ describe('B62/B71 offline operating measurement and declared-input economics',()
   const reversed=trace();reversed.measurements.completedAt='2026-12-15T19:59:59Z';expect(()=>summarizeOperationalEvidence(reversed)).toThrow(/nonnegative/);
  });
  it('accepts actual PostgreSQL decimal timings without coercing missing observations to zero',()=>{
-  const input={...trace(),measurements:{...trace().measurements,stepTimings:[{queue_lag_ms:'0.000',observed_execution_ms:'1.250'}],containmentTimings:[{ack_latency_ms:'38.348000'}],tenantFootprint:{observedAt:'2026-12-15T20:00:02Z',tables:[{table:'agents',rows:'2',logicalJsonBytes:'16'}]}}};
+  const input={...trace(),measurements:{...trace().measurements,stepTimings:[{queue_lag_ms:'0.000',observed_execution_ms:'1.250',due_at:'2026-12-15T20:00:00Z',last_claim_at:'2026-12-15T20:00:00Z',finished_at:'2026-12-15T20:00:01Z'}],containmentTimings:[{ack_latency_ms:'38.348000',local_block_at:'2026-12-15T20:00:00Z',connector_ack_at:'2026-12-15T20:00:01Z'}],tenantFootprint:{observedAt:'2026-12-15T20:00:02Z',tables:[{table:'agents',rows:'2',logicalJsonBytes:'16'}]}}};
   expect(summarizeOperationalEvidence(input).metrics?.queueLagMs).toMatchObject({recorded:true,n:1,mean:0});
   expect(summarizeOperationalEvidence(input).metrics?.tenantFootprint).toMatchObject({completeTables:false,totalLogicalJsonBytes:null,tables:[{table:'agents',rows:2,logicalJsonBytes:16}]});
   input.measurements.stepTimings[0]!.queue_lag_ms='';expect(()=>summarizeOperationalEvidence(input)).toThrow(/canonical/);
+ });
+ it('accounts for rescheduled prior claims and missing ACK/completion/provider timestamps without measuring them as zero',()=>{
+  const start='2026-12-16T02:48:33.001Z',finish='2026-12-16T02:48:33.101Z';
+  const input={...trace(),measurements:{...trace().measurements,
+   stepTimings:[{status:'done',due_at:start,last_claim_at:start,finished_at:finish,queue_lag_ms:'0.000000',observed_execution_ms:'100.000000'},
+    {status:'scheduled',due_at:'2026-12-16T03:03:33.023Z',last_claim_at:start,finished_at:null,queue_lag_ms:'-900022.056000',observed_execution_ms:null},
+    {status:'scheduled',due_at:'2026-12-16T14:48:33.028Z',last_claim_at:start,finished_at:null,queue_lag_ms:'-43200026.695000',observed_execution_ms:null}],
+   containmentTimings:[{local_block_at:start,connector_ack_at:null,ack_latency_ms:null},{local_block_at:start,connector_ack_at:finish,ack_latency_ms:'100.000000'}],
+   notificationTimings:[{queuedAt:start,acceptedAt:null,queueToProviderAcceptanceMs:0},{queuedAt:start,acceptedAt:finish,queueToProviderAcceptanceMs:100}],
+   finalQueue:{runtime:{queue_depth:7,due:0,scheduled:7,leased:0,expired_leases:0,retries:0,dead_letters:0,approval_waiting:0}},
+  }};
+  const result=summarizeOperationalEvidence(input).metrics;
+  expect(result?.queueLagMs).toMatchObject({recorded:true,inputRecorded:true,inputRows:3,eligible:1,n:1,excludedMissing:0,excludedRescheduled:2,exclusionReasons:{rescheduled_current_due_after_prior_claim:2},mean:0});
+  expect(result?.claimExecutionMs).toMatchObject({inputRows:3,eligible:1,excludedMissing:2,excludedRescheduled:0,exclusionReasons:{missing_value_and_timestamp:2},mean:100});
+  expect(result?.containmentAckMs).toMatchObject({inputRows:2,eligible:1,excludedMissing:1,mean:100});
+  expect(result?.notificationQueueToFixtureAcceptanceMs).toMatchObject({inputRows:2,eligible:1,excludedMissing:1,exclusionReasons:{missing_timestamp:1},mean:100});
+  expect(result?.finalQueue).toMatchObject({queue_depth:7,due:0,scheduled:7,leased:0});
+ });
+ it('reports all missing samples as unmeasured with complete exclusion denominators',()=>{
+  const input={...trace(),measurements:{...trace().measurements,stepTimings:[{queue_lag_ms:null,observed_execution_ms:null,due_at:null,last_claim_at:null,finished_at:null}],containmentTimings:[{local_block_at:null,connector_ack_at:null,ack_latency_ms:null}],notificationTimings:[{queuedAt:null,acceptedAt:null,queueToProviderAcceptanceMs:null}]}};
+  const result=summarizeOperationalEvidence(input).metrics;
+  for(const metric of [result?.queueLagMs,result?.claimExecutionMs,result?.containmentAckMs,result?.notificationQueueToFixtureAcceptanceMs])expect(metric).toMatchObject({recorded:false,inputRecorded:true,inputRows:1,eligible:0,n:0,excludedMissing:1,excludedRescheduled:0,mean:null,p95:null,exclusionReasons:{missing_value_and_timestamp:1}});
+ });
+ it('still rejects completed/current-eligible negative samples and noncanonical PostgreSQL decimals',()=>{
+  const start='2026-12-16T02:48:33.001Z',later='2026-12-16T03:03:33.023Z';
+  for(const row of [{status:'done',due_at:later,last_claim_at:start,finished_at:later,queue_lag_ms:'-1.000',observed_execution_ms:'1.0'},
+   {status:'scheduled',due_at:start,last_claim_at:later,finished_at:null,queue_lag_ms:-1,observed_execution_ms:null},
+   {status:'scheduled',due_at:later,last_claim_at:start,finished_at:later,queue_lag_ms:'-1.0',observed_execution_ms:'1.0'},
+   {status:'done',due_at:start,last_claim_at:start,finished_at:later,queue_lag_ms:'1.0',observed_execution_ms:'-1.0'}]){
+   expect(()=>summarizeOperationalEvidence({...trace(),measurements:{...trace().measurements,stepTimings:[row]}})).toThrow(/nonnegative/);
+  }
+  for(const value of ['', '1e3','+1',' 1','01','-0.000','NaN'])expect(()=>summarizeOperationalEvidence({...trace(),measurements:{...trace().measurements,stepTimings:[{due_at:start,last_claim_at:start,finished_at:later,queue_lag_ms:value,observed_execution_ms:'1'}]}})).toThrow(/canonical/);
  });
  it('does not manufacture missing completion counts or a current restore source',()=>{
   const partial=trace();delete (partial.ticks[2]!.body as {workflows?:unknown}).workflows;expect(summarizeOperationalEvidence(partial).metrics?.scheduler.observedRuntimeCompletionsPerSecond).toBeNull();
