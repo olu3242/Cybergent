@@ -1,0 +1,36 @@
+{
+  "type": "authorized-protected-preview-browser-verification",
+  "expectedSource": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+  "deploymentId": "dpl_BQM7PGkZnUG4N7Gyyw8TD3E694Db",
+  "origin": "https://cybergents-staging-9el6lkwtl-eduradiusllc.vercel.app",
+  "startedAt": "2026-12-16T03:06:30.270Z",
+  "complete": false,
+  "status": "FAILED",
+  "views": [],
+  "readiness": null,
+  "networkIsolation": {
+    "enforced": true,
+    "blockedOrigins": [],
+    "blockedRequestCount": 0
+  },
+  "limitations": [
+    "Temporary deployment-protection sharing is not application authentication or human MFA.",
+    "Protected preview backend is disabled; demonstration records are samples.",
+    "No email, payment, actual customer submission, hosted enforcement or T28/T32 acceptance is established."
+  ],
+  "actualSource": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+  "sourceDirty": false,
+  "protection": {
+    "anonymousHttpStatus": 302,
+    "barrierObserved": false
+  },
+  "failure": {
+    "phase": "anonymous protection barrier",
+    "reason": "Anonymous deployment protection barrier was not observed"
+  },
+  "cleanup": {
+    "ownedBrowserPid": null,
+    "browserExitObserved": null
+  },
+  "completedAt": "2026-12-16T03:06:31.596Z"
+}

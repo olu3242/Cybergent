@@ -4,10 +4,28 @@ import {execFileSync} from 'node:child_process';
 import {mkdir,writeFile,lstat,realpath} from 'node:fs/promises';
 import {resolve,relative,dirname,join,isAbsolute,sep} from 'node:path';
 import {createHash} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
 
-// Playwright debug logging could otherwise print the temporary navigation URL.
-delete process.env.DEBUG;delete process.env.PWDEBUG;
 const root=resolve(import.meta.dirname,'..'),limit=16384;
+/** Only retain tokenless facts from an observed deployment-protection response. */
+export function recognizeVercelProtection(status,location,expectedOrigin){
+ const rejected={anonymousHttpStatus:status,barrierObserved:false,barrierKind:'unrecognized'};
+ let expected;try{expected=new URL(expectedOrigin);}catch{return rejected;}
+ if(expected.protocol!=='https:'||expected.origin!==expectedOrigin||expected.pathname!=='/'||expected.search||expected.hash||expected.username||expected.password||!/^cybergents-staging-[a-z0-9-]+-eduradiusllc\.vercel\.app$/.test(expected.hostname))return rejected;
+ if(status===401||status===403)return{...rejected,barrierObserved:true,barrierKind:'http_denial'};
+ if(![302,303,307,308].includes(status)||typeof location!=='string'||location.length>16384||location.includes('#')||location.includes('\\')||/[\u0000-\u0020\u007f]/.test(location))return rejected;
+ let redirect;try{redirect=new URL(location);}catch{return rejected;}
+ if(redirect.origin!=='https://vercel.com'||redirect.pathname!=='/sso-api'||redirect.username||redirect.password||redirect.hash)return rejected;
+ const entries=[...redirect.searchParams];
+ if(entries.some(([key,value])=>!['url','nonce'].includes(key)||!value||value.length>8192||/[\u0000-\u001f\u007f]/.test(value))||new Set(entries.map(([key])=>key)).size!==entries.length||redirect.searchParams.getAll('url').length!==1||redirect.searchParams.get('url')!==expectedOrigin+'/')return rejected;
+ return{anonymousHttpStatus:status,barrierObserved:true,barrierKind:'vercel_sso_redirect',redirectOrigin:redirect.origin,redirectPath:redirect.pathname,targetOrigin:expected.origin};
+}
+const harnessPaths=new Set(['scripts/verify-protected-preview.mjs','scripts/verify-protected-preview.d.mts','tests/protected-preview-verifier.test.ts','scripts/summarize-verification.mjs']);
+/** A new verifier may inspect an unchanged deployed app; all other deltas fail closed. */
+export function reviewVerifierDelta(paths){
+ if(!Array.isArray(paths)||paths.some(path=>typeof path!=='string'||!path||path.includes('\\')||/(?:^|\/)\.{1,2}(?:\/|$)/.test(path)||!(path.startsWith('docs/')&&path.length>5||harnessPaths.has(path))))throw new Error('Verifier revision changes files outside the approved documentation and verifier harness');
+ return{applicationRuntimeByteIdentical:true,reviewedHarnessDelta:paths.map(path=>({path,kind:path.startsWith('docs/')?'documentation':'verifier_harness'}))};
+}
 async function inputLine(){return new Promise((done,fail)=>{
  let value='';const timer=setTimeout(()=>finish(new Error('Verifier input deadline')),60000);
  function finish(error,result){clearTimeout(timer);process.stdin.off('data',data);process.stdin.off('end',end);process.stdin.pause();if(error)fail(error);else done(result);}
@@ -23,6 +41,8 @@ async function settledReveals(page){
 function requireFact(condition,message){if(!condition)throw new Error(message);}
 const slash=value=>value.split(sep).join('/');
 async function run(){
+ // Playwright debug logging could otherwise print the temporary navigation URL.
+ delete process.env.DEBUG;delete process.env.PWDEBUG;
  console.log(JSON.stringify({state:'awaiting_preview_verification_input'}));
  let input;try{input=JSON.parse(await inputLine());}catch{throw new Error('Invalid or missing protected preview verifier input');}
  requireFact(input&&typeof input==='object'&&!Array.isArray(input)&&Object.keys(input).length===4&&['url','expectedSource','deploymentId','output'].every(key=>typeof input[key]==='string'),'Invalid protected preview verifier fields');
@@ -37,6 +57,7 @@ async function run(){
  for(let parent=dirname(output);parent!==root;parent=dirname(parent)){try{const item=await lstat(parent);requireFact(item.isDirectory()&&!item.isSymbolicLink(),'Evidence ancestor must be a regular directory');}catch(error){if(error.code!=='ENOENT')throw error;}}
  await mkdir(dirname(output),{recursive:true});requireFact(slash(relative(await realpath(root),await realpath(dirname(output)))).startsWith('docs/rc1/b51-b75/evidence/'),'Evidence parent resolved outside workspace');await mkdir(output);
  const report={type:'authorized-protected-preview-browser-verification',expectedSource:input.expectedSource,deploymentId:input.deploymentId,origin,startedAt:new Date().toISOString(),complete:false,status:'FAILED',views:[],readiness:null,networkIsolation:{enforced:true,blockedOrigins:[],blockedRequestCount:0},limitations:['Temporary deployment-protection sharing is not application authentication or human MFA.','Protected preview backend is disabled; demonstration records are samples.','No email, payment, actual customer submission, hosted enforcement or T28/T32 acceptance is established.']};
+ Object.assign(report,{expectedDeploymentSource:input.expectedSource,actualVerifierSource:null,applicationRuntimeByteIdentical:null,reviewedHarnessDelta:null});
  let browserServer,context,anonymous,closing,timedOut=false,phase='source check',firstSharedNavigation=true;
  const close=()=>closing??=(async()=>{
   if(anonymous)await bounded('anonymous request cleanup',anonymous.dispose(),3000).catch(()=>undefined);
@@ -46,11 +67,14 @@ async function run(){
  const overall=setTimeout(()=>{timedOut=true;void close();},240000);
  const signal=()=>{timedOut=true;void close();};process.once('SIGINT',signal);process.once('SIGTERM',signal);
  try{
-  const actualSource=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();requireFact(actualSource===input.expectedSource,'Local verifier source differs from approved deployment source');
+  const actualVerifierSource=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();requireFact(/^[a-f0-9]{40}$/.test(actualVerifierSource),'Invalid actual verifier source');
+  report.actualVerifierSource=actualVerifierSource;
+  const changedPaths=execFileSync('git',['diff','--no-renames','--name-only','-z',`${input.expectedSource}..${actualVerifierSource}`,'--'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean);
+  const reviewedDelta=reviewVerifierDelta(changedPaths);
   const dirty=execFileSync('git',['status','--porcelain','--untracked-files=normal','--','app','components','lib','tests','scripts','supabase','sdk','.github','middleware.ts','instrumentation.ts','vitest.config.mts','.env.example','.gitattributes','vercel.json','package.json','package-lock.json','public','styles','types','brand/colors.json','tsconfig.json','next.config.ts','next.config.mjs','next.config.js','tailwind.config.ts','postcss.config.mjs','postcss.config.js','eslint.config.mjs','eslint.config.js'],{cwd:root,encoding:'utf8'}).trim();requireFact(dirty==='','Clean frozen source required for protected preview verification');
-  report.actualSource=actualSource;report.sourceDirty=false;
+  report.actualVerifierSource=actualVerifierSource;report.expectedDeploymentSource=input.expectedSource;Object.assign(report,reviewedDelta);report.sourceDirty=false;
   const {chromium,request}=await import('@playwright/test'),{default:AxeBuilder}=await import('@axe-core/playwright');
-  phase='anonymous protection barrier';anonymous=await request.newContext({ignoreHTTPSErrors:false});const barrier=await anonymous.get(origin+'/',{timeout:10000,maxRedirects:0});report.protection={anonymousHttpStatus:barrier.status(),barrierObserved:[401,403,307,308].includes(barrier.status())};requireFact(report.protection.barrierObserved,'Anonymous deployment protection barrier was not observed');await anonymous.dispose();anonymous=undefined;
+  phase='anonymous protection barrier';anonymous=await request.newContext({ignoreHTTPSErrors:false});const barrier=await anonymous.get(origin+'/',{timeout:10000,maxRedirects:0});report.protection=recognizeVercelProtection(barrier.status(),barrier.headers().location,origin);requireFact(report.protection.barrierObserved,'Anonymous deployment protection barrier was not observed');await anonymous.dispose();anonymous=undefined;
   phase='owned Chrome launch';browserServer=await chromium.launchServer({channel:'chrome',headless:true,timeout:30000});if(timedOut){await browserServer.kill();throw new Error('Overall verification deadline exceeded');}
   const browser=await chromium.connect(browserServer.wsEndpoint(),{timeout:10000});context=await browser.newContext({viewport:{width:1440,height:1050},colorScheme:'dark',reducedMotion:'reduce',timezoneId:'UTC',serviceWorkers:'block'});
   const blocked=new Set();let blockedCount=0;
@@ -84,4 +108,4 @@ async function run(){
  }catch(error){report.failure={phase,reason:sanitize(timedOut?'Overall verification deadline exceeded':error instanceof Error?error.message:'Unknown verifier failure')};process.exitCode=1;}
  finally{clearTimeout(overall);process.off('SIGINT',signal);process.off('SIGTERM',signal);await close();const owned=browserServer?.process();report.cleanup={ownedBrowserPid:owned?.pid??null,browserExitObserved:owned?owned.exitCode!==null||owned.signalCode!==null:null};if(report.complete&&report.cleanup.browserExitObserved!==true){report.complete=false;report.status='FAILED';report.failure={phase:'cleanup',reason:'Owned browser exit was not observed'};process.exitCode=1;}report.completedAt=new Date().toISOString();await writeFile(join(output,'protected-preview-result.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});if(!report.complete)await writeFile(join(output,'protected-preview-failure.json'),JSON.stringify({expectedSource:input.expectedSource,deploymentId:input.deploymentId,origin,...report.failure,recordedAt:report.completedAt},null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({complete:report.complete,status:report.status,sourceRevision:input.expectedSource,deploymentId:input.deploymentId,views:report.views.length,output:part}));}
 }
-await run().catch(()=>{console.error('Protected preview verifier rejected its input or could not create fresh evidence');process.exitCode=1;});
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)await run().catch(()=>{console.error('Protected preview verifier rejected its input or could not create fresh evidence');process.exitCode=1;});
