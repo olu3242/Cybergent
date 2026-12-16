@@ -24,6 +24,10 @@ let outputLog='';for(const stream of [child.stdout,child.stderr])stream.on('data
 let browserServer,browser,currentContext,closing;const abort=new AbortController();
 const delay=ms=>new Promise(done=>setTimeout(done,ms));
 async function bounded(label,promise,ms){let timer;try{return await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(`${label} exceeded ${ms}ms`)),ms);})]);}finally{clearTimeout(timer);}}
+async function settledReveals(page){
+ await page.waitForFunction(()=>[...document.querySelectorAll('[data-reveal]')].every(node=>{const style=getComputedStyle(node);return style.opacity==='1'&&(style.transform==='none'||new DOMMatrixReadOnly(style.transform).isIdentity);}),undefined,{timeout:10000});
+ return page.evaluate(()=>{const nodes=[...document.querySelectorAll('[data-reveal]')];return{observed:nodes.length,settled:nodes.filter(node=>{const style=getComputedStyle(node);return style.opacity==='1'&&(style.transform==='none'||new DOMMatrixReadOnly(style.transform).isIdentity);}).length};});
+}
 async function cleanup(){return closing??=(async()=>{
  abort.abort();if(currentContext)await bounded('context cleanup',currentContext.close(),3000).catch(()=>undefined);
  if(browserServer)await bounded('browser cleanup',browserServer.close(),3000).catch(()=>bounded('owned browser kill',browserServer.kill(),5000).catch(()=>browserServer.process().kill('SIGKILL')));
@@ -49,11 +53,13 @@ try{
   const observations=[];
   for(const viewport of [{width:1440,height:1050},{width:390,height:844}]){
    await page.setViewportSize(viewport);await page.evaluate(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=innerHeight*.8){scrollTo(0,y);await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));}scrollTo(0,0);});
-   // Wait for the finite real opacity transition, rather than disabling it.
-   await page.locator('h1').first().waitFor();
+   // Observe the finite real transition for every reveal; do not alter motion.
+   const reveals=await settledReveals(page);assert.equal(reveals.settled,reveals.observed);if(item.name==='landing')assert.ok(reveals.observed>0,'Landing reveal markers must be present');
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);assert.equal(overflow,false,'Public horizontal overflow');
-   const axe=await bounded('public accessibility',new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze(),45000);assert.equal(axe.violations.length,0,JSON.stringify(axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))));
-   const name=item.name+(viewport.width===390?'-mobile':'')+'.png',bytes=await page.screenshot({fullPage:true});await writeFile(join(directory,name),bytes,{flag:'wx'});observations.push({viewport,horizontalOverflow:overflow,axeViolations:axe.violations.length,axePasses:axe.passes.length,axeIncomplete:axe.incomplete.length,screenshot:name,sha256:createHash('sha256').update(bytes).digest('hex')});
+   const axe=await bounded('public accessibility',new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze(),45000);
+   if(axe.violations.length){const artifact=item.name+'-'+viewport.width+'-accessibility-failure.json';await writeFile(join(directory,artifact),JSON.stringify({view:item.name,path:item.path,viewport,recordedAt:new Date().toISOString(),reveals,violations:axe.violations,documentHtml:await page.content()},null,2)+'\n',{flag:'wx'});report.accessibilityFailure={artifact,view:item.name,viewport};}
+   assert.equal(axe.violations.length,0,JSON.stringify(axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))));
+   const name=item.name+(viewport.width===390?'-mobile':'')+'.png',bytes=await page.screenshot({fullPage:true});await writeFile(join(directory,name),bytes,{flag:'wx'});observations.push({viewport,reveals,horizontalOverflow:overflow,axeViolations:axe.violations.length,axePasses:axe.passes.length,axeIncomplete:axe.incomplete.length,screenshot:name,sha256:createHash('sha256').update(bytes).digest('hex')});
   }
   assert.deepEqual(errors,[]);const view={...item,observedStatus:response.status(),fonts,hydrationInteraction,observations};report.views.push(view);await writeFile(join(directory,item.name+'.result.json'),JSON.stringify(view,null,2)+'\n',{flag:'wx'});await bounded('public view cleanup',currentContext.close(),3000);currentContext=undefined;
  }

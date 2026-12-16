@@ -1,5 +1,13 @@
 # Security invariants
 
+## B51–B75 application of existing controls
+
+Optional provider permission observations remain candidates, separate from agent identity, consent, approval and business-execution authority. Current owner/installation/lease expiry fences observations; revocation and restoration cannot revive an earlier optional grant. A Google token absence observation applies only to its exact authenticated customer/user/client readback. It does not prove every credential rotated, a workload stopped or local containment cleared. Lost write responses retain one durable intent and inspect-only reconciliation; unknown effects and reserved budgets survive restore quarantine.
+
+Model reservation replies carry finite existing lease/control/advisory authority. Missing, delayed or expired authority cannot initiate a call or refund an unknown reservation. Whole-response deadlines include streamed bodies and reject monotonic late results even if timer callbacks are delayed. Model outputs and usage remain attributed reports with no security authority. An ordered provider dispatch is not proof of immediate external revocation or a downstream model fence.
+
+Protected application preview availability is separate from backend, identity, scheduler and enforcement readiness. Its private/public restriction flags and empty backend overrides are explicit configuration. Unavailable mandatory verification fails closed; a liveness200, successful build or deployment never certifies a backend or accepts T28/T32. The original normative wording and scenario decisions below remain unchanged.
+
 ## Permanent containment and reinstatement application
 
 Requesting containment is distinct from proving containment. A local stop cannot establish downstream or provider containment. After release dispatch, an earlier hold acknowledgment is historical. Missing or partial release acknowledgment means pending recovery with local admission closed. Reinstatement requires exact independent current authority, fresh material-bound evidence, a monotonic epoch, the complete inspected receiver-generation set and authenticated readback. Restoration cannot resurrect old claims, reviews, optional grants or release commands. Committed operations retain immutable receipts and reconcile without duplication. See [reviewed recovery](../security/REVIEWED_RECOVERY.md). Original IDs and normative wording below are preserved. This application does not accept T32 or authorize release.

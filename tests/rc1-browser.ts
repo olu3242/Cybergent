@@ -56,6 +56,7 @@ export async function captureActualBrowser(caseId:string,pages:{name:string;html
  })();
  activeCaptures.add(close);
  let currentPage="launch",phase="launch",allViewChecksFinished=false;
+ let accessibilityFailure:{artifact:string;viewport:{width:number;height:number};violationIds:string[]}|null=null;
  try{
   browserServer=await chromium.launchServer({...(process.env.CG_BROWSER_CHANNEL==="bundled"?{}:{channel:"chrome"}),headless:true,timeout:30_000});
   if(controller.signal.aborted){await browserServer.kill();throw new Error("Browser launch cancelled during fixture teardown");}
@@ -63,7 +64,7 @@ export async function captureActualBrowser(caseId:string,pages:{name:string;html
   const results=[];
   for(const item of pages){
    if(controller.signal.aborted)throw new Error("Browser capture cancelled during fixture teardown");
-   currentPage=item.name;phase="navigation";const startedAt=new Date().toISOString(),pageStarted=performance.now();
+   currentPage=item.name;phase="navigation";accessibilityFailure=null;const startedAt=new Date().toISOString(),pageStarted=performance.now();
    // A fresh context per view releases DOM/axe memory before the next surface.
    context=await browser.newContext({viewport:{width:1440,height:1050},timezoneId:"UTC",colorScheme:"dark",reducedMotion:"reduce"});
    const page=await context.newPage();page.setDefaultTimeout(15_000);page.setDefaultNavigationTimeout(20_000);
@@ -86,7 +87,12 @@ export async function captureActualBrowser(caseId:string,pages:{name:string;html
    if(options){
     phase="desktop accessibility";
     const axe=await bounded(phase,new AxeBuilder({page:page as unknown as ConstructorParameters<typeof AxeBuilder>[0]["page"]}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze(),45_000,()=>void context?.close().catch(()=>undefined));
-    if(axe.violations.length)throw new Error(`Operational accessibility violations: ${axe.violations.map(v=>v.id).join(",")}`);
+    if(axe.violations.length){
+     const artifact=item.name+"-desktop-accessibility-failure.json",viewport={width:1440,height:1050};
+     await writeFile(resolve(directory,artifact),JSON.stringify({page:item.name,viewport,recordedAt:new Date().toISOString(),violations:axe.violations,documentHtml:await page.content(),transport:"Controlled synthetic scoped SSR; no actual hosted Auth or human acceptance"},null,2)+"\n",{flag:"wx"});
+     accessibilityFailure={artifact,viewport,violationIds:axe.violations.map(v=>v.id)};
+     throw new Error(`Operational accessibility violations: ${axe.violations.map(v=>v.id).join(",")}`);
+    }
     const desktopOverflow=await page.evaluate(()=>globalThis.document.documentElement.scrollWidth>window.innerWidth);if(desktopOverflow)throw new Error("Operational workspace has horizontal desktop overflow");
     desktopAccessibility={viewport:{width:1440,height:1050},horizontalOverflow:desktopOverflow,axeViolations:axe.violations.length,axePasses:axe.passes.length,axeIncomplete:axe.incomplete.length,tags:["wcag2a","wcag2aa","wcag21a","wcag21aa"]};
     await page.setViewportSize({width:390,height:844});
@@ -94,7 +100,12 @@ export async function captureActualBrowser(caseId:string,pages:{name:string;html
     if(overflow)throw new Error("Operational workspace has horizontal mobile overflow");
     phase="mobile accessibility";
     const mobileAxe=await bounded(phase,new AxeBuilder({page:page as unknown as ConstructorParameters<typeof AxeBuilder>[0]["page"]}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze(),45_000,()=>void context?.close().catch(()=>undefined));
-    if(mobileAxe.violations.length)throw new Error(`Operational mobile accessibility violations: ${mobileAxe.violations.map(v=>v.id).join(",")}`);
+    if(mobileAxe.violations.length){
+     const artifact=item.name+"-mobile-accessibility-failure.json",viewport={width:390,height:844};
+     await writeFile(resolve(directory,artifact),JSON.stringify({page:item.name,viewport,recordedAt:new Date().toISOString(),violations:mobileAxe.violations,documentHtml:await page.content(),transport:"Controlled synthetic scoped SSR; no actual hosted Auth or human acceptance"},null,2)+"\n",{flag:"wx"});
+     accessibilityFailure={artifact,viewport,violationIds:mobileAxe.violations.map(v=>v.id)};
+     throw new Error(`Operational mobile accessibility violations: ${mobileAxe.violations.map(v=>v.id).join(",")}`);
+    }
     const mobile=resolve(directory,item.name+"-mobile.png");
     await writeFile(mobile,await page.screenshot({fullPage:true}),{flag:"wx"});
     responsive={viewport:{width:390,height:844},horizontalOverflow:overflow,screenshot:relative(root,mobile).replaceAll("\\","/"),sha256:createHash("sha256").update(await readFile(mobile)).digest("hex"),axeViolations:mobileAxe.violations.length,axePasses:mobileAxe.passes.length,axeIncomplete:mobileAxe.incomplete.length,tags:["wcag2a","wcag2aa","wcag21a","wcag21aa"]};
@@ -106,7 +117,7 @@ export async function captureActualBrowser(caseId:string,pages:{name:string;html
    await bounded("view cleanup",context.close(),3000);context=undefined;
   }
   allViewChecksFinished=true;return results;
- }catch(error){await writeFile(resolve(directory,"capture-failure.json"),JSON.stringify({status:"FAILED",page:currentPage,phase,recordedAt:new Date().toISOString(),reason:error instanceof Error?error.message.slice(0,1000):"Unknown capture error",completedPackage:false},null,2)+"\n",{flag:"wx"});throw error;}
+ }catch(error){await writeFile(resolve(directory,"capture-failure.json"),JSON.stringify({status:"FAILED",page:currentPage,phase,recordedAt:new Date().toISOString(),reason:error instanceof Error?error.message.slice(0,1000):"Unknown capture error",accessibilityFailure,completedPackage:false},null,2)+"\n",{flag:"wx"});throw error;}
  finally{
   try{await close();}finally{activeCaptures.delete(close);server.closeAllConnections();await new Promise<void>((done,reject)=>server.close(error=>error?reject(error):done()));}
   const ownedProcess=browserServer?.process(),browserExitObserved=ownedProcess?ownedProcess.exitCode!==null||ownedProcess.signalCode!==null:null;

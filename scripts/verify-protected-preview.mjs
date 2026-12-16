@@ -16,6 +16,10 @@ async function inputLine(){return new Promise((done,fail)=>{
  process.stdin.setEncoding('utf8');process.stdin.on('data',data);process.stdin.once('end',end);process.stdin.resume();
 });}
 async function bounded(label,promise,ms){let timer;try{return await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(`${label} deadline exceeded`)),ms);})]);}finally{clearTimeout(timer);}}
+async function settledReveals(page){
+ await page.waitForFunction(()=>[...document.querySelectorAll('[data-reveal]')].every(node=>{const style=getComputedStyle(node);return style.opacity==='1'&&(style.transform==='none'||new DOMMatrixReadOnly(style.transform).isIdentity);}),undefined,{timeout:10000});
+ return page.evaluate(()=>{const nodes=[...document.querySelectorAll('[data-reveal]')];return{observed:nodes.length,settled:nodes.filter(node=>{const style=getComputedStyle(node);return style.opacity==='1'&&(style.transform==='none'||new DOMMatrixReadOnly(style.transform).isIdentity);}).length};});
+}
 function requireFact(condition,message){if(!condition)throw new Error(message);}
 const slash=value=>value.split(sep).join('/');
 async function run(){
@@ -67,9 +71,10 @@ async function run(){
    const response=await page.goto(origin+item.path,{waitUntil:'domcontentloaded'});requireFact(response?.status()===item.status,'Preview page HTTP status mismatch');requireFact(new URL(page.url()).origin===origin&&!new URL(page.url()).search,'Preview page did not retain its tokenless approved origin');requireFact((await page.locator('body').innerText()).toLowerCase().includes(item.text.toLowerCase()),'Required preview page text missing');
    const fonts=await bounded('preview fonts',page.evaluate(async()=>{const names=['Instrument Sans Variable','Bricolage Grotesque Variable'];for(const family of names)await document.fonts.load(`16px "${family}"`);await document.fonts.ready;return names.map(family=>({family,loaded:[...document.fonts].some(font=>font.family.replaceAll('"','')===family&&font.status==='loaded')}));}),10000);requireFact(fonts.every(font=>font.loaded),'Approved preview typography was not loaded');
    const observations=[];for(const viewport of [{width:1440,height:1050},{width:390,height:844}]){phase=item.name+'-'+viewport.width;await page.setViewportSize(viewport);await page.evaluate(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=innerHeight*.8){scrollTo(0,y);await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));}scrollTo(0,0);});
+    const reveals=await settledReveals(page);requireFact(reveals.settled===reveals.observed&&(item.name!=='landing'||reveals.observed>0),'Preview reveals did not reach their actual completed state');
     const text=await page.locator('body').innerText();requireFact(!secrets.some(secret=>text.includes(secret)||text.includes(encodeURIComponent(secret))),'Temporary share material unexpectedly appeared in rendered content');
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);requireFact(!overflow,'Preview has horizontal viewport overflow');const axe=await bounded('preview accessibility',new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze(),45000);requireFact(axe.violations.length===0,'Preview accessibility violations: '+axe.violations.map(value=>value.id).join(','));
-    const name=item.name+(viewport.width===390?'-mobile':'')+'.png',bytes=await page.screenshot({fullPage:true,timeout:15000});await writeFile(join(output,name),bytes,{flag:'wx'});observations.push({viewport,horizontalOverflow:overflow,axeViolations:axe.violations.length,axePasses:axe.passes.length,axeIncomplete:axe.incomplete.length,screenshot:name,sha256:createHash('sha256').update(bytes).digest('hex')});
+    const name=item.name+(viewport.width===390?'-mobile':'')+'.png',bytes=await page.screenshot({fullPage:true,timeout:15000});await writeFile(join(output,name),bytes,{flag:'wx'});observations.push({viewport,reveals,horizontalOverflow:overflow,axeViolations:axe.violations.length,axePasses:axe.passes.length,axeIncomplete:axe.incomplete.length,screenshot:name,sha256:createHash('sha256').update(bytes).digest('hex')});
    }
    requireFact(errors.length===0,'Preview page emitted errors: '+errors.join(';'));const view={...item,observedStatus:response.status(),url:origin+item.path,fonts,observations,pageErrors:errors};report.views.push(view);await writeFile(join(output,item.name+'.result.json'),JSON.stringify(view,null,2)+'\n',{flag:'wx'});await page.close();
   }

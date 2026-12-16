@@ -47,7 +47,7 @@ export function SecurityInventory({ slug, canEdit }: { slug: string; canEdit: bo
       {!findings.length && <p className="mt-3 text-sm text-ink-muted">No recorded findings. This does not establish safety or complete coverage.</p>}
       <ul className="mt-3 space-y-3">{findings.map((f) => <li key={f.id} className="rounded-lg border border-line p-3 text-sm">
         <b>{f.stable_id}</b> · {f.kind.replaceAll("_", " ")} · {f.severity} · {f.status}
-        <pre className="mt-2 overflow-auto whitespace-pre-wrap text-xs text-ink-muted">{JSON.stringify(f.evidence, null, 2)}</pre>
+        <pre role="region" aria-label="Finding evidence" tabIndex={0} className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent mt-2 overflow-auto whitespace-pre-wrap text-xs text-ink-muted">{JSON.stringify(f.evidence, null, 2)}</pre>
         {canEdit && <form className="mt-3 flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); const form = new FormData(e.currentTarget); void act("findings", { id: f.id, status: form.get("status"), evidence: form.get("evidence") }, "PATCH"); }}>
           <select name="status" aria-label={`Disposition for ${f.kind}`} className={input}><option value="reviewing">Reviewing</option><option value="resolved">Resolved</option><option value="accepted">Accepted residual risk</option></select>
           <input name="evidence" aria-label="Remediation evidence reference" required minLength={8} maxLength={1000} placeholder="Remediation evidence reference" className={input} />

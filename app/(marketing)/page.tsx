@@ -49,13 +49,13 @@ function Steps({ steps, gates = [] }: { steps: [string, string][]; gates?: numbe
   return (
     <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {steps.map(([t, s], i) => (
-        <Reveal key={t} delay={i * 0.04}>
-          <li className={`glass relative h-full p-5 pl-16 ${gates.includes(i) ? "border-ok/50 shadow-[0_0_0_1px_rgba(92,214,155,0.2)]" : ""}`}>
+        <Reveal key={t} delay={i * 0.04} as="li">
+          <div className={`glass relative h-full p-5 pl-16 ${gates.includes(i) ? "border-ok/50 shadow-[0_0_0_1px_rgba(92,214,155,0.2)]" : ""}`}>
             <span className="absolute left-5 top-5 grid h-8 w-8 place-items-center rounded-full border border-line bg-raised font-mono text-sm font-bold text-accent">{i + 1}</span>
             <b className="block font-semibold">{t}</b>
             <span className="text-sm text-ink-muted">{s}</span>
             {gates.includes(i) && <span className="mt-2 block"><StatusChip label="Enforcement gate" tone="ok" /></span>}
-          </li>
+          </div>
         </Reveal>
       ))}
     </ol>
