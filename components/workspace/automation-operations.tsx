@@ -80,7 +80,7 @@ export function AutomationOperations({ view, slug, sample = false }: { view: Aut
       <h2 id="run-evidence-title" className="text-lg font-semibold">Run ordering and evidence</h2>
       <p className="mt-2 text-sm text-ink-muted">Latest 50 runs. Correlation and dependency identifiers record causality; they do not grant execution permission. Worker failure text and untrusted output bodies are omitted.</p>
       <div className="mt-4 space-y-3">{runs.map((run) => <details key={run.id} id={`run-${run.id}`} className="glass p-4">
-        <summary className="cursor-pointer text-sm font-medium">{definitions.find((item) => item.key === run.definition)?.name ?? run.definition} · {run.subjectRef ?? run.id} · {reviewState(run) ?? titleCase(run.status)}</summary>
+        <summary className="cursor-pointer break-words text-sm font-medium">{definitions.find((item) => item.key === run.definition)?.name ?? run.definition} · {run.subjectRef ?? run.id} · {reviewState(run) ?? titleCase(run.status)}</summary>
         <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
           <Item label="Run ID" value={run.id} /><Item label="Correlation" value={run.correlationId ?? "Not recorded"} />
           <Item label="Parent run" value={run.parentRunId ?? "No parent recorded"} /><Item label="Depends on run" value={run.dependsOnRunId ?? "No dependency recorded"} />

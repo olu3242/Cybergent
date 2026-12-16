@@ -25,9 +25,9 @@ export function DataPanel({ title, cols, rows, empty = "No records yet." }: { ti
         </label>
       </header>
       {rows.length === 0 ? <p className="px-5 py-10 text-center text-ink-muted">{empty}</p> : (
-        <table className="w-full text-left text-[0.94rem]">
+        <table className="block w-full text-left text-[0.94rem] md:table">
           <thead className="hidden md:table-header-group"><tr>{cols.map((c) => <th key={c} scope="col" className="px-5 py-3 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-ink-faint">{c}</th>)}</tr></thead>
-          <tbody className="divide-y divide-line">
+          <tbody className="block divide-y divide-line md:table-row-group">
             {shown.map((r, i) => (
               <tr key={i} className="block px-5 py-3 transition hover:bg-white/[0.02] md:table-row md:p-0">
                 {r.map((c, j) => (
@@ -46,8 +46,8 @@ export function DataPanel({ title, cols, rows, empty = "No records yet." }: { ti
 }
 
 function CellView({ c }: { c: Cell }) {
-  if (typeof c === "string") return <span className={c.length < 22 ? "md:whitespace-nowrap" : undefined}>{c}</span>;
+  if (typeof c === "string") return <span className={`min-w-0 break-words${c.length < 22 ? " md:whitespace-nowrap" : ""}`}>{c}</span>;
   if ("chip" in c) return <StatusChip label={c.chip} tone={c.tone} />;
   const body = <><span className="font-medium">{c.text}</span>{"sub" in c && c.sub && <small className="block text-sm text-ink-faint">{c.sub}</small>}</>;
-  return "href" in c ? <Link href={c.href} className="text-ink hover:text-accent">{body}</Link> : <span>{body}</span>;
+  return "href" in c ? <Link href={c.href} className="min-w-0 break-words text-ink hover:text-accent">{body}</Link> : <span className="min-w-0 break-words">{body}</span>;
 }

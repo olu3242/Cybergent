@@ -1,5 +1,17 @@
 # RC04 compatibility and release sequence
 
+## B51–B75 current compatibility boundary
+
+The canonical [manifest](RC04_RELEASE_MANIFEST.json) and [single register](../B01-B20_IMPLEMENTATION_REGISTER.md) own the ending source and actual results. This program starts at2fb2cc6 and preserves compatible I-WAY9e5b44d, SDK0.4.0, execution/fencing3 and conformance/recovery control1. The older source/version observations below are historical snapshots, including their then-current labels; they do not verify a later candidate. Both existing PRs remain draft/unmerged, and I-WAY's observed target `ui-opt-001-010` is not a production authorization.
+
+The full local chain now contains54 ordered migrations. New52 adds exact independently reviewed Google token revocation and immutable one-write/readback evidence;53 adds a separate default-off owner-scoped Microsoft permission observation;54 adds finite provider reservation expiry. Deploy the complete verified chain before its matching workers/API/readers, only under a separate isolated-backend authorization. Preserve existing service-only ACLs, current roles/MFA/revisions, mandatory native admission/epochs/holds, evidence and unknown budget/effect state. There is still one PostgreSQL queue and six specialist identities/12 duties.
+
+The model worker now requires `authority_until` and bounded reservation, invocation and receipt channels. Do not roll back to a worker that ignores that finite boundary while any provider is enabled. Use a compatible forward repair; uncertain calls retain reservations and must not be automatically refunded or redispatched. Google retries are inspect-only after durable intent; missing/late/malformed acknowledgment is not a completed provider action. Source pause, reconfiguration, actor revocation and restoration invalidate the separate Microsoft option; ordinary source reads cannot enable it or widen provider scopes.
+
+The owner authorizes an exact verified-source protected application preview in the existing EduRadius LLC `cybergents-staging` project. Keep both preview restriction flags, empty branch backend overrides and deployment protection; preserve global/production settings and aliases. Application availability and labeled sample routes do not establish hosted backend/I-WAY enforcement, actual Auth/MFA, live providers or human/independent acceptance. T32 remains PARTIAL/UNACCEPTED; T28 NOT RUN; T24/T30 retain approved deferrals and NOT RUN. Hosted backend remains BLOCKED; pilot/live/production NO-GO. [RC05](RC05_STAGING_MIGRATION_ROLLBACK.md) owns activation/quarantine/rollback preparation; no hosted migration or merge is authorized.
+
+## Historical source and release observations
+
 Status: **contract3 preserved; owner-authorized OS01–OS10 local improvements; actual source and verification per manifest; release acceptance blocked**. This is an internal engineering compatibility record for local synthetic verification. Historical CI of an earlier source does not verify a changed candidate. Hosted testing, live activation and production release remain **NO-GO**. A push to an existing draft branch does not authorize merge or deployment.
 
 ## Source authority and current revisions
