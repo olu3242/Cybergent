@@ -1,0 +1,106 @@
+{
+  "recordedAt": "2026-12-16T02:57:33.873Z",
+  "deployment": {
+    "id": "dpl_BQM7PGkZnUG4N7Gyyw8TD3E694Db",
+    "url": "cybergents-staging-9el6lkwtl-eduradiusllc.vercel.app",
+    "target": null,
+    "readyState": "READY",
+    "meta": {
+      "githubCommitRef": "b01-consolidated",
+      "githubCommitSha": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+      "githubCommitMessage": "fix: bound mobile workflow tables and retain full browser diagnostics",
+      "githubRepo": "Cybergent",
+      "githubOrg": "olu3242"
+    },
+    "previewAliases": [
+      "cybergents-staging-git-b01-consolidated-eduradiusllc.vercel.app"
+    ]
+  },
+  "project": {
+    "id": "prj_wtRlB7v3EWRLMU8cOazlZuaaBh1X",
+    "name": "cybergents-staging",
+    "nodeVersion": "22.x",
+    "ssoProtection": {
+      "enabled": true,
+      "deploymentType": "all_except_custom_domains"
+    }
+  },
+  "health": {
+    "recordedAt": "2026-12-16T02:54:59.149Z",
+    "status": 200,
+    "body": {
+      "ok": true,
+      "application": "available",
+      "mode": "protected_preview",
+      "gatewayApi": false,
+      "backend": {
+        "status": "disabled",
+        "verified": false
+      },
+      "hostedCertification": "UNVERIFIED",
+      "releaseDecision": "NO-GO",
+      "sourceRevision": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+      "time": "2026-12-16T02:54:43.842Z"
+    }
+  },
+  "productionAliases": [
+    {
+      "alias": "cybergents-staging.vercel.app",
+      "deploymentId": "dpl_DVePC4q6LrmaBSH2EEmAuxAbWft7",
+      "updatedAt": 1796353593618,
+      "updatedAtUtc": "2026-12-04T03:06:33.618Z",
+      "stillPointsToEarlierDeployment": true
+    },
+    {
+      "alias": "cybergents-staging-eduradiusllc.vercel.app",
+      "deploymentId": "dpl_DVePC4q6LrmaBSH2EEmAuxAbWft7",
+      "updatedAt": 1796353593620,
+      "updatedAtUtc": "2026-12-04T03:06:33.62Z",
+      "stillPointsToEarlierDeployment": true
+    }
+  ],
+  "runtimeLogObservation": {
+    "query": {
+      "environment": "preview",
+      "deploymentId": "dpl_BQM7PGkZnUG4N7Gyyw8TD3E694Db",
+      "levels": [
+        "error",
+        "fatal"
+      ],
+      "groupBy": "level",
+      "lookback": "15m"
+    },
+    "result": "No error/fatal groups returned",
+    "scope": "Limited observed window and readiness request; no backend/hosted business certification"
+  },
+  "build": {
+    "eventCount": 101,
+    "completed": true,
+    "projectSettingsModified": false,
+    "warningOrErrorText": [
+      {
+        "type": "stderr",
+        "text": "Warning: Detected \"engines\": { \"node\": \">=20\" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version"
+      },
+      {
+        "type": "stderr",
+        "text": "npm warn Unknown env config \"cache-dir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options."
+      },
+      {
+        "type": "stderr",
+        "text": "npm warn Unknown env config \"cache-dir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options."
+      }
+    ],
+    "projectConfiguredNodeVersion": "22.x",
+    "actualBuildRuntimeVersion": "Not exposed in connected deployment metadata; engines >=20 advisory retained in raw build events"
+  },
+  "hostedBrowserVerification": "PENDING; waits for owned native verification to finish",
+  "release": {
+    "hostedBackend": "BLOCKED",
+    "T32": "PARTIAL/UNACCEPTED",
+    "T28": "NOT RUN",
+    "pilot": "NO-GO",
+    "liveEnforcement": "NO-GO",
+    "production": "NO-GO"
+  }
+}

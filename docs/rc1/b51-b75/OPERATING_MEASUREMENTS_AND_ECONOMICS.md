@@ -2,6 +2,28 @@
 
 Prepared December 15, 2026 (America/Chicago) for B62/B71. The [single implementation register](../../B01-B20_IMPLEMENTATION_REGISTER.md) owns current completion/release decisions and [the owner action center](../EXTERNAL_BLOCKERS.md) owns unavailable infrastructure, providers and people. This package adds an offline analysis tool over the existing receipts. It creates no execution queue, customer charge, plan, entitlement or authority.
 
+## Current B51–B75 observations
+
+The [sealed ending report](evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-operating-02/operating-assurance.json) was generated at `2026-12-16T03:25:19.589Z` using the committed analysis tool at **`23a27e9901580d629ee40ab1354feaee58429a4a`**. Its application observations and physical restore both belong to **`e14e50c9925e95936a37967dd20f9fa81c3d8acf`**, paired with I-WAY **`9e5b44d4773c8cc8d347018cb82ff783a5ba12a1`**. This is later offline analysis of retained records, not an application rerun at the tool commit. Input paths, raw byte counts and hashes are recorded in the report; its own raw bytes are listed in the [write-once inventory](evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-operating-02/artifact-inventory.json).
+
+| Actual PostgreSQL/loopback observation at e14 | Eligible sample and exclusions | Result and boundary |
+| --- | --- | --- |
+| Scheduler HTTP | 35 requests: 33 HTTP 200, 1 HTTP 401 and 1 HTTP 503; 34 authenticated receipts include the degraded 503 response | Authenticated latency median 39.323ms, p95 98.289ms; neither authentication nor availability success is inferred for all 35 requests |
+| Runtime completion acknowledgments | 93 acknowledgments over the explicitly measured 2,835.466ms monotonic journey | Observed 32.799 acknowledgments/s includes rescheduling semantics; not business transactions, production throughput or capacity |
+| Protected decision HTTP | 14 eligible observations; 0 deliberately held decision barriers excluded | Median 10.090ms, p95 44.261ms; local fixture identities and transport |
+| Queue lag | 94 input rows; 92 eligible; 2 rescheduled rows excluded because their current due time follows the earlier claim | Median 124.575ms, p95 770.145ms; the two negative old-claim comparisons are not eligible latency samples |
+| Claim execution | 94 input rows; 92 eligible; 2 lack both a value and required timestamp | Median 18.898ms, p95 62.670ms; the two missing observations remain unmeasured |
+| Containment acknowledgment | 2 input rows; 1 eligible; 1 lacks acknowledgment timing | The one observed acknowledgment took 15.015ms; the missing acknowledgment stays unmeasured and cannot establish successful containment or T32 acceptance |
+| Notification queue to fixture acceptance | 6 eligible observations | Median 42.5ms, p95 82ms; loopback sink acceptance, not customer delivery |
+| Final queue snapshot | 7 scheduled rows; 0 due, leased, expired leases, retries, dead letters or approval-waiting rows | One final observed state; not a claim that future work or all failures are absent |
+| Synthetic onboarding milestones | Monitoring 1,210ms; reviewed protection 3,086ms; signed audit 3,055ms | Harness milestones; actual customer effort remains null and no real integration-effort or onboarding SLO is inferred |
+| Workspace-filtered footprint | 10 agents; 337 events; 98 evidence rows; 95 workflow runs; 111 workflow steps | Five-table logical JSON payload totals 536,958 bytes; not allocated database size, monthly growth or billed storage |
+| Native physical restore | One 1,550,431-byte archive; 68 evidence rows recovered | Backup 1,963.019ms; restore to fenced review 8,223.888ms; one synthetic local rehearsal, not a hosted RTO/RPO guarantee |
+
+The [raw synthetic journey](evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-49704392627-1/synthetic-smb-service.json) and [archived physical restore receipt](evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-local-01/backup-recovery-report.json) retain the underlying evidence. The archive SHA256 is `883c00ae22ab487c58ffae3067bb8f773f3570351a9776649a3139fc29afa400`. Restore evidence also records 9 unconsumed and 1 already consumed archived claims denied, unresolved budgets/provider intent held, and Microsoft 365 optional permission observations cleared before reviewed recovery. These are controlled local assertions, not independent acceptance.
+
+The ending economics calculation has **17 missing inputs**: revenue, active tenants, fixed overhead, and quantity/rate pairs for all seven variable cost categories. Provider-charged cost and actual customer-effort minutes are also unmeasured. Price, contribution, margin, allocated cost, break-even tenants and operating profit remain null; unknown values are not zero. No infrastructure allocation, invoice, paid model usage, support-time record, customer willingness to pay or commercial viability was established. Pilot, live enforcement and production remain **NO-GO**; hosted, actual human and independent-security acceptance are not inferred from this report.
+
 ## Reproducible measurements
 
 `node scripts/operating-assurance.mjs` reads bounded JSON inside the repository, hashes each input and writes a new output exclusively. It records its actual tool hash, working head and whether the tool bytes belong to that head. A development invocation is not presented as frozen-source execution. An existing output is never overwritten. The tool aggregates supplied observations; it does not independently authenticate transport, signatures or business effects.

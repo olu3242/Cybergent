@@ -1,0 +1,114 @@
+{
+  "applicationSource": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+  "verificationToolingSource": "23a27e9901580d629ee40ab1354feaee58429a4a",
+  "actualHostedVerifierSource": "67d4a3aee93eb64b4b96a7b1930cfe52a08b70cb",
+  "applicationRuntimeByteIdentical": true,
+  "reviewedDelta": [
+    {
+      "path": "docs/rc1/RC01_FINDINGS_REGISTER.csv",
+      "classification": "documentation/evidence"
+    },
+    {
+      "path": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-hosted-01/anonymous-sso-probe-02.json",
+      "classification": "documentation/evidence"
+    },
+    {
+      "path": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-hosted-01/anonymous-sso-probe.json",
+      "classification": "documentation/evidence"
+    },
+    {
+      "path": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-hosted-01/artifact-inventory.json",
+      "classification": "documentation/evidence"
+    },
+    {
+      "path": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-hosted-01/hosted-preview/protected-preview-failure.json",
+      "classification": "documentation/evidence"
+    },
+    {
+      "path": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-hosted-01/hosted-preview/protected-preview-result.json",
+      "classification": "documentation/evidence"
+    },
+    {
+      "path": "scripts/operating-assurance.d.mts",
+      "classification": "verification-only tooling"
+    },
+    {
+      "path": "scripts/operating-assurance.mjs",
+      "classification": "verification-only tooling"
+    },
+    {
+      "path": "scripts/summarize-verification.mjs",
+      "classification": "verification-only tooling"
+    },
+    {
+      "path": "scripts/verify-protected-preview.d.mts",
+      "classification": "verification-only tooling"
+    },
+    {
+      "path": "scripts/verify-protected-preview.mjs",
+      "classification": "verification-only tooling"
+    },
+    {
+      "path": "tests/operating-assurance.test.ts",
+      "classification": "verification-only tooling"
+    },
+    {
+      "path": "tests/protected-preview-verifier.test.ts",
+      "classification": "verification-only tooling"
+    }
+  ],
+  "allowedVerificationFiles": [
+    "scripts/verify-protected-preview.mjs",
+    "scripts/verify-protected-preview.d.mts",
+    "tests/protected-preview-verifier.test.ts",
+    "scripts/summarize-verification.mjs",
+    "scripts/operating-assurance.mjs",
+    "scripts/operating-assurance.d.mts",
+    "tests/operating-assurance.test.ts"
+  ],
+  "files": [
+    {
+      "file": "scripts/verify-protected-preview.mjs",
+      "bytes": 20338,
+      "sha256": "9396e2f91a5c70e4fb3291197bf50df9ddb7313807ed6a539ea1bebfe55e7618",
+      "blob": "b0f6c4fe09b4ae40828e7bbac34838eab4921d1c"
+    },
+    {
+      "file": "scripts/verify-protected-preview.d.mts",
+      "bytes": 549,
+      "sha256": "31719265852d692216a6cd9e3073c5306bcbf44c1b41233f34eb765a1107bf1a",
+      "blob": "b027e8cb13c87ffb64b8e47f8aa8f30677db6128"
+    },
+    {
+      "file": "tests/protected-preview-verifier.test.ts",
+      "bytes": 4410,
+      "sha256": "830bdba81bc4c6896434eb0dcef71a89595d83e9c15abd89c605a57a44be1a9c",
+      "blob": "a4a2e45c25b54e77e53baa144857e1b99c292db8"
+    },
+    {
+      "file": "scripts/summarize-verification.mjs",
+      "bytes": 3278,
+      "sha256": "f0bc9f373a1dc376e8e40da3cf7aa1ea814d128f9fdb3a9f18454fe4dffda3df",
+      "blob": "5045eae35dce6bb75e03ffd8204eae3484c95e30"
+    },
+    {
+      "file": "scripts/operating-assurance.mjs",
+      "bytes": 21237,
+      "sha256": "3b4a4582a805fdae83eda1c4452c2eec16cfeecc4d6037898a47338ecb11dbc1",
+      "blob": "6182197e734404a6b95109697161201ac863c450"
+    },
+    {
+      "file": "scripts/operating-assurance.d.mts",
+      "bytes": 2189,
+      "sha256": "b072716ee978ee186d911757092063cc654ea29739f3c421b60f21ea4fa1cb9c",
+      "blob": "7d3ecde8131093aa2cd31bb75f107ccf54256a99"
+    },
+    {
+      "file": "tests/operating-assurance.test.ts",
+      "bytes": 13418,
+      "sha256": "3d1737fb5e01242d39dfb5c5d729b5468f960010364e54711e57679945895696",
+      "blob": "6929c92c75d06b9deaec0f7f52830682c7787249"
+    }
+  ],
+  "interpretation": "Application/UI/SQL/SDK/build settings remain the frozen deployed source. Later changes are exact reviewed offline measurement and verification files, with their own tests/CI and actual producer pins."
+}

@@ -1,0 +1,17 @@
+{
+  "source": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "recordedAt": "2026-12-16T03:28:11.044Z",
+  "baseDirectory": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-operating-02",
+  "classification": "PASSED frozen offline analysis at23a27e9 over actuale14 receipts;17unknown costinputs, no commercial acceptance",
+  "fileCount": 1,
+  "selfExcluded": true,
+  "hashEncoding": "Exact raw bytes; no normalization",
+  "artifacts": [
+    {
+      "file": "operating-assurance.json",
+      "bytes": 11393,
+      "sha256": "7728b3f376a1d15afb608c7a4dce12c21b27e29285d936aaaea561c132f2fbec"
+    }
+  ]
+}

@@ -6,9 +6,31 @@
 Mandate: [byte-preserved owner instruction](mandates/B51-B75_FINAL_PRODUCT_COMPLETION_MANDATE.md), SHA-256 `2e5e4982673a359a1f09a4a5fca0c5b4320afbfc5d9133439aba64f6e764d9ce`. Owner-facing date: December 15, 2026, America/Chicago; evidence uses actual UTC execution timestamps. Starting handoff: `2fb2cc626cadf228e674d81ff5d0e480b018d8ef`; earlier implementation: `d8d7b203eccc83a27544fc6523fcd74a45794741`; compatible I-WAY: `9e5b44d4773c8cc8d347018cb82ff783a5ba12a1`. Earlier sections retain historical execution pins and their then-current language. This section owns the later program disposition; the [RC04 manifest](rc1/RC04_RELEASE_MANIFEST.json) and [RC10 index](rc1/RC10_EVIDENCE_INDEX.md) resolve actual final source, verification and deployment receipts.
 
 <!-- B51_B75_ENDING_STATUS_START -->
-**Ending checkpoint: PENDING.** Implementation is being frozen. Ending full local regression, native physical restore, coordinated CI, exact-head isolated Chromium and protected Vercel deployment have not yet been recorded here. Focused development probes are not clean frozen-source proof. Starting 460 PostgreSQL / 454 default + 6 PG-only skips / 807 I-WAY / 51 migrations / 42 named checks remain source-specific baseline history. Implementation, handoff and deployed pins will be added only after actual execution.
+**Implementation and deployed source:** `e14e50c9925e95936a37967dd20f9fa81c3d8acf`; compatible I-WAY `9e5b44d4773c8cc8d347018cb82ff783a5ba12a1`. Starting handoff remains2fb2cc6; the later documentation/evidence handoff SHA will be reported at delivery. Results below preserve their actual execution source. Backend/CI/focused repetitions overlap and are never summed as unique test coverage.
 
-**Separate decisions:** GO for authorized engineering, controlled synthetic local/CI verification and a protected preview in existing EduRadius LLC `cybergents-staging`. Protected application deployment PENDING; hosted backend operation BLOCKED. Actual-human T28 NOT RUN; T32 PARTIAL/UNACCEPTED and release-blocking; T24/T30 approved RC1 deferrals remain NOT RUN. Live AI UNVERIFIED; provider coverage PARTIAL. Independent security acceptance and actual commercial customer validation NOT RUN. Independent commercial pilot, live enforcement and production remain NO-GO. No merge, production promotion/alias, protection disable, unauthorized hosted migration, paid activation or external outreach is authorized.
+| Actual check | Recorded result and source limit |
+| --- | --- |
+| Exact-source coordinated CI | [CI49704392572](https://github.com/olu3242/Cybergent/actions/runs/49704392572) **SUCCESS** at e14e50c:549 default passes+6 PG-only skips,555 native PostgreSQL passes; lint/typecheck/SDK/build,54 additive migrations and42 named database checks passed |
+| Verification-tooling descendant CI | [CI49709667021](https://github.com/olu3242/Cybergent/actions/runs/49709667021) **SUCCESS** at `23a27e9901580d629ee40ab1354feaee58429a4a`:559 default passes+6 PG-only skips/565PG, compatible I-WAY807, lint/typecheck/SDK/build. [BrowserCI49709667253](https://github.com/olu3242/Cybergent/actions/runs/49709667253) SUCCESS. Exact seven-file verifier/offline-analysis changes plus documentation preserve byte-identical application/UI/SQL/SDK/build settings from e14; these are separate overlapping descendant executions, not e14 suite results |
+| Exact-head browser CI | [CI49704392627](https://github.com/olu3242/Cybergent/actions/runs/49704392627) **SUCCESS**, sourceDirty:false;18 scoped SSR views/36 desktop-mobile scans and4 actual hydrated public loopback views/8 scans; fonts loaded,0 axe violations/overflow; owned browser/Next cleanup and expected-cancellation probe passed |
+| Accessibility limit | Automated checks leave30 scoped and6 public axe-incomplete instances for manual assessment; these are disclosed, not converted to zero or a complete accessibility certification. Fixture workspace Auth/static SSR is distinct from public hydration and real human Auth/MFA |
+| Actual synthetic business receipt | [Golden DTO](rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-49704392627-1/synthetic-smb-service.json), bound by [browser-result](rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-49704392627-1/browser-result.json), SHA-256 `b10aafdec285e53cb364b557466e3b6faf53da05f375c50f7eef3a9710112c56`; exact e14 source and pinned native I-WAY/reference application; synthetic identities/provider boundaries remain explicit |
+| Windows full default verification | `npm run verify` passed542+6 skips at **9dc9725057d4a7dc31eea53bdf999efde12c3dfb**, not e14. Its raw receipt is retained; no later execution is inferred |
+| Windows exact-e14 native suite | **555/555 passed locally at exact e14**,0 failures; CI555 remains a separate overlapping execution |
+| Windows exact-e14 lint / compatible I-WAY | Lint exited0; I-WAY807 passed at9e5b44d. No hosted I-WAY operation is implied |
+| Native physical restore | **PASSED at4fa9ca4788fd1df1629185fb8fa0a846e47f015d**:68 evidence rows retained,9 unconsumed+1 consumed archived leases refused, M365 option cleared, provider uncertainty/holds retained. Exact-e14 repeat **PASSED**:1,550,431-byte archive,68 evidence rows,9 unconsumed+1 consumed archived leases denied; immutable history/unknown intent and budgets retained, optional Microsoft permission-read authorization cleared locally without invoking provider transport. Backup1963.02ms; restore to fenced review8223.89ms; small synthetic dataset, no production RTO/RPO |
+| Dependency advisory snapshot | Both repositories reported0 known vulnerabilities at2026-12-16T02:38 UTC, source596b768f3caf296e8b988fb988fcec2bc581560f; lockfiles unchanged. Point-in-time advisory result, not independent certification |
+| Protected application deployment | **READY**, exact e14 source, [protected preview](https://cybergents-staging-9el6lkwtl-eduradiusllc.vercel.app), deployment `dpl_BQM7PGkZnUG4N7Gyyw8TD3E694Db`, preview target:null; existing project/team; configured project Node22 unchanged (actual runtime version not exposed by connected metadata) |
+| Actual authenticated deployed health | GET /api/health200: source e14, application available, mode protected_preview, backend disabled/verified:false, gatewayApi:false, hostedCertification UNVERIFIED, release NO-GO. Recent runtime error/fatal query returned no matching records; this is a bounded observation window |
+| Deployment protection / aliases | SSO protection remains enabled, all_except_custom_domains; only preview branch alias assigned. Two existing root aliases remain at dpl_DVePC4q6LrmaBSH2EEmAuxAbWft7 (December4 update); no production alias/promotion write |
+| Deployed responsive/browser verification | **PASS**, actual protected e14 deployment:5 views/10 desktop-mobile scans,0 axe violations/overflow, fonts loaded,9 axe-incomplete instances disclosed for manual assessment; [actual source-qualified report](rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-hosted-02/hosted-preview/protected-preview-result.json). Unauthenticated workspace redirected to/login; both mutation POSTs503; owned browser exit observed |
+| Hosted verifier/source boundary | Expected deployed source e14e50c9925e95936a37967dd20f9fa81c3d8acf; actual verifier source67d4a3aee93eb64b4b96a7b1930cfe52a08b70cb, sourceDirty:false, applicationRuntimeByteIdentical:true. Strict Git review allowed four verifier files plus documentation only:302 SSO assertion fix, no application redeploy. Later verifier/offline-measurement descendants require their own pins/checks; e14 CI555/549+6 is not relabeled as a descendant-suite execution |
+| Actual protection and network probe | Anonymous302 verified the exact https://vercel.com/sso-api redirect and expected deployment target origin; private sharing-cookie access200. Sharing is not application authentication/MFA. Browser network isolation blocked7 vercel.live requests; backend remained disabled/unverified and release NO-GO |
+| Economics | [Ending offline operating report](rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-operating-02/operating-assurance.json) **RECORDED** from exact-e14 golden/physical-restore inputs by tool source23a27e9, with hashes and eligible/excluded sample counts.17 actual rate/usage/commercial inputs remain unknown, never zero; margin and break-even remain null. No live cost, customer WTP or production SLO claim |
+
+Browser raw files: [immutable artifact inventory](rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-49704392627-1/artifact-inventory.json), [actual scoped result](rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-49704392627-1/browser-result.json), [hydrated public result](rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-49704392627-1/public-browser/public-browser-result.json) and [exact-head run state](rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-49704392627-1/github-run-state.json). The [source-specific run-local-01 inventory](rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-local-01/artifact-inventory.json) is sealed with39 raw artifacts plus its self-excluded inventory; RC04 version6 records401 matching reviewed-source entries and54 matching migrations. RC10 indexes these distinct executions; the final documentation/evidence handoff commit is reported at delivery. Historical447 raw entries and new preserved generations are checked separately; failed captures remain retained evidence.
+
+**Separate decisions:** GO for authorized engineering, controlled synthetic local/CI verification and the observed protected application preview. Local synthetic autonomous lifecycle and exact-source automated browser checks PASS within their fixture/transport/manual-review limits. Hosted backend operation BLOCKED; actual-human T28 NOT RUN; T32 PARTIAL/UNACCEPTED and release-blocking; T24/T30 approved RC1 deferrals NOT RUN. Live AI UNVERIFIED; provider coverage PARTIAL; independent security acceptance and actual customer/commercial validation NOT RUN. Independent commercial pilot, live enforcement and production remain NO-GO. No PR merge, production promotion/alias, protection disable, unauthorized hosted migration, paid activation or external outreach occurred/is authorized by these results.
 <!-- B51_B75_ENDING_STATUS_END -->
 
 ### B01–B75 disposition by preserved package range
@@ -17,20 +39,20 @@ Mandate: [byte-preserved owner instruction](mandates/B51-B75_FINAL_PRODUCT_COMPL
 
 | Preserved packages | Implemented/completed local mechanism | Partial, pending or blocked scope |
 | --- | --- | --- |
-| B01–B10 | Existing W01–W10 discovery, identity, governance, native enforcement, audit, workforce, service and recovery mechanisms | Hosted/provider/human/independent/customer acceptance open; ending regression PENDING |
+| B01–B10 | Existing W01–W10 discovery, identity, governance, native enforcement, audit, workforce, service and recovery mechanisms | Exact e14 coordinated CI passed; hosted/provider/human/independent/customer acceptance remains open |
 | B11–B20 | Preserved grouped W/H mapping and controlled local mechanisms | Detailed original historical wording not fully recovered; no invented historical closure |
 | B21–B25 | Durable confirmed registration/install/baseline, independent activation and initial audit | Real organization/provider/Auth/customer installation effort unverified |
-| B26–B30 | Six identities/12 duties, current scoped tasks/handoffs, structured recommendations, quota and fallback | Live provider wiring/quality/usage/cost UNVERIFIED; ending deadline checks PENDING |
+| B26–B30 | Six identities/12 duties, current scoped tasks/handoffs, structured recommendations, quota and fallback | Exact e14 provider/deadline engineering tests passed in CI; live provider wiring/quality/usage/cost UNVERIFIED |
 | B31–B35 | Fresh inventory/posture/incidents/native ACK/reviewed recovery/reassessment | Provider remediation PARTIAL; T32 UNACCEPTED |
 | B36–B40 | SDK0.4/execution3/fencing3/control1, two native gates, bounded installation and conformance | M365/Google candidates and QBO/Salesforce connectivity remain bounded; actual provider transport unverified; MCP deferred |
 | B41–B45 | Hosting/rollout/rollback/human/reviewer packages prepared | Dedicated backend/I-WAY runtime, T28 people/Auth and independent review BLOCKED |
-| B46–B50 | Safe commercial/in-app support, scoped workspace and synthetic circular lifecycle | Live billing/customer/WTP unverified; new browser proof PENDING under B51/52/65 |
-| B51–B53 | Bounded owned-browser cleanup, exact-head isolated CI, scoped/public journey harness and reconciliation | Ending desktop/mobile Chromium/axe/font/overflow/error proof PENDING; assertions preserved |
-| B54–B56 | Model deadline/fallback and reservation authority, optional owner-authorized M365 permission reads and reviewed one-intent Google revocation | Actual model/provider operation UNVERIFIED; rotation/provider coverage PARTIAL; additive migrations52–54 ending regression PENDING |
-| B57–B60 | Fail-closed preview/readiness and T28/T32 engineering/reviewer packages | Preview deployment PENDING; backend/scheduler/I-WAY hosted BLOCKED; people/independent acceptance NOT RUN |
-| B61–B65 | Threat review navigation, bounded offline measurements/economics, safe commercial and pilot preparation | Ending full suites/browser/CI/native restore PENDING; actual costs/customer evidence absent |
-| B66–B70 | Current traceability, circular/resilience harnesses, transport deadlines and independent handoff | Ending source-qualified outcomes PENDING; actual provider/Auth/hosted/independent assurance open |
-| B71–B75 | Explicit cost model, commercial fixtures, consent/terms/pilot/production prerequisites and handoff format | Actual economics/WTP/pilot absent; preview/evidence PENDING; live/production NO-GO |
+| B46–B50 | Safe commercial/in-app support, scoped workspace and synthetic circular lifecycle | Actual scoped/public CI browser checks passed under B51/52/65; live billing/customer/WTP unverified |
+| B51–B53 | Bounded owned-browser cleanup, exact-head isolated CI, scoped/public journey harness and reconciliation | Exact e14 CI browser PASS18 scoped+4 hydrated public views; axe-incomplete manual review disclosed; actual hosted app Chrome5views/10scans PASS with9 manual incomplete instances |
+| B54–B56 | Model deadline/fallback and reservation authority, optional owner-authorized M365 permission reads and reviewed one-intent Google revocation | 54 migrations/42 checks and provider authority/deadline negatives passed in exact e14 CI; live model/provider operation UNVERIFIED; rotation/provider coverage PARTIAL |
+| B57–B60 | Fail-closed preview/readiness and T28/T32 engineering/reviewer packages | Protected app preview READY at exact e14; backend/scheduler/I-WAY hosted BLOCKED; actual people/independent acceptance NOT RUN |
+| B61–B65 | Threat review navigation, bounded offline measurements/economics, safe commercial and pilot preparation | Exact e14 full CI/browser and local555-native/physical restore PASS; offline operating extraction recorded by tool23a27e9; actual costs/customer evidence absent |
+| B66–B70 | Current traceability, circular/resilience harnesses, transport deadlines and independent handoff | Exact e14 synthetic circular/CI/browser outcomes PASS; actual provider/Auth/backend/independent assurance open |
+| B71–B75 | Explicit cost model, commercial fixtures, consent/terms/pilot/production prerequisites and handoff format | Protected preview READY; offline operating report recorded with17 unknown cost inputs; deployed app Chrome PASS; actual WTP/pilot absent; live/production NO-GO |
 
 ### Requirements and three-OS traceability
 
@@ -74,14 +96,14 @@ Existing [granular three-OS matrices](#workflow-runtime-and-flow-orchestration-c
 
 ### B51–B75 automation acceptance cards
 
-Each of25 cards below records the17 requested fields. This is documentation coverage only. Referenced tests are coverage navigation; PENDING ending execution is not a test pass. Common runtime terms always refer to the existing PostgreSQL queue and business state. No live transport, real-human or independent acceptance is established unless actual evidence says so.
+Each of25 cards below records the17 requested fields. This is documentation coverage only. Referenced tests map to actual exact-source CI receipts above; source-qualified local repeats, actual hosted application Chrome and recorded offline operating extraction remain explicitly separate. Common runtime terms always refer to the existing PostgreSQL queue and business state. No live transport, real-human or independent acceptance is established unless actual evidence says so.
 
 ### B51 — Bounded isolated browser assurance
 
 | Acceptance field | Current control/evidence boundary |
 | --- | --- |
 | Requirement | B51; R08 R11 R15; OS08–OS10 |
-| Implementation | Owned browser cleanup, per-view contexts and exact-head isolated CI implemented; actual ending Chromium PENDING. |
+| Implementation | Bounded owned cleanup, fresh contexts and exact-head isolated Chromium CI implemented and actually passed; EXT-14 engineering blocker resolved. |
 | Configuration | Isolated managed Chromium CI and actual production styles/fonts; one browser/test worker. |
 | Enablement | Explicit optional capture; normal test and production security deadlines unchanged. |
 | Trigger | PR head/workflow_dispatch and explicit capture mode. |
@@ -91,19 +113,19 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Orchestration dependencies | Build CSS/fonts, managed Chromium, PG18 and pinned I-WAY9e5b44d. |
 | Authority/consent | Synthetic workspace Auth only; hydrated public interaction is labeled sample-only, no customer/provider action. |
 | Actual business effect | Actual rendered scoped pages, desktop/mobile axe/fonts/overflow and process-exit observations. |
-| Receipt | Per-view JSON/PNG, failure/cleanup and browser result linked to business DTO. |
+| Receipt | Actual exact-source per-view JSON/PNG, cleanup and browser result linked to business DTO; raw run-49704392627-1 above. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
-| Local E2E | Focused lifecycle/scoped SSR development probes executed; frozen full/Chromium PENDING. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | Exact-e14 browserCI49704392627 SUCCESS:18 scoped SSR views/36 scans,4 hydrated public loopback views/8 scans; sourceDirty:false, cleanup/cancellation passed. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
-| Blocker | EXT-14 until ending actual capture/cleanup passes; historical timeout evidence preserved. |
+| Blocker | EXT-14 RESOLVED by actual isolated CI.30 scoped/6 public axe-incomplete instances require manual review; real-human/backend acceptance unchanged. |
 
 ### B52 — Desktop/mobile journey and public experience
 
 | Acceptance field | Current control/evidence boundary |
 | --- | --- |
 | Requirement | B52; R08 R11 R15 R25 |
-| Implementation | Full scoped WorkspaceLayout plus actual hydrated public/error-state runner prepared; persona description fixed. |
+| Implementation | Full scoped WorkspaceLayout and actual hydrated public/error-state runner passed at exact e14; responsive overflow/accessibility fixes retained keyboard access and branding. |
 | Configuration | Isolated managed Chromium CI and actual production styles/fonts; one browser/test worker. |
 | Enablement | Explicit optional capture; normal test and production security deadlines unchanged. |
 | Trigger | Synthetic business fixture and separate production Next loopback browser runner. |
@@ -113,10 +135,10 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Orchestration dependencies | B51, scoped SQL/RLS readers, generated actual styles and bundled fonts. |
 | Authority/consent | Synthetic workspace Auth only; hydrated public interaction is labeled sample-only, no customer/provider action. |
 | Actual business effect | Sixteen scoped workspace surfaces plus operational/error views; actual public sample selector interaction only. |
-| Receipt | Desktop/mobile page-error/axe/font/overflow results; readiness and two mutation503 probes. |
+| Receipt | 36 scoped+8 public actual scans, hydration/readiness/503 checks;30 scoped+6 public axe-incomplete instances disclosed for manual assessment. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
-| Local E2E | Scoped SSR development probe executed; frozen Chromium/hydrated journey PENDING. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | 18 scoped views desktop/mobile and4 actual hydrated loopback public/error views passed in exact e14 browser CI;0 axe violations/overflow, fonts loaded. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | Actual Auth/human journey and hosted backend remain separate unresolved gates. |
 
@@ -137,8 +159,8 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Actual business effect | Reviewable capability gaps and owners; no new requirement or acceptance invented. |
 | Receipt | B01–B75 disposition,24-ID map, preserved traceability and source-specific ending RC04/RC10. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
-| Local E2E | Documentation/source review; ending inventory/source checks PENDING. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | Current documentation/source review and exact-source CI completed; RC04v6/source inventory and39-artifact local package sealed. The final documentation/evidence handoff commit is reported at delivery. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | Detailed historical B11–B20 and CYB-REQ/GS01–18 completeness unverified; external acceptance unchanged. |
 
@@ -153,14 +175,14 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Trigger | Current explicitly enabled expiring advisory policy, trusted event or scoped specialist request. |
 | Handler/specialist | lib/workforce/governance.ts; existing workforce workflow/provider; same queue. |
 | Workflow states | Existing queued/leased/retried/completed/skipped/failed; approval/hold/unknown outcomes remain distinct. |
-| Runtime controls | Hard10s analyzer deadline, abort/timer cleanup, validated cited output and conservative quota reservations; delayed reservation cannot extend finite grant/invocation authority. Additive authority-window hardening is under ending verification. |
+| Runtime controls | Hard10s analyzer, bounded reservation/receipt RPC8s and finite invocation/grant authority; monotonic late-permit refusal, worst-case reservation/unknown state retained. |
 | Orchestration dependencies | Current policy/version, scoped evidence, lease, optional approved provider/account/model/data/budget. |
 | Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
 | Actual business effect | Observations/recommendations only; no policy override, grant, execution tool or hold clearance. |
 | Receipt | Attributable task/evaluation/reservation/evidence records and controlled deadline tests. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
-| Local E2E | Workforce/provider/adversarial fixtures plus workforce-deadline; ending full PENDING. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | Whole exact-e14 CI555PG/549default+6skip includes provider reservation/expiry/deadline adversarial tests; controlled model fixtures only. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | EXT-06 actual model selection/custody/budget/adapter/quality/usage/cost; default fallback is not live AI. |
 
@@ -181,8 +203,8 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Actual business effect | Permission candidates for approved targets only; incomplete/403/tenant/paging failures never prove complete permission coverage. |
 | Receipt | Atomic sync receipt binds exact policy/revision; provider candidate never becomes agent identity/business authority. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
-| Local E2E | M365 units/native SQL and existing connector suites; ending full PENDING. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | M365 opt-in/current-actor/receipt/restore fencing fixtures and existing connectors passed within exact-e14 coordinated CI555PG/549default+6skip. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | EXT-13 live accounts/OAuth/custody/transport; default option OFF; no universal SaaS enforcement; MCP T30 deferred NOT RUN. |
 
@@ -203,8 +225,8 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Actual business effect | Controlled fixtures exercise one DELETE and customer/user/specificGET404/authenticated-list absence checks; actual Google mutation remains unverified. |
 | Receipt | Immutable action/votes/receipt/readback digest; controlled_fixture/provider_transport distinction; local/native hold unchanged. |
 | Retry/recovery | Lost DELETE response/regrant never repeats DELETE; explicit authenticated readback only; uncertainty remains visible. |
-| Local E2E | Focused provider unit/route/native SQL development probes; ending full/physical restore PENDING. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | Whole exact-e14 coordinated CI includes provider unit/API/native SQL negatives; [exact-e14 physical restore](rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-local-01/backup-recovery-report.json) PASSED with provider uncertainty/holds retained;4fa receipt remains earlier history. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | EXT-13 actual Google authority/readback; no secret/password rotation or arbitrary provider write supported. |
 
@@ -213,7 +235,7 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Acceptance field | Current control/evidence boundary |
 | --- | --- |
 | Requirement | B57; R11 R12 R16 R25; P06/P09 |
-| Implementation | Existing Vercel project/team confirmed; fail-closed preview/readiness implemented; deployment PENDING. |
+| Implementation | Existing team/project/protection confirmed; exact-e14 protected preview deployed READY with fail-closed backend mode/readiness. |
 | Configuration | Existing protected cybergents-staging/EduRadius LLC; preview-only mode flags and empty backend public overrides; global/production scopes preserved. |
 | Enablement | Protected app preview authorized; backend SDK/API mutations disabled even if inherited backend values exist. |
 | Trigger | Manual exact verified branch/SHA preview after CI/build; automatic branch Git deployment disabled. |
@@ -223,10 +245,10 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Orchestration dependencies | EduRadius LLC cybergents-staging protection, exact source, preview flags/empty backend overrides; no approved backend. |
 | Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
 | Actual business effect | Public/labeled demonstration app only; no Auth, scheduler, AI, payment, notification or enforcement activated. |
-| Receipt | Sanitized config/protection/deployment SHA/build/HTTP/runtime evidence; actual URL/status PENDING. |
+| Receipt | dpl_BQM7PGkZnUG4N7Gyyw8TD3E694Db / exact e14 / protected URL above; actual health200/backend disabled; scoped protection/alias/runtime observations. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
-| Local E2E | deployment-mode tests and configuration review; frozen full/deployed observations PENDING. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | Exact-source CI protected-mode tests passed; actual authenticated deployed health observed; actual protected-deployment Chrome5views/10scans PASS;9 incomplete axe instances remain manual. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | EXT-01/02/04 isolated backend/key custody/persistent I-WAY; application preview is not backend certification. |
 
@@ -247,8 +269,8 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Actual business effect | Local persisted ticks/transitions/native effects; actual hosted effects NOT RUN. |
 | Receipt | Durable local tick/claim/effect receipts and ending golden DTO; schedule definition alone proves no execution. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
-| Local E2E | Scheduler/runtime/three-OS/B50 tests; frozen ending full PENDING. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | Exact-e14 whole coordinated CI and actual loopback synthetic HTTP scheduler/golden phase passed; no actual hosted scheduler activation. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | Hosted schedule NOT ENABLED; protected preview deliberately503; no hosted throughput/availability claim. |
 
@@ -269,8 +291,8 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Actual business effect | Local denied/no-effect or original committed receipt reconciled once; committed operation never described as reversed. |
 | Receipt | Before/after native state, signed binding/nonce/MAC/freshness envelope/readback and durable SQL. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
-| Local E2E | Concurrency/fencing/recovery plus transport-deadlines regressions; frozen ending full PENDING. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | Exact-e14 coordinated CI passed native concurrency/fencing/recovery and whole-exchange/uncertain-receipt regressions; T32 acceptance remains separate. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | T32 PARTIAL/UNACCEPTED release blocker; original-predicate independent review and external proof required. |
 
@@ -292,7 +314,7 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Receipt | Unsigned forms until attributable outcomes/exceptions/signatures exist. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
 | Local E2E | Preparation/source inspection only; actual Auth/MFA/human original case NOT RUN. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | EXT-07; SQL fixtures, screenshot, build or coding-agent signature cannot accept T28. |
 
@@ -311,10 +333,10 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Orchestration dependencies | Isolated fixtures/native stores, exact source inventory, known failures and distinct independent reviewer. |
 | Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
 | Actual business effect | Compare actual forbidden rows/native effects; no customer or external security target contacted. |
-| Receipt | Source-bound raw reporters and existing findings/residual risks; ending report PENDING. |
+| Receipt | Exact-e14 coordinated CI raw reporters and browser/golden receipts; existing findings and residual risks retained. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
-| Local E2E | Focused controlled probes executed; ending complete threat-suite run PENDING. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | Controlled full exact-e14 coordinated CI555PG/549default+6skip passed; independent review NOT RUN. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | EXT-08 independent review and actual provider/backend proof; internal review is not certification. |
 
@@ -333,10 +355,10 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Orchestration dependencies | Actual timing/tick/decision/step/containment/notification/restore samples; missing fields unknown. |
 | Authority/consent | Product/finance/platform owners own assumptions; analysis creates no spending/security authority. |
 | Actual business effect | Local timing/throughput/logical JSON footprint only; no cloud allocation/billed cost/production SLO inferred. |
-| Receipt | Fresh source/tool/input-hashed report with exclusions and sample counts; ending extraction PENDING. |
+| Receipt | [Source-qualified operating report](rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-operating-02/operating-assurance.json) recorded from exact-e14 golden/restore inputs by committed tool23a27e9; input hashes, eligibility/exclusion counts and missing values retained. |
 | Retry/recovery | New source/input-specific output; preserve unknowns and prior evidence, never overwrite. |
-| Local E2E | Operating-assurance unit tests; actual ending metric extraction PENDING. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | Operating-assurance tests passed in exact-e14 CI; subsequent sampling/negative/missing-value corrections passed separate23a27e9 CI565PG/559default+6skip. Ending offline extraction recorded;17 actual economic inputs remain unknown. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | Representative hosted load/provider usage and owner-approved limits unavailable; proposed objectives are not SLA/terms. |
 
@@ -357,8 +379,8 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Actual business effect | Persisted commercial/support state in fixtures; mandatory protection/audit/export retained through optional-service suspension. |
 | Receipt | Immutable event/invoice/support/evidence; no actual charge or customer result. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
-| Local E2E | commercial-operations.e2e/commercial-billing-route/commercial.e2e/B50; frozen ending full PENDING. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | Commercial/B50 controlled tests passed within exact-e14 coordinated CI; no real processor/charge/customer evidence. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | Real processor/account/price/terms/customer validation absent; provider closeout before full offboard or separate provider admin. |
 
@@ -380,7 +402,7 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Receipt | Unsigned consent/terms/measurement/SOP records until actual customer evidence exists. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
 | Local E2E | Preparation/source review; real customer pilot and BV-12 NOT RUN. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | EXT-09 plus mandatory human/security/backend gates; no customer outreach authorized. |
 
@@ -390,7 +412,7 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | --- | --- |
 | Requirement | B65; R07 R09 R11 R12 R15 R18; OS10 |
 | Implementation | Separate exact-head Chromium CI beside coordinated verification; fresh native restore and full suites required. |
-| Configuration | Controlled synthetic fixtures and explicit loopback PostgreSQL; final source and receipts resolve through RC04/RC10. |
+| Configuration | Exact implementation e14e50c / I-WAY9e5b44d;54 additive migrations/42 checks passed in coordinated CI. |
 | Enablement | Optional grants disabled unless current explicit authority exists; no live-provider/hosted activation inferred. |
 | Trigger | Coherent source freeze; verify/lint/test:pg/test:recovery/SDK and pinned I-WAY verification. |
 | Handler/specialist | Existing npm scripts, ci.yml and bounded browser assurance workflow. |
@@ -399,12 +421,12 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Orchestration dependencies | Current additive migration chain, generated/vendored SDK, pinned I-WAY and owned isolated PG. |
 | Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
 | Actual business effect | Actual regression/physical restore assertions; no inherited baseline relabeled as ending execution. |
-| Receipt | Raw reporters/logs/exits/time/source inventory, CI IDs and native archive digest; PENDING. |
+| Receipt | MainCI49704392572 and browserCI49704392627 SUCCESS; [sealed exact-e14 local package](rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-local-01/artifact-inventory.json),555-native reporter and actual physical archive/restore receipt;4fa archive remains history. Later tooling23a27e9 has its own CI49709667021/49709667253 receipts. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
-| Local E2E | Baseline460PG/454+6skip/807I-WAY/51migrations/42checks historical; ending full results PENDING. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | CI exact e14:549default+6skip/555PG, lint/type/SDK/build54migrations42checks PASS; Windows exact-e14 native555/555, lint/I-WAY807 and physical restore PASS. Windows9dc npmverify542+6 remains historical; tooling23a27e9 CI559default+6skip/565PG is separate. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
-| Blocker | Source freeze/ending suites/browser/CI/restore not yet complete; passing them never closes external gates. |
+| Blocker | Automated exact-source CI/browser complete; local native/physical repeat and operating report separately source-qualified above; app-only deployed Chrome PASS. All actual external gates remain open. |
 
 ### B66 — Requirement and operational surface reconciliation
 
@@ -421,10 +443,10 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Orchestration dependencies | Exact final receipts and unchanged original test criteria/status; R22 inactive cross-reference. |
 | Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
 | Actual business effect | Explicit effect/receipt/gap boundaries; no renumbering, new requirement or historical reconstruction invented. |
-| Receipt | 24-ID map/B01–75 matrix, actual ending RC04/RC10 pins and hashes PENDING. |
+| Receipt | 24-active-ID/25×17-field mapping and observed e14 CI/browser/deployment pins; RC04v6 records source/migration digests and the39-artifact sealed local inventory. RC10 indexes separate tool23a27e9/hosted-verifier67d4a3a receipts; final handoff commit reported at delivery. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
-| Local E2E | Source/documentation review; ending inventory/source-integrity checks PENDING. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | Source/documentation reconciliation complete;401/401 enumerated source entries and54/54 migrations matched RC04v6 read-only preflight. Final documentation/evidence handoff commit is reported at delivery; T28 remains BLOCKED/NOT RUN. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | External acceptance cannot be closed by counts or documentation coverage. |
 
@@ -443,10 +465,10 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Orchestration dependencies | Current account/domain/install terms and exact independent protection reviews; local signing fixture. |
 | Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
 | Actual business effect | One idempotent organization, resumable checkpoints, monitoring readiness, reviewed protected mode and initial signed audit. |
-| Receipt | Actual registration201/duplicate200/conflict409 and persisted readiness/reviews/audit; frozen ending DTO PENDING. |
+| Receipt | Actual registration201/duplicate200/conflict409, readiness/reviews/audit in exact-e14 golden DTO b10aafdec285e53cb364b557466e3b6faf53da05f375c50f7eef3a9710112c56. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
-| Local E2E | Focused synthetic journey executed; frozen full/browser package PENDING. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | Exact-e14 synthetic circular business run and scoped browserCI passed; fixture Auth/provider/domain boundaries explicit. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | Real organization/provider installation/Auth/MFA/business effort/human acceptance external. |
 
@@ -465,10 +487,10 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Orchestration dependencies | Fresh assignment/consent/policy/posture/delegation and installed native gate/current incident state. |
 | Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
 | Actual business effect | Allowed synthetic native operations commit once; unknown/held/stale/replayed authority cannot mutate stores. |
-| Receipt | Actual effect/denial state comparisons, durable ACK, signed audit and per-phase DTO; ending package PENDING. |
+| Receipt | Actual effect/deny state, durable ACK/audit and per-phase exact-e14 DTO linked to browser result; sourceDirty:false. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
-| Local E2E | Focused local circular scenario executed; frozen full/clean phase/Chromium PENDING. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | Exact-e14 circular scenario/full coordinated CI and18 scoped/4 hydrated public Chromium views passed; no hosted/provider/human inference. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | Hosted/native/provider/human/independent facts external; no scheduler/model can approve its recovery. |
 
@@ -487,10 +509,10 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Orchestration dependencies | Trusted current incident/generation, durable receipts/reservations and owner-only fresh-database quarantine. |
 | Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
 | Actual business effect | Truthful hold/retry/unknown; stale grants/leases/reviews invalidated, evidence and ambiguous reservations preserved. |
-| Receipt | Deadline/provider/workforce regressions and actual ending physical archive/readback/stale-lease proof PENDING. |
+| Receipt | Exact-e14 hard deadline/provider/workforce/native CI passed; [actual exact-e14 physical restore](rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-local-01/backup-recovery-report.json) PASSED:68 evidence rows preserved,9 unconsumed+1 consumed archived leases denied, provider uncertainty/budgets/holds retained and optional M365 permission-read authorization cleared locally without provider transport. Prior4fa receipt retained as history. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
-| Local E2E | Focused ignored-abort/late result/stream tests; ending full physical/coordinated restore PENDING. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | Full exact-e14 coordinated CI includes ignored abort/late authority/network/lost receipt/concurrency/restore tests; Windows physical e14 restore PASSED using a 1,550,431-byte synthetic archive. Small rehearsal does not establish production RTO/RPO or external anti-rollback-anchor operation. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | Actual external Auth/session/signing invalidation/provider finality/anti-rollback anchor/hosted recovery unverified. |
 
@@ -512,7 +534,7 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Receipt | Engineering receipts when complete; actual independent/human report/signature NOT RUN. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
 | Local E2E | Internal source/threat review/preparation; independent security acceptance NOT RUN. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | T32 PARTIAL/UNACCEPTED; T28 NOT RUN; T24/T30 deferrals NOT RUN; coding agent never self-approves. |
 
@@ -531,10 +553,10 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Orchestration dependencies | Actual rates/usage/price/active tenant denominator/fixed overhead; example inputs intentionally null. |
 | Authority/consent | Product/finance/platform owners own assumptions; analysis creates no spending/security authority. |
 | Actual business effect | Conditional contribution/margin/break-even/allocation only when inputs exist; unknown cost never zero. |
-| Receipt | Input/tool/source hashes, explicit basis/exclusions and sample counts; ending report PENDING. |
+| Receipt | [Ending offline report](rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-operating-02/operating-assurance.json) recorded from exact-e14 golden/restore inputs by tool23a27e9, with input hashes/sample exclusions.17 actual price/rate/usage inputs remain unknown; margin/break-even remain null. |
 | Retry/recovery | New source/input-specific output; preserve unknowns and prior evidence, never overwrite. |
-| Local E2E | Operating-assurance validation; actual live cost/customer WTP absent. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | Operating model/unknown/range/overflow validation passed exact-e14 CI; later sampling/negative/missing-value tests passed separate tooling23a27e9 CI. Offline report recorded; real invoices/usage/customer WTP absent. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | Finance/platform/provider invoices, real usage/support minutes and consenting price validation unavailable. |
 
@@ -553,10 +575,10 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Orchestration dependencies | Current terms/plan/entitlement/billing version; mandatory native security independent of billing. |
 | Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
 | Actual business effect | One valid invoice/subscription transition, preserved protection/evidence/export and persisted in-app escalation. |
-| Receipt | Signed-event fixture, immutable commercial state and success/support tick; ending full golden PENDING. |
+| Receipt | Exact-e14 signed-event fixture/commercial history/success-support tick in passing golden/full CI; real provider/customer result absent. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
-| Local E2E | Existing commercial/B50 tests; frozen ending full PENDING. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | Commercial/B50 fixtures passed at exact e14 in coordinated CI; no actual commercial acceptance. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | No actual charge/provider ACK/service staffing/customer journey or willingness to pay. |
 
@@ -578,7 +600,7 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Receipt | Unsigned until actual consent, attributable measurements and customer willingness to pay supplied. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
 | Local E2E | Preparation only; BV-12 cannot be satisfied through software tests. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | External pilot/outreach/live enforcement NO-GO; no actual customer consent or commercial evidence. |
 
@@ -597,10 +619,10 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Orchestration dependencies | Dedicated backend/migrations/Auth/MFA/keys/native runtime/scheduler/provider/backup/monitor/support/rollback. |
 | Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
 | Actual business effect | Reviewable checklist and truthful readiness; app200/build/branch push never implies backend/release success. |
-| Receipt | Exact source/CI/config/protection/build/runtime/accessibility/deployment metadata; ending preview PENDING. |
+| Receipt | Exact-e14 protected deployment/build/health/protection/alias/runtime metadata observed; CI automated accessibility passed; actual app-only deployed Chrome PASS;9 incomplete axe instances remain manual. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
-| Local E2E | Protected-mode tests/config review; ending regression/deployed checks PENDING. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | Protected-mode tests/full coordinated CI passed; actual deployed health200/backend disabled observed; app-only deployed Chrome PASS; backend/Auth/human acceptance remains blocked. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | EXT-01/02/04/07/08/09/10/11/13; production/merge/aliases/promotion/protection disable prohibited. |
 
@@ -610,7 +632,7 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | --- | --- |
 | Requirement | B75; All24 active IDs;37 original T cases; B01–B75 |
 | Implementation | One register/action center and exact source/evidence/CI/restore/deployment/economic handoff assembled. |
-| Configuration | Controlled synthetic fixtures and explicit loopback PostgreSQL; final source and receipts resolve through RC04/RC10. |
+| Configuration | Starting2fb2cc6; implementation/deployed e14e50c9925e95936a37967dd20f9fa81c3d8acf; I-WAY9e5b44d. Descendant handoff SHA reported at delivery. |
 | Enablement | Optional grants disabled unless current explicit authority exists; no live-provider/hosted activation inferred. |
 | Trigger | Ending checks and actual preview observations finalized into new immutable evidence run. |
 | Handler/specialist | Canonical register; RC04 manifest; RC10 index; existing owner action center. |
@@ -619,10 +641,10 @@ Each of25 cards below records the17 requested fields. This is documentation cove
 | Orchestration dependencies | B51–74 ending proof and all disclosed actual external acceptance gates. |
 | Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
 | Actual business effect | Reviewable exact-source handoff only; no accepted security/customer fact invented. |
-| Receipt | Starting2fb2cc6/I-WAY9e5b44d; implementation/handoff/deployed SHAs and new inventory PENDING. |
+| Receipt | Exact source/mainCI49704392572/browserCI49704392627/deployment dpl_BQM7PGkZnUG4N7Gyyw8TD3E694Db observed; [39-artifact ending local inventory](rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-local-01/artifact-inventory.json) and [source-qualified operating report](rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-operating-02/operating-assurance.json) sealed. RC04v6/RC10 separate deployed e14, tool23a27e9 and actual hosted verifier67d4a3a; final handoff commit reported at delivery. |
 | Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
-| Local E2E | Frozen ending full/browser/CI/physical restore PENDING. |
-| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Local E2E | Exact-e14 CI555PG/549default+6skip and browser PASS; Windows exact-e14 native555/555 and physical restore PASS; Windows9dc default receipt remains historical. Tool23a27e9 CI565PG/559default+6skip is separate; deployed app Chrome PASS; offline operating report recorded with17 unknown actual cost inputs. |
+| Hosted E2E | Backend operations BLOCKED. Exact-e14 protected app preview READY; authenticated health200 reports backend disabled/unverified. App-only hosted Chrome PASS; source-qualified five-view receipt above. |
 | Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
 | Blocker | T28/T32, backend/provider/independent/commercial/pilot/production remain open; no completion percentage inferred. |
 
@@ -643,7 +665,7 @@ Pass denotes the sampled implementation boundary, not accepted external assuranc
 | Revocation | Pass — one durable Google DELETE intent and inspect-only retries, no repeated revocation after unknown/regrant. R10/R16/R17; P07/P08/P10; T26/T31/T33 | Gap unsupported provider rotation/write coverage/live transport — provider owner, EXT-13 |
 | Untrusted input | Pass — structured/size/host/scope validation and hard response deadlines; deterministic authority only. R06/R19/R24; P06/P09; T21/T29 | Unknown actual model/provider adversarial behavior — model/provider owners, EXT-06/13 |
 | Containment/recovery | Pass — current generation/holds, exact ACK/review and restored-grant invalidation; provider observation never clears native hold. R16–R18; P10/P11; T32–T37 | Gap independent T32, external Auth/anti-rollback and hosted recovery — security/platform/reviewer, EXT-04/08/11 |
-| Traceability | Pass — stable24 active R/37 original T IDs,25 explicit17-field package cards and historical evidence retained. R08/R09/R25; all applicable P IDs | Ending source/tests/CI/deployment PENDING; actual-human/independent/customer evidence absent — engineering and named acceptance owners |
+| Traceability | Pass — stable24 active R/37 original T IDs,25 explicit17-field package cards and historical evidence retained. R08/R09/R25; all applicable P IDs | Exact e14 CI/browser and protected preview observed; local native/physical outcomes source-qualified above; hosted app Chrome PASS; offline operating report recorded by tool23a27e9 with17 actual cost inputs unknown; actual-human/independent/customer evidence absent — engineering and named acceptance owners |
 
 <!-- B51_B75_CURRENT_END -->
 

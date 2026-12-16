@@ -1,0 +1,17 @@
+{
+  "source": "2fb2cc626cadf228e674d81ff5d0e480b018d8ef",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "recordedAt": "2026-12-16T02:48:24.102Z",
+  "baseDirectory": "docs/rc1/b51-b75/evidence/2fb2cc626cadf228e674d81ff5d0e480b018d8ef/run-development-dirty-dto-01",
+  "classification": "DIAGNOSTIC ONLY; sourceDirty=true; actual preliminary synthetic observations, not frozen-source verification or browser certification",
+  "fileCount": 1,
+  "selfExcluded": true,
+  "hashEncoding": "Exact raw bytes; no normalization",
+  "artifacts": [
+    {
+      "file": "synthetic-smb-service.json",
+      "bytes": 234739,
+      "sha256": "22c5bbffdf4c0e5257d77baddcf6f9e54583c1131a07c1321e19f6d156c0cb2e"
+    }
+  ]
+}

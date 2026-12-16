@@ -2,7 +2,15 @@
 
 **Package prepared; no independent reviewer has been appointed, contacted or signed off.** Internal agent review, CI, signed exports and this handoff are not independent external cybersecurity certification. Reviewer selection, conflict/independence declaration, communication permission and access are tracked only in [EXTERNAL_BLOCKERS.md](EXTERNAL_BLOCKERS.md). Production and live customer enforcement remain NO-GO.
 
-## Current B21–B50 subject and remaining evidence
+## Current B51–B75 subject and remaining evidence
+
+Review subject: frozen/deployed application `e14e50c9925e95936a37967dd20f9fa81c3d8acf` / I-WAY `9e5b44d4773c8cc8d347018cb82ff783a5ba12a1`. Verification/measurement revision `23a27e9901580d629ee40ab1354feaee58429a4a` changes exactly seven reviewed tooling files plus documentation; actual hosted Chrome ran at67d4a3a with application bytes identical to e14. Use the [version-6 source manifest](RC04_RELEASE_MANIFEST.json), [current evidence index](RC10_EVIDENCE_INDEX.md), [39-artifact primary inventory](b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-local-01/artifact-inventory.json) and [canonical register](../B01-B20_IMPLEMENTATION_REGISTER.md). Bind any independent review to both the application pair and the separately identified tooling/handoff revision.
+
+Exact-e14 Windows native555, application CI549 default+6 skips/555 PostgreSQL, I-WAY807,54 migrations/42 checks and physical restore passed. Later exact23a tooling CI559+6/565 passed separately. Browser CI completed18 scoped SSR and4 hydrated public views; deployed protected preview completed5 views. Automated accessibility left30 scoped,6 public and9 deployed axe-incomplete instances requiring manual assessment. Failed/interrupted evidence remains preserved; EXT-14 browser execution is resolved, not deferred. The protected preview intentionally disables the backend, workers and mutations. No actual hosted business effect, provider account behavior, human Auth/MFA, independent review or consenting customer is certified.
+
+T32 remains PARTIAL/UNACCEPTED and release-blocking; T28 NOT RUN; T24/T30 approved deferrals NOT RUN. Hosted backend remains BLOCKED and independent pilot/live enforcement/production NO-GO. No reviewer has been appointed or contacted; no review form is signed. The single owner action center identifies access, people, provider credentials/budgets and independent acceptance prerequisites.
+
+## Historical B21–B50 subject and remaining evidence
 
 Candidate `d8d7b203eccc83a27544fc6523fcd74a45794741` / I-WAY `9e5b44d4773c8cc8d347018cb82ff783a5ba12a1`. Full local suites and native restore retain actual ce0514c execution provenance; current full CI49661506727 passed at source-equivalent merge af343c8. [The current manifest](RC04_RELEASE_MANIFEST.json), [source-chain proof](b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-02/source-equivalence.json), [raw inventory](b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-02/artifact-inventory.json) and [fresh dependency snapshot](b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-03/dependency-review.json) identify actual scope. Both dependency audits reported0 known vulnerabilities, which does not establish independent security certification.
 

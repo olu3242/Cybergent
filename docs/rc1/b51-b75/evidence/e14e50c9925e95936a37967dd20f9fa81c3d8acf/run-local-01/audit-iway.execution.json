@@ -1,0 +1,9 @@
+{
+  "repository": "iway",
+  "source": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "startedAt": "2026-12-16T02:37:57.3575379Z",
+  "finishedAt": "2026-12-16T02:38:01.1995291Z",
+  "exitCode": 0,
+  "command": "npm audit --json",
+  "lockRawSha256": "2d267000bcdd0df61cd49da48cdfbc6aa188860bdd80d085f69f214bcbd4907d"
+}

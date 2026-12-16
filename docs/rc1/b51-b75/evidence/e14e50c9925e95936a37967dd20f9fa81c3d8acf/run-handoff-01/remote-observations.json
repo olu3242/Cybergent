@@ -1,0 +1,104 @@
+{
+  "recordedAt": "2026-12-16T03:42:49.735Z",
+  "scope": "Read-only connected metadata. No merge, alias, project, protection or production write.",
+  "pullRequests": [
+    {
+      "url": "https://github.com/olu3242/Cybergent/pull/2",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "b01-consolidated",
+      "headSha": "23a27e9901580d629ee40ab1354feaee58429a4a",
+      "base": "main",
+      "baseSha": "a6ca14f7730633bbfa665bd15ae6e5d19c6eea2c",
+      "title": "Require final admission and acknowledged fencing for protected execution",
+      "bodyProvenance": "Earlier owner-approved historical description retained; canonical manifest/register owns later source/evidence."
+    },
+    {
+      "url": "https://github.com/olu3242/I-WAY/pull/28",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "cybergents-w04-enforcement",
+      "headSha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+      "base": "ui-opt-001-010",
+      "baseSha": "1bb110c7a8caf8301702ce403b3ca430394e1389",
+      "title": "Fence protected SQLite mutations with final admission and durable binding holds",
+      "bodyProvenance": "Earlier owner-approved historical description retained; canonical manifest/register owns later source/evidence."
+    }
+  ],
+  "deployment": {
+    "id": "dpl_BQM7PGkZnUG4N7Gyyw8TD3E694Db",
+    "name": "cybergents-staging",
+    "url": "cybergents-staging-9el6lkwtl-eduradiusllc.vercel.app",
+    "type": "LAMBDAS",
+    "state": "READY",
+    "createdAt": 1797389573151,
+    "creator": {
+      "uid": "Ok47Vybxs0yTPjYtJPqN2gvJ",
+      "username": "cassiomey-2460"
+    },
+    "project": {
+      "id": "prj_wtRlB7v3EWRLMU8cOazlZuaaBh1X",
+      "name": "cybergents-staging",
+      "framework": "nextjs"
+    },
+    "meta": {
+      "githubCommitRef": "b01-consolidated",
+      "githubCommitSha": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+      "githubCommitMessage": "fix: bound mobile workflow tables and retain full browser diagnostics",
+      "githubRepo": "Cybergent",
+      "githubOrg": "olu3242"
+    },
+    "alias": [
+      "cybergents-staging-git-b01-consolidated-eduradiusllc.vercel.app"
+    ],
+    "target": null,
+    "regions": [
+      "iad1"
+    ],
+    "buildingAt": 1797389574519,
+    "ready": 1797389646794,
+    "readyState": "READY",
+    "aliasError": null
+  },
+  "project": {
+    "id": "prj_wtRlB7v3EWRLMU8cOazlZuaaBh1X",
+    "name": "cybergents-staging",
+    "accountId": "team_zNHlJbJHa4YZFwN4p9lcHzEH",
+    "live": false,
+    "configuredNode": "22.x",
+    "actualBuildNode": null,
+    "ssoProtection": {
+      "enabled": true,
+      "deploymentType": "all_except_custom_domains"
+    },
+    "latestDeployment": {
+      "id": "dpl_BQM7PGkZnUG4N7Gyyw8TD3E694Db",
+      "url": "cybergents-staging-9el6lkwtl-eduradiusllc.vercel.app",
+      "createdAt": 1797389573151,
+      "readyState": "READY",
+      "target": null
+    }
+  },
+  "rootAliases": [
+    {
+      "alias": "cybergents-staging.vercel.app",
+      "deploymentId": "dpl_DVePC4q6LrmaBSH2EEmAuxAbWft7",
+      "updatedAt": 1796353593618
+    },
+    {
+      "alias": "cybergents-staging-eduradiusllc.vercel.app",
+      "deploymentId": "dpl_DVePC4q6LrmaBSH2EEmAuxAbWft7",
+      "updatedAt": 1796353593620
+    }
+  ],
+  "release": {
+    "hostedBackend": "BLOCKED",
+    "T28": "NOT RUN",
+    "T32": "PARTIAL/UNACCEPTED",
+    "pilot": "NO-GO",
+    "liveEnforcement": "NO-GO",
+    "production": "NO-GO"
+  }
+}

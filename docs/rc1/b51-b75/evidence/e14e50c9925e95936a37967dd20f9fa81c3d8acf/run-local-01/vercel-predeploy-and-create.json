@@ -1,0 +1,135 @@
+{
+  "recordedAt": "2026-12-16T02:53:27.228Z",
+  "source": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+  "team": {
+    "name": "EduRadius LLC",
+    "id": "team_zNHlJbJHa4YZFwN4p9lcHzEH"
+  },
+  "project": {
+    "id": "prj_wtRlB7v3EWRLMU8cOazlZuaaBh1X",
+    "name": "cybergents-staging",
+    "accountId": "team_zNHlJbJHa4YZFwN4p9lcHzEH",
+    "nodeVersion": "22.x",
+    "ssoProtection": {
+      "enabled": true,
+      "deploymentType": "all_except_custom_domains"
+    }
+  },
+  "repository": {
+    "name": "olu3242/Cybergent",
+    "repoId": 1482695928,
+    "branch": "b01-consolidated",
+    "priorProjectDeploymentMetadata": {
+      "githubCommitRef": "b01-consolidated",
+      "githubCommitSha": "2fb2cc626cadf228e674d81ff5d0e480b018d8ef",
+      "githubRepo": "Cybergent",
+      "githubOrg": "olu3242"
+    },
+    "explicitSourceRequest": {
+      "type": "github",
+      "repoId": 1482695928,
+      "ref": "b01-consolidated",
+      "sha": "e14e50c9925e95936a37967dd20f9fa81c3d8acf"
+    }
+  },
+  "ci": {
+    "regression": {
+      "id": 49704392572,
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "e14e50c9925e95936a37967dd20f9fa81c3d8acf"
+    },
+    "browser": {
+      "id": 49704392627,
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "e14e50c9925e95936a37967dd20f9fa81c3d8acf"
+    }
+  },
+  "environment": [
+    {
+      "id": "lKhvpKplOFHCg7H7",
+      "key": "NEXT_PUBLIC_CG_DEPLOYMENT_MODE",
+      "target": [
+        "preview"
+      ],
+      "gitBranch": "b01-consolidated",
+      "modeMatchesExpected": true
+    },
+    {
+      "id": "ebFLtmuE8DdBGRoh",
+      "key": "NEXT_PUBLIC_SUPABASE_URL",
+      "target": [
+        "preview"
+      ],
+      "gitBranch": "b01-consolidated",
+      "backendBlank": true
+    },
+    {
+      "id": "PoKHSTDdTz1oVURu",
+      "key": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      "target": [
+        "preview"
+      ],
+      "gitBranch": "b01-consolidated",
+      "backendBlank": true
+    },
+    {
+      "id": "ftiM48vttaursQ4l",
+      "key": "CG_DEPLOYMENT_MODE",
+      "target": [
+        "preview"
+      ],
+      "gitBranch": "b01-consolidated",
+      "modeMatchesExpected": true
+    },
+    {
+      "id": "dJ8MAAc1TFaekbGp",
+      "key": "NEXT_PUBLIC_SITE_URL",
+      "target": [
+        "production",
+        "preview",
+        "development"
+      ],
+      "gitBranch": null
+    },
+    {
+      "id": "RicTFW2XECWUCxUj",
+      "key": "NEXT_PUBLIC_SUPABASE_URL",
+      "target": [
+        "preview",
+        "production",
+        "development"
+      ],
+      "gitBranch": null
+    },
+    {
+      "id": "YKsnd0b04O4lJPY5",
+      "key": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      "target": [
+        "preview",
+        "production",
+        "development"
+      ],
+      "gitBranch": null
+    }
+  ],
+  "globalProductionWritesByThisWork": false,
+  "projectSettingsOverridesRequested": false,
+  "targetRequested": "omitted: existing-project preview default",
+  "productionPromotionRequested": false,
+  "deployResponse": {
+    "id": "dpl_BQM7PGkZnUG4N7Gyyw8TD3E694Db",
+    "url": "cybergents-staging-9el6lkwtl-eduradiusllc.vercel.app",
+    "target": null,
+    "readyState": "INITIALIZING",
+    "meta": {
+      "githubCommitRef": "b01-consolidated",
+      "githubCommitSha": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+      "githubCommitMessage": "fix: bound mobile workflow tables and retain full browser diagnostics",
+      "githubRepo": "Cybergent",
+      "githubOrg": "olu3242"
+    }
+  },
+  "interpretation": "Protected application preview only. Backend disabled, hosted enforcement BLOCKED, T32 unaccepted, T28 NOT RUN, pilot/live/production NO-GO."
+}

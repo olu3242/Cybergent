@@ -1,0 +1,11 @@
+{
+  "startedAt": "2026-12-16T03:45:35.9042423Z",
+  "finishedAt": "2026-12-16T03:45:37.0108155Z",
+  "expectedExitCode": 2,
+  "source": "23a27e9901580d629ee40ab1354feaee58429a4a",
+  "command": "node scripts/t28-preflight.mjs",
+  "hostedAccessed": false,
+  "exitCode": 2,
+  "servicesStarted": false,
+  "expectedStatus": "BLOCKED"
+}
