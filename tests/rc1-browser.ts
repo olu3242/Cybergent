@@ -6,7 +6,7 @@ import {createElement,type ReactNode} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
 import {AppRouterContext,type AppRouterInstance} from "next/dist/shared/lib/app-router-context.shared-runtime";
 import {PathnameContext} from "next/dist/shared/lib/hooks-client-context.shared-runtime";
-import {chromium,type BrowserServer,type BrowserContext} from "@playwright/test";
+import {chromium,type BrowserServer,type BrowserContext,type Page} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import {rc1CaptureRoot} from "./rc1-capture";
 
@@ -25,6 +25,13 @@ async function bounded<T>(label:string,work:Promise<T>,ms:number,onTimeout?:()=>
  try{return await Promise.race([work,new Promise<never>((_,reject)=>{timer=setTimeout(()=>{onTimeout?.();reject(new Error(`Capture ${label} exceeded its ${ms}ms browser-only deadline`));},ms);})]);}
  finally{if(timer)clearTimeout(timer);}
 }
+async function inspectLayout(page:Page){return page.evaluate(()=>({
+ viewport:{width:innerWidth,height:innerHeight},documentWidth:document.documentElement.scrollWidth,
+ outsideViewport:[...document.querySelectorAll("body *")].filter(node=>{const rect=node.getBoundingClientRect();return rect.width>0&&(rect.right>innerWidth+1||rect.left< -1);}).slice(0,80).map(node=>{
+  const rect=node.getBoundingClientRect(),style=getComputedStyle(node);
+  return{tag:node.tagName,id:node.id,class:node.getAttribute("class"),left:rect.left,right:rect.right,width:rect.width,scrollWidth:node.scrollWidth,clientWidth:node.clientWidth,minWidth:style.minWidth,overflowX:style.overflowX,whiteSpace:style.whiteSpace,text:node.textContent?.trim().slice(0,120)};
+ })
+}));}
 /** Actual page HTML/CSS, real Chromium rendering, SQL-backed readers supplied by caller.
  * Fixture Auth and SSR transport are explicit: this is not a hydrated/hosted/human login. */
 export async function captureActualBrowser(caseId:string,pages:{name:string;html:string;requiredText:string[]}[],options?:{outputRoot:string;enabled:boolean}){
@@ -42,6 +49,9 @@ export async function captureActualBrowser(caseId:string,pages:{name:string;html
  // component-only snapshots retain the original padded main wrapper.
  const content=(html:string)=>/<main(?:\s|>)/i.test(html)?`<div data-capture-layout="full-page">${html}</div>`:`<main class="mx-auto max-w-6xl p-8">${html}</main>`;
  const document=(html:string)=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cybergents operational evidence</title><style>${css}</style></head><body class="bg-void text-ink"><aside aria-label="Controlled local evidence context" class="border-b border-line p-4 text-sm">Controlled local evidence: actual application server components and SQL readers; fixture Auth/MFA; static SSR transport. No hosted, hydrated login or human acceptance.</aside>${content(html)}</body></html>`;
+ // Preserve every source view before Chrome starts, including views not reached
+ // after cancellation or browser death. Evidence is never silently overwritten.
+ for(const item of pages)await writeFile(resolve(directory,item.name+".html"),document(item.html),{flag:"wx"});
  const server=createServer((req,res)=>{const font=fontAssets.get(req.url??"");if(font){res.writeHead(200,{"content-type":"font/woff2","cache-control":"no-store"});res.end(font);return;}const page=pages.find(p=>req.url===`/${encodeURIComponent(p.name)}`);res.writeHead(page?200:404,{"content-type":"text/html; charset=utf-8","cache-control":"no-store"});res.end(page?document(page.html):"Missing fixture view");});
  await new Promise<void>(done=>server.listen(0,"127.0.0.1",done));
  const base=`http://127.0.0.1:${(server.address() as {port:number}).port}`;
@@ -57,6 +67,8 @@ export async function captureActualBrowser(caseId:string,pages:{name:string;html
  activeCaptures.add(close);
  let currentPage="launch",phase="launch",allViewChecksFinished=false;
  let accessibilityFailure:{artifact:string;viewport:{width:number;height:number};violationIds:string[]}|null=null;
+ const failedViews:{name:string;phase:string;reason:string;artifact:string}[]=[];
+ let attemptedViews=0;
  try{
   browserServer=await chromium.launchServer({...(process.env.CG_BROWSER_CHANNEL==="bundled"?{}:{channel:"chrome"}),headless:true,timeout:30_000});
   if(controller.signal.aborted){await browserServer.kill();throw new Error("Browser launch cancelled during fixture teardown");}
@@ -65,6 +77,8 @@ export async function captureActualBrowser(caseId:string,pages:{name:string;html
   for(const item of pages){
    if(controller.signal.aborted)throw new Error("Browser capture cancelled during fixture teardown");
    currentPage=item.name;phase="navigation";accessibilityFailure=null;const startedAt=new Date().toISOString(),pageStarted=performance.now();
+   attemptedViews++;
+   try{
    // A fresh context per view releases DOM/axe memory before the next surface.
    context=await browser.newContext({viewport:{width:1440,height:1050},timezoneId:"UTC",colorScheme:"dark",reducedMotion:"reduce"});
    const page=await context.newPage();page.setDefaultTimeout(15_000);page.setDefaultNavigationTimeout(20_000);
@@ -80,7 +94,6 @@ export async function captureActualBrowser(caseId:string,pages:{name:string;html
    if(options&&fontsLoaded.some(font=>!font.loaded))throw new Error("Approved bundled typography was not loaded");
    for(const text of item.requiredText)if(!(await page.locator("main").innerText()).includes(text))throw new Error(`Actual browser did not render ${text}`);
    const htmlPath=resolve(directory,item.name+".html"),pngPath=resolve(directory,item.name+".png");
-   await writeFile(htmlPath,document(item.html),{flag:"wx"});
    // Never silently overwrite an earlier screenshot.
    await writeFile(pngPath,await page.screenshot({fullPage:true}),{flag:"wx"});
    let responsive:unknown=null,desktopAccessibility:unknown=null;
@@ -93,11 +106,12 @@ export async function captureActualBrowser(caseId:string,pages:{name:string;html
      accessibilityFailure={artifact,viewport,violationIds:axe.violations.map(v=>v.id)};
      throw new Error(`Operational accessibility violations: ${axe.violations.map(v=>v.id).join(",")}`);
     }
-    const desktopOverflow=await page.evaluate(()=>globalThis.document.documentElement.scrollWidth>window.innerWidth);if(desktopOverflow)throw new Error("Operational workspace has horizontal desktop overflow");
+    phase="desktop layout";const desktopLayout=await inspectLayout(page),desktopOverflow=desktopLayout.documentWidth>desktopLayout.viewport.width;
+    if(desktopOverflow){await writeFile(resolve(directory,item.name+"-desktop-layout-failure.json"),JSON.stringify({page:item.name,recordedAt:new Date().toISOString(),html:item.name+".html",...desktopLayout},null,2)+"\n",{flag:"wx"});throw new Error("Operational workspace has horizontal desktop overflow");}
     desktopAccessibility={viewport:{width:1440,height:1050},horizontalOverflow:desktopOverflow,axeViolations:axe.violations.length,axePasses:axe.passes.length,axeIncomplete:axe.incomplete.length,tags:["wcag2a","wcag2aa","wcag21a","wcag21aa"]};
     phase="mobile layout";await page.setViewportSize({width:390,height:844});
-    const overflow=await page.evaluate(()=>globalThis.document.documentElement.scrollWidth>window.innerWidth);
-    if(overflow)throw new Error("Operational workspace has horizontal mobile overflow");
+    const mobileLayout=await inspectLayout(page),overflow=mobileLayout.documentWidth>mobileLayout.viewport.width;
+    if(overflow){await writeFile(resolve(directory,item.name+"-mobile-layout-failure.json"),JSON.stringify({page:item.name,recordedAt:new Date().toISOString(),html:item.name+".html",...mobileLayout},null,2)+"\n",{flag:"wx"});throw new Error("Operational workspace has horizontal mobile overflow");}
     phase="mobile accessibility";
     const mobileAxe=await bounded(phase,new AxeBuilder({page:page as unknown as ConstructorParameters<typeof AxeBuilder>[0]["page"]}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze(),45_000,()=>void context?.close().catch(()=>undefined));
     if(mobileAxe.violations.length){
@@ -114,14 +128,25 @@ export async function captureActualBrowser(caseId:string,pages:{name:string;html
    if(pageErrors.length)throw new Error("Actual browser emitted page errors: "+pageErrors.join(";"));
    const observation={name:item.name,urlPath:`/${item.name}`,startedAt,completedAt:new Date().toISOString(),durationMs:performance.now()-pageStarted,html:relative(root,htmlPath).replaceAll("\\","/"),screenshot:relative(root,pngPath).replaceAll("\\","/"),sha256:createHash("sha256").update(await readFile(pngPath)).digest("hex"),assertedText:item.requiredText,...(options?{desktopAccessibility,responsive,fontsLoaded,fontAssets:[...fontAssets].map(([url,bytes])=>({url,sha256:createHash("sha256").update(bytes).digest("hex")}))}:{}),transport:"real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"};
    await writeFile(resolve(directory,item.name+".result.json"),JSON.stringify(observation,null,2)+"\n",{flag:"wx"});results.push(observation);
-   await bounded("view cleanup",context.close(),3000);context=undefined;
+   }catch(error){
+    const reason=error instanceof Error?error.message.slice(0,1000):"Unknown view capture error",artifact=item.name+"-capture-failure.json";
+    const failure={status:"FAILED",name:item.name,phase,reason,artifact,recordedAt:new Date().toISOString(),durationMs:performance.now()-pageStarted,html:item.name+".html",accessibilityFailure,completedPackage:false};
+    await writeFile(resolve(directory,artifact),JSON.stringify(failure,null,2)+"\n",{flag:"wx"});failedViews.push({name:item.name,phase,reason,artifact});
+    // Assertion failures are independent across scoped views. Cancellation or
+    // a dead browser terminates the run immediately rather than fabricating
+    // further observations or launching a replacement process.
+    if(controller.signal.aborted||!browser.isConnected())throw error;
+   }finally{
+    if(context){await bounded("view cleanup",context.close(),3000);context=undefined;}
+   }
   }
+  if(failedViews.length)throw new Error(`Operational browser checks failed for ${failedViews.length}/${pages.length} views: ${failedViews.map(view=>view.name).join(",")}`);
   allViewChecksFinished=true;return results;
- }catch(error){await writeFile(resolve(directory,"capture-failure.json"),JSON.stringify({status:"FAILED",page:currentPage,phase,recordedAt:new Date().toISOString(),reason:error instanceof Error?error.message.slice(0,1000):"Unknown capture error",accessibilityFailure,completedPackage:false},null,2)+"\n",{flag:"wx"});throw error;}
+ }catch(error){await writeFile(resolve(directory,"capture-failure.json"),JSON.stringify({status:"FAILED",page:currentPage,phase,recordedAt:new Date().toISOString(),reason:error instanceof Error?error.message.slice(0,1000):"Unknown capture error",accessibilityFailure,attemptedViews,totalViews:pages.length,failedViews,completedPackage:false},null,2)+"\n",{flag:"wx"});throw error;}
  finally{
   try{await close();}finally{activeCaptures.delete(close);server.closeAllConnections();await new Promise<void>((done,reject)=>server.close(error=>error?reject(error):done()));}
   const ownedProcess=browserServer?.process(),browserExitObserved=ownedProcess?ownedProcess.exitCode!==null||ownedProcess.signalCode!==null:null;
-  await writeFile(resolve(directory,"capture-cleanup.json"),JSON.stringify({recordedAt:new Date().toISOString(),ownedBrowserPid:ownedProcess?.pid??null,browserExitCode:ownedProcess?.exitCode??null,browserExitSignal:ownedProcess?.signalCode??null,browserExitObserved,httpServerListening:server.listening,allViewChecksFinished,cleanupPassed:browserExitObserved===true&&!server.listening},null,2)+"\n",{flag:"wx"});
+  await writeFile(resolve(directory,"capture-cleanup.json"),JSON.stringify({recordedAt:new Date().toISOString(),ownedBrowserPid:ownedProcess?.pid??null,browserExitCode:ownedProcess?.exitCode??null,browserExitSignal:ownedProcess?.signalCode??null,browserExitObserved,httpServerListening:server.listening,allViewChecksFinished,attemptedViews,totalViews:pages.length,failedViewCount:failedViews.length,cleanupPassed:browserExitObserved===true&&!server.listening},null,2)+"\n",{flag:"wx"});
   if(browserServer&&browserExitObserved!==true)throw new Error("Owned browser exit could not be confirmed after capture cleanup");
  }
 }
