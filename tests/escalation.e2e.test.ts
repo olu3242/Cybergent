@@ -243,18 +243,19 @@ describe("engine guarantees", () => {
     expect(catalogue.map(row => row.key)).toEqual([
       "agent_recovery", "agent_remediation_validation", "approval_escalation", "connector_conformance", "connector_sync", "credential_hygiene",
       "customer_success", "domain_control_check", "emergency_review", "external_lifecycle_projection", "incident_containment", "observation_freshness",
-      "onboarding_audit", "organization_onboarding", "security_assessment", "specialist_analysis",
+      "onboarding_audit", "organization_onboarding", "provider_revocation", "security_assessment", "specialist_analysis",
     ]);
     expect(catalogue.filter(row => row.status === "planned").map(row => row.key)).toEqual(["credential_hygiene"]);
     // Knowing a definition or observing tenant queue state never permits direct
     // worker execution, fabricated proof/export, or provider-budget receipts.
     const serviceOnly: {name:string;types:string;tail:string}[] = [
       ...["wf_sync_onboarding_sources","wf_evaluate_onboarding","onboarding_domain_execution_context","onboarding_audit_context","collect_onboarding_audit",
-        "connector_sync_context","connector_conformance_context","wf_customer_success_check","agent_recovery_context","agent_remediation_validation_context"]
+        "connector_sync_context","connector_conformance_context","wf_customer_success_check","agent_recovery_context","agent_remediation_validation_context","provider_revocation_context"]
         .map(name => ({name,types:"uuid,uuid",tail:""})),
-      ...["complete_connector_sync","complete_connector_conformance","prepare_agent_recovery_release","complete_agent_recovery","complete_agent_remediation_validation"]
+      ...["complete_connector_sync","complete_connector_conformance","prepare_agent_recovery_release","complete_agent_recovery","complete_agent_remediation_validation","complete_provider_revocation"]
         .map(name => ({name,types:"uuid,uuid,jsonb",tail:",'{}'::jsonb"})),
       {name:"complete_onboarding_domain_check",types:"uuid,uuid,text",tail:",repeat('a',64)"},
+      {name:"begin_provider_revocation_dispatch",types:"uuid,uuid,text",tail:",repeat('a',64)"},
       {name:"complete_onboarding_audit",types:"uuid,uuid,uuid",tail:",gen_random_uuid()"},
       {name:"store_onboarding_audit_report",types:"uuid,uuid,jsonb,text,text,text,timestamptz",tail:",'{}'::jsonb,repeat('a',64),'controlled-signature','controlled-kid',clock_timestamp()+interval '1 hour'"},
       {name:"reserve_workforce_provider_call",types:"uuid,uuid,text,text,text,text",tail:",'fixture-provider','fixture-model','fixture-v1','controlled_fixture'"},

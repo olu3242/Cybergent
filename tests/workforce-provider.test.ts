@@ -8,11 +8,12 @@ const evidence = [{ id: 17, subject: "Reported source", source: "Controlled fixt
 const output = { summary: "Review source assertions.", findings: [{ observation: "Source is reported.", evidenceIds: [17] }], recommendations: [] };
 const receipt = { output, inputTokens: 20, outputTokens: 10, costMicros: 7, requestId: "fixture-request" };
 const provider: WorkforceProvider = { providerId: "fixture-provider", modelId: "fixture-model", adapterVersion: "fixture-v1", transport: "controlled_fixture", invoke: async () => receipt };
-function database(reservation: unknown = { dispatch: true, call_id: "98520000-0000-4000-8000-000000000005", max_tokens: 4096, max_cost_micros: 10, timeout_ms: 1000 }) {
+const authorized=()=>({ dispatch: true, call_id: "98520000-0000-4000-8000-000000000005", max_tokens: 4096, max_cost_micros: 10, timeout_ms: 1000,authority_until:new Date(Date.now()+60000).toISOString() });
+function database(reservation: unknown = authorized()) {
   const rpc = vi.fn(async (name: string) => ({ data: name === "reserve_workforce_provider_call" ? reservation : { recorded: true }, error: null }));
   return { db: { rpc } as RpcClient, rpc };
 }
-afterEach(() => vi.useRealTimers());
+afterEach(() => { vi.useRealTimers();vi.restoreAllMocks(); });
 describe("governed provider seam; controlled fixtures, no live model", () => {
   it("maps twelve duties onto exactly the existing six specialist codes", () => {
     expect(WORKFORCE_RESPONSIBILITIES).toHaveLength(12);
@@ -60,7 +61,7 @@ describe("governed provider seam; controlled fixtures, no live model", () => {
     }
   });
   it("does not present model output as accepted if its receipt cannot be persisted", async () => {
-    const { db, rpc } = database(); rpc.mockImplementation(async name => name === "reserve_workforce_provider_call" ? ({ data: { dispatch: true, call_id: "98520000-0000-4000-8000-000000000005", max_tokens: 4096, max_cost_micros: 10, timeout_ms: 1000 }, error: null }) : ({ data: null, error: null }));
+    const { db, rpc } = database(); rpc.mockImplementation(async name => name === "reserve_workforce_provider_call" ? ({ data: authorized(), error: null }) : ({ data: null, error: null }));
     expect(await governedProviderAnalysis(db, step, "ORACLE", evidence, provider)).toMatchObject({ mode: "deterministic_fallback", fallbackReason: "provider_receipt_unrecorded" });
   });
   it("holds reservations on timeout and never blindly repeats a possibly paid invocation", async () => {
@@ -70,8 +71,20 @@ describe("governed provider seam; controlled fixtures, no live model", () => {
     expect(rpc.mock.calls[1]).toMatchObject(["record_workforce_provider_result", { p_result: "uncertain", p_usage: null }]);
     expect(invoke.mock.calls[0]![0].signal.aborted).toBe(true);
   });
+  it("holds a late paid-provider result when the monotonic deadline passes before the timer callback", async () => {
+    const {db,rpc}=database();let clock=0;vi.spyOn(performance,"now").mockImplementation(()=>clock);
+    const invoke=vi.fn<WorkforceProvider["invoke"]>(async()=>{clock=1001;return receipt;});
+    expect(await governedProviderAnalysis(db,step,"ORACLE",evidence,{...provider,invoke})).toMatchObject({mode:"deterministic_fallback",fallbackReason:"provider_outcome_uncertain"});
+    expect(invoke).toHaveBeenCalledOnce();expect(invoke.mock.calls[0]![0].signal.aborted).toBe(true);
+    expect(rpc.mock.calls[1]).toMatchObject(["record_workforce_provider_result",{p_result:"uncertain",p_usage:null}]);
+    expect(rpc).not.toHaveBeenCalledWith("record_workforce_provider_result",expect.objectContaining({p_result:"accepted"}));
+  });
   it("falls back safely even when receipt persistence and outcome recording are interrupted", async () => {
-    const { db, rpc } = database(); rpc.mockImplementation(async name => { if (name === "reserve_workforce_provider_call") return { data: { dispatch: true, call_id: "98520000-0000-4000-8000-000000000005", max_tokens: 4096, max_cost_micros: 10, timeout_ms: 1000 }, error: null }; throw new Error("Controlled database interruption"); });
+    const { db, rpc } = database(); rpc.mockImplementation(async name => { if (name === "reserve_workforce_provider_call") return { data: authorized(), error: null }; throw new Error("Controlled database interruption"); });
     const invoke = vi.fn(provider.invoke); expect(await governedProviderAnalysis(db, step, "ORACLE", evidence, { ...provider, invoke })).toMatchObject({ fallbackReason: "provider_outcome_uncertain" }); expect(invoke).toHaveBeenCalledTimes(1);
   });
+  it('refuses missing, malformed and expired finite authority before invoking or refunding',async()=>{for(const until of [undefined,'infinity','not-a-time',new Date(Date.now()-1).toISOString()]){const {db,rpc}=database({...authorized(),authority_until:until}),invoke=vi.fn(provider.invoke);expect(await governedProviderAnalysis(db,step,'ORACLE',evidence,{...provider,invoke})).toMatchObject({mode:'deterministic_fallback'});expect(invoke).not.toHaveBeenCalled();expect(rpc).toHaveBeenCalledOnce();}});
+  it('abandons a stalled reservation reply without dispatch or unrecorded refund, including a late reply',async()=>{vi.useFakeTimers();const {db,rpc}=database();let reply!:(value:{data:ReturnType<typeof authorized>;error:null})=>void;rpc.mockImplementation(()=>new Promise(resolve=>{reply=resolve;}));const invoke=vi.fn(provider.invoke),pending=governedProviderAnalysis(db,step,'ORACLE',evidence,{...provider,invoke});await vi.advanceTimersByTimeAsync(8001);expect(await pending).toMatchObject({fallbackReason:'provider_budget_unavailable'});reply({data:authorized(),error:null});await Promise.resolve();expect(invoke).not.toHaveBeenCalled();expect(rpc).toHaveBeenCalledOnce();});
+  it('caps provider work to the remaining ordered authority and retains the reservation on expiry',async()=>{vi.useFakeTimers();const {db,rpc}=database({...authorized(),authority_until:new Date(Date.now()+100).toISOString()});const invoke=vi.fn<WorkforceProvider['invoke']>(async()=>new Promise(()=>{}));const pending=governedProviderAnalysis(db,step,'ORACLE',evidence,{...provider,invoke});await vi.advanceTimersByTimeAsync(101);expect(await pending).toMatchObject({fallbackReason:'provider_outcome_uncertain'});expect(invoke).toHaveBeenCalledOnce();expect(invoke.mock.calls[0]![0].signal.aborted).toBe(true);expect(rpc.mock.calls[1]).toMatchObject(['record_workforce_provider_result',{p_result:'uncertain',p_usage:null}]);});
+  it('rejects a reservation received within its RPC deadline after its finite authority expired',async()=>{vi.useFakeTimers();const {db,rpc}=database(),grant={...authorized(),authority_until:new Date(Date.now()+100).toISOString()};rpc.mockImplementation(()=>new Promise(resolve=>setTimeout(()=>resolve({data:grant,error:null}),200)));const invoke=vi.fn(provider.invoke),pending=governedProviderAnalysis(db,step,'ORACLE',evidence,{...provider,invoke});await vi.advanceTimersByTimeAsync(201);expect(await pending).toMatchObject({fallbackReason:'provider_authority_expired'});expect(invoke).not.toHaveBeenCalled();expect(rpc).toHaveBeenCalledOnce();});
 });

@@ -11,14 +11,24 @@ export function connectorManifest(id:ConnectorId){
  return {...m,routesDigest:digest("CG-CONNECTOR-ROUTES/1\n"+packed(m.routes)),manifestDigest:digest(["CG-CONNECTOR-MANIFEST/1",m.id,String(m.version),m.auth,String(m.executionContract),packed(m.capabilities),packed(m.requiredScopes),packed(m.routes)].join("\n")),verification:"local_fixture_only" as const};
 }
 export const Candidate=z.object({externalId:atom,name:atom,kind:z.enum(["workload_candidate","application_grant"]),declaredPermissions:z.array(atom).max(100),enabled:z.boolean().nullable()}).strict();
+export const Microsoft365PermissionPolicy=z.object({
+ servicePrincipalIds:z.array(z.string().uuid()).min(1).max(5).refine(ids=>new Set(ids).size===ids.length),
+ includeDelegatedGrants:z.boolean(),approvedUntil:z.string().datetime(),installationRevision:z.number().int().positive().safe(),
+}).strict();
+export type Microsoft365PermissionPolicy=z.infer<typeof Microsoft365PermissionPolicy>;
+export const PermissionInventoryEvidence=z.object({
+ coverage:z.literal("complete_for_approved_targets"),servicePrincipalIds:z.array(z.string().uuid()).min(1).max(5),
+ includeDelegatedGrants:z.boolean(),installationRevision:z.number().int().positive().safe(),
+}).strict();
 export const ProviderSnapshot=z.object({
  status:z.enum(["observed","credential_unavailable","credential_expired","permission_drift","provider_unavailable","invalid_response","tenant_mismatch"]),
  observedAt:z.string().datetime(),provider:ManifestId,providerTenant:atom,
  grantedScopes:z.array(atom).max(100),candidates:z.array(Candidate).max(500),complete:z.boolean(),
  mode:z.literal("monitor_only"),providerRevocation:z.literal("unverified"),
+ permissionInventory:PermissionInventoryEvidence.optional(),
 }).strict();
 export type ProviderSnapshot=z.infer<typeof ProviderSnapshot>;
-export type ProviderConfig={workspaceId:string;connectionId:string;provider:ConnectorId;expectedTenant:string;credentialRef:string;approvedUserIds:string[];approvedScopes:string[]};
+export type ProviderConfig={workspaceId:string;connectionId:string;provider:ConnectorId;expectedTenant:string;credentialRef:string;approvedUserIds:string[];approvedScopes:string[];installationRevision?:number;permissionInventory?:Microsoft365PermissionPolicy};
 export interface ConnectorCredential {accessToken:string;expiresAt:string;grantedScopes:string[]}
 export type CredentialResolver=(binding:{workspaceId:string;connectionId:string;credentialRef:string})=>Promise<ConnectorCredential|null>;
 export type ProviderTransport=(input:RequestInfo|URL,init?:RequestInit)=>Promise<Response>;

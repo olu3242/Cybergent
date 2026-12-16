@@ -1,4 +1,5 @@
 import {canonicalBody,fenceHeaders,isFenceAcknowledgement,isFenceRequest,verifyFenceMessage,type FenceAcknowledgement,type FenceRequest,FENCE_MAX_BYTES} from "./fencing-protocol";
+import { discardResponseBody, readTransportJson, withTransportDeadline } from "@/lib/security/transport-deadline";
 
 type Connector={endpoint:string;keyId:string;secret:string};
 type Transport=(input:RequestInfo|URL,init?:RequestInit)=>Promise<Response>;
@@ -22,24 +23,19 @@ function connector(raw:string|undefined,connectionId:string):Connector {
 export function fencingConnectorConfigured(connectionId:string,raw=process.env.CG_FENCING_CONNECTORS):boolean {
   try{connector(raw,connectionId);return true;}catch{return false;}
 }
-async function boundedBody(response:Response):Promise<unknown> {
-  if(!response.body||!/^application\/json(?:\s*;|$)/i.test(response.headers.get("content-type")??""))throw new Error();
-  const reader=response.body.getReader();let length=0;const chunks:Uint8Array[]=[];
-  try {
-    for(;;){const {done,value}=await reader.read();if(done)break;length+=value.length;if(length>FENCE_MAX_BYTES)throw new Error();chunks.push(value);}
-    return JSON.parse(Buffer.concat(chunks).toString("utf8"));
-  }finally{await reader.cancel();}
-}
 export async function dispatchFence(request:FenceRequest,raw=process.env.CG_FENCING_CONNECTORS,transport:Transport=fetch):Promise<FenceAcknowledgement> {
   if(!isFenceRequest(request))throw new Error("Invalid durable fence request");
   const target=connector(raw,request.connectionId);
   try {
-    const response=await transport(target.endpoint,{method:"POST",redirect:"error",headers:fenceHeaders("CG-FENCE/3",target.keyId,target.secret,request),
-      body:canonicalBody(request),signal:AbortSignal.timeout(8_000)});
-    if(!response.ok||response.headers.get("cg-fence-key-id")!==target.keyId)throw new Error();
-    const body=await boundedBody(response);
-    if(!verifyFenceMessage("CG-FENCE-ACK/3",target.keyId,target.secret,response.headers.get("cg-fence-timestamp")??"",
-      response.headers.get("cg-fence-signature")??"",body)||!isFenceAcknowledgement(body,request))throw new Error();
-    return body;
+    return await withTransportDeadline(8_000, async signal => {
+      const response=await transport(target.endpoint,{method:"POST",redirect:"error",headers:fenceHeaders("CG-FENCE/3",target.keyId,target.secret,request),body:canonicalBody(request),signal});
+      try {
+        if(!response.ok||response.headers.get("cg-fence-key-id")!==target.keyId)throw new Error();
+        const body=await readTransportJson(response,signal,FENCE_MAX_BYTES);
+        if(!verifyFenceMessage("CG-FENCE-ACK/3",target.keyId,target.secret,response.headers.get("cg-fence-timestamp")??"",
+          response.headers.get("cg-fence-signature")??"",body)||!isFenceAcknowledgement(body,request))throw new Error();
+        return body;
+      } finally { discardResponseBody(response); }
+    });
   }catch{throw new Error("Downstream containment acknowledgement unavailable");}
 }

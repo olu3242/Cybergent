@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Logo } from "@/components/logo";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { supabaseServer } from "@/lib/supabase/server";
 import { randomUUID } from "node:crypto";
+import { deployment } from "@/lib/env";
 
 export const metadata: Metadata = { title: "Create a workspace", robots: { index: false } };
 
 async function create(form: FormData) {
   "use server";
   const db = await supabaseServer();
-  if (!db) redirect("/w/demo/overview");
+  if (!db) redirect("/login?state=backend-unavailable&next=/onboarding");
   const name = String(form.get("name") ?? "").trim().slice(0, 120);
   const slug = String(form.get("slug") ?? "").trim().toLowerCase();
   const { error } = await db.rpc("register_organization_workspace", { p_registration_key: String(form.get("registrationKey") ?? ""), p_slug: slug, p_name: name });
@@ -20,7 +21,16 @@ async function create(form: FormData) {
 
 export default async function Onboarding({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const db = await supabaseServer();
-  if (!db) redirect("/w/demo/overview");
+  if (!db) return (
+    <main id="main" className="grid min-h-screen place-items-center px-5 py-12">
+      <section className="glass-strong ring-gradient w-full max-w-md space-y-4 p-8">
+        <Logo /><h1 className="text-2xl font-semibold">Workspace registration is unavailable</h1>
+        <p className="text-ink-muted">{deployment.restricted ? "This protected preview keeps backend operations disabled while isolated staging is configured." : "This deployment has no configured workspace backend."} Registration has not been submitted.</p>
+        <ButtonLink href="/w/demo/overview" variant="primary">Explore the sample workspace</ButtonLink>
+        <p className="text-sm text-ink-muted">Demonstration records do not establish hosted protection or acceptance.</p>
+      </section>
+    </main>
+  );
   const { data: { user } } = await db.auth.getUser();
   if (!user) redirect("/login?next=/onboarding");
   const { error } = await searchParams;

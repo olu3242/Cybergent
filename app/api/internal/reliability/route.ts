@@ -4,6 +4,7 @@ import { json, problem } from "@/lib/server/http";
 import { sendNotification } from "@/lib/server/notification-delivery";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { runWorkflowSteps, WORKFLOWS, type RunSummary } from "@/lib/workflows";
+import { deploymentMode, previewUnavailable } from "@/lib/hosting/deployment-mode";
 
 export const maxDuration = 60;
 
@@ -13,6 +14,7 @@ const counter = (value: unknown): value is number => typeof value === "number" &
 type Stage = "ok" | "unavailable" | "disabled" | "not_run" | "degraded";
 
 export async function POST(req: Request) {
+  if (deploymentMode().restricted) return json(previewUnavailable, 503);
   const secret = process.env.CG_RELIABILITY_SECRET;
   const db = supabaseAdmin();
   if (!secret || !db) return problem(503, "Scheduler is not configured");

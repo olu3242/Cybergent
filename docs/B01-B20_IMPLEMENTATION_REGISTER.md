@@ -1,4 +1,655 @@
-# B01–B50 / H01–H10 / W01–W10 implementation and release register
+# B01–B75 / H01–H10 / W01–W10 implementation and release register
+
+<!-- B51_B75_CURRENT_START -->
+## Current B51–B75 implementation and separate assurance decisions
+
+Mandate: [byte-preserved owner instruction](mandates/B51-B75_FINAL_PRODUCT_COMPLETION_MANDATE.md), SHA-256 `2e5e4982673a359a1f09a4a5fca0c5b4320afbfc5d9133439aba64f6e764d9ce`. Owner-facing date: December 15, 2026, America/Chicago; evidence uses actual UTC execution timestamps. Starting handoff: `2fb2cc626cadf228e674d81ff5d0e480b018d8ef`; earlier implementation: `d8d7b203eccc83a27544fc6523fcd74a45794741`; compatible I-WAY: `9e5b44d4773c8cc8d347018cb82ff783a5ba12a1`. Earlier sections retain historical execution pins and their then-current language. This section owns the later program disposition; the [RC04 manifest](rc1/RC04_RELEASE_MANIFEST.json) and [RC10 index](rc1/RC10_EVIDENCE_INDEX.md) resolve actual final source, verification and deployment receipts.
+
+<!-- B51_B75_ENDING_STATUS_START -->
+**Ending checkpoint: PENDING.** Implementation is being frozen. Ending full local regression, native physical restore, coordinated CI, exact-head isolated Chromium and protected Vercel deployment have not yet been recorded here. Focused development probes are not clean frozen-source proof. Starting 460 PostgreSQL / 454 default + 6 PG-only skips / 807 I-WAY / 51 migrations / 42 named checks remain source-specific baseline history. Implementation, handoff and deployed pins will be added only after actual execution.
+
+**Separate decisions:** GO for authorized engineering, controlled synthetic local/CI verification and a protected preview in existing EduRadius LLC `cybergents-staging`. Protected application deployment PENDING; hosted backend operation BLOCKED. Actual-human T28 NOT RUN; T32 PARTIAL/UNACCEPTED and release-blocking; T24/T30 approved RC1 deferrals remain NOT RUN. Live AI UNVERIFIED; provider coverage PARTIAL. Independent security acceptance and actual commercial customer validation NOT RUN. Independent commercial pilot, live enforcement and production remain NO-GO. No merge, production promotion/alias, protection disable, unauthorized hosted migration, paid activation or external outreach is authorized.
+<!-- B51_B75_ENDING_STATUS_END -->
+
+### B01–B75 disposition by preserved package range
+
+“Completed local mechanism” describes engineering inside its cited boundary; it does not accept the complete package. Ending checks and external acceptance remain separate. No product-completion percentage is established.
+
+| Preserved packages | Implemented/completed local mechanism | Partial, pending or blocked scope |
+| --- | --- | --- |
+| B01–B10 | Existing W01–W10 discovery, identity, governance, native enforcement, audit, workforce, service and recovery mechanisms | Hosted/provider/human/independent/customer acceptance open; ending regression PENDING |
+| B11–B20 | Preserved grouped W/H mapping and controlled local mechanisms | Detailed original historical wording not fully recovered; no invented historical closure |
+| B21–B25 | Durable confirmed registration/install/baseline, independent activation and initial audit | Real organization/provider/Auth/customer installation effort unverified |
+| B26–B30 | Six identities/12 duties, current scoped tasks/handoffs, structured recommendations, quota and fallback | Live provider wiring/quality/usage/cost UNVERIFIED; ending deadline checks PENDING |
+| B31–B35 | Fresh inventory/posture/incidents/native ACK/reviewed recovery/reassessment | Provider remediation PARTIAL; T32 UNACCEPTED |
+| B36–B40 | SDK0.4/execution3/fencing3/control1, two native gates, bounded installation and conformance | M365/Google candidates and QBO/Salesforce connectivity remain bounded; actual provider transport unverified; MCP deferred |
+| B41–B45 | Hosting/rollout/rollback/human/reviewer packages prepared | Dedicated backend/I-WAY runtime, T28 people/Auth and independent review BLOCKED |
+| B46–B50 | Safe commercial/in-app support, scoped workspace and synthetic circular lifecycle | Live billing/customer/WTP unverified; new browser proof PENDING under B51/52/65 |
+| B51–B53 | Bounded owned-browser cleanup, exact-head isolated CI, scoped/public journey harness and reconciliation | Ending desktop/mobile Chromium/axe/font/overflow/error proof PENDING; assertions preserved |
+| B54–B56 | Model deadline/fallback and reservation authority, optional owner-authorized M365 permission reads and reviewed one-intent Google revocation | Actual model/provider operation UNVERIFIED; rotation/provider coverage PARTIAL; additive migrations52–54 ending regression PENDING |
+| B57–B60 | Fail-closed preview/readiness and T28/T32 engineering/reviewer packages | Preview deployment PENDING; backend/scheduler/I-WAY hosted BLOCKED; people/independent acceptance NOT RUN |
+| B61–B65 | Threat review navigation, bounded offline measurements/economics, safe commercial and pilot preparation | Ending full suites/browser/CI/native restore PENDING; actual costs/customer evidence absent |
+| B66–B70 | Current traceability, circular/resilience harnesses, transport deadlines and independent handoff | Ending source-qualified outcomes PENDING; actual provider/Auth/hosted/independent assurance open |
+| B71–B75 | Explicit cost model, commercial fixtures, consent/terms/pilot/production prerequisites and handoff format | Actual economics/WTP/pilot absent; preview/evidence PENDING; live/production NO-GO |
+
+### Requirements and three-OS traceability
+
+There remain **24 active requirements**: R01–R19 plus adopted R20/R21/R23/R24/R25. R22 remains an inactive consolidation cross-reference under R01/R16. The [requirements register](requirements/REQUIREMENTS_REGISTER.md), [single detailed traceability CSV](REQUIREMENTS_TRACEABILITY.csv) and unchanged [original37-case matrix](../kit/Test_Matrix.csv) retain normative criteria and database/API/UI/workflow/integration references. Original dispositions remain **33 LOCAL_PASS / 1 PARTIAL / 3 NOT RUN**, with actual historical case provenance; no new acceptance is added.
+
+| Active ID | Current capability / B51–B75 linkage | Source/test navigation and limit |
+| --- | --- | --- |
+| R01 | Stable identity/external issuer; B55/B59/B68 | Identity/handshake/assignment; provider candidate is not verified agent identity |
+| R02 | Versioned current assignment; B54/B59/B68 | Binding/assignment/budget; observations never widen scope |
+| R03 | Independent purpose/recipient consent; B60/B64/B67/B73 | scoped-consent; actual legal/customer proof remains human-owned |
+| R04 | Exact independent approval/MFA; B55/B56/B60/B67 | approval-freshness/layered authorization/provider SQL; real-human approval NOT RUN |
+| R05 | Execution-time native gate; B57/B59/B68 | iway-enforcement/reference-fencing/transport-deadlines/deployment-mode; T32 unaccepted |
+| R06 | Restricted delegation/tool scope; B54/B61/B68 | governance-ingress/handshake/workforce-provider; model output creates no authority |
+| R07 | Idempotency/reconciliation/concurrency; B56/B58/B59/B69 | provider-revocation/runtime-worker/concurrency; no blind retry after unknown effect |
+| R08 | Actual scoped state/freshness/monitoring; B51/B52/B62/B71 | Scoped SSR/operational readers/operating-assurance; demonstration and unknown metrics labeled |
+| R09 | Attributable outcomes/audit; B56/B59/B67/B70 | Audit/provider receipts/native ACK; internal tests are not independent review |
+| R10 | Suspension/in-flight/ACK distinction; B56/B59/B69 | Coordinated fencing/native denial; provider absence separate from native/local hold |
+| R11 | Tenant/role/minimized data; B51/B55/B56/B57/B61 | Escalation/RLS/provider routes/deployment-mode; no secret values in evidence |
+| R12 | Route inventory/conformance; B55/B57/B59/B74 | Connector/SDK/native probes; connectivity is not enforcement |
+| R13 | Durable ingestion/projection/failures; B58/B62/B69 | Connector/runtime/freshness; configured schedule alone is not observed work |
+| R14 | Optional Ask assistant | T24 approved RC1 deferral, NOT RUN; specialists do not substitute for original Ask stimulus |
+| R15 | Sandbox/shadow/human validation; B51/B60/B65/B73 | B50/three-OS/shadow; original actual-human T28 NOT RUN |
+| R16 | Resource-bound scoped credentials; B55/B56/B59/B69 | Connector/handshake/native controls; actual provider rotation beyond supported scope unverified |
+| R17 | Independent fencing/provider distinction; B56/B59/B68 | Provider/coordinated ACK; T32 PARTIAL/UNACCEPTED |
+| R18 | Reviewed recovery/anti-resurrection; B55/B56/B59/B69 | Restore/review/native archive; external Auth/anchor remains separate |
+| R19 | Untrusted input cannot extend authority; B54/B55/B61 | Metadata/governance/workforce; permission candidate cannot approve work |
+| R20 | Telemetry discovery/inventory; B55/B67/B68 | Discovery/connectors/permission fixtures; source telemetry is not identity proof |
+| R21 | Passport/organizational assurance; B55/B67/B68 | Passport/onboarding/domain; actual legitimacy/customer authority external |
+| R23 | Continuous posture/threat/supply-chain; B55/B68 | Posture/advisory/freshness; no live licensed feed supplied |
+| R24 | Governed workforce/recommendation/budget; B54/B61 | Workforce/provider/deadline/evaluation; live model UNVERIFIED |
+| R25 | Safe service/commercial lifecycle; B57/B63/B64/B67/B71–B75 | Onboarding/commercial/customer-success/economics; no charge or WTP inference |
+
+| Shared ownership | Current implementation / extension | Verification boundary |
+| --- | --- | --- |
+| Workflow OS (OS02/OS06) | Existing versioned run/step/checkpoint/approval pauses; provider_revocation added to same registry/queue | Persisted transition/effect/receipt required; registration alone is insufficient |
+| Runtime OS (OS03/OS05/OS08) | Existing authenticated ticks/leases/budgets/fairness/retry/dead letter/health; hard exchange and owned-capture bounds | Local HTTP/native SQL; hosted schedule not configured/verified |
+| Flow Orchestration OS (OS04) | Existing trusted causation/dependency/branch/fan-out/handoff; no new execution engine | Completed predecessor/current authority; no AI-generated compensation authority |
+| Governance/Evidence (OS01/OS07/OS09/OS10) | Six specialists/12 duties; deterministic consent/authorization; native/provider/unknown/source evidence separation | Actual effects/receipts required; customer/human/independent acceptance separate |
+
+Existing [granular three-OS matrices](#workflow-runtime-and-flow-orchestration-capability-details), [A–J effect matrix](#integrated-aj-trigger-effect-and-recovery-matrix), automation catalogue and B/H/W mappings below remain source history and engineering navigation, not competing ending registers.
+
+### B51–B75 automation acceptance cards
+
+Each of25 cards below records the17 requested fields. This is documentation coverage only. Referenced tests are coverage navigation; PENDING ending execution is not a test pass. Common runtime terms always refer to the existing PostgreSQL queue and business state. No live transport, real-human or independent acceptance is established unless actual evidence says so.
+
+### B51 — Bounded isolated browser assurance
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B51; R08 R11 R15; OS08–OS10 |
+| Implementation | Owned browser cleanup, per-view contexts and exact-head isolated CI implemented; actual ending Chromium PENDING. |
+| Configuration | Isolated managed Chromium CI and actual production styles/fonts; one browser/test worker. |
+| Enablement | Explicit optional capture; normal test and production security deadlines unchanged. |
+| Trigger | PR head/workflow_dispatch and explicit capture mode. |
+| Handler/specialist | tests/rc1-browser.ts; b21-b50-service.e2e; browser-assurance.yml. |
+| Workflow states | Launch → per-view navigation/font/axe/overflow → receipt → confirmed owned-process cleanup; failure emits diagnostic. |
+| Runtime controls | Bounded navigation/font/axe/cleanup, fresh context per view, owned BrowserServer kill fallback and exact clean-source check. |
+| Orchestration dependencies | Build CSS/fonts, managed Chromium, PG18 and pinned I-WAY9e5b44d. |
+| Authority/consent | Synthetic workspace Auth only; hydrated public interaction is labeled sample-only, no customer/provider action. |
+| Actual business effect | Actual rendered scoped pages, desktop/mobile axe/fonts/overflow and process-exit observations. |
+| Receipt | Per-view JSON/PNG, failure/cleanup and browser result linked to business DTO. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | Focused lifecycle/scoped SSR development probes executed; frozen full/Chromium PENDING. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | EXT-14 until ending actual capture/cleanup passes; historical timeout evidence preserved. |
+
+### B52 — Desktop/mobile journey and public experience
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B52; R08 R11 R15 R25 |
+| Implementation | Full scoped WorkspaceLayout plus actual hydrated public/error-state runner prepared; persona description fixed. |
+| Configuration | Isolated managed Chromium CI and actual production styles/fonts; one browser/test worker. |
+| Enablement | Explicit optional capture; normal test and production security deadlines unchanged. |
+| Trigger | Synthetic business fixture and separate production Next loopback browser runner. |
+| Handler/specialist | b21-b50-service.e2e; scripts/verify-b51-public-browser.mjs; components/persona.tsx. |
+| Workflow states | Launch → per-view navigation/font/axe/overflow → receipt → confirmed owned-process cleanup; failure emits diagnostic. |
+| Runtime controls | Bounded navigation/font/axe/cleanup, fresh context per view, owned BrowserServer kill fallback and exact clean-source check. |
+| Orchestration dependencies | B51, scoped SQL/RLS readers, generated actual styles and bundled fonts. |
+| Authority/consent | Synthetic workspace Auth only; hydrated public interaction is labeled sample-only, no customer/provider action. |
+| Actual business effect | Sixteen scoped workspace surfaces plus operational/error views; actual public sample selector interaction only. |
+| Receipt | Desktop/mobile page-error/axe/font/overflow results; readiness and two mutation503 probes. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | Scoped SSR development probe executed; frozen Chromium/hydrated journey PENDING. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | Actual Auth/human journey and hosted backend remain separate unresolved gates. |
+
+### B53 — B01–B50 functional and architecture reconciliation
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B53; All24 active IDs; preserved B/H/W/OS/T identifiers |
+| Implementation | One canonical register extended; existing original criteria, queues, engines and historical evidence preserved. |
+| Configuration | Controlled synthetic fixtures and explicit loopback PostgreSQL; final source and receipts resolve through RC04/RC10. |
+| Enablement | Preparation/documentation only; no operational or acceptance authority enabled. |
+| Trigger | Source/evidence review against archived mandate and normative registers. |
+| Handler/specialist | This register; REQUIREMENTS_TRACEABILITY.csv; requirements register; original Test_Matrix. |
+| Workflow states | Existing queued/leased/retried/completed/skipped/failed; approval/hold/unknown outcomes remain distinct. |
+| Runtime controls | No queue, external transport, charge, invitation or security grant created by preparation. |
+| Orchestration dependencies | Actual ending source/CI/raw evidence and supplied owner decisions. |
+| Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
+| Actual business effect | Reviewable capability gaps and owners; no new requirement or acceptance invented. |
+| Receipt | B01–B75 disposition,24-ID map, preserved traceability and source-specific ending RC04/RC10. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | Documentation/source review; ending inventory/source checks PENDING. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | Detailed historical B11–B20 and CYB-REQ/GS01–18 completeness unverified; external acceptance unchanged. |
+
+### B54 — Governed model readiness and deterministic fallback
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B54; R06 R19 R24; P01/P06; T03/T21/T29 |
+| Implementation | Existing six identities/12 duties, tasks/handoffs/provenance/quotas and structured recommendations; analyzer hard deadline added. |
+| Configuration | Existing Analyzer seam and deterministic fallback; no actual model adapter/account/budget configured. |
+| Enablement | Optional grants disabled unless current explicit authority exists; no live-provider/hosted activation inferred. |
+| Trigger | Current explicitly enabled expiring advisory policy, trusted event or scoped specialist request. |
+| Handler/specialist | lib/workforce/governance.ts; existing workforce workflow/provider; same queue. |
+| Workflow states | Existing queued/leased/retried/completed/skipped/failed; approval/hold/unknown outcomes remain distinct. |
+| Runtime controls | Hard10s analyzer deadline, abort/timer cleanup, validated cited output and conservative quota reservations; delayed reservation cannot extend finite grant/invocation authority. Additive authority-window hardening is under ending verification. |
+| Orchestration dependencies | Current policy/version, scoped evidence, lease, optional approved provider/account/model/data/budget. |
+| Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
+| Actual business effect | Observations/recommendations only; no policy override, grant, execution tool or hold clearance. |
+| Receipt | Attributable task/evaluation/reservation/evidence records and controlled deadline tests. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | Workforce/provider/adversarial fixtures plus workforce-deadline; ending full PENDING. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | EXT-06 actual model selection/custody/budget/adapter/quality/usage/cost; default fallback is not live AI. |
+
+### B55 — Bounded discovery and optional Microsoft permission inventory
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B55; R11 R12 R16 R20 R23; P01/P09; T31/T37 limits |
+| Implementation | M365 optional GET permission observations added; Google candidates, QBO/Salesforce connectivity, custom/native SDK retained. |
+| Configuration | Default M365 manifest unchanged; explicit finite target list and preapproved delegated scope only. |
+| Enablement | Optional grants disabled unless current explicit authority exists; no live-provider/hosted activation inferred. |
+| Trigger | Fresh owner MFA exact-revision finite opt-in, then existing connector_sync scheduling. |
+| Handler/specialist | microsoft365-permissions.ts; contracts/providers/workflow; connector API/UI; additive migration53. |
+| Workflow states | Existing queued/leased/retried/completed/skipped/failed; approval/hold/unknown outcomes remain distinct. |
+| Runtime controls | Pinned GET hosts/paths, bounded pages/body/items;8s header+body and20s provider session; atomic current revision/owner check. |
+| Orchestration dependencies | Authorized installation/tenant/scoped resolver; up to5 fresh observed principals; delegated reads require separately preapproved Directory.Read.All. |
+| Authority/consent | Separate owner-only fresh MFA opt-in; config/role/factor/account/restore revision changes invalidate old option permanently. |
+| Actual business effect | Permission candidates for approved targets only; incomplete/403/tenant/paging failures never prove complete permission coverage. |
+| Receipt | Atomic sync receipt binds exact policy/revision; provider candidate never becomes agent identity/business authority. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | M365 units/native SQL and existing connector suites; ending full PENDING. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | EXT-13 live accounts/OAuth/custody/transport; default option OFF; no universal SaaS enforcement; MCP T30 deferred NOT RUN. |
+
+### B56 — Reviewed Google grant revocation and readback
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B56; R04 R07 R09 R16–R18; P04/P07–P11; T31/T33/T36 |
+| Implementation | One durable exact user/client DELETE intent after two independent reviews; retries inspect only. |
+| Configuration | Separate approved Google write credential reference/scopes; default resolver unavailable; local/native holds unchanged. |
+| Enablement | Optional grants disabled unless current explicit authority exists; no live-provider/hosted activation inferred. |
+| Trigger | Authenticated proposal → exact hash reviews → existing provider_revocation queue; explicit reconcile reads only. |
+| Handler/specialist | provider-revocation.ts; provider-actions API/UI; additive migration52; existing runtime. |
+| Workflow states | Pending review → queued → one durable write intent → pending_readback/absence_observed/unavailable/expired. |
+| Runtime controls | Current lease/authority and late-permit checks; one durable DELETE intent;8s exchange/20s provider session. |
+| Orchestration dependencies | Observed grant, exact customer/user/client/scopes, separate scoped write credential and current installation/reviewers. |
+| Authority/consent | Two distinct eligible owner/security reviewers, fresh MFA, exact target hash and5min authority; current role/account/install rechecked. |
+| Actual business effect | Controlled fixtures exercise one DELETE and customer/user/specificGET404/authenticated-list absence checks; actual Google mutation remains unverified. |
+| Receipt | Immutable action/votes/receipt/readback digest; controlled_fixture/provider_transport distinction; local/native hold unchanged. |
+| Retry/recovery | Lost DELETE response/regrant never repeats DELETE; explicit authenticated readback only; uncertainty remains visible. |
+| Local E2E | Focused provider unit/route/native SQL development probes; ending full/physical restore PENDING. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | EXT-13 actual Google authority/readback; no secret/password rotation or arbitrary provider write supported. |
+
+### B57 — Isolated staging and protected application preview
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B57; R11 R12 R16 R25; P06/P09 |
+| Implementation | Existing Vercel project/team confirmed; fail-closed preview/readiness implemented; deployment PENDING. |
+| Configuration | Existing protected cybergents-staging/EduRadius LLC; preview-only mode flags and empty backend public overrides; global/production scopes preserved. |
+| Enablement | Protected app preview authorized; backend SDK/API mutations disabled even if inherited backend values exist. |
+| Trigger | Manual exact verified branch/SHA preview after CI/build; automatic branch Git deployment disabled. |
+| Handler/specialist | deployment-mode.ts; middleware/Supabase factories; health route; vercel.json. |
+| Workflow states | Application available ≠ backend configured ≠ backend verified; invalid mode also fails closed. |
+| Runtime controls | Mode checked before SDK/cookies; restricted APIs503; non-demo workspace/Auth gates; no production alias/protection changes. |
+| Orchestration dependencies | EduRadius LLC cybergents-staging protection, exact source, preview flags/empty backend overrides; no approved backend. |
+| Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
+| Actual business effect | Public/labeled demonstration app only; no Auth, scheduler, AI, payment, notification or enforcement activated. |
+| Receipt | Sanitized config/protection/deployment SHA/build/HTTP/runtime evidence; actual URL/status PENDING. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | deployment-mode tests and configuration review; frozen full/deployed observations PENDING. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | EXT-01/02/04 isolated backend/key custody/persistent I-WAY; application preview is not backend certification. |
+
+### B58 — Hosted unattended scheduler certification
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B58; R07 R08 R13 R25; OS03–OS06 |
+| Implementation | Existing authenticated HTTP stages/tick/step receipts, dependencies/retries/health and schedule template retained. |
+| Configuration | Controlled synthetic fixtures and explicit loopback PostgreSQL; final source and receipts resolve through RC04/RC10. |
+| Enablement | Hosted schedule NOT ENABLED; protected preview scheduler returns503. |
+| Trigger | Approved authenticated schedule; local harness actually invokes reliability HTTP route. |
+| Handler/specialist | reliability route; workflows/runtime; existing tick/lease SQL; Automations readers. |
+| Workflow states | Existing queued/leased/retried/completed/skipped/failed; approval/hold/unknown outcomes remain distinct. |
+| Runtime controls | Existing PostgreSQL queue/leases, current scope/revision, bounded retries/workers, idempotency and durable evidence. |
+| Orchestration dependencies | EXT-01/02/04 isolated database, keys, notification/provider custody and installed native boundaries. |
+| Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
+| Actual business effect | Local persisted ticks/transitions/native effects; actual hosted effects NOT RUN. |
+| Receipt | Durable local tick/claim/effect receipts and ending golden DTO; schedule definition alone proves no execution. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | Scheduler/runtime/three-OS/B50 tests; frozen ending full PENDING. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | Hosted schedule NOT ENABLED; protected preview deliberately503; no hosted throughput/availability claim. |
+
+### B59 — T32 engineering hardening and acceptance preparation
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B59; R05 R07 R10 R16–R18; P07–P11; T26/T32–T37 |
+| Implementation | Current final online admission/epoch/atomic holds/receipts/ACK retained; fence/recovery header+body hard8s bound added. |
+| Configuration | Controlled synthetic fixtures and explicit loopback PostgreSQL; final source and receipts resolve through RC04/RC10. |
+| Enablement | Optional grants disabled unless current explicit authority exists; no live-provider/hosted activation inferred. |
+| Trigger | Authorized suspension/incident, current execution attempt, scoped ACK, reconciliation or reviewed recovery. |
+| Handler/specialist | fencing-dispatch/recovery-dispatch; native I-WAY/reference gates; existing admission/recovery SQL. |
+| Workflow states | Requested/pending containment, authenticated ACK, unknown/already committed effect and reviewed recovery remain distinct. |
+| Runtime controls | Fresh final admission/current epoch+hold atomic mutation; exact scoped MAC/nonce/fresh ACK; hard8s headers+body; late result cannot succeed. |
+| Orchestration dependencies | Installed gate on every enabled mutation route; authoritative current incident/identity and scoped control keys. |
+| Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
+| Actual business effect | Local denied/no-effect or original committed receipt reconciled once; committed operation never described as reversed. |
+| Receipt | Before/after native state, signed binding/nonce/MAC/freshness envelope/readback and durable SQL. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | Concurrency/fencing/recovery plus transport-deadlines regressions; frozen ending full PENDING. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | T32 PARTIAL/UNACCEPTED release blocker; original-predicate independent review and external proof required. |
+
+### B60 — Actual human Auth/MFA and T28 preparation
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B60; R04 R11 R15; P04/P11; T28 |
+| Implementation | Owner/operator runbooks, real-Auth preflight, exact journeys and unsigned forms prepared. |
+| Configuration | Controlled synthetic fixtures and explicit loopback PostgreSQL; final source and receipts resolve through RC04/RC10. |
+| Enablement | Preparation/documentation only; no operational or acceptance authority enabled. |
+| Trigger | Named actual participants use approved isolated Auth/PostgREST/TOTP and reproduce original governed sandbox/fallback. |
+| Handler/specialist | Existing T28_LOCAL_SANDBOX, BUSINESS_OWNER/OPERATOR_RUNBOOK and SIGNOFF_TEMPLATE. |
+| Workflow states | Existing queued/leased/retried/completed/skipped/failed; approval/hold/unknown outcomes remain distinct. |
+| Runtime controls | No queue, external transport, charge, invitation or security grant created by preparation. |
+| Orchestration dependencies | EXT-07 real people/subjects/roles/Auth/delivery/recovery and approved test access. |
+| Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
+| Actual business effect | Actual human reproduction/fallback NOT RUN; preparation creates no accepted business effect. |
+| Receipt | Unsigned forms until attributable outcomes/exceptions/signatures exist. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | Preparation/source inspection only; actual Auth/MFA/human original case NOT RUN. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | EXT-07; SQL fixtures, screenshot, build or coding-agent signature cannot accept T28. |
+
+### B61 — Adversarial security assurance and residual risk
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B61; R01–R19 R23 R24; original negative cases |
+| Implementation | Existing isolation/role/replay/injection/SSRF/secret/alternate-route/concurrency coverage retained; new provider/preview/deadline negatives added. |
+| Configuration | Controlled synthetic fixtures and explicit loopback PostgreSQL; final source and receipts resolve through RC04/RC10. |
+| Enablement | Optional grants disabled unless current explicit authority exists; no live-provider/hosted activation inferred. |
+| Trigger | Controlled synthetic threat/fault probes on exact frozen compatible pair. |
+| Handler/specialist | Escalation, handshake-fetch, metadata-security, governance-ingress, provider/fencing/concurrency suites. |
+| Workflow states | Existing queued/leased/retried/completed/skipped/failed; approval/hold/unknown outcomes remain distinct. |
+| Runtime controls | Existing PostgreSQL queue/leases, current scope/revision, bounded retries/workers, idempotency and durable evidence. |
+| Orchestration dependencies | Isolated fixtures/native stores, exact source inventory, known failures and distinct independent reviewer. |
+| Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
+| Actual business effect | Compare actual forbidden rows/native effects; no customer or external security target contacted. |
+| Receipt | Source-bound raw reporters and existing findings/residual risks; ending report PENDING. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | Focused controlled probes executed; ending complete threat-suite run PENDING. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | EXT-08 independent review and actual provider/backend proof; internal review is not certification. |
+
+### B62 — Operational measurements and proposed objectives
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B62; R07 R08 R13 R25; OS08 |
+| Implementation | Read-only bounded operating-assurance tool records hashes/sample counts/monotonic duration and unknown observations. |
+| Configuration | Actual receipt paths/source and explicit null/declared assumptions; unknown costs never zero. |
+| Enablement | Read-only offline analysis; no price/SLA publication, charge or authority. |
+| Trigger | Explicit offline golden/restore path and actual restore-source plus separate assumptions file. |
+| Handler/specialist | scripts/operating-assurance.mjs; OPERATING_MEASUREMENTS_AND_ECONOMICS. |
+| Workflow states | Validated recorded observation/assumption/unknown → exclusive source-qualified report. |
+| Runtime controls | Bounded repository input/output, exclusive new file, safe integer/decimal/range/overflow checks. |
+| Orchestration dependencies | Actual timing/tick/decision/step/containment/notification/restore samples; missing fields unknown. |
+| Authority/consent | Product/finance/platform owners own assumptions; analysis creates no spending/security authority. |
+| Actual business effect | Local timing/throughput/logical JSON footprint only; no cloud allocation/billed cost/production SLO inferred. |
+| Receipt | Fresh source/tool/input-hashed report with exclusions and sample counts; ending extraction PENDING. |
+| Retry/recovery | New source/input-specific output; preserve unknowns and prior evidence, never overwrite. |
+| Local E2E | Operating-assurance unit tests; actual ending metric extraction PENDING. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | Representative hosted load/provider usage and owner-approved limits unavailable; proposed objectives are not SLA/terms. |
+
+### B63 — Safe subscription, billing and support lifecycle
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B63; R11 R25; BV-11/BV-12 limits |
+| Implementation | Existing trial/server entitlements/signed ordered billing/invoices/renewal/cancel/safe offboard/support retained. |
+| Configuration | Controlled synthetic fixtures and explicit loopback PostgreSQL; final source and receipts resolve through RC04/RC10. |
+| Enablement | Optional grants disabled unless current explicit authority exists; no live-provider/hosted activation inferred. |
+| Trigger | Current owner exact intent, ordered signed billing fixture or existing customer_success schedule. |
+| Handler/specialist | Existing lib/commercial, billing/support routes and customer_success. |
+| Workflow states | Existing queued/leased/retried/completed/skipped/failed; approval/hold/unknown outcomes remain distinct. |
+| Runtime controls | Existing PostgreSQL queue/leases, current scope/revision, bounded retries/workers, idempotency and durable evidence. |
+| Orchestration dependencies | Current account/tenant/plan revision and valid idempotent events; separately approved outbound custody later. |
+| Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
+| Actual business effect | Persisted commercial/support state in fixtures; mandatory protection/audit/export retained through optional-service suspension. |
+| Receipt | Immutable event/invoice/support/evidence; no actual charge or customer result. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | commercial-operations.e2e/commercial-billing-route/commercial.e2e/B50; frozen ending full PENDING. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | Real processor/account/price/terms/customer validation absent; provider closeout before full offboard or separate provider admin. |
+
+### B64 — Repeatable installation and consenting pilot package
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B64; R12 R15 R25; BV-11/BV-12 |
+| Implementation | Existing recipes/monitor-only package and pilot plan extended with consent/terms/support/incident metrics/disclosures. |
+| Configuration | Controlled synthetic fixtures and explicit loopback PostgreSQL; final source and receipts resolve through RC04/RC10. |
+| Enablement | Preparation/documentation only; no operational or acceptance authority enabled. |
+| Trigger | Future explicit pilot permission after mandatory gates and actual customer consent. |
+| Handler/specialist | CONNECTOR_INSTALLATION_GUIDE; RC09_MONITOR_ONLY_PILOT; PILOT_MEASUREMENT_PLAN. |
+| Workflow states | Existing queued/leased/retried/completed/skipped/failed; approval/hold/unknown outcomes remain distinct. |
+| Runtime controls | No queue, external transport, charge, invitation or security grant created by preparation. |
+| Orchestration dependencies | EXT-01/02/04/07/08/09/13, approved data handling and staffed support. |
+| Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
+| Actual business effect | Reviewable repeatable package only; real installation effort/success/WTP unverified. |
+| Receipt | Unsigned consent/terms/measurement/SOP records until actual customer evidence exists. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | Preparation/source review; real customer pilot and BV-12 NOT RUN. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | EXT-09 plus mandatory human/security/backend gates; no customer outreach authorized. |
+
+### B65 — Ending regression, browser, SDK and physical restore
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B65; R07 R09 R11 R12 R15 R18; OS10 |
+| Implementation | Separate exact-head Chromium CI beside coordinated verification; fresh native restore and full suites required. |
+| Configuration | Controlled synthetic fixtures and explicit loopback PostgreSQL; final source and receipts resolve through RC04/RC10. |
+| Enablement | Optional grants disabled unless current explicit authority exists; no live-provider/hosted activation inferred. |
+| Trigger | Coherent source freeze; verify/lint/test:pg/test:recovery/SDK and pinned I-WAY verification. |
+| Handler/specialist | Existing npm scripts, ci.yml and bounded browser assurance workflow. |
+| Workflow states | Existing queued/leased/retried/completed/skipped/failed; approval/hold/unknown outcomes remain distinct. |
+| Runtime controls | Existing PostgreSQL queue/leases, current scope/revision, bounded retries/workers, idempotency and durable evidence. |
+| Orchestration dependencies | Current additive migration chain, generated/vendored SDK, pinned I-WAY and owned isolated PG. |
+| Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
+| Actual business effect | Actual regression/physical restore assertions; no inherited baseline relabeled as ending execution. |
+| Receipt | Raw reporters/logs/exits/time/source inventory, CI IDs and native archive digest; PENDING. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | Baseline460PG/454+6skip/807I-WAY/51migrations/42checks historical; ending full results PENDING. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | Source freeze/ending suites/browser/CI/restore not yet complete; passing them never closes external gates. |
+
+### B66 — Requirement and operational surface reconciliation
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B66; All24 active IDs;37 original T cases |
+| Implementation | This same register adds current25-card contract/B01–75 dispositions; normative requirement CSV unchanged. |
+| Configuration | Controlled synthetic fixtures and explicit loopback PostgreSQL; final source and receipts resolve through RC04/RC10. |
+| Enablement | Preparation/documentation only; no operational or acceptance authority enabled. |
+| Trigger | Ending source/evidence review and supplied owner dispositions. |
+| Handler/specialist | This register, REQUIREMENTS_TRACEABILITY and requirements/GS/BV registers. |
+| Workflow states | Existing queued/leased/retried/completed/skipped/failed; approval/hold/unknown outcomes remain distinct. |
+| Runtime controls | No queue, external transport, charge, invitation or security grant created by preparation. |
+| Orchestration dependencies | Exact final receipts and unchanged original test criteria/status; R22 inactive cross-reference. |
+| Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
+| Actual business effect | Explicit effect/receipt/gap boundaries; no renumbering, new requirement or historical reconstruction invented. |
+| Receipt | 24-ID map/B01–75 matrix, actual ending RC04/RC10 pins and hashes PENDING. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | Source/documentation review; ending inventory/source-integrity checks PENDING. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | External acceptance cannot be closed by counts or documentation coverage. |
+
+### B67 — Confirmed onboarding through reviewed protection and audit
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B67; R03 R04 R09 R20 R21 R25; P01/P04; BV-11 |
+| Implementation | Resumable confirmed registration/profile/install/baseline/activation/audit retained; duplicate/conflicting registration and scoped surfaces expanded. |
+| Configuration | Controlled synthetic fixtures and explicit loopback PostgreSQL; final source and receipts resolve through RC04/RC10. |
+| Enablement | Optional grants disabled unless current explicit authority exists; no live-provider/hosted activation inferred. |
+| Trigger | Confirmed registration → current profile/install → actual baseline → independent activation → signed initial audit. |
+| Handler/specialist | lib/onboarding; organization_onboarding/domain_control_check/onboarding_audit; B50 test. |
+| Workflow states | Existing queued/leased/retried/completed/skipped/failed; approval/hold/unknown outcomes remain distinct. |
+| Runtime controls | Existing PostgreSQL queue/leases, current scope/revision, bounded retries/workers, idempotency and durable evidence. |
+| Orchestration dependencies | Current account/domain/install terms and exact independent protection reviews; local signing fixture. |
+| Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
+| Actual business effect | One idempotent organization, resumable checkpoints, monitoring readiness, reviewed protected mode and initial signed audit. |
+| Receipt | Actual registration201/duplicate200/conflict409 and persisted readiness/reviews/audit; frozen ending DTO PENDING. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | Focused synthetic journey executed; frozen full/browser package PENDING. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | Real organization/provider installation/Auth/MFA/business effort/human acceptance external. |
+
+### B68 — Unattended circular security lifecycle
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B68; R01–R10 R12 R16–R18 R20 R21 R23 R24; T32 limit |
+| Implementation | Existing HTTP/SQL/native discovery/posture/policy/threat/containment/ACK/reviewed recovery/audit/reassessment composed. |
+| Configuration | Controlled synthetic fixtures and explicit loopback PostgreSQL; final source and receipts resolve through RC04/RC10. |
+| Enablement | Optional grants disabled unless current explicit authority exists; no live-provider/hosted activation inferred. |
+| Trigger | Trusted observations/events and authenticated ticks; exact mandatory human pauses remain. |
+| Handler/specialist | Existing reliability/workflows/governance/evidence; six specialists; native I-WAY and reference app. |
+| Workflow states | Existing queued/leased/retried/completed/skipped/failed; approval/hold/unknown outcomes remain distinct. |
+| Runtime controls | Existing PostgreSQL queue/leases, current scope/revision, bounded retries/workers, idempotency and durable evidence. |
+| Orchestration dependencies | Fresh assignment/consent/policy/posture/delegation and installed native gate/current incident state. |
+| Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
+| Actual business effect | Allowed synthetic native operations commit once; unknown/held/stale/replayed authority cannot mutate stores. |
+| Receipt | Actual effect/denial state comparisons, durable ACK, signed audit and per-phase DTO; ending package PENDING. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | Focused local circular scenario executed; frozen full/clean phase/Chromium PENDING. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | Hosted/native/provider/human/independent facts external; no scheduler/model can approve its recovery. |
+
+### B69 — Fault resilience, whole-exchange bounds and quarantine
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B69; R07 R10 R13 R16–R18; P07–P11; T26/T33–T37 |
+| Implementation | Fence/recovery/notifications hard header+body bounds; provider/vault session and analyzer bounds; durable recovery retained. |
+| Configuration | Controlled synthetic fixtures and explicit loopback PostgreSQL; final source and receipts resolve through RC04/RC10. |
+| Enablement | Optional grants disabled unless current explicit authority exists; no live-provider/hosted activation inferred. |
+| Trigger | Interrupted worker/scheduler/provider/network, late stream, expired lease, duplicate event, lost receipt or restore. |
+| Handler/specialist | transport-deadline; bounded-provider; notification-delivery; existing runtime/native restore scripts. |
+| Workflow states | Existing queued/leased/retried/completed/skipped/failed; approval/hold/unknown outcomes remain distinct. |
+| Runtime controls | Hard8s relevant whole exchange including ignored abort/body,20s provider session,10s analyzer; current leases/epochs and owner-only quarantine. |
+| Orchestration dependencies | Trusted current incident/generation, durable receipts/reservations and owner-only fresh-database quarantine. |
+| Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
+| Actual business effect | Truthful hold/retry/unknown; stale grants/leases/reviews invalidated, evidence and ambiguous reservations preserved. |
+| Receipt | Deadline/provider/workforce regressions and actual ending physical archive/readback/stale-lease proof PENDING. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | Focused ignored-abort/late result/stream tests; ending full physical/coordinated restore PENDING. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | Actual external Auth/session/signing invalidation/provider finality/anti-rollback anchor/hosted recovery unverified. |
+
+### B70 — Independent and human security handoff
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B70; R05 R09 R15 R17 R18; original T28/T32 |
+| Implementation | Exact predicate/reproduction/forms, internal threat navigation and residual risks consolidated. |
+| Configuration | Controlled synthetic fixtures and explicit loopback PostgreSQL; final source and receipts resolve through RC04/RC10. |
+| Enablement | Preparation/documentation only; no operational or acceptance authority enabled. |
+| Trigger | Separately appointed independent professional and actual participants reproduce exact pair. |
+| Handler/specialist | RC09 reviewer handoff; T32_PREDICATE_REVIEW/forms; T28 runbooks; SECURITY_RESILIENCE_REVIEW. |
+| Workflow states | Existing queued/leased/retried/completed/skipped/failed; approval/hold/unknown outcomes remain distinct. |
+| Runtime controls | No queue, external transport, charge, invitation or security grant created by preparation. |
+| Orchestration dependencies | EXT-07/08/11, exact routes/source and approved available isolated environment. |
+| Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
+| Actual business effect | Reviewable packet only; no new accepted original scenario. |
+| Receipt | Engineering receipts when complete; actual independent/human report/signature NOT RUN. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | Internal source/threat review/preparation; independent security acceptance NOT RUN. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | T32 PARTIAL/UNACCEPTED; T28 NOT RUN; T24/T30 deferrals NOT RUN; coding agent never self-approves. |
+
+### B71 — Explicit-input operating economics
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B71; R08 R25; BV-12 external limit |
+| Implementation | Read-only exact-microcurrency model for infrastructure/storage/AI/scheduling/connectors/notifications/support. |
+| Configuration | Actual receipt paths/source and explicit null/declared assumptions; unknown costs never zero. |
+| Enablement | Read-only offline analysis; no price/SLA publication, charge or authority. |
+| Trigger | Explicit separate approved assumptions file plus actual bounded observation inputs. |
+| Handler/specialist | operating-assurance.mjs; OPERATING_ASSUMPTIONS.example.json; economics report. |
+| Workflow states | Validated recorded observation/assumption/unknown → exclusive source-qualified report. |
+| Runtime controls | Bounded repository input/output, exclusive new file, safe integer/decimal/range/overflow checks. |
+| Orchestration dependencies | Actual rates/usage/price/active tenant denominator/fixed overhead; example inputs intentionally null. |
+| Authority/consent | Product/finance/platform owners own assumptions; analysis creates no spending/security authority. |
+| Actual business effect | Conditional contribution/margin/break-even/allocation only when inputs exist; unknown cost never zero. |
+| Receipt | Input/tool/source hashes, explicit basis/exclusions and sample counts; ending report PENDING. |
+| Retry/recovery | New source/input-specific output; preserve unknowns and prior evidence, never overwrite. |
+| Local E2E | Operating-assurance validation; actual live cost/customer WTP absent. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | Finance/platform/provider invoices, real usage/support minutes and consenting price validation unavailable. |
+
+### B72 — Commercial lifecycle and customer success certification
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B72; R08 R11 R25; BV-11/BV-12 |
+| Implementation | Existing trial/renewal/payment failure/cancel/offboard/customer health/support paths retained in synthetic lifecycle. |
+| Configuration | Controlled synthetic fixtures and explicit loopback PostgreSQL; final source and receipts resolve through RC04/RC10. |
+| Enablement | Optional grants disabled unless current explicit authority exists; no live-provider/hosted activation inferred. |
+| Trigger | Current owner intent, ordered authenticated event and trusted customer_success job. |
+| Handler/specialist | Existing commercial SQL/API/readers/workflow and B50 golden journey. |
+| Workflow states | Existing queued/leased/retried/completed/skipped/failed; approval/hold/unknown outcomes remain distinct. |
+| Runtime controls | Existing PostgreSQL queue/leases, current scope/revision, bounded retries/workers, idempotency and durable evidence. |
+| Orchestration dependencies | Current terms/plan/entitlement/billing version; mandatory native security independent of billing. |
+| Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
+| Actual business effect | One valid invoice/subscription transition, preserved protection/evidence/export and persisted in-app escalation. |
+| Receipt | Signed-event fixture, immutable commercial state and success/support tick; ending full golden PENDING. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | Existing commercial/B50 tests; frozen ending full PENDING. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | No actual charge/provider ACK/service staffing/customer journey or willingness to pay. |
+
+### B73 — Consenting SMB pilot and willingness-to-pay preparation
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B73; R15 R25; BV-11/BV-12 |
+| Implementation | Existing pilot plan prepares consent/scope/terms/support/incident success metrics and commercial questions. |
+| Configuration | Controlled synthetic fixtures and explicit loopback PostgreSQL; final source and receipts resolve through RC04/RC10. |
+| Enablement | Preparation/documentation only; no operational or acceptance authority enabled. |
+| Trigger | Actual consenting business and separately authorized monitor-only pilot after required gates. |
+| Handler/specialist | Existing monitor-only pilot/measurement plan; actual customer/product/support owners. |
+| Workflow states | Existing queued/leased/retried/completed/skipped/failed; approval/hold/unknown outcomes remain distinct. |
+| Runtime controls | No queue, external transport, charge, invitation or security grant created by preparation. |
+| Orchestration dependencies | EXT-09 plus human/independent/backend gates, staffed response, approved data and service terms. |
+| Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
+| Actual business effect | Prepared execution package only; real effort/value/success/price acceptance unknown. |
+| Receipt | Unsigned until actual consent, attributable measurements and customer willingness to pay supplied. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | Preparation only; BV-12 cannot be satisfied through software tests. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | External pilot/outreach/live enforcement NO-GO; no actual customer consent or commercial evidence. |
+
+### B74 — Production prerequisites and preview boundaries
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B74; R09 R11 R12 R15–R18 R25 |
+| Implementation | Migration/rollback/configuration/recovery packages retained; protected preview distinguishes app availability/disabled backend. |
+| Configuration | Controlled synthetic fixtures and explicit loopback PostgreSQL; final source and receipts resolve through RC04/RC10. |
+| Enablement | Optional grants disabled unless current explicit authority exists; no live-provider/hosted activation inferred. |
+| Trigger | Exact compatible source/environment preflight; production requires separate explicit approval. |
+| Handler/specialist | RC04/RC05; health/deployment-mode/middleware; existing owner action center. |
+| Workflow states | Existing queued/leased/retried/completed/skipped/failed; approval/hold/unknown outcomes remain distinct. |
+| Runtime controls | Existing PostgreSQL queue/leases, current scope/revision, bounded retries/workers, idempotency and durable evidence. |
+| Orchestration dependencies | Dedicated backend/migrations/Auth/MFA/keys/native runtime/scheduler/provider/backup/monitor/support/rollback. |
+| Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
+| Actual business effect | Reviewable checklist and truthful readiness; app200/build/branch push never implies backend/release success. |
+| Receipt | Exact source/CI/config/protection/build/runtime/accessibility/deployment metadata; ending preview PENDING. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | Protected-mode tests/config review; ending regression/deployed checks PENDING. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | EXT-01/02/04/07/08/09/10/11/13; production/merge/aliases/promotion/protection disable prohibited. |
+
+### B75 — Final source-paired handoff and separate decisions
+
+| Acceptance field | Current control/evidence boundary |
+| --- | --- |
+| Requirement | B75; All24 active IDs;37 original T cases; B01–B75 |
+| Implementation | One register/action center and exact source/evidence/CI/restore/deployment/economic handoff assembled. |
+| Configuration | Controlled synthetic fixtures and explicit loopback PostgreSQL; final source and receipts resolve through RC04/RC10. |
+| Enablement | Optional grants disabled unless current explicit authority exists; no live-provider/hosted activation inferred. |
+| Trigger | Ending checks and actual preview observations finalized into new immutable evidence run. |
+| Handler/specialist | Canonical register; RC04 manifest; RC10 index; existing owner action center. |
+| Workflow states | Local/autonomous-fixture/protected-app/hosted-backend/human/independent/commercial/pilot/production decisions recorded separately. |
+| Runtime controls | Exact pins, source equivalence, command exits; overlapping backend/CI counts never summed as unique coverage. |
+| Orchestration dependencies | B51–74 ending proof and all disclosed actual external acceptance gates. |
+| Authority/consent | Current tenant role, applicable consent, exact proposal and fresh MFA/independent approval where required; AI grants no authority. |
+| Actual business effect | Reviewable exact-source handoff only; no accepted security/customer fact invented. |
+| Receipt | Starting2fb2cc6/I-WAY9e5b44d; implementation/handoff/deployed SHAs and new inventory PENDING. |
+| Retry/recovery | Stale work fenced; unknown effects retain identity/reservations and readback/review; no blind redispatch. |
+| Local E2E | Frozen ending full/browser/CI/physical restore PENDING. |
+| Hosted E2E | Backend operations BLOCKED; protected application preview separately authorized and PENDING proof. |
+| Human acceptance | NOT ACCEPTED; fixtures/screenshots/internal review do not satisfy actual people or independent security acceptance. |
+| Blocker | T28/T32, backend/provider/independent/commercial/pilot/production remain open; no completion percentage inferred. |
+
+
+
+### Current ten-control review
+
+Pass denotes the sampled implementation boundary, not accepted external assurance. Original policy IDs and scenarios remain unchanged. Ending execution is resolved through actual RC04/RC10 receipts.
+
+| Check | Disposition / source and IDs | Remaining gap/unknown and owner |
+| --- | --- | --- |
+| Identity | Pass — permanent agent_id retained; candidate/action/attempt/receipt IDs distinct. R01/R20/R21; P01/P09; T01/T05/T31; connector/provider contracts | Unknown actual issuer/provider/organization assurance — identity/provider owners, EXT-05/13 |
+| Scope | Pass — exact tenant/connection/user/client/revision/deadline; model/provider observations create no grant. R02/R06/R19; P01/P05/P06/P09; T03/T21/T29 | Unknown actual account scope/data approval — provider/security owners, EXT-06/13 |
+| Consent | Pass — no customer consent inferred from metrics/configuration; existing purpose/recipient controls retained. R03; P02/P04; T02/T06/T27 | Gap actual customer/legal/subject proof — business/customer owners, EXT-07/09 |
+| Approval | Pass — provider exact hash/two independent current reviews; M365 separate finite owner MFA grant; current material-bound activation/recovery. R04; P04/P11; T02/T07/T27 | Unknown real Auth/MFA and human acceptance — actual participants/identity owner, EXT-07 |
+| Enforcement | Pass — supported native admission plus atomic epoch/hold/effect; restricted preview APIs fail closed. R05/R12; P06/P07; T12/T26/T32/T37 | Gap actual installed hosted/provider route proof; T32 unaccepted — integration/platform/reviewer, EXT-01/02/11/13 |
+| Outcome | Pass — local stop/native ACK/provider absence/unknown/committed outcomes distinct; current readback/receipt checks. R07/R09; P08/P10; T13/T15/T33/T36 | Unknown actual provider finality/independent security — provider/reviewer, EXT-08/13 |
+| Revocation | Pass — one durable Google DELETE intent and inspect-only retries, no repeated revocation after unknown/regrant. R10/R16/R17; P07/P08/P10; T26/T31/T33 | Gap unsupported provider rotation/write coverage/live transport — provider owner, EXT-13 |
+| Untrusted input | Pass — structured/size/host/scope validation and hard response deadlines; deterministic authority only. R06/R19/R24; P06/P09; T21/T29 | Unknown actual model/provider adversarial behavior — model/provider owners, EXT-06/13 |
+| Containment/recovery | Pass — current generation/holds, exact ACK/review and restored-grant invalidation; provider observation never clears native hold. R16–R18; P10/P11; T32–T37 | Gap independent T32, external Auth/anti-rollback and hosted recovery — security/platform/reviewer, EXT-04/08/11 |
+| Traceability | Pass — stable24 active R/37 original T IDs,25 explicit17-field package cards and historical evidence retained. R08/R09/R25; all applicable P IDs | Ending source/tests/CI/deployment PENDING; actual-human/independent/customer evidence absent — engineering and named acceptance owners |
+
+<!-- B51_B75_CURRENT_END -->
+
+## Historical B21–B50 source-specific package
+
+The preserved section below reports the d8d7b20/ce0514c handoff and its then-current limits. Later B51–B75 status above takes precedence; historical commands/results retain their actual source.
 
 <!-- B21_B50_FUNCTIONAL_START -->
 ## B21–B50 functional implementation and automation trace

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Logo } from "@/components/logo";
 import { ButtonLink } from "@/components/ui/button";
-import { supabaseConfigured } from "@/lib/env";
+import { deployment, supabaseConfigured } from "@/lib/env";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = { title: "Sign in", robots: { index: false } };
@@ -21,7 +21,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
           </>
         ) : (
           <>
-            <p className="mt-2 text-ink-muted">Live workspaces are not enabled on this deployment yet. The sample workspace shows every screen with illustrative records.</p>
+            <p className="mt-2 text-ink-muted">{deployment.restricted ? "This protected preview has no active backend connection. Sign-in and live workspace operations are disabled until isolated staging is configured." : "Live workspaces are not enabled on this deployment yet."} The sample workspace shows illustrative records.</p>
             <ButtonLink href="/w/demo/overview" variant="primary" className="mt-6 w-full">Open the sample workspace</ButtonLink>
           </>
         )}

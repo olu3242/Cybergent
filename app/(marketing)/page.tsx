@@ -10,7 +10,7 @@ import { Eyebrow, Glass } from "@/components/ui/primitives";
 import { StatusChip } from "@/components/ui/status-chip";
 import { Logo } from "@/components/logo";
 import { handshakeScenarios } from "@/lib/data/sample";
-import { env } from "@/lib/env";
+import { deployment, env } from "@/lib/env";
 import type { ReactNode } from "react";
 import Link from "next/link";
 
@@ -83,7 +83,7 @@ export default function Home() {
   return (
     <>
       <div className="border-b border-line bg-surface/60 px-4 py-2 text-center text-sm text-ink-muted">
-        Design prototype · every record on this site is sample data · early access is opening soon
+        {deployment.restricted ? "Protected preview · demonstration records · backend operations disabled" : "Illustrative product examples · operational coverage depends on your installed connections"}
       </div>
       <SiteHeader />
 
@@ -245,7 +245,7 @@ export default function Home() {
               <h2 className="text-3xl font-semibold md:text-[2.6rem]">Help shape the first release.</h2>
               <p className="lead mt-4">Tell us where your agents work today. Your answers are used only to contact you about early access.</p>
             </Reveal>
-            <Reveal delay={0.1}><EarlyAccessForm contactEmail={env.NEXT_PUBLIC_CONTACT_EMAIL} /></Reveal>
+            <Reveal delay={0.1}><EarlyAccessForm contactEmail={env.NEXT_PUBLIC_CONTACT_EMAIL} previewRestricted={deployment.restricted} /></Reveal>
           </div>
         </section>
       </main>

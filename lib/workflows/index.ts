@@ -10,10 +10,11 @@ import {onboardingAudit} from "@/lib/audit/onboarding-workflow";
 import {connectorConformance} from "@/lib/connectors/conformance";
 import {agentRecovery,agentRemediationValidation} from "./agent-recovery";
 import {customerSuccess} from "@/lib/commercial/workflow";
+import {providerRevocation} from "@/lib/connectors/provider-revocation";
 
 export { runWorkflowSteps } from "./runtime";
 export type { RpcClient, RunSummary, StepHandler } from "./runtime";
 
 /** Every implemented workflow's handlers. Planned credential hygiene has no handler or activation. */
 export const WORKFLOWS: Registry = { ...approvalEscalation, ...securityOperations, ...specialistWorkflow, ...externalLifecycleProjection, ...observationFreshness,
- ...onboardingWorkflows,...connectorLifecycle,...onboardingAudit,...connectorConformance,...agentRecovery,...agentRemediationValidation,...customerSuccess };
+ ...onboardingWorkflows,...connectorLifecycle,...onboardingAudit,...connectorConformance,...agentRecovery,...agentRemediationValidation,...customerSuccess,...providerRevocation };

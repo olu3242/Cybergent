@@ -116,7 +116,7 @@ describe("Contract 3 SQL final admission and acknowledged containment",()=>{
   await expect(h.db.query("update public.agents set status='suspended' where id=$1",[s.agent])).rejects.toThrow(/out of range/);
   expect((await s.context()).agent.enforcement_epoch).toBe("9223372036854775807");
  });
- // This case bootstraps all 51 migrations into another cold isolated database.
+ // This case bootstraps the current migration chain into another cold isolated database.
  // Its allowance covers WASM bootstrap contention, not production grant/lease,
  // approval/MFA, expiry, or any other test's deadline.
  it("quarantines actual pre-upgrade unconfirmed attempts without deleting completed receipt history",async()=>{

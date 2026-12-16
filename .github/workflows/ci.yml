@@ -22,6 +22,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: cybergents
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       # The upstream tree contains historical gitlinks without .gitmodules entries.
       # Fetch the exact public commit without credentials or recursive submodule cleanup.
       - name: Fetch pinned I-WAY integration

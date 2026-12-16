@@ -20,3 +20,9 @@ docs/rc1/b21-b50/evidence/**/*.log -text -whitespace
 # Owner mandate source and prior manifest are immutable provenance snapshots.
 docs/mandates/B21-B50_CONSOLIDATED_IMPLEMENTATION_MANDATE.md -text -whitespace
 docs/rc1/b21-b50/history/** -text
+
+# B51–B75 receipts and the owner mandate preserve their observed bytes.
+docs/rc1/b51-b75/evidence/** -text
+docs/rc1/b51-b75/evidence/**/*.log -text -whitespace
+docs/mandates/B51-B75_FINAL_PRODUCT_COMPLETION_MANDATE.md -text -whitespace
+docs/rc1/b51-b75/history/** -text

@@ -1,0 +1,159 @@
+// Offline analysis of existing receipts and explicitly supplied economics inputs.
+// No network, database, billing, policy or authorization effects.
+import assert from 'node:assert/strict';
+import {readFile,writeFile,mkdir,realpath,open} from 'node:fs/promises';
+import {resolve,relative,dirname,isAbsolute} from 'node:path';
+import {pathToFileURL,fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+
+const categories=['infrastructure','storage','ai','scheduling','connector','notification','support'];
+const max=BigInt(Number.MAX_SAFE_INTEGER),sha=/^[0-9a-f]{40}$/;
+const object=(value,label)=>{assert.ok(value&&typeof value==='object'&&!Array.isArray(value),`${label}: object required`);return value;};
+const number=(value,label)=>{assert.ok(typeof value==='number'&&Number.isFinite(value)&&value>=0,`${label}: finite nonnegative number required`);return value;};
+const safe=(value,label)=>{assert.ok(Number.isSafeInteger(value)&&value>=0,`${label}: nonnegative safe integer required`);return value;};
+const money=(value,label)=>{assert.ok(value>=-max&&value<=max,`${label}: safe integer range exceeded`);return Number(value);};
+const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+const contained=(base,file)=>{const part=relative(base,file);return !isAbsolute(part)&&part!=='..'&&!part.startsWith('..\\')&&!part.startsWith('../');};
+function provenance(value,label){
+ assert.ok(['unavailable','assumption','reported_invoice','reported_contract','reported_measurement'].includes(value.basis),`${label}: explicit basis required`);
+ assert.ok(typeof value.sourceRef==='string'&&/^(?:assumption|invoice|contract|measurement|unavailable):[A-Za-z0-9._:/#-]{1,180}$/.test(value.sourceRef)&&!/(?:cg_live_|bearer|password|private[_-]?key|secret[_-]?key)/i.test(value.sourceRef),`${label}: opaque source reference required; no credentials/free text`);
+}
+function amount(input,label,missing){
+ object(input,label);provenance(input,label);
+ if(input.value===null){missing.push(label);return null;}
+ assert.notEqual(input.basis,'unavailable',`${label}: known value needs a stated basis`);
+ return BigInt(safe(input.value,label));
+}
+function quantity(value,label){
+ assert.ok(typeof value==='string'&&/^(?:0|[1-9][0-9]{0,15})(?:\.[0-9]{1,6})?$/.test(value),`${label}: nonnegative decimal string with at most six fractional digits required`);
+ const [whole,fraction='']=value.split('.');const result=BigInt(whole)*1_000_000n+BigInt(fraction.padEnd(6,'0'));
+ assert.ok(result<=max,`${label}: quantity range exceeded`);return result;
+}
+const ceilDivide=(value,denominator)=>(value+denominator-1n)/denominator;
+
+/** Values are calculations over declared inputs, never verified invoices or a plan publication. */
+export function evaluateEconomics(input){
+ object(input,'economics');assert.equal(input.version,1,'Economics version1 required');
+ assert.ok(typeof input.currency==='string'&&/^[A-Z]{3}$/.test(input.currency),'One explicit currency code required');
+ const missing=[],revenue=amount(input.revenuePerTenantMicros,'revenuePerTenantMicros',missing),tenants=amount(input.activeTenants,'activeTenants',missing);
+ assert.ok(tenants===null||tenants>0n,'activeTenants: positive count required');
+ assert.ok(Array.isArray(input.fixedMonthlyCosts)&&input.fixedMonthlyCosts.length>0&&input.fixedMonthlyCosts.length<=20,'Explicit fixed costs required, including an explicit zero if intended');
+ let fixed=0n;const fixedCosts=input.fixedMonthlyCosts.map((line,index)=>{
+  const value=amount(line,`fixedMonthlyCosts[${index}]`,missing);if(value===null)fixed=null;else if(fixed!==null)fixed+=value;
+  return {basis:line.basis,sourceRef:line.sourceRef,valueMicros:value===null?null:money(value,'fixed cost')};
+ });
+ assert.ok(Array.isArray(input.variableCosts)&&input.variableCosts.length===categories.length,'All seven per-tenant cost categories required');
+ const seen=new Set();let variable=0n;
+ const variableCosts=input.variableCosts.map((line,index)=>{
+  object(line,`variableCosts[${index}]`);provenance(line,`variableCosts[${index}]`);
+  assert.ok(categories.includes(line.category)&&!seen.has(line.category),'Unknown or duplicate cost category');seen.add(line.category);
+  assert.ok(typeof line.unit==='string'&&/^[A-Za-z][A-Za-z0-9_-]{0,39}$/.test(line.unit),'Explicit unit required');
+  const prefix=`variableCosts.${line.category}`;let value=null;
+  if(line.monthlyQuantity===null)missing.push(prefix+'.monthlyQuantity');
+  if(line.unitCostMicros===null)missing.push(prefix+'.unitCostMicros');
+  const q=line.monthlyQuantity===null?null:quantity(line.monthlyQuantity,prefix+'.monthlyQuantity');
+  const rate=line.unitCostMicros===null?null:BigInt(safe(line.unitCostMicros,prefix+'.unitCostMicros'));
+  if(q!==null||rate!==null)assert.notEqual(line.basis,'unavailable',prefix+': known inputs need a basis');
+  if(q!==null&&rate!==null)value=ceilDivide(q*rate,1_000_000n);
+  if(value===null)variable=null;else if(variable!==null)variable+=value;
+  return {category:line.category,unit:line.unit,monthlyQuantity:line.monthlyQuantity,unitCostMicros:line.unitCostMicros,basis:line.basis,sourceRef:line.sourceRef,monthlyCostMicros:value===null?null:money(value,prefix)};
+ });
+ const contribution=revenue===null||variable===null?null:revenue-variable;
+ const allocated=fixed===null||variable===null||tenants===null?null:variable+ceilDivide(fixed,tenants);
+ const breakEven=fixed===null||contribution===null||contribution<=0n?null:ceilDivide(fixed,contribution);
+ const profit=fixed===null||contribution===null||tenants===null?null:tenants*contribution-fixed;
+ return {version:1,currency:input.currency,classification:'calculation over declared inputs; actual commercial validation unverified',completeInputs:missing.length===0,missingInputs:missing,
+  sourceBasis:'Basis labels and opaque references are supplied by the operator; invoices/contracts are not independently authenticated by this tool.',
+  fixedCosts,variableCosts,
+  monthlyRevenuePerTenantMicros:revenue===null?null:money(revenue,'revenue'),activeTenants:tenants===null?null:money(tenants,'tenants'),
+  fixedMonthlyCostMicros:fixed===null?null:money(fixed,'fixed total'),variableMonthlyCostPerTenantMicros:variable===null?null:money(variable,'variable total'),
+  contributionPerTenantMicros:contribution===null?null:money(contribution,'contribution'),
+  contributionMarginPercent:contribution===null||revenue===0n?null:Math.round(Number(contribution)*100_000_000/Number(revenue))/1_000_000,
+  allocatedMonthlyCostPerTenantMicros:allocated===null?null:money(allocated,'allocated cost'),breakEvenTenants:breakEven===null?null:money(breakEven,'break-even'),
+  breakEvenUnavailableReason:breakEven!==null?null:contribution!==null&&contribution<=0n?'non-positive contribution':'required cost/revenue inputs unavailable',
+  monthlyOperatingProfitMicros:profit===null?null:money(profit,'profit'),
+  rounding:'Each variable line and fixed-cost allocation rounds upward to whole currency micros. Percentages are approximate to six decimal places.',
+  effects:'None: no price publication, entitlement, invoice, payment, consent, execution or release authority is created.'};
+}
+
+export function sampleStats(values){
+ assert.ok(Array.isArray(values),'Sample array required');const sorted=values.map(v=>number(v,'sample')).sort((a,b)=>a-b),n=sorted.length;
+ if(!n)return {n:0,min:null,median:null,p95:null,max:null,mean:null};
+ return {n,min:sorted[0],median:n%2?sorted[(n-1)/2]:(sorted[n/2-1]+sorted[n/2])/2,p95:sorted[Math.ceil(n*.95)-1],max:sorted[n-1],mean:sorted.reduce((a,b)=>a+b,0)/n};
+}
+const observed=(values)=>values===undefined?{recorded:false,...sampleStats([])}:{recorded:true,...sampleStats(values)};
+function duration(start,end,label){
+ if(start===undefined||end===undefined||start===null||end===null)return null;
+ assert.ok(typeof start==='string'&&typeof end==='string',label+': timestamp strings required');const value=Date.parse(end)-Date.parse(start);return number(value,label);
+}
+function recordedTime(value,label){if(value===undefined||value===null)return null;assert.ok(typeof value==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})$/.test(value)&&Number.isFinite(Date.parse(value)),label+': ISO timestamp required');return value;}
+function fieldSamples(rows,key){
+ if(rows===undefined||rows===null)return undefined;assert.ok(Array.isArray(rows),'Measurement rows required');return rows.map(row=>{
+  const value=object(row,'measurement')[key];
+  // PostgreSQL NUMERIC is intentionally serialized as a decimal string by pg.
+  // Only that explicit representation is accepted; null/empty never become zero.
+  if(typeof value==='string'){assert.ok(value.length<=40&&/^(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$/.test(value),key+': canonical nonnegative decimal required');return number(Number(value),key);}
+  return number(value,key);
+ });
+}
+function tenantFootprint(value){
+ if(value===undefined||value===null)return null;object(value,'tenant footprint');assert.ok(Array.isArray(value.tables)&&value.tables.length<=5,'Bounded logical footprint required');const seen=new Set(),allowed=['agents','events','evidence','workflow_runs','workflow_steps'];
+ const count=(raw,label)=>{if(typeof raw==='string'){assert.match(raw,/^(?:0|[1-9][0-9]*)$/,'Integer counter representation required');return safe(Number(raw),label);}return safe(raw,label);};
+ const tables=value.tables.map(row=>{object(row,'footprint table');assert.ok(allowed.includes(row.table)&&!seen.has(row.table),'Unknown or duplicate footprint table');seen.add(row.table);return {table:row.table,rows:count(row.rows,'footprint rows'),logicalJsonBytes:count(row.logicalJsonBytes,'logical JSON bytes')};});
+ const sum=tables.reduce((total,row)=>total+BigInt(row.logicalJsonBytes),0n);
+ return {observedAt:recordedTime(value.observedAt,'footprint observedAt'),tables,completeTables:seen.size===allowed.length,totalLogicalJsonBytes:seen.size===allowed.length?money(sum,'logical JSON total'):null,scope:'Actual supplied workspace-filtered logical JSON representation for five named tables; excludes indexes, shared pages, TOAST allocation, Auth and cloud-billed storage. No monthly growth or cost is inferred.'};
+}
+/** Aggregates only observed scalar fields. Missing observations remain null/recorded:false. */
+export function summarizeOperationalEvidence(golden,restore,options={}){
+ const result={sourceRevision:null,iwayRevision:null,backend:null,recordedAt:null,metrics:null,restore:null,
+  productionCapacity:'UNVERIFIED; no multiplication or extrapolation from local observations',commercialCosts:'UNMEASURED; no provider bill, infrastructure invoice or customer support-time evidence supplied',assurance:'Derived from supplied records; this tool does not independently authenticate HTTP, signatures or business effects. Source-qualified test and receipt verification remain separate.'};
+ if(golden!==undefined&&golden!==null){
+  object(golden,'golden');assert.match(golden.sourceRevision??'',sha,'Full actual source pin required');assert.match(golden.iwayRevision??'',sha,'Full actual I-WAY pin required');assert.ok(['PostgreSQL','PGlite'].includes(golden.backend),'Explicit local backend required');
+  assert.ok(Array.isArray(golden.ticks)&&Array.isArray(golden.gatewayReceipts),'Actual HTTP trace arrays required');
+  const authenticated=golden.ticks.filter(t=>t.body?.tick?.recorded===true&&typeof t.body.tick.tick_id==='string'),ids=authenticated.map(t=>t.body.tick.tick_id);assert.equal(new Set(ids).size,ids.length,'Repeated tick IDs would inflate observations');
+  const m=golden.measurements??{},gateway=golden.gatewayReceipts.filter(r=>r.path==='/api/v1/decisions'),nonBarrier=gateway.filter(r=>r.includesDeliberateClaimBarrier!==true);
+  const statusCounts={};for(const tick of golden.ticks){safe(tick.status,'HTTP status');assert.ok(tick.status>=100&&tick.status<=599,'HTTP status range');statusCounts[tick.status]=(statusCounts[tick.status]??0)+1;}
+  const known=authenticated.filter(t=>Number.isSafeInteger(t.body?.workflows?.completed)&&t.body.workflows.completed>=0),completions=known.reduce((sum,t)=>sum+t.body.workflows.completed,0);safe(completions,'runtime completion count');
+  // The harness supplies its actual monotonic journey duration. SQL/source clocks
+  // and HTTP observation clocks can differ, especially in deliberate clock tests.
+  // Never infer an elapsed-capacity denominator by mixing those clocks.
+  const windowMs=m.durationMs===undefined||m.durationMs===null?null:number(m.durationMs,'recorded monotonic observation window');
+  result.sourceRevision=golden.sourceRevision;result.iwayRevision=golden.iwayRevision;result.backend=golden.backend;result.recordedAt=recordedTime(golden.recordedAt,'recordedAt');
+  result.metrics={scheduler:{httpRequests:golden.ticks.length,authenticatedReceipts:authenticated.length,statusCounts,httpLatencyMs:observed(authenticated.map(t=>number(t.latencyMs,'tick latency'))),knownCompletionReceipts:known.length,acknowledgedRuntimeCompletions:completions,observationWindowMs:windowMs,
+    observedRuntimeCompletionsPerSecond:windowMs>0&&known.length===authenticated.length?completions/(windowMs/1000):null,
+    meaning:'Existing runtime acknowledgments, including rescheduling semantics; not business transactions or capacity. Denominator is the explicitly recorded monotonic journey duration, including fixture-human waits/faults.'},
+   decisionHttpMs:observed(nonBarrier.map(r=>number(r.durationMs,'decision duration'))),excludedDeliberateDecisionBarriers:gateway.length-nonBarrier.length,
+   queueLagMs:observed(fieldSamples(m.stepTimings,'queue_lag_ms')),claimExecutionMs:observed(fieldSamples(m.stepTimings,'observed_execution_ms')),
+   containmentAckMs:observed(fieldSamples(m.containmentTimings,'ack_latency_ms')),notificationQueueToFixtureAcceptanceMs:observed(fieldSamples(m.notificationTimings,'queueToProviderAcceptanceMs')),
+   lifecycleElapsedMs:{recordedJourney:duration(m.startedAt,m.completedAt,'journey'),onboardingToMonitoring:duration(m.onboardingStartedAt,m.monitoringReadyAt,'monitoring'),onboardingToReviewedProtection:duration(m.onboardingStartedAt,m.protectionReadyAt,'protection'),onboardingToSignedAudit:duration(m.onboardingStartedAt,m.auditCompletedAt,'audit')},
+   finalQueue:m.finalQueue===undefined||m.finalQueue===null?null:Object.fromEntries(['queue_depth','due','scheduled','leased','expired_leases','retries','dead_letters','approval_waiting'].map(key=>[key,m.finalQueue[key]===undefined?null:safe(m.finalQueue[key],key)])),
+   scheduledHarnessDelayMs:m.scheduledHarnessDelayMs===undefined?null:number(m.scheduledHarnessDelayMs,'harness interval'),tenantFootprint:tenantFootprint(m.tenantFootprint),providerChargedCost:null,customerEffortMinutes:null};
+ }
+ if(restore!==undefined&&restore!==null){
+  object(restore,'restore');assert.match(options.restoreSource??'',sha,'Restore requires its actual execution source pin; never default to current HEAD');
+  assert.equal(restore.recovery?.restoredAuthority,'fenced','Restore must retain its fenced authority result');
+  result.restore={sourceRevision:options.restoreSource,environment:typeof restore.environment==='string'&&/loopback/i.test(restore.environment)?'reported isolated loopback receipt':'unspecified supplied environment',measuredAt:recordedTime(restore.measuredAt,'restore measuredAt'),archiveBytes:safe(restore.backup?.bytes,'archive bytes'),archiveSha256:restore.backup?.archiveSha256,
+   backupMs:number(restore.backup?.durationMs,'backup duration'),restoreToFencedReviewMs:number(restore.recovery?.measuredRecoveryToFencedReviewMs,'restore duration'),evidenceRowsRecovered:safe(restore.recovery?.evidenceRowsRecovered,'restored rows'),
+   scope:'Single synthetic local archive/restore and quarantine observation; no production RTO/RPO or hosted failover claim'};
+  assert.match(result.restore.archiveSha256??'',/^[0-9a-f]{64}$/,'Archive digest required');
+ }
+ return result;
+}
+
+async function main(){
+ const entries=process.argv.slice(2).map(arg=>{const match=arg.match(/^--(golden|restore|restore-source|assumptions|output)=(.+)$/);assert.ok(match,'Use --golden=, --restore=, --restore-source=, --assumptions= and --output=');return [match[1],match[2]];});assert.equal(new Set(entries.map(entry=>entry[0])).size,entries.length,'Duplicate argument');const args=Object.fromEntries(entries);
+ assert.ok(args.golden||args.restore||args.assumptions,'At least one existing receipt or explicit assumptions file required');
+ const root=await realpath(process.cwd()),provenance=[];
+ async function read(name){if(!args[name])return undefined;const file=await realpath(resolve(root,args[name])),part=relative(root,file);assert.ok(contained(root,file),'Input must be inside the repository');const handle=await open(file,'r');let bytes;try{const info=await handle.stat();assert.ok(info.isFile()&&info.size<=16*1024*1024,'Regular input at most16MiB required');const buffer=Buffer.alloc(info.size+1);let used=0;while(used<buffer.length){const chunk=await handle.read(buffer,used,buffer.length-used,null);if(!chunk.bytesRead)break;used+=chunk.bytesRead;}assert.ok(used<=info.size,'Input changed while reading');bytes=buffer.subarray(0,used);}finally{await handle.close();}provenance.push({kind:name,file:part.replaceAll('\\','/'),bytes:bytes.length,sha256:digest(bytes)});return JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/,''));}
+ const golden=await read('golden'),restore=await read('restore'),assumptions=await read('assumptions');
+ const toolPath=fileURLToPath(import.meta.url),toolBytes=await readFile(toolPath),head=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8',windowsHide:true}).trim();assert.ok(contained(root,toolPath),'Analysis tool must belong to the current repository');
+ let committedAtHead=false;try{const committed=execFileSync('git',['show',`${head}:${relative(root,toolPath).replaceAll('\\','/')}`],{cwd:root,windowsHide:true,stdio:['ignore','pipe','pipe']});committedAtHead=committed.toString('utf8').replaceAll('\r\n','\n')===toolBytes.toString('utf8').replaceAll('\r\n','\n');}catch{/* A development invocation is explicitly marked uncommitted below. */}
+ const output={version:1,generatedAt:new Date().toISOString(),analysisTool:{workingHead:head,file:relative(root,toolPath).replaceAll('\\','/'),sha256:digest(toolBytes),committedAtHead},inputs:provenance,
+  observations:summarizeOperationalEvidence(golden,restore,{restoreSource:args['restore-source']}),economics:assumptions?evaluateEconomics(assumptions):null,
+  acceptance:{hosted:'NOT INFERRED',human:'NOT INFERRED',independentSecurity:'NOT INFERRED',pilot:'NO-GO',liveEnforcement:'NO-GO',production:'NO-GO'}};
+ const bytes=JSON.stringify(output,null,2)+'\n';
+ if(args.output){const destination=resolve(root,args.output);assert.ok(contained(root,destination),'Output must be inside the repository');let ancestor=dirname(destination);for(;;){try{assert.ok(contained(root,await realpath(ancestor)),'Output ancestor escaped repository');break;}catch(error){if(error.code!=='ENOENT')throw error;ancestor=dirname(ancestor);}}await mkdir(dirname(destination),{recursive:true});assert.ok(contained(root,await realpath(dirname(destination))),'Output ancestor escaped repository');await writeFile(destination,bytes,{flag:'wx'});}
+ else process.stdout.write(bytes);
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){try{await main();}catch{process.stderr.write('Operating analysis failed; check input schema, source provenance, repository bounds and output availability. No successful result is claimed.\n');process.exitCode=1;}}

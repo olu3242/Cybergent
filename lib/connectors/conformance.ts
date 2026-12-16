@@ -2,6 +2,7 @@ import {controlDigest,controlHeaders,isConformanceProof,isConformanceRequest,OPE
 import {safeOperationalMetadata} from "@/lib/security/metadata";
 import {atomicStepResult,defineWorkflow,type StepHandler} from "@/lib/workflows/runtime";
 import type {ProviderTransport} from "./contracts";
+import {withTransportDeadline,readTransportJson,discardResponseBody} from "@/lib/security/transport-deadline";
 
 export interface ConformanceEndpoint{url:string;keyId:string;secret:string;verifierRef:string;environment:ConformanceRequest["environment"]}
 export type ConformanceResolver=(binding:{workspaceId:string;connectionId:string})=>Promise<ConformanceEndpoint|null>;
@@ -27,17 +28,17 @@ export type ConformanceResult={status:"verified";proof:ConformanceProof;proofDig
 export async function dispatchConformance(request:ConformanceRequest,resolve:ConformanceResolver,transport:ProviderTransport=fetch):Promise<ConformanceResult>{
  try{
   if(!isConformanceRequest(request))return{status:"invalid_proof"};
-  const config=await resolve(request);if(!config||config.environment!==request.environment)return{status:"verifier_unavailable"};
+  return await withTransportDeadline<ConformanceResult>(8000,async signal=>{
+  const config=await resolve(request);if(signal.aborted||!config||config.environment!==request.environment)return{status:"verifier_unavailable"};
   const url=new URL(config.url),local=request.environment==="controlled_local"&&["127.0.0.1","[::1]"].includes(url.hostname)&&url.protocol==="http:";
   if((url.protocol!=="https:"&&!local)||url.username||url.password||url.hash||url.search||url.pathname!=="/api/ops/security/conformance"||url.href.length>2000||!config.verifierRef||config.verifierRef.length>120||!safeOperationalMetadata(config.verifierRef))return{status:"verifier_unavailable"};
-  const response=await transport(url,{method:"POST",redirect:"error",signal:AbortSignal.timeout(8000),headers:controlHeaders("CG-CONFORMANCE/1",config.keyId,config.secret,request),body:JSON.stringify(request)});
-  if(!response.ok||!response.body||!/^application\/json(?:\s*;|$)/i.test(response.headers.get("content-type")??""))return{status:"verifier_unavailable"};
-  const reader=response.body.getReader(),chunks:Uint8Array[]=[];let bytes=0;
-  try{for(;;){const part=await reader.read();if(part.done)break;bytes+=part.value.length;if(bytes>OPERATIONS_MAX_BYTES)return{status:"invalid_proof"};chunks.push(part.value);}}finally{await reader.cancel();reader.releaseLock();}
-  const proof=JSON.parse(Buffer.concat(chunks).toString("utf8")) as unknown;
+  const response=await transport(url,{method:"POST",redirect:"error",signal,headers:controlHeaders("CG-CONFORMANCE/1",config.keyId,config.secret,request),body:JSON.stringify(request)});
+  if(!response.ok||!response.body||!/^application\/json(?:\s*;|$)/i.test(response.headers.get("content-type")??"")){discardResponseBody(response);return{status:"verifier_unavailable"};}
+  let proof:unknown;try{proof=await readTransportJson(response,signal,OPERATIONS_MAX_BYTES);}catch(error){if(error instanceof Error&&error.message==='Transport response too large')return{status:'invalid_proof'};throw error;}
   if(response.headers.get("cg-control-key-id")!==config.keyId||!verifyControl("CG-CONFORMANCE-ACK/1",config.keyId,config.secret,response.headers.get("cg-control-timestamp")??"",response.headers.get("cg-control-signature")??"",proof)
    ||!isConformanceProof(proof,request,config.verifierRef)||!safeOperationalMetadata(proof))return{status:"invalid_proof"};
   return{status:"verified",proof,proofDigest:controlDigest(proof)};
+  });
  }catch{return{status:"verifier_unavailable"};}
 }
 export function connectorConformanceHandler(resolve:ConformanceResolver=configuredConformanceResolver,transport:ProviderTransport=fetch):StepHandler{

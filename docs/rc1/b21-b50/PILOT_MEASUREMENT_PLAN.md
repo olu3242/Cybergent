@@ -37,3 +37,26 @@ No aggregate readiness percentage is defined. Any later percentage must identify
 - Pilot/live/production decision: **NO-GO**.
 
 The local synthetic SMB journey, scoped source/receipt packages and operator runbooks can prepare these decisions. They cannot replace the missing business, people, consent, independent review or hosted evidence.
+
+## B64/B73 repeatable execution and proposed service terms
+
+This extends the same pilot protocol for B51–B75; it does not start a second pilot or authorize outreach. The [operating model](../b51-b75/OPERATING_MEASUREMENTS_AND_ECONOMICS.md) accepts explicit, source-labeled assumptions and actual measurements; its null values are not free services or zero costs. The [existing monitor-only SOP](../RC09_MONITOR_ONLY_PILOT.md) remains the permitted proposed customer mode until a separate applicable decision authorizes more.
+
+1. **Before contact/installation:** owner records the consenting business, representative authority, approved outreach, exact scope/data, contact/escalation matrix, isolated environment, approved source pair and named independent reviewers. Capture real written consent and permitted observation route. Status is PENDING until actual records exist.
+2. **Install and verify:** follow the connector manifest's actual capabilities and credential-custody reference. Run synthetic authenticated telemetry/duplicate/conflict/expiry tests first. Record customer active minutes, support minutes and access-wait time separately. Preserve unknown coverage and every unsupported route/provider permission. Source configuration is not protection activation.
+3. **Operate within consent:** record actual discovery/posture freshness, minimal incidents, delivered service reports and support cases. A provider acceptance receipt is not observed mailbox delivery. Monitoring does not authorize provider writes, containment clearance, additional scopes, billing or customer mutation.
+4. **Handle incidents/interruption:** preserve actual attempted/committed/unknown operation IDs and reservations. Request local stop/credential isolation within approved authority, then obtain the required downstream/provider proof separately. Escalate through actual approved contacts. Resume only through the reviewed current-authority recovery procedure; never blindly retry an ambiguous effect.
+5. **Measure and review:** compare agreed baseline and target using actual timestamps, person-minutes, labeled security outcomes, source/route denominators and invoice/usage records. Capture exceptions and negative feedback. The customer/reviewer assesses acceptable effort and evidence; an automated score cannot decide consent or acceptance.
+6. **Renew, cancel and offboard:** present the exact owner-approved offer/version and terms before any subscription or charge. Retain mandatory protection and evidence export through payment failure/cancellation. Stop optional collection, revoke its dedicated credentials, reconcile unresolved work, provide the approved export and obtain actual exit acknowledgment. Physical disposal follows approved retention/holds; no automatic purge is promised.
+
+| Service term to agree before a real pilot | Proposed review boundary | Actual state |
+| --- | --- | --- |
+| Scope, term and price | Exact observer/service capabilities, exclusions, duration, currency/unit, approved offer version and any spend cap | NOT AGREED; no approved customer price |
+| Usage/AI/connector limits | Actual approved provider scope/quotas, bounded current authority and conservative uncertainty accounting | Real provider configuration/budget pending |
+| Protection disclosure | Only the inventoried integrated routes have the declared assurance; connectivity/monitoring are separate from a mutation gate; T24/T30 deferrals disclosed | No customer protection claim |
+| Support and service objectives | Named staffing/response windows and owner-approved measured objectives; no synthetic percentile becomes a contractual SLA | NOT AGREED; no staffed SLA inferred |
+| Data, retention and export | Approved fields, access/custody, location/subprocessors, retention/holds and safe offboarding | Actual data-owner/legal review pending |
+| Incident and recovery responsibilities | Named customer/platform/provider contacts, explicit stop/approval/reconciliation authority and notification path | Actual contacts/communication authority pending |
+| Acceptance and exit | Customer-defined success/effort thresholds, independent results, cancellation/export and genuine willingness-to-pay evidence | BV-11/BV-12 external evidence absent |
+
+These are technical/commercial preparation fields for authorized owner/customer review, not an executed agreement or legal opinion. The only authoritative owner/release decisions remain in the existing register and action center.

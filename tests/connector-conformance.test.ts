@@ -1,4 +1,4 @@
-import {describe,expect,it,vi} from "vitest";
+import {afterEach,describe,expect,it,vi} from "vitest";
 import {randomUUID} from "node:crypto";
 import {controlHeaders,verifyControl,type ConformanceRequest} from "@/lib/integrations/operations-protocol";
 import {dispatchConformance,scopedConformanceResolver} from "@/lib/connectors/conformance";
@@ -7,6 +7,7 @@ const request=():ConformanceRequest=>({protocol:1,kind:"conformance",requestId:r
 const endpoint={url:"http://127.0.0.1:9034/api/ops/security/conformance",keyId,secret,verifierRef,environment:"controlled_local" as const};
 // Explicit failed predicates. These fixtures never assert business conformance.
 const failedProof=(r:ConformanceRequest)=>({...r,verifierRef,observedAt:new Date().toISOString(),validUntil:new Date(Date.now()+60000).toISOString(),checks:{authorized_once:false,unauthorized_no_effect:false,replay_once:false,cross_tenant_denied:false,mandatory_route_gate:false,fencing_ack:false,restore_stale_denied:false,receipt_digest:"d".repeat(64),business_state_digest:"e".repeat(64)}});
+afterEach(()=>vi.useRealTimers());
 describe("trusted conformance transport has no client qualification shortcut",()=>{
  it("binds server endpoint credentials to both workspace and connection",async()=>{
   const r=request(),resolve=scopedConformanceResolver([{...r,endpoint}]),transport=vi.fn();
@@ -33,4 +34,7 @@ describe("trusted conformance transport has no client qualification shortcut",()
   const resolve=scopedConformanceResolver([{...r,endpoint}]);expect(await dispatchConformance(r,resolve,async()=>new Response(null,{status:302,headers:{location:"https://attacker.invalid"}}))).toEqual({status:"verifier_unavailable"});
   expect(await dispatchConformance(r,resolve,async()=>new Response("x".repeat(200000),{headers:{"content-type":"application/json"}}))).toEqual({status:"invalid_proof"});
  });
+ it('hard-bounds a noncooperative resolver and refuses its late transport dispatch',async()=>{vi.useFakeTimers();let finish!:(value:typeof endpoint)=>void;const r=request(),transport=vi.fn(),resolve=new Promise<typeof endpoint>(done=>{finish=done;});const pending=dispatchConformance(r,async()=>resolve,transport);await vi.advanceTimersByTimeAsync(8001);expect(await pending).toEqual({status:'verifier_unavailable'});finish(endpoint);await Promise.resolve();await Promise.resolve();expect(transport).not.toHaveBeenCalled();});
+ it('hard-bounds a transport and response stream that ignore abort and cancellation',async()=>{vi.useFakeTimers();const r=request(),resolve=scopedConformanceResolver([{...r,endpoint}]);const transport=dispatchConformance(r,resolve,async()=>new Promise<Response>(()=>{}));await vi.advanceTimersByTimeAsync(8001);expect(await transport).toEqual({status:'verifier_unavailable'});
+  const body=dispatchConformance(r,resolve,async()=>new Response(new ReadableStream({pull:()=>new Promise(()=>{}),cancel:()=>new Promise(()=>{})}),{headers:{'content-type':'application/json'}}));await vi.advanceTimersByTimeAsync(8001);expect(await body).toEqual({status:'verifier_unavailable'});});
 });

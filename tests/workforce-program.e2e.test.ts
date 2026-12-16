@@ -109,6 +109,18 @@ describe('B26–B30/B35 governed workforce program; controlled providers only',(
   const blocked=await request(isolated,'RISK','open-circuit-no-dispatch',[scoped]);let transportCalls=0;
   expect(await runProvider(blocked.run_id,{...goodProvider,invoke:async input=>{transportCalls++;return goodProvider.invoke(input);}})).toMatchObject({completed:true});expect(transportCalls).toBe(0);
  });
+ it('returns finite authority no later than its exact lease/control and denies expired reservations without a call',async()=>{
+  const isolated=await makeWorkspace('provider-reservation-deadline'),scoped=(await h.one("insert into public.evidence(workspace_id,subject,source,assurance,payload) values($1,'Deadline fixture','Controlled fixture','reported','{}') returning id",[isolated])).id;
+  await controls(isolated);await drain();const task=await request(isolated,'RISK','finite-provider-authority',[scoped]);
+  const rows=(await db.rpc('claim_workflow_steps',{p_limit:50})).data as Record<string,unknown>[],row=rows.find(item=>item.run_id===task.run_id)!;expect(row).toBeDefined();
+  await h.db.query("update public.workforce_controls set enabled_until=clock_timestamp()+interval '5 seconds' where workspace_id=$1",[isolated]);
+  const args={p_step:row.step_id,p_lease:row.lease_token,p_provider:'fixture-provider',p_model:'fixture-model',p_adapter_version:'fixture-v1',p_transport:'controlled_fixture'};
+  const reply=await db.rpc('reserve_workforce_provider_call',args);expect(reply.error).toBeNull();expect(reply.data).toMatchObject({dispatch:true});const until=(reply.data as {authority_until:string}).authority_until;
+  expect(await h.one('select $1::timestamptz<=s.lease_until and $1::timestamptz<=c.enabled_until and $1::timestamptz>clock_timestamp() bounded from public.workflow_steps s join public.workforce_controls c on c.workspace_id=s.workspace_id where s.id=$2',[until,row.step_id])).toEqual({bounded:true});
+  const next=await request(isolated,'RISK','expired-provider-authority',[scoped]),claimed=(await db.rpc('claim_workflow_steps',{p_limit:50})).data as Record<string,unknown>[],other=claimed.find(item=>item.run_id===next.run_id)!;
+  await h.db.query("update public.workforce_controls set enabled_until=clock_timestamp()-interval '1 second' where workspace_id=$1",[isolated]);
+  expect((await db.rpc('reserve_workforce_provider_call',{...args,p_step:other.step_id,p_lease:other.lease_token})).data).toMatchObject({dispatch:false});expect((await h.one('select count(*)::int n from app.workforce_provider_calls where run_id=$1',[next.run_id])).n).toBe(0);
+ });
  it('rejects model completion after provider policy revision changes during transport',async()=>{
   const isolated=await makeWorkspace('workforce-provider-revision');
   const scoped=(await h.one("insert into public.evidence(workspace_id,subject,source,assurance,payload) values($1,'Revision fixture','Controlled fixture','reported','{}') returning id",[isolated])).id;
