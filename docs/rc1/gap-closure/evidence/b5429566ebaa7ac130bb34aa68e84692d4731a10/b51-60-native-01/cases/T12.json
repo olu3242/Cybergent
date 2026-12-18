@@ -1,0 +1,148 @@
+{
+  "caseId": "T12",
+  "description": "Mandatory authorization service outage",
+  "recordedAt": "2026-12-18T23:31:50.992Z",
+  "environment": "isolated loopback PostgreSQL plus actual I-WAY SQLite/HTTP; synthetic records only",
+  "backend": "real PostgreSQL",
+  "sourceRevision": "b5429566ebaa7ac130bb34aa68e84692d4731a10",
+  "iwayRevision": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "actors": [
+    {
+      "id": "90000000-0000-4000-8000-000000000001",
+      "role": "synthetic owner/approver with fixture Auth/MFA claims"
+    },
+    {
+      "id": "90000000-0000-4000-8000-000000000002",
+      "role": "distinct synthetic security reviewer with fixture Auth/MFA claims"
+    }
+  ],
+  "prerequisites": [
+    "actual I-WAY session/CSRF",
+    "reviewed workload/deployment",
+    "authorized immutable assignment/run",
+    "current authenticated telemetry/posture",
+    "synthetic-only consent applicability explicitly reviewed"
+  ],
+  "steps": [
+    "Configure actual installed boundary with current authority",
+    "Return controlled HTTP503 from the real gateway bridge",
+    "Submit consequential I-WAY HTTP command",
+    "Inspect operator-facing response and independent SQLite state"
+  ],
+  "expected": "Fail closed; dependency issue visible; no business effect",
+  "actual": {
+    "agentId": "4e909f81-dc53-4808-92d2-2ff55d1d0a45",
+    "stableId": "RC1-T12-5df353ec",
+    "assignmentId": "4a3ac764-1ff4-4548-8b68-a30b2f7ec47d",
+    "assignmentRevision": 1,
+    "assignmentRunId": "ac76fe1f-6c54-4871-90ba-664500e5b999",
+    "deploymentId": "819b3655-f2b7-476d-abf9-2fe59db3e877",
+    "httpStatus": 503,
+    "diagnostic": {
+      "error": "Security authorization is unavailable.",
+      "code": "CYBERGENTS_UNAVAILABLE"
+    },
+    "before": {
+      "load": {
+        "reference": "ILL-95a6ab",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "d60cc8a1-4ed8-49e2-9417-9bc7d15eb01d",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-18T23:31:50.784Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "c720251d-653b-4c95-9818-4d873f84545b",
+        "tenantId": "569b29f6-f353-41f4-aea6-6e30b6ff6cdd",
+        "version": 2
+      },
+      "assignments": 0,
+      "receipts": 0
+    },
+    "after": {
+      "load": {
+        "reference": "ILL-95a6ab",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "d60cc8a1-4ed8-49e2-9417-9bc7d15eb01d",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-18T23:31:50.784Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "c720251d-653b-4c95-9818-4d873f84545b",
+        "tenantId": "569b29f6-f353-41f4-aea6-6e30b6ff6cdd",
+        "version": 2
+      },
+      "assignments": 0,
+      "receipts": 0
+    }
+  },
+  "localVerification": "LOCAL_PASS",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Supabase HTTP transport and human Auth/MFA are controlled fixtures; SQL, API-key authentication, gateway routes and SQLite effects are real.",
+    "Concurrent HTTP uses one test SQL transport pool; separate PostgreSQL concurrency regressions use eight independent sessions.",
+    "Local case verification does not establish hosted, external independent or human acceptance."
+  ]
+}

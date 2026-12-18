@@ -1,5 +1,7 @@
 # B01–B75 / H01–H10 / W01–W10 implementation and release register
 
+The current verified application is `b5429566ebaa7ac130bb34aa68e84692d4731a10` with I-WAY `9e5b44d4773c8cc8d347018cb82ff783a5ba12a1`. All 63 migrations passed on both test backends. Original-case replay retained 33 controlled-local passes, T32 partial and three cases not run. The protected staging app still serves `4faa37e` with its backend disabled. Candidate deployment awaits authorized access and configuration of the supplied staging project. [Current verification and exact-source receipts](B31-B40_EVIDENCE_INDEX.md#verified-application-candidate)
+
 The [B51–B60 hosted execution register](B51-B60_IMPLEMENTATION_REGISTER.md) records the owner-supplied historical project reference, the current access check, and the requirement to configure the dedicated database before deploying the candidate.
 
 The current [B31–B40 implementation register](B31-B40_IMPLEMENTATION_REGISTER.md) records this continuation of the two consolidated mandates. The earlier entries below retain their historical source and acceptance decisions.

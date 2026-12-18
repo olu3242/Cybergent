@@ -1,5 +1,7 @@
 # SB22–SB30 workflow and automation matrix
 
+The December 18 candidate requalified all 16 active workflows and 19 registered bindings against 70 passing native test rows and 37 semantic predicates. The planned credential-hygiene workflow remains outside the active set. [Frozen qualification](rc1/b31-b40/evidence/b5429566ebaa7ac130bb34aa68e84692d4731a10/certification/semantic-qualification.json)
+
 The [operational workflow inventory](B31-B40_WORKFLOW_AUTOMATION_MATRIX.md) covers the shared queue, three OS layers, specialist responsibilities and eleven configuration families for the revised mandate. The baseline below preserves earlier source-specific coverage.
 
 **December 18 continuation:** the [local persona matrix](B30_PERSONA_AUTHORIZATION_CONTINUATION.md) adds governed membership-write enforcement and selected RPC/RLS checks; [new receipts](B22-B30_EVIDENCE_INDEX.md#december-18-local-persona-continuation) retain their actual source. No workflow, handler or autonomous coverage denominator changes. The 4fa semantic ledger below remains historical evidence, not a fresh audit of the 57-migration candidate; full hosted family #2 remains unaccepted.

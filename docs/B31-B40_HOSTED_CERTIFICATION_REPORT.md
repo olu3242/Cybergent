@@ -1,5 +1,7 @@
 # B31–B40 protected staging certification
 
+The initial inventory below preceded the owner supplying historical Cybergents project `fnihmhirznwmvdvbmkbe`. Its identity is now known. Access and present isolation remain unverified. The existing protected frontend remains at its historical SHA until the dedicated database configuration is approved. [Current B60 access disposition](B51-B60_HOSTED_CERTIFICATION_REPORT.md)
+
 **Functional release decision: NO-GO.** Four connected Supabase account inventories contained seven visible project entries. None was identified as the approved isolated replacement for Cybergents staging. Vercel preview configuration contained public client configuration and deployment-mode entries. The authenticated worker, native I-WAY connection and approved AI provider require additional environment-specific authority. No database or credentials from another application were selected.
 
 The application deployment evidence and readiness response are indexed in the [current evidence index](B31-B40_EVIDENCE_INDEX.md). The provider's READY status describes the build. The API's backend, gateway and release fields describe the operating mode. The last protected application at the start of this batch served `4faa37e50e57996528208f29f88d9e537628aba8`. Supabase Auth, scheduled worker and downstream receipts require an active backend. [Previous preview report](B22-B30_HOSTED_CERTIFICATION_REPORT.md)

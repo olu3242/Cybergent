@@ -1,0 +1,103 @@
+
+> cybergents@0.2.0 build
+> next build
+
+   ▲ Next.js 15.5.29
+
+   Creating an optimized production build ...
+<w> [webpack.cache.PackFileCacheStrategy] Serializing big strings (116kiB) impacts deserialization performance (consider using Buffer instead and decode when needed)
+<w> [webpack.cache.PackFileCacheStrategy] Serializing big strings (272kiB) impacts deserialization performance (consider using Buffer instead and decode when needed)
+ ✓ Compiled successfully in 77s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/19) ...
+   Generating static pages (4/19) 
+   Generating static pages (9/19) 
+   Generating static pages (14/19) 
+ ✓ Generating static pages (19/19)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                                    Size  First Load JS
+┌ ƒ /                                                         63 kB         169 kB
+├ ƒ /_not-found                                               241 B         103 kB
+├ ƒ /.well-known/cybergents-passport-jwks.json                241 B         103 kB
+├ ƒ /api/early-access                                         241 B         103 kB
+├ ƒ /api/health                                               241 B         103 kB
+├ ƒ /api/internal/reliability                                 241 B         103 kB
+├ ƒ /api/v1/audit-shares/[token]                              241 B         103 kB
+├ ƒ /api/v1/billing/events                                    241 B         103 kB
+├ ƒ /api/v1/connections/[id]/check                            241 B         103 kB
+├ ƒ /api/v1/decisions                                         241 B         103 kB
+├ ƒ /api/v1/discovery/events                                  241 B         103 kB
+├ ƒ /api/v1/handshake                                         241 B         103 kB
+├ ƒ /api/v1/lifecycle/events                                  241 B         103 kB
+├ ƒ /api/v1/onboarding                                        241 B         103 kB
+├ ƒ /api/v1/reconciliation/no-effect                          241 B         103 kB
+├ ƒ /api/v1/requests/[ref]/admit                              241 B         103 kB
+├ ƒ /api/v1/requests/[ref]/outcome                            241 B         103 kB
+├ ƒ /api/v1/requests/[ref]/resume                             241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/activity                        241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/admin/[op]                      241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/aggregation                     241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/assignments                     241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/audit                           241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/connectors                      241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/consent                         241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/evidence                        241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/findings                        241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/installation                    241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/issuers                         241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/notifications                   241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/onboarding                      241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/organizations                   241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/outcome-verifiers               241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/passports/[stableId]            241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/passports/[stableId]/export     241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/provider-actions                241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/recovery                        241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/requests/[ref]/authorization    241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/requests/[ref]/votes            241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/security                        241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/service                         241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/specialists                     241 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/supply-chain                    241 B         103 kB
+├ ƒ /auth/callback                                            241 B         103 kB
+├ ƒ /auth/signout                                             241 B         103 kB
+├ ƒ /login                                                  1.75 kB         186 kB
+├ ƒ /onboarding                                               171 B         106 kB
+├ ƒ /onboarding/invitation                                  1.81 kB         115 kB
+├ ƒ /w                                                        171 B         106 kB
+├ ƒ /w/[workspace]                                            241 B         103 kB
+├ ƒ /w/[workspace]/activity                                   183 B         122 kB
+├ ƒ /w/[workspace]/agents                                   3.89 kB         164 kB
+├ ƒ /w/[workspace]/agents/[agentId]                         9.66 kB         241 kB
+├ ƒ /w/[workspace]/approvals                                2.76 kB         125 kB
+├ ƒ /w/[workspace]/approvals/[ref]                          8.43 kB         202 kB
+├ ƒ /w/[workspace]/automations                              2.77 kB         130 kB
+├ ƒ /w/[workspace]/billing                                    189 B         159 kB
+├ ƒ /w/[workspace]/evidence                                 4.39 kB         127 kB
+├ ƒ /w/[workspace]/incidents                                8.04 kB         130 kB
+├ ƒ /w/[workspace]/integrations                             9.58 kB         166 kB
+├ ƒ /w/[workspace]/keys                                     6.94 kB         129 kB
+├ ƒ /w/[workspace]/notifications                            3.91 kB         154 kB
+├ ƒ /w/[workspace]/overview                                 2.77 kB         125 kB
+├ ƒ /w/[workspace]/passports                                  138 B         126 kB
+├ ƒ /w/[workspace]/people                                   2.76 kB         125 kB
+├ ƒ /w/[workspace]/policies                                 11.7 kB         239 kB
+├ ƒ /w/[workspace]/posture                                    137 B         126 kB
+├ ƒ /w/[workspace]/settings                                 1.57 kB         160 kB
+├ ƒ /w/[workspace]/setup                                    5.28 kB         164 kB
+├ ƒ /w/[workspace]/support                                    189 B         159 kB
+├ ƒ /w/[workspace]/verification                             4.74 kB         127 kB
+└ ƒ /w/[workspace]/workforce                                  182 B         127 kB
++ First Load JS shared by all                                103 kB
+  ├ chunks/1255-b84741b894bb9354.js                         46.6 kB
+  ├ chunks/4bd1b696-f785427dddbba9fb.js                     54.2 kB
+  └ other shared chunks (total)                             2.01 kB
+
+
+ƒ Middleware                                                96.5 kB
+
+ƒ  (Dynamic)  server-rendered on demand
+

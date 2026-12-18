@@ -1,5 +1,7 @@
 # B51–B60 workflow and automation crosswalk
 
+At the frozen B60 candidate, 16/16 executable workflows and 19/19 registered bindings passed the controlled-local semantic criteria. There are 17 catalogue definitions and 11 required configuration families. The separate hosted and family-wide gates remain open. [Current source-bound qualification](rc1/b31-b40/evidence/b5429566ebaa7ac130bb34aa68e84692d4731a10/certification/semantic-qualification.json)
+
 The December 18 B51–B60 operational instruction extends the B31–B40 baseline. The existing workflow matrix owns the inventory of 17 definitions, 19 executable step bindings, six identities, twelve responsibilities and eleven configuration families. The older B51–B75 package retains its own scope and historical evidence. [Canonical workflow and automation matrix](B31-B40_WORKFLOW_AUTOMATION_MATRIX.md) · [Module and engine matrix](B31-B40_MODULE_ENGINE_CERTIFICATION_MATRIX.md)
 
 | Batch | Workflow or operational check | Current implementation and controlled-local evidence | Hosted acceptance and owner |

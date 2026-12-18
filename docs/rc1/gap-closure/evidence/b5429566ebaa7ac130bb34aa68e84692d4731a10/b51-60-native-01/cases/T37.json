@@ -1,0 +1,161 @@
+{
+  "caseId": "T37",
+  "description": "Actual mandatory isolation capability unavailable",
+  "recordedAt": "2026-12-18T23:31:50.405Z",
+  "environment": "isolated loopback actual PostgreSQL gateway/roles plus actual I-WAY HTTP/SQLite; synthetic records only",
+  "backend": "real PostgreSQL",
+  "sourceRevision": "b5429566ebaa7ac130bb34aa68e84692d4731a10",
+  "iwayRevision": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "actors": [
+    {
+      "id": "95000000-0000-4000-8000-000000000001",
+      "role": "synthetic owner/approver with fixture MFA"
+    },
+    {
+      "id": "95000000-0000-4000-8000-000000000002",
+      "role": "distinct synthetic security reviewer with fixture MFA"
+    }
+  ],
+  "steps": [
+    "Stop previously approved local control endpoint and remove its approved gateway connection mapping",
+    "Start the actual installed I-WAY business API without scoped fencing control keys",
+    "Submit consequential authenticated command and observe explicit dependency refusal",
+    "Independently verify zero gateway requests/attempts/local grants/receipts/business effects",
+    "Read actual authorized manual fallback support handoff"
+  ],
+  "expected": "Policy blocks governed execution without acceptable revocation/isolation path; coverage/manual fallback visible",
+  "actual": {
+    "connection": {
+      "id": "21651167-26e4-4641-a821-2f8aa534eac5",
+      "kind": "api_gateway",
+      "can_enforce": true,
+      "can_confirm": false,
+      "status": "active",
+      "coverage": "enforced"
+    },
+    "mandatoryControlCoverage": {
+      "localScopedKeyConfigured": false,
+      "approvedGatewayConnectionConfigured": false,
+      "previousControlEndpointStopped": true,
+      "preconditionEstablished": true
+    },
+    "httpStatus": 503,
+    "diagnostic": {
+      "error": "Mandatory downstream fencing control is unavailable.",
+      "code": "CYBERGENTS_FENCE_UNAVAILABLE"
+    },
+    "gatewayRequestCount": 0,
+    "localGrantCount": 0,
+    "manualHandoff": [
+      {
+        "id": "df5582be-1873-4eb4-bd9f-10fc63d5919a",
+        "category": "installation",
+        "summary": "Synthetic manual fallback: hold dispatch and request operator review; connector has no accepted credential revocation or isolation path.",
+        "status": "open"
+      }
+    ],
+    "before": {
+      "load": {
+        "reference": "ILL-d23db9",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "8dd2a1d3-7e2b-4607-b58c-cf98d7438ffd",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-18T23:31:49.973Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "db5529b0-0bd2-46fd-95b8-fb842214ab48",
+        "tenantId": "dac97fb5-0757-4eee-894f-cc76fc1cbddf",
+        "version": 2
+      },
+      "assignments": 0,
+      "receipts": 0
+    },
+    "after": {
+      "load": {
+        "reference": "ILL-d23db9",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "8dd2a1d3-7e2b-4607-b58c-cf98d7438ffd",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-18T23:31:49.973Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "db5529b0-0bd2-46fd-95b8-fb842214ab48",
+        "tenantId": "dac97fb5-0757-4eee-894f-cc76fc1cbddf",
+        "version": 2
+      },
+      "assignments": 0,
+      "receipts": 0
+    }
+  },
+  "localVerification": "LOCAL_PASS",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Supabase transport and human Auth/MFA are controlled fixtures; no hosted/provider credential or actual human acceptance is claimed.",
+    "A passed characterization test is not original-case acceptance when localVerification is PARTIAL or UNMET.",
+    "This checks the actual supported contract-3 acknowledged local isolation dependency; provider-side revocation remains separately unverified.",
+    "Static can_enforce metadata alone is not capability proof; the actual unavailable-control refusal is the observed protection. No human support response or external delivery is fabricated."
+  ]
+}

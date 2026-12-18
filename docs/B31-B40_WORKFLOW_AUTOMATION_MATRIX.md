@@ -1,5 +1,7 @@
 # B31–B40 workflow and automation matrix
 
+At `b542956`, native execution matched all 70 exact proof titles and all 37 required semantic predicates. The current registered catalogue has 16/17 implemented workflows (94.12%), with 16/16 active workflows and 19/19 bindings locally qualified. The check reproduced all 27 candidate source checks. Hosted execution and whole-family configuration acceptance retain separate denominators. [Frozen workflow qualification](rc1/b31-b40/evidence/b5429566ebaa7ac130bb34aa68e84692d4731a10/certification/semantic-qualification.json)
+
 The B31 baseline is `53849451d09fcf5721f7acf9feb93a756536858c`. The executable catalog has 16 workflows across 19 step bindings. One additional definition, `credential_hygiene`, is planned. All three OS layers share the PostgreSQL workflow tables, runtime entry point and handler registry. The module matrix owns API, UI, engine and persona mappings. [Module and engine matrix](B31-B40_MODULE_ENGINE_CERTIFICATION_MATRIX.md) · [Prior per-workflow predicates, scopes, handlers and negative tests](B22-B30_WORKFLOW_AUTOMATION_MATRIX.md) · [Registered handlers](../lib/workflows/index.ts)
 
 ## Execution and recovery

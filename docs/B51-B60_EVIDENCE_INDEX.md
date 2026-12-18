@@ -1,5 +1,7 @@
 # B51–B60 evidence index
 
+The verified application source is `b5429566ebaa7ac130bb34aa68e84692d4731a10`. The pinned native I-WAY regression passed 807/807. Cybergents CI passed 811 default cases with 10 skips and 819 native cases with two dedicated browser cases run separately. Both backends passed 42 named checks across 63 migrations. The browser assurance artifact records 104 overlapping scans and zero automated axe violations. [Exact-source results](B31-B40_EVIDENCE_INDEX.md#verified-application-candidate) · [Main CI](https://github.com/olu3242/Cybergent/actions/runs/50410255125) · [Browser CI](https://github.com/olu3242/Cybergent/actions/runs/50410255206)
+
 This edition uses the same candidate and durable evidence collection as B31–B40. The numerical acceptance targets in the mandate require separate denominators. The [canonical execution index](B31-B40_EVIDENCE_INDEX.md) supplies the exact candidate, native I-WAY pin, CI and test counts. The [B60 hosted report](B51-B60_HOSTED_CERTIFICATION_REPORT.md) retains the new scenario ordering.
 
 | Evidence | Actual scope and provenance |

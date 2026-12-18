@@ -1,5 +1,7 @@
 # B51–B60 hosted execution and gap closure
 
+The verified source is `b5429566ebaa7ac130bb34aa68e84692d4731a10`. The candidate stays on the approved draft branch until project access and database configuration satisfy the deployment prerequisite. [Exact-source evidence](B31-B40_EVIDENCE_INDEX.md#verified-application-candidate)
+
 **Backend-connected staging certification is blocked on access to the dedicated project.** The owner supplied `fnihmhirznwmvdvbmkbe`. This matches the original Cybergents staging reference. All four connected project inventories and the authenticated CLI omitted this reference. Direct lookup through OLU returned a permission error. Historical scheduler installation is recorded in the [architecture runbook](ARCHITECTURE.md). It cannot establish current resource status, ownership, backup health or effective permissions.
 
 The OLU connection lists one organization named I-WAY. Its visibility establishes membership only. A new project named `Cybergents-Staging` is a proposed alternative subject to organization selection, an actual quote and explicit approval. The owner has identified an existing project URL. No replacement has been provisioned or priced against an unconfirmed billing organization.

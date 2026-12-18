@@ -2,6 +2,8 @@
 
 ### Measured development runs
 
+The final 63-migration rehearsal took 76.008 s for the physical backup and 172.482 s for verification, boot, quarantine and readback. A separate native performance fixture measured 10,000 deterministic evaluations (5,000 allowed and 5,000 blocked), a 282.27 ms initial assessment and 18.17 ms recovery after a *forced* lease expiry. These measurements have separate inputs and clocks. Actual provider latency, hosted capacity, external execution costs and real model usage were unmeasured. [Physical recovery](rc1/b31-b40/evidence/b5429566ebaa7ac130bb34aa68e84692d4731a10/certification/physical-recovery.json) · [Native performance](rc1/b31-b40/evidence/b5429566ebaa7ac130bb34aa68e84692d4731a10/certification/performance-postgresql.json)
+
 | Local observation | Measurement and scope |
 | --- | --- |
 | Sustained queue workload | PostgreSQL 18.3, three worker sessions, batches of four, 90 rounds with 96/24/8 arrivals per tenant. All 11,520 jobs completed once in 60.413 s (190.69/s). Claim latency was 6.35 ms p50 and 45.11 ms p95. SQL due-to-claim delay was 338.54 ms p50 and 917.20 ms p95. The workload excludes real scheduler cadence, network traffic and provider service. [Raw benchmark](rc1/b31-b40/evidence/53849451d09fcf5721f7acf9feb93a756536858c/development/queue-benchmark.json) |

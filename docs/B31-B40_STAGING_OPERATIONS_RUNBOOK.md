@@ -1,5 +1,7 @@
 # B31–B40 staging operations
 
+The owner subsequently identified historical staging project `fnihmhirznwmvdvbmkbe`. OLU denied access, and the project was absent from the CLI and four connector inventories. Restore an approved connection to this project, validate its isolation and establish a baseline before migrations. The B60 owner instruction makes database configuration a prerequisite to the next candidate deployment. [Current staging handoff](B51-B60_STAGING_OPERATIONS_RUNBOOK.md)
+
 Use the existing protected `cybergents-staging` project and `b01-consolidated` branch. Release authority remains with the owners identified in the [external decision register](rc1/EXTERNAL_BLOCKERS.md).
 
 | Step | Owner and operation | Evidence required to proceed |
