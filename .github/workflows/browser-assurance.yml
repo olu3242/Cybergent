@@ -70,6 +70,11 @@ jobs:
           CG_BROWSER_CHANNEL: bundled
           CG_EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
           CG_REQUIRE_CLEAN_SOURCE: "1"
+      - name: Hydrated desktop and mobile workspace settings
+        run: npx vitest run tests/workspace-settings-browser.e2e.test.ts --maxWorkers=1
+        env:
+          CG_SETTINGS_BROWSER: "1"
+          CG_TEST_DATABASE_URL: postgresql://cybergents_test:synthetic_ci_only@127.0.0.1:5432/postgres
       - name: Actual hydrated public preview UI and backend-unavailable states
         if: always()
         run: node scripts/verify-b51-public-browser.mjs
@@ -93,4 +98,5 @@ jobs:
           path: |
             cybergents/docs/rc1/b51-b75/evidence/${{ github.event.pull_request.head.sha || github.sha }}/run-${{ github.run_id }}-${{ github.run_attempt }}/**
             cybergents/.verification/b51-browser-vitest.json
+            cybergents/.verification/settings-browser/**
             cybergents/.verification/direction-c/**

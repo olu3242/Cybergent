@@ -50,6 +50,13 @@ jobs:
       - run: npm run test:pg
         env:
           CG_TEST_DATABASE_URL: postgresql://cybergents_test:synthetic_ci_only@127.0.0.1:5432/postgres
+      - name: Install Chromium for the hydrated operator check
+        run: npx playwright install --with-deps chromium
+      - name: Hydrated desktop and mobile workspace settings
+        run: npx vitest run tests/workspace-settings-browser.e2e.test.ts --maxWorkers=1
+        env:
+          CG_SETTINGS_BROWSER: "1"
+          CG_TEST_DATABASE_URL: postgresql://cybergents_test:synthetic_ci_only@127.0.0.1:5432/postgres
       - run: npm run verify:report
       - uses: actions/upload-artifact@v4
         if: always()
@@ -58,4 +65,5 @@ jobs:
           include-hidden-files: true
           path: |
             cybergents/.verification/*.json
+            cybergents/.verification/settings-browser/**
             cybergents/docs/evidence/verification-summary.json

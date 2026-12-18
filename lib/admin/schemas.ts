@@ -3,17 +3,28 @@
 import { z } from "zod";
 import type { WorkspaceRole } from "@/lib/engine/types";
 
-export type AdminArea = "connections" | "agents" | "keys" | "policies";
+export type AdminArea = "connections" | "agents" | "keys" | "policies" | "settings";
 export const ADMIN_ROLES: Record<AdminArea, WorkspaceRole[]> = {
   connections: ["owner", "integration_admin"],
   agents: ["owner", "security_admin"],
   keys: ["owner", "integration_admin"],
   policies: ["owner", "security_admin"],
+  settings: ["owner"],
 };
 export const canManage = (roles: readonly string[], area: AdminArea) => ADMIN_ROLES[area].some((r) => roles.includes(r));
 
 const uuid = z.string().uuid();
 const name = (max: number) => z.string().trim().min(1, "Required").max(max);
+const revision = z.number().int().min(1).max(2147483647);
+export const WorkspaceSettingsSave = z.object({ expectedRevision: revision, displayName: name(120) }).strict();
+export const WorkspaceSettingsRestore = z.object({ expectedRevision: revision, restoreRevision: revision }).strict();
+export const WorkspaceSettingsReport = z.object({
+  revision, display_name: z.string().nullable(),
+  history: z.array(z.object({
+    revision, display_name: z.string().nullable(), recorded_at: z.string().datetime({ offset: true }), recorded_by: uuid.nullable(),
+  })),
+});
+export type WorkspaceSettings = z.infer<typeof WorkspaceSettingsReport>;
 const future = z.string().datetime({ offset: true }).refine((s) => new Date(s).getTime() > Date.now() + 60_000, "Must be in the future");
 const ACTION = /^[a-z0-9_]+(\.[a-z0-9_]+)+$/, RESOURCE = /^[a-z0-9_-]+$/;
 export const explicitActions = z.array(z.string().regex(ACTION, "Use explicit names like invoice.export (no wildcards)")).min(1).max(20);

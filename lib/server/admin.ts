@@ -32,6 +32,12 @@ const toRule = (r: S.RuleInput, i: number): PolicyRule => ({
 });
 
 export const OPS = {
+  "workspace.settings.save": op({ area: "settings", body: S.WorkspaceSettingsSave, run: (c, b) => rpc(c, "admin_change_workspace_settings", {
+    p_workspace: c.ws, p_expected_revision: b.expectedRevision, p_display_name: b.displayName,
+  }) }),
+  "workspace.settings.restore": op({ area: "settings", body: S.WorkspaceSettingsRestore, run: (c, b) => rpc(c, "admin_change_workspace_settings", {
+    p_workspace: c.ws, p_expected_revision: b.expectedRevision, p_restore_revision: b.restoreRevision,
+  }) }),
   "connection.save": op({ area: "connections", body: S.ConnectionSave, run: (c, b) => rpc(c, "admin_save_connection", {
     p_workspace: c.ws, p_id: b.id ?? null,
     p: { name: b.name, kind: b.kind, primary_capability: b.primaryCapability ?? null, can_discover: b.canDiscover, can_verify: b.canVerify, can_enforce: b.canEnforce, can_confirm: b.canConfirm },

@@ -4,9 +4,9 @@ const queues=new WeakMap<SqlHarness,Promise<unknown>>();
 
 /** SQL-backed transport for real product readers. Serialize SET ROLE/claims on
  * the single-connection harness, including concurrent audit source collection. */
-export function createScopedSupabaseFixture(h:SqlHarness,actor:string){
+export function createScopedSupabaseFixture(h:SqlHarness,actor:string,claims?:{aal2?:boolean;mfaAgeSeconds?:number}){
   const scoped=<T,>(work:()=>Promise<T>)=>{
-    const result=(queues.get(h)??Promise.resolve()).then(()=>h.as(actor,work));
+    const result=(queues.get(h)??Promise.resolve()).then(()=>h.as(actor,work,claims));
     queues.set(h,result.then(()=>undefined,()=>undefined));return result;
   };
   return {auth:{getUser:async()=>({data:{user:{id:actor}}})},rpc:async(fn:string,args:Record<string,unknown>={})=>{
