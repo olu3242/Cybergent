@@ -1,4 +1,14 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { z } from "zod";
+
+export const SupportHistoryPage = z.object({
+  entries: z.array(z.object({
+    case_id: z.string().uuid(), revision: z.number().int().positive(), status: z.string(), actor_id: z.string().uuid().nullable(),
+    reason: z.string(), recorded_at: z.string().datetime({ offset: true }),
+  })).max(20),
+  next_before: z.number().int().positive().nullable(),
+});
+export type SupportHistory = z.infer<typeof SupportHistoryPage>;
 
 export interface ServicePlanVersion {plan_id:string;version:number;name:string;integration_limit:number;managed_service:boolean;trial_days:number}
 export interface CommercialState {
@@ -7,7 +17,7 @@ export interface CommercialState {
  pinned_plan:ServicePlanVersion;available_plans:ServicePlanVersion[];usage:Record<string,number>;
  invoices:{id:string;invoice_ref:string;status:string;amount_minor:number;currency:string;sequence:number}[];
  billing_receipts:{provider_event_id:string;sequence:number;event_type:string;occurred_at:string}[];
- support_cases:{id:string;category:string;summary:string;status:string;revision:number;assigned_role:string;assignee_id:string|null;escalated_at:string|null;response_due_at:string;first_response_at:string|null;can_review?:boolean;claim_available:boolean}[];
+ support_cases:{id:string;category:string;summary:string;status:string;revision:number;assigned_role:string;assignee_id:string|null;escalated_at:string|null;response_due_at:string;first_response_at:string|null;can_review?:boolean;claim_available:boolean;history_page:SupportHistory}[];
  support_history:{case_id:string;revision:number;status:string;reason:string;recorded_at:string}[];
  messages:{id:string;kind:string;summary:string;recorded_at:string}[];
  monitoring:{status:string;next_check_at:string;last_observation:{checked_at?:string}}|null;
@@ -21,11 +31,9 @@ export async function readCommercialData(db:SupabaseClient,workspaceId:string){
  if(!data||typeof data!=="object"||Array.isArray(data))return {data:null,error:{code:"58000",message:"Service observations unavailable"}};
  const report = data as CommercialState;
  if (!Array.isArray(report.support_cases)) return {data:null,error:{code:"58000",message:"Support case observations unavailable"}};
- const caseIds = report.support_cases.map(item => item.id);
- if (!caseIds.length) return {data:{...report,support_history:[]},error:null};
- const history = await db.from("customer_support_history")
-   .select("case_id,revision,status,reason,recorded_at").eq("workspace_id",workspaceId)
-   .in("case_id",caseIds).order("recorded_at",{ascending:false}).order("id").limit(100);
- if (history.error) return {data:null,error:history.error};
- return {data:{...report,support_history:history.data},error:null};
+ if (report.support_cases.some(item => !SupportHistoryPage.safeParse(item.history_page).success))
+   return {data:null,error:{code:"58000",message:"Support history observations unavailable"}};
+ const recent = report.support_cases.flatMap(item => item.history_page.entries)
+   .sort((left,right) => Date.parse(right.recorded_at) - Date.parse(left.recorded_at));
+ return {data:{...report,support_history:recent},error:null};
 }

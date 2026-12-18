@@ -2,8 +2,36 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, inputCls, Section } from "./kit";
-import type { CommercialState } from "@/lib/commercial/data";
+import { SupportHistoryPage, type CommercialState, type SupportHistory } from "@/lib/commercial/data";
 const when=(value:string|null|undefined)=>value?new Date(value).toISOString():"Not observed";
+function CaseHistory({ endpoint, caseId, first }: { endpoint: string; caseId: string; first: SupportHistory }) {
+  const [page, setPage] = useState(first), [loading, setLoading] = useState(false), [error, setError] = useState("");
+  const [older, setOlder] = useState(false);
+  async function loadOlder() {
+    if (page.next_before === null || loading) return;
+    setLoading(true); setError("");
+    try {
+      const params = new URLSearchParams({ case: caseId, before: String(page.next_before) });
+      const response = await fetch(`${endpoint}?${params}`, { cache: "no-store" });
+      if (!response.ok) throw new Error();
+      const next = SupportHistoryPage.parse(await response.json());
+      setPage(next); setOlder(true);
+    } catch { setError("Earlier history is unavailable. Retry to load this page."); }
+    finally { setLoading(false); }
+  }
+  return <details className="mt-2">
+    <summary>Case history</summary>
+    {page.entries.length ? <ol>{page.entries.map(entry => <li key={entry.revision} className="mt-2">
+      Revision {entry.revision} · {entry.status} · {when(entry.recorded_at)}
+      {entry.actor_id && <span className="break-all"> · User {entry.actor_id}</span>}<p>{entry.reason}</p>
+    </li>)}</ol> : <p className="mt-2">No case reviews recorded.</p>}
+    {error && <p role="alert">{error}</p>}
+    <div className="mt-2 flex flex-wrap gap-2">
+      {older && <Button size="sm" disabled={loading} onClick={() => { setPage(first); setOlder(false); setError(""); }}>Latest history</Button>}
+      {page.next_before !== null && <Button size="sm" disabled={loading} onClick={() => void loadOlder()}>{loading ? "Loading history…" : "Older history"}</Button>}
+    </div>
+  </details>;
+}
 export function CommercialConsole({slug,sample,view,initialState=null}:{slug:string;sample:boolean;view:"all"|"billing"|"support"|"settings";initialState?:CommercialState|null}) {
  const endpoint=`/api/v1/workspaces/${encodeURIComponent(slug)}/service`;
  const [state,setState]=useState<CommercialState|null>(initialState),[message,setMessage]=useState(""),[busy,setBusy]=useState(false),[reason,setReason]=useState("");
@@ -28,7 +56,6 @@ export function CommercialConsole({slug,sample,view,initialState=null}:{slug:str
   {state.can_manage_service&&<Button className="mt-4" size="sm" disabled={busy} onClick={()=>void action({operation:"monitoring",enabled:!state.monitoring_controls?.effective,until:new Date(Date.now()+86400000).toISOString()})}>{state.monitoring_controls?.effective?"Disable in-app monitoring with MFA":"Enable in-app monitoring for 24 hours with MFA"}</Button>}
   <label className="mt-4 block text-sm">Attributed case review reason<textarea className={inputCls+" mt-2 py-3"} value={reason} onChange={event=>setReason(event.target.value)} maxLength={1000}/></label>
   <ul className="mt-4 divide-y divide-line">{state.support_cases.map(item => {
-    const history = state.support_history?.filter(entry => entry.case_id === item.id) ?? [];
     const disabled = busy || reason.trim().length < 10;
     return <li key={item.id} className="py-3 text-sm">
       <p className="font-semibold">{item.category} · {item.status} · revision {item.revision}</p>
@@ -37,13 +64,10 @@ export function CommercialConsole({slug,sample,view,initialState=null}:{slug:str
       {item.escalated_at && <p>Escalated to workspace owners {when(item.escalated_at)}</p>}
       {item.can_review && item.status !== "resolved" && <div className="mt-2 flex flex-wrap gap-2">
         {item.claim_available && <Button size="sm" disabled={disabled} onClick={() => void action({operation:"route_support",caseId:item.id,revision:item.revision,action:"claim",reason})}>Assign to me</Button>}
-        {!item.escalated_at && <Button size="sm" disabled={disabled} onClick={() => void action({operation:"route_support",caseId:item.id,revision:item.revision,action:"escalate",reason})}>Escalate to owner</Button>}
+        {!item.escalated_at && item.assigned_role !== "owner" && <Button size="sm" disabled={disabled} onClick={() => void action({operation:"route_support",caseId:item.id,revision:item.revision,action:"escalate",reason})}>Escalate to owner</Button>}
         {(["in_review","resolved"] as const).map(status => <Button key={status} size="sm" disabled={disabled} onClick={() => void action({operation:"review_support",caseId:item.id,revision:item.revision,status,reason})}>{status === "resolved" ? "Resolve case" : "Acknowledge review"}</Button>)}
       </div>}
-      {history.length > 0 && <details className="mt-2">
-        <summary>Recent case history ({history.length})</summary>
-        <ol>{history.map(entry => <li key={entry.revision} className="mt-2">Revision {entry.revision} · {entry.status} · {when(entry.recorded_at)}<p>{entry.reason}</p></li>)}</ol>
-      </details>}
+      <CaseHistory key={`${item.id}-${item.revision}`} endpoint={endpoint} caseId={item.id} first={item.history_page} />
     </li>;
   })}</ul>
   <details className="mt-4"><summary>In-app observations ({state.messages.length})</summary>{state.messages.map(item=><article key={item.id} className="mt-3 rounded-xl border border-line p-3 text-sm"><p>{item.kind} · {when(item.recorded_at)}</p><p className="mt-1 text-ink-muted">{item.summary}</p></article>)}</details>

@@ -1,6 +1,12 @@
 import {afterAll,beforeAll,describe,expect,it,vi} from "vitest";
 vi.mock("server-only",()=>({}));
+const session = vi.hoisted(() => ({ client: null as unknown }));
+vi.mock("@/lib/supabase/server", () => ({ supabaseServer: async () => session.client }));
 import {createDb} from "../scripts/db-harness.mjs";
+import { createScopedSupabaseFixture } from "./scoped-supabase-fixture";
+import { renderActualPage } from "./rc1-browser";
+import { GET as readService } from "@/app/api/v1/workspaces/[slug]/service/route";
+import SupportPage from "@/app/w/[workspace]/support/page";
 import {WORKFLOWS,runWorkflowSteps} from "@/lib/workflows";
 import {customerSuccess} from "@/lib/commercial/workflow";
 import type {RpcClient} from "@/lib/workflows/runtime";
@@ -80,6 +86,59 @@ describe('B46–48 local commercial service operations; no charges or outbound d
   const history = () => h.db.query("select status from public.customer_support_history where case_id=$1 order by revision",[ticket.id]);
   expect((await h.as(OTHER,history)).rows).toEqual([]);
   expect((await h.as(OWNER,history)).rows.map(entry=>entry.status)).toEqual(['assigned','escalated','assigned','resolved']);
+ });
+ it("keeps each case's history visible, pages by revision and preserves an owner assignment", async () => {
+  const slug = "support-history-cursor", scope = await user("create_workspace", [slug, "Synthetic support histories"]);
+  const quiet = await user("request_customer_support", [scope, "billing", "Quieter synthetic case", "quiet-history-fixture"]);
+  const active = await user("request_customer_support", [scope, "billing", "Active synthetic case", "active-history-fixture"]);
+  const claimed = await user("route_customer_support_case", [scope, quiet.id, 1, "claim", "Synthetic case assignment"]);
+  expect(claimed).toMatchObject({ revision: 2, assignee_id: OWNER, assigned_role: "owner" });
+  await expect(user("route_customer_support_case", [scope, quiet.id, 2, "escalate", "Already routed to an owner"])).rejects.toMatchObject({ code:"P0001" });
+  expect(await h.one("select revision,assignee_id,escalated_at from public.customer_support_cases where id=$1",[quiet.id])).toEqual({revision:2,assignee_id:OWNER,escalated_at:null});
+  expect((await h.one("select count(*)::int n from public.events where subject_id=$1 and type='support.escalate'",[quiet.id])).n).toBe(0);
+
+  // A synthetic pre-existing long case exceeds the former shared 100-row window.
+  await h.db.query(`insert into public.customer_support_history(workspace_id,case_id,revision,status,actor_id,reason)
+    select $1,$2,n,'in_review',$3,'Synthetic earlier review' from generate_series(2,106) n`, [scope,active.id,OWNER]);
+  await h.db.query("update public.customer_support_cases set revision=106,status='in_review' where id=$1",[active.id]);
+  async function get(query: string, actor = OWNER) {
+    session.client = createScopedSupabaseFixture(h, actor);
+    return readService(new Request(`https://support.example.test/api/v1/workspaces/${slug}/service${query}`),{params:Promise.resolve({slug})});
+  }
+  const initial = await get("");
+  expect(initial.status).toBe(200);
+  const report = await initial.json();
+  expect(report.support_history).toHaveLength(4);
+  expect(report.support_cases.find((item:{id:string})=>item.id===quiet.id)?.history_page).toMatchObject({
+    entries:[{revision:2,case_id:quiet.id,status:"assigned"}],next_before:null,
+  });
+  const first = report.support_cases.find((item:{id:string})=>item.id===active.id).history_page;
+  expect(first.entries.map((entry:{revision:number})=>entry.revision)).toEqual([106,105,104]);
+  expect(first.next_before).toBe(104);
+  const screen = renderActualPage(await SupportPage({params:Promise.resolve({workspace:slug})}), `/w/${slug}/support`);
+  expect(screen).toContain("Older history");
+  expect(screen).toContain("Synthetic case assignment");
+  expect(screen).not.toContain("Escalate to owner");
+
+  await user("review_customer_support",[scope,active.id,106,"in_review","New review between page reads"]);
+  const seen = [106,105,104];
+  let cursor: number | null = first.next_before;
+  while (cursor !== null) {
+    const response = await get(`?case=${active.id}&before=${cursor}`);
+    expect(response.status).toBe(200);
+    const next = await response.json();
+    expect(next.entries.length).toBeGreaterThan(0);
+    expect(next.entries.length).toBeLessThanOrEqual(20);
+    expect(next.entries.every((entry:{case_id:string})=>entry.case_id===active.id)).toBe(true);
+    seen.push(...next.entries.map((entry:{revision:number})=>entry.revision));
+    expect(next.next_before===null || next.next_before<cursor).toBe(true);
+    cursor = next.next_before;
+  }
+  expect(seen).toEqual(Array.from({length:105},(_,index)=>106-index));
+  expect((await get(`?case=${active.id}&before=-1`)).status).toBe(422);
+  expect((await get(`?case=${active.id}`, OTHER)).status).toBe(404);
+  await expect(user("customer_support_history_page",[other,active.id,null,20],OTHER)).rejects.toMatchObject({code:"P0002"});
+  await expect(user("customer_support_history_page",[scope,active.id,null,21])).rejects.toMatchObject({code:"22023"});
  });
  it('creates idempotent scoped support tasks and restricts case transitions to current routed authority',async()=>{
   const first=await user('request_customer_support',[ws,'security','Controlled security review requested','security-support-01'],ANALYST);

@@ -4,7 +4,7 @@ import { fromPg, json, problem, sameOrigin } from "@/lib/server/http";
 import { protectRateLimit } from "@/lib/server/protected-rate-limit";
 import { supabaseServer } from "@/lib/supabase/server";
 import { boundedJson, safeOperationalMetadata } from "@/lib/security/metadata";
-import { readCommercialData } from "@/lib/commercial/data";
+import { readCommercialData, SupportHistoryPage } from "@/lib/commercial/data";
 
 const Body = z.discriminatedUnion("operation", [
   z.object({ operation: z.literal("request_plan"), plan: z.enum(["standard", "managed"]), version: z.number().int().positive() }).strict(),
@@ -16,11 +16,24 @@ const Body = z.discriminatedUnion("operation", [
   z.object({operation:z.literal("monitoring"),enabled:z.boolean(),until:z.string().datetime({offset:true})}).strict(),
   z.object({ operation: z.literal("managed_access"), userId: z.string().uuid(), roles: z.array(z.enum(["analyst", "auditor"])).min(1).max(2), revoke: z.boolean() }).strict(),
 ]);
-export async function GET(_req:Request,{params}:{params:Promise<{slug:string}>}) {
+export async function GET(req:Request,{params}:{params:Promise<{slug:string}>}) {
   const {slug}=await params;if(slug===DEMO_SLUG)return problem(403,"Sample workspace is read-only");
   const db=await supabaseServer();if(!db)return problem(503,"Service unavailable");
   const {data:{user}}=await db.auth.getUser();if(!user)return problem(401,"Sign in required");
   const {data:ws,error}=await db.from("workspaces").select("id").eq("slug",slug).maybeSingle();if(error)return fromPg(error);if(!ws)return problem(404,"Workspace not found");
+  const query = new URL(req.url).searchParams;
+  if (query.has("case") || query.has("before")) {
+    const caseId = z.string().uuid().safeParse(query.get("case"));
+    const before = query.get("before");
+    if (!caseId.success || query.getAll("case").length !== 1 || query.getAll("before").length > 1 ||
+        (before !== null && (!/^[1-9]\d{0,9}$/.test(before) || Number(before) > 2147483647))) {
+      return problem(422, "Invalid support history cursor or case");
+    }
+    const page = await db.rpc("customer_support_history_page", { p_workspace: ws.id, p_case: caseId.data, p_before: before === null ? null : Number(before) });
+    if (page.error) return fromPg(page.error);
+    const parsed = SupportHistoryPage.safeParse(page.data);
+    return parsed.success ? json(parsed.data) : problem(503, "Support history unavailable");
+  }
   const result=await readCommercialData(db,ws.id);
   return result.error?fromPg(result.error):result.data?json(result.data):problem(503,"Service observations unavailable");
 }
