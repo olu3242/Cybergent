@@ -94,6 +94,10 @@ try {
     report.personas.push({key:persona,appearanceObserved:true,authorityGranted:false});
   }
   await selector.focus();await page.keyboard.press("Home");
+  // Home selects the explicit default-theme option before the eight personas.
+  assert.equal(await selector.inputValue(),"");
+  await page.waitForFunction(()=>document.documentElement.getAttribute("data-persona")===null);
+  await page.keyboard.press("ArrowDown");
   await page.waitForFunction(()=>document.documentElement.getAttribute("data-persona")==="platform-admin");
   await page.keyboard.press("ArrowDown");
   await page.waitForFunction(()=>document.documentElement.getAttribute("data-persona")==="owner");
