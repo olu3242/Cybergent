@@ -47,6 +47,57 @@ beforeAll(async () => {
 afterAll(async () => { await h?.db.close(); });
 
 describe("W08/W09 immutable connection-bound gateway authority", () => {
+  it("retains the configured deadline on rotation and preserves undated compatibility keys", async () => {
+    const first = generateApiKey(), replacement = generateApiKey();
+    const { id: expiryConnection } = await user("admin_save_connection", [ws, null, JSON.stringify({ name: "Expiry fixture", kind: "api_gateway", can_enforce: true })]);
+    const deadline = new Date(Date.now() + 3_600_000).toISOString();
+    const issue = (prefix: string, hash: string, rotate: string | null, expiry: string | null) =>
+      user("admin_issue_api_key", [ws, "Bounded synthetic key", prefix, hash, scopes, rotate, expiryConnection, false, expiry]);
+    const digest = await hmacHex("connection-bound-synthetic-pepper", first.key);
+    await expect(issue(first.prefix, digest, null, "2001-01-01T00:00:00Z")).rejects.toThrow(/expiration/);
+    await expect(issue(first.prefix, digest, null, "infinity")).rejects.toThrow(/expiration/);
+    const issued = await issue(first.prefix, digest, null, deadline);
+    expect(Date.parse(issued.expires_at)).toBe(Date.parse(deadline));
+    const secondDigest = await hmacHex("connection-bound-synthetic-pepper", replacement.key);
+    await expect(issue(replacement.prefix, secondDigest, issued.id, new Date(Date.parse(deadline) + 60_000).toISOString()))
+      .rejects.toThrow(/retain the original expiration/);
+    expect((await check(request({}, {}, first.key), { params: Promise.resolve({ id: expiryConnection }) })).status).toBe(200);
+    const rotated = await user("admin_issue_api_key", [ws, null, replacement.prefix, secondDigest, null, issued.id]);
+    expect(Date.parse(rotated.expires_at)).toBe(Date.parse(deadline));
+    expect((await check(request({}, {}, first.key), { params: Promise.resolve({ id: expiryConnection }) })).status).toBe(401);
+    expect((await check(request({}, {}, replacement.key), { params: Promise.resolve({ id: expiryConnection }) })).status).toBe(200);
+    expect((await h.one("select expires_at from public.api_keys where id=$1", [keyId])).expires_at).toBeNull();
+  });
+
+  it("refuses expired keys at lookup and inside gateway writes after a formerly valid lookup", async () => {
+    const expiring = generateApiKey();
+    const issued = await user("admin_issue_api_key", [
+      ws, "Synthetic cutoff", expiring.prefix, await hmacHex("connection-bound-synthetic-pepper", expiring.key),
+      scopes, null, b, false, new Date(Date.now() + 3_600_000).toISOString(),
+    ]);
+    const lookup = await h.service(() => h.one("select public.gateway_key($1) as key", [expiring.prefix]));
+    expect(lookup.key.id).toBe(issued.id);
+    const requestBefore = await h.one("select status from public.action_requests where id=$1", [externalRequest.id]);
+    // Move only this fixture's deadline past the database clock between lookup and write.
+    await h.db.query("update public.api_keys set expires_at=clock_timestamp()-interval '1 second' where id=$1", [issued.id]);
+    expect((await check(request({}, {}, expiring.key), { params: Promise.resolve({ id: b }) })).status).toBe(401);
+    await expect(h.service(() => h.one("select public.gateway_check_connection($1,$2,$3)", [ws,b,issued.id])))
+      .rejects.toThrow(/not authorized/);
+    await expect(h.service(() => h.one("select public.record_gateway_decision($1,$2,jsonb_build_object('connection_id',$3::uuid))", [ws,issued.id,b])))
+      .rejects.toThrow(/not authorized/);
+    await expect(h.service(() => h.one("select public.ingest_external_lifecycle_event($1,$2,$3,'{}')", [ws,b,issued.id])))
+      .rejects.toThrow(/connection-bound lifecycle source/);
+    await expect(h.service(() => h.one("select public.record_external_handshake($1,null,'s','a','j','f',now(),'a',null,null,jsonb_build_object('source_connection_id',$2::uuid),$3)", [ws,b,issued.id])))
+      .rejects.toThrow(/not authorized/);
+    for (const attempt of [null, externalRequest.id]) {
+      await expect(h.service(() => h.one("select public.report_authenticated_gateway_outcome($1,$2,$3,true,'{}',$4,$5)",
+        [ws,externalRequest.id,"a".repeat(64),issued.id,attempt]))).rejects.toThrow(/not authorized/);
+    }
+    expect(await h.one("select status from public.action_requests where id=$1", [externalRequest.id])).toEqual(requestBefore);
+    const replacement = generateApiKey();
+    await expect(user("admin_issue_api_key", [ws,null,replacement.prefix,await hmacHex("connection-bound-synthetic-pepper",replacement.key),null,issued.id]))
+      .rejects.toThrow(/expiration/);
+  });
   it("requires a valid tenant binding and keeps broad compatibility explicit", async () => {
     const g = generateApiKey(), hash = await hmacHex("connection-bound-synthetic-pepper", g.key);
     await expect(user("admin_issue_api_key", [ws, "Missing binding", g.prefix, hash, scopes, null, null, false])).rejects.toThrow(/select an active connector/);

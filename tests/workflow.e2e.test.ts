@@ -218,7 +218,7 @@ describe("gateway resume", () => {
           gateway_context: "select public.gateway_context($1,$2,$3,$4) as data",
           claim_gateway_resume: "select public.claim_gateway_resume($1,$2,$3,$4,$5,$6,$7,$8) as data",
           admit_gateway_execution:"select public.admit_gateway_execution($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10) as data",
-          report_gateway_resume_outcome: "select public.report_gateway_resume_outcome($1,$2,$3,$6,$4,$5) as data",
+          report_authenticated_gateway_outcome: "select public.report_authenticated_gateway_outcome($1,$2,$3,$4,$5,$6,$7) as data",
         };
         try {
           return await h.service(() => h.one(calls[name]!, params));

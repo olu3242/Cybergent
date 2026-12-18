@@ -35,6 +35,17 @@ async function scenario(label:string){
 beforeAll(async()=>{h=await createDb();await h.db.query("insert into auth.users(id) values($1),($2)",[OWNER,OTHER]);},60000);
 afterAll(async()=>{await h?.db.close();});
 describe("Contract 3 SQL final admission and acknowledged containment",()=>{
+ it("caps the dispatch claim and final downstream admission at the gateway key expiration",async()=>{
+  const s=await scenario("key-deadline"), request=await s.record();
+  const first=await h.one("update public.api_keys set expires_at=clock_timestamp()+interval '24 seconds' where id=$1 returning expires_at",[s.key]);
+  const claim=await s.claim(request);
+  expect(claim.proceed).toBe(true);
+  expect(Date.parse(claim.validUntil)).toBe(new Date(first.expires_at).getTime());
+  const shorter=await h.one("update public.api_keys set expires_at=clock_timestamp()+interval '12 seconds' where id=$1 returning expires_at",[s.key]);
+  const admitted=await s.admit(request,claim);
+  expect(admitted.proceed).toBe(true);
+  expect(Date.parse(admitted.validUntil)).toBe(new Date(shorter.expires_at).getTime());
+ });
  it("consumes one final admission without a second claim or budget and refuses success before admission",async()=>{
   const s=await scenario("once"),r=await s.record(),grant=await s.claim(r);expect(grant).toMatchObject({proceed:true,epoch:"1",contract:3});
   await expect(service("report_gateway_resume_outcome",[s.ws,r.id,r.binding_hash,grant.attemptId,true,JSON.stringify({receipt_id:"synthetic-should-not-count"})])).rejects.toThrow(/Final admission is required/);

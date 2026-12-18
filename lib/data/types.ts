@@ -84,7 +84,7 @@ export interface ConnectionRow {
   discover: boolean; verify: boolean; enforce: boolean; confirm: boolean; coverage: "enforced" | "verified" | "monitor_only" | "none";
   status: "active" | "disabled"; lastSeenAt: string | null; /** last passing scoped gateway check (readiness, not capability) */ verifiedAt: string | null;
 }
-export interface KeyRow { id: string; name: string; prefix: string; scopes: string[]; connectionId?: string | null; createdAt: string; lastUsedAt: string | null; revokedAt: string | null; rotatedFrom: string | null; }
+export interface KeyRow { id: string; name: string; prefix: string; scopes: string[]; connectionId?: string | null; createdAt: string; expiresAt?: string | null; lastUsedAt: string | null; revokedAt: string | null; rotatedFrom: string | null; }
 export interface PolicyFull { id: string; version: number; status: "draft" | "active" | "retired"; name: string; revision: number; publishedAt: string | null; rules: (RuleInput & { id: string })[]; }
 export interface PolicyAdminView {
   active: PolicyFull | null; draft: PolicyFull | null;

@@ -23,9 +23,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ ref: st
   const body = parsed.data;
   const args = { p_workspace: auth.workspaceId, p_request: r.id, p_binding: body.bindingHash,
     p_confirmed: body.confirmed, p_receipt: body.receipt ?? {} };
-  const { data, error } = body.attemptId
-    ? await auth.admin.rpc("report_gateway_resume_outcome", { ...args, p_attempt: body.attemptId })
-    : await auth.admin.rpc("report_outcome", args);
+  const { data, error } = await auth.admin.rpc("report_authenticated_gateway_outcome", {
+    ...args, p_key: auth.keyId, p_attempt: body.attemptId ?? null,
+  });
   if (error) return fromPg(error);
   return data.status === "voided" ? problem(409, data.error, { status: "voided" }) : json(data);
 }

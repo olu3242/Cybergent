@@ -67,6 +67,7 @@ export const KeyIssue = z.object({
   name: name(80),
   scopes: z.array(z.enum(["decisions:write", "outcomes:write", "discovery:write", "handshake:write"])).min(1).default(["decisions:write", "outcomes:write"]),
   connectionId: uuid.nullable().optional(), broadCompatibility: z.boolean().default(false),
+  expiresAt: z.string().datetime({ offset: true }).nullable().optional(),
 }).superRefine((key, ctx) => {
   if (!key.connectionId && !key.broadCompatibility) ctx.addIssue({ code: "custom", path: ["connectionId"], message: "Select an active connection or explicitly request a broad compatibility key" });
 });

@@ -88,6 +88,7 @@ export async function POST(req: Request) {
     p_name: b.name ?? null,
     p_delegation: delegation,
     p_verification: { issuer_revision: issuer.revision, proof_jti: proof?.jti ?? null, proof_jkt: proof?.jkt ?? null, source_connection_id: auth.connectionId ?? null },
+    p_key: auth.keyId,
   });
   if (rpcError) {
     if (rpcError.code === "23505") return problem(401, "Replayed credential or proof rejected", { code: "CREDENTIAL_REPLAY" });
