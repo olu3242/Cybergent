@@ -1,6 +1,6 @@
 # B51–B60 security and reliability assessment
 
-**B59 hosted assurance is blocked at the database approval gate.** The OLU connection exposed the I-WAY organization. The proposed dedicated project is `Cybergents-Staging`. The infrastructure and cost owner still needs to approve the exact organization and project cost. Hosted workload, recovery and commercial measurements are pending. Pilot and production remain NO-GO. [Staging operations](B51-B60_STAGING_OPERATIONS_RUNBOOK.md)
+**B59 hosted assurance is blocked on access to a dedicated staging database.** OLU denied access to the owner-supplied historical project. If the owner selects the proposed replacement, `Cybergents-Staging`, its exact organization and cost require approval before provisioning. Hosted workload, recovery and commercial measurements are pending. Pilot and production remain NO-GO. [Staging operations](B51-B60_STAGING_OPERATIONS_RUNBOOK.md)
 
 | Control and owner | Observed locally | Evidence required on isolated staging |
 | --- | --- | --- |
