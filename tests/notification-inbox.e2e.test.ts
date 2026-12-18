@@ -15,7 +15,7 @@ import { POST } from "@/app/api/v1/workspaces/[slug]/notifications/route";
 import Notifications from "@/app/w/[workspace]/notifications/page";
 
 let h: Awaited<ReturnType<typeof createDb>>, ws: string, foreign: string;
-const owner = randomUUID(), first = randomUUID(), second = randomUUID(), contact = randomUUID(), foreignOwner = randomUUID();
+const owner = randomUUID(), first = randomUUID(), second = randomUUID(), contact = randomUUID(), otherContact = randomUUID(), foreignOwner = randomUUID();
 const direct = randomUUID(), broadcast = randomUUID(), contactBroadcast = randomUUID(), contactDirect = randomUUID();
 const inbox = async (actor: string) => InboxState.parse((await h.as(actor, () => h.one("select public.notification_inbox($1) state", [ws]))).state);
 async function post(actor: string, body: unknown, slug = "inbox") {
@@ -28,11 +28,11 @@ async function post(actor: string, body: unknown, slug = "inbox") {
 
 beforeAll(async () => {
   h = await createDb();
-  for (const id of [owner, first, second, contact, foreignOwner]) await h.db.query("insert into auth.users(id) values($1)", [id]);
+  for (const id of [owner, first, second, contact, otherContact, foreignOwner]) await h.db.query("insert into auth.users(id) values($1)", [id]);
   ws = (await h.as(owner, () => h.one("select public.create_workspace('inbox','Synthetic inbox') id"))).id;
   foreign = (await h.as(foreignOwner, () => h.one("select public.create_workspace('other-inbox','Foreign inbox') id"))).id;
   session.workspace = ws;
-  await h.db.query("insert into public.memberships(workspace_id,user_id,role) values($1,$2,'approver'),($1,$3,'approver'),($1,$4,'external_contact')", [ws,first,second,contact]);
+  await h.db.query("insert into public.memberships(workspace_id,user_id,role) values($1,$2,'approver'),($1,$3,'approver'),($1,$4,'external_contact'),($1,$5,'external_contact')", [ws,first,second,contact,otherContact]);
   await h.db.query(`insert into public.notifications(id,workspace_id,title,recipient_role,recipient_user) values
     ($2,$1,'Direct approval notice','approver',$6),($3,$1,'Role approval notice','approver',null),
     ($4,$1,'Contact broadcast','external_contact',null),($5,$1,'Direct contact notice','external_contact',$7)`,
@@ -72,6 +72,33 @@ describe("personal notification inbox", () => {
     expect((await h.one("select count(*)::int n from public.notification_acknowledgments where notification_id=$1", [broadcast])).n).toBe(2);
     expect((await post(first,{operation:"set_view",view:"off"})).status).toBe(422);
     await expect(h.as(first, () => h.one("select public.update_notification_inbox($1,null,'awaiting')", [foreign]))).rejects.toMatchObject({code:"42501"});
+  });
+
+  it("scopes external notices at the table, inbox, rendered page and acknowledgment boundaries", async () => {
+    const otherDirect = randomUUID(), unbound = randomUUID();
+    await h.db.query(`insert into public.notifications(id,workspace_id,title,recipient_role,recipient_user,recipient_contact) values
+      ($1,$3,'Second contact private notice','external_contact',$4,null),
+      ($2,$3,'Unbound contact routing','external_contact',null,'synthetic-contact-reference')`, [otherDirect,unbound,ws,otherContact]);
+    const ids = [contactDirect,otherDirect,contactBroadcast,unbound];
+    const visible = async (actor: string) => (await h.as(actor, () => h.db.query<{id:string}>(
+      "select id from public.notifications where workspace_id=$1 and id=any($2::uuid[])", [ws,ids],
+    ))).rows.map(row => row.id).sort();
+    expect(await visible(owner)).toEqual([...ids].sort());
+    for (const [actor,own,other,hiddenTitle] of [
+      [contact,contactDirect,otherDirect,"Second contact private notice"],
+      [otherContact,otherDirect,contactDirect,"Direct contact notice"],
+    ] as const) {
+      const expected = [own,contactBroadcast].sort();
+      expect(await visible(actor)).toEqual(expected);
+      expect((await inbox(actor)).rows.map(row => row.id).filter(id => ids.includes(id)).sort()).toEqual(expected);
+      session.client = createScopedSupabaseFixture(h,actor);
+      const html = renderToStaticMarkup(await Notifications({params:Promise.resolve({workspace:"inbox"})}));
+      expect(html).toContain("Contact broadcast");
+      expect(html).not.toContain(hiddenTitle);
+      expect(html).not.toContain("Unbound contact routing");
+      expect((await post(actor,{operation:"acknowledge",notificationId:other})).status).toBe(404);
+      expect((await post(actor,{operation:"acknowledge",notificationId:unbound})).status).toBe(404);
+    }
   });
 
   it("keeps contact broadcasts read-only and renders the actual direct-recipient action with its saved state", async () => {
