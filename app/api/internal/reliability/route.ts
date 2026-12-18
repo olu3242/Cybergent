@@ -1,4 +1,5 @@
 import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
+import { z } from "zod";
 import { env } from "@/lib/env";
 import { json, problem } from "@/lib/server/http";
 import { sendNotification } from "@/lib/server/notification-delivery";
@@ -14,6 +15,23 @@ const digest = (value: string) => createHash("sha256").update(value).digest();
 const uuid = (value: unknown): value is string => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 const counter = (value: unknown): value is number => typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 9_999_999;
 type Stage = "ok" | "unavailable" | "disabled" | "not_run" | "degraded";
+
+type DeliveryClaim = { delivery_id: string; lease_token: string; attempt: number };
+const notificationBatchLimit = 10;
+const recipientAddress = z.email().max(254);
+
+function validDeliveryClaims(value: unknown): value is DeliveryClaim[] {
+  if (!Array.isArray(value) || value.length > notificationBatchLimit) return false;
+  const deliveries = new Set<string>();
+  for (const row of value) {
+    if (!row || !uuid(row.delivery_id) || !uuid(row.lease_token)
+      || !Number.isInteger(row.attempt) || row.attempt < 1 || row.attempt > 5) return false;
+    const id = row.delivery_id.toLowerCase();
+    if (deliveries.has(id)) return false;
+    deliveries.add(id);
+  }
+  return true;
+}
 
 export async function POST(req: Request) {
   if (deploymentMode().restricted) return json(previewUnavailable, 503);
@@ -72,15 +90,15 @@ export async function POST(req: Request) {
   } catch { invocation.close();stages.workflows = "unavailable"; }
   if (!apiKey && !sender) { stages.notifications = "disabled"; return finish(); }
   if (!configured || !apiKey || !sender) { notices.mode = "unavailable"; stages.notifications = "unavailable"; return finish(); }
-  const claimed = await call("claim_notifications", { p_limit: 10 });
-  if (claimed.error || !Array.isArray(claimed.data) || claimed.data.length > 10) { notices.mode = "unavailable"; stages.notifications = "unavailable"; return finish(); }
+  const claimed = await call("claim_notifications", { p_limit: notificationBatchLimit });
+  if (claimed.error || !validDeliveryClaims(claimed.data)) { notices.mode = "unavailable"; stages.notifications = "unavailable"; return finish(); }
   notices.claimed = claimed.data.length;
   const config = { apiKey, sender, workspaceUrl: new URL("/w", site).href };
   const results = await Promise.allSettled(claimed.data.map(async job => {
-    if (!uuid(job.delivery_id) || !uuid(job.lease_token)) throw new Error("Invalid delivery claim");
     const recipient = await call("notification_recipient", { p_delivery: job.delivery_id, p_lease: job.lease_token });
-    if (recipient.error) throw new Error("Recipient eligibility unavailable");
-    const outcome = typeof recipient.data === "string" ? await sendNotification(config, { id: job.delivery_id, email: recipient.data }) : { kind: "rejected" as const };
+    const email = recipient.data;
+    if (recipient.error || (email !== null && (typeof email !== "string" || !recipientAddress.safeParse(email).success))) throw new Error("Recipient eligibility unavailable");
+    const outcome = email === null ? { kind: "rejected" as const } : await sendNotification(config, { id: job.delivery_id.toLowerCase(), email });
     const saved = await call("finish_notification", { p_delivery: job.delivery_id, p_lease: job.lease_token, p_result: outcome.kind, p_provider_id: outcome.kind === "accepted" ? outcome.providerId : null });
     if (saved.error || saved.data !== true) throw new Error("Delivery status unavailable");
     return outcome.kind;
