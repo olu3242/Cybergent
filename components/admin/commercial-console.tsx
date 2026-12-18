@@ -27,7 +27,25 @@ export function CommercialConsole({slug,sample,view,initialState=null}:{slug:str
   {state&&<><p className="text-sm">Monitor {state.monitoring?.status??"unavailable"} · last observation {when(state.monitoring?.last_observation.checked_at)} · next check {when(state.monitoring?.next_check_at)}</p><form onSubmit={event=>{event.preventDefault();const key=supportKey??crypto.randomUUID();setSupportKey(key);void action({operation:"support",category,summary,idempotencyKey:key});}} className="mt-5 space-y-3"><label className="text-sm">Category<select className={inputCls} value={category} onChange={event=>{setCategory(event.target.value);setSupportKey(null);}}>{["installation","security","billing","offboarding"].map(item=><option key={item}>{item}</option>)}</select></label><Field label="Support summary" hint="Use opaque references; exclude credentials, payment details and personal customer records.">{(id,d)=><textarea id={id} aria-describedby={d} className={inputCls+" py-3"} maxLength={500} required value={summary} onChange={event=>{setSummary(event.target.value);setSupportKey(null);}}/>}</Field><Button disabled={busy} type="submit">Record support request</Button></form>
   {state.can_manage_service&&<Button className="mt-4" size="sm" disabled={busy} onClick={()=>void action({operation:"monitoring",enabled:!state.monitoring_controls?.effective,until:new Date(Date.now()+86400000).toISOString()})}>{state.monitoring_controls?.effective?"Disable in-app monitoring with MFA":"Enable in-app monitoring for 24 hours with MFA"}</Button>}
   <label className="mt-4 block text-sm">Attributed case review reason<textarea className={inputCls+" mt-2 py-3"} value={reason} onChange={event=>setReason(event.target.value)} maxLength={1000}/></label>
-  <ul className="mt-4 divide-y divide-line">{state.support_cases.map(item=><li key={item.id} className="py-3 text-sm"><p className="font-semibold">{item.category} · {item.status} · revision {item.revision}</p><p className="mt-1">{item.summary}</p><p className="mt-1 text-ink-muted">Routed role {item.assigned_role} · response target {when(item.response_due_at)} · first response {when(item.first_response_at)}</p>{item.can_review&&item.status!=="resolved"&&<div className="mt-2 flex flex-wrap gap-2">{(["in_review","resolved"] as const).map(status=><Button key={status} size="sm" disabled={busy||reason.trim().length<10} onClick={()=>void action({operation:"review_support",caseId:item.id,revision:item.revision,status,reason})}>{status==="resolved"?"Resolve; security/offboarding require MFA":"Acknowledge review"}</Button>)}</div>}</li>)}</ul>
+  <ul className="mt-4 divide-y divide-line">{state.support_cases.map(item => {
+    const history = state.support_history?.filter(entry => entry.case_id === item.id) ?? [];
+    const disabled = busy || reason.trim().length < 10;
+    return <li key={item.id} className="py-3 text-sm">
+      <p className="font-semibold">{item.category} · {item.status} · revision {item.revision}</p>
+      <p className="mt-1">{item.summary}</p>
+      <p className="mt-1 break-words text-ink-muted">Routed role {item.assigned_role} · {item.assignee_id ? `Assigned to ${item.assignee_id}` : "Awaiting assignment"} · response target {when(item.response_due_at)} · first response {when(item.first_response_at)}</p>
+      {item.escalated_at && <p>Escalated to workspace owners {when(item.escalated_at)}</p>}
+      {item.can_review && item.status !== "resolved" && <div className="mt-2 flex flex-wrap gap-2">
+        <Button size="sm" disabled={disabled} onClick={() => void action({operation:"route_support",caseId:item.id,revision:item.revision,action:"claim",reason})}>Assign to me</Button>
+        {!item.escalated_at && <Button size="sm" disabled={disabled} onClick={() => void action({operation:"route_support",caseId:item.id,revision:item.revision,action:"escalate",reason})}>Escalate to owner</Button>}
+        {(["in_review","resolved"] as const).map(status => <Button key={status} size="sm" disabled={disabled} onClick={() => void action({operation:"review_support",caseId:item.id,revision:item.revision,status,reason})}>{status === "resolved" ? "Resolve case" : "Acknowledge review"}</Button>)}
+      </div>}
+      {history.length > 0 && <details className="mt-2">
+        <summary>Recent case history ({history.length})</summary>
+        <ol>{history.map(entry => <li key={entry.revision} className="mt-2">Revision {entry.revision} · {entry.status} · {when(entry.recorded_at)}<p>{entry.reason}</p></li>)}</ol>
+      </details>}
+    </li>;
+  })}</ul>
   <details className="mt-4"><summary>In-app observations ({state.messages.length})</summary>{state.messages.map(item=><article key={item.id} className="mt-3 rounded-xl border border-line p-3 text-sm"><p>{item.kind} · {when(item.recorded_at)}</p><p className="mt-1 text-ink-muted">{item.summary}</p></article>)}</details>
   </>}
  </Section>}

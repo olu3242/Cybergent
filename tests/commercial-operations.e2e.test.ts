@@ -55,6 +55,29 @@ describe('B46–48 local commercial service operations; no charges or outbound d
   expect((await h.as(OTHER,()=>h.db.query('select * from public.customer_invoice_history where workspace_id=$1',[ws]))).rows).toHaveLength(0);
   expect((await user('customer_service_report',[ws],ANALYST)).invoices).toHaveLength(0);
  });
+ it('records a reviewer assignment, escalates to current owners and preserves case history',async()=>{
+  const reviewer = "98530000-0000-4000-8000-000000000005";
+  await h.db.query("insert into auth.users(id) values($1)",[reviewer]);
+  await h.db.query("insert into public.memberships(workspace_id,user_id,role) values($1,$2,'security_admin')",[ws,reviewer]);
+  const ticket = await user('request_customer_support',[ws,'security','Synthetic case for owner escalation','route-security-01'],ANALYST);
+  const route = (revision:number,action:string,actor:string) => user('route_customer_support_case',[ws,ticket.id,revision,action,'Synthetic routing reason'],actor);
+  await expect(route(1,'claim',OTHER)).rejects.toThrow(/routed support role/);
+  await expect(route(1,'claim',ANALYST)).rejects.toThrow(/routed support role/);
+  expect(await route(1,'claim',reviewer)).toMatchObject({assignee_id:reviewer,status:'in_review',revision:2});
+  await expect(route(1,'escalate',reviewer)).rejects.toThrow(/changed/);
+  await expect(route(2,'claim',OWNER)).rejects.toThrow(/current assignee/);
+  expect(await route(2,'escalate',reviewer)).toMatchObject({assigned_role:'owner',assignee_id:null,revision:3});
+  await expect(route(3,'claim',reviewer)).rejects.toThrow(/routed support role/);
+  await expect(route(3,'escalate',OWNER)).rejects.toThrow(/already escalated/);
+  expect(await route(3,'claim',OWNER)).toMatchObject({assignee_id:OWNER,revision:4});
+  const close = [ws,ticket.id,4,'resolved','Owner reviewed synthetic case'];
+  await expect(user('review_customer_support',close,OWNER,false)).rejects.toThrow(/multifactor/);
+  expect(await user('review_customer_support',close)).toMatchObject({status:'resolved',revision:5});
+  await expect(route(5,'claim',OWNER)).rejects.toThrow(/resolved/);
+  const history = () => h.db.query("select status from public.customer_support_history where case_id=$1 order by revision",[ticket.id]);
+  expect((await h.as(OTHER,history)).rows).toEqual([]);
+  expect((await h.as(OWNER,history)).rows.map(entry=>entry.status)).toEqual(['assigned','escalated','assigned','resolved']);
+ });
  it('creates idempotent scoped support tasks and restricts case transitions to current routed authority',async()=>{
   const first=await user('request_customer_support',[ws,'security','Controlled security review requested','security-support-01'],ANALYST);
   expect(first).toMatchObject({status:'open',assigned_role:'security_admin',revision:1,replay:false});
