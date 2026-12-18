@@ -1,0 +1,38 @@
+{
+  "scope": "Local hydrated settings component, loopback HTTP, synthetic authenticated roles and MFA, migrated database. Fixture rate limit and Next refresh transport.",
+  "view": "mobile",
+  "width": 390,
+  "height": 844,
+  "scans": [
+    {
+      "state": "saved",
+      "violations": []
+    },
+    {
+      "state": "confirmation",
+      "violations": []
+    },
+    {
+      "state": "reviewer",
+      "violations": []
+    }
+  ],
+  "persisted": {
+    "name": "Synthetic browser workspace"
+  },
+  "events": [
+    {
+      "type": "workspace.settings.saved",
+      "payload": {
+        "revision": 2
+      }
+    },
+    {
+      "type": "workspace.settings.restored",
+      "payload": {
+        "revision": 3,
+        "restored_from": 1
+      }
+    }
+  ]
+}

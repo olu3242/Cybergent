@@ -1,6 +1,8 @@
 # B51–B60 protected staging operations
 
-**Current stopping point — dedicated database approval.** The OLU Supabase connection lists the I-WAY organization. The proposed new project is `Cybergents-Staging` on OLU. Obtain the owner’s approval for the exact organization and cost before provisioning. Record the selected region and plan under that authorization. The database configuration gate precedes B60 candidate deployment. Candidate deployment and hosted certification are pending. [B59 security and reliability](B51-B60_SECURITY_RELIABILITY_REPORT.md)
+The owner subsequently supplied project `fnihmhirznwmvdvbmkbe`, which matches historical Cybergents staging. It was absent from all four connected inventories and the CLI inventory. OLU denied direct access. For this project, grant the intended connection access and verify isolation and current migration state. The new-project path below applies if the owner selects and funds a replacement.
+
+**Current stopping point — dedicated database approval.** The OLU Supabase connection lists the I-WAY organization. A lookup of the supplied historical project reference returned a permission denial on OLU. The proposed new project is `Cybergents-Staging` on OLU. Obtain the owner’s approval for the exact organization and cost before provisioning. Record the selected region and plan under that authorization. The database configuration gate precedes B60 candidate deployment. Candidate deployment and hosted certification are pending. [B59 security and reliability](B51-B60_SECURITY_RELIABILITY_REPORT.md)
 
 | Order | Responsible operator and action | Receipt to retain |
 | --- | --- | --- |

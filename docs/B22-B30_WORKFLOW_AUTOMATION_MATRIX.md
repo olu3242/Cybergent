@@ -1,5 +1,7 @@
 # SB22–SB30 workflow and automation matrix
 
+The [operational workflow inventory](B31-B40_WORKFLOW_AUTOMATION_MATRIX.md) covers the shared queue, three OS layers, specialist responsibilities and eleven configuration families for the revised mandate. The baseline below preserves earlier source-specific coverage.
+
 **December 18 continuation:** the [local persona matrix](B30_PERSONA_AUTHORIZATION_CONTINUATION.md) adds governed membership-write enforcement and selected RPC/RLS checks; [new receipts](B22-B30_EVIDENCE_INDEX.md#december-18-local-persona-continuation) retain their actual source. No workflow, handler or autonomous coverage denominator changes. The 4fa semantic ledger below remains historical evidence, not a fresh audit of the 57-migration candidate; full hosted family #2 remains unaccepted.
 
 This matrix implements the December 17, 2026 [super batch](mandates/B22-B30_SUPER_BATCH_2026-12-17.md). **SB22–SB30** identifies this instruction; earlier B22–B30 package identifiers retain their original meaning. The [canonical register](B01-B20_IMPLEMENTATION_REGISTER.md) owns release decisions; the [super-batch view](B22-B30_IMPLEMENTATION_REGISTER.md) details this instruction's criteria. The [evidence index](B22-B30_EVIDENCE_INDEX.md) owns actual command receipts, failures, source hashes and CI links; a test reference here describes an acceptance predicate, not proof that its latest execution passed.

@@ -1,0 +1,53 @@
+{
+  "startedAt": "2026-12-18T23:13:54.285Z",
+  "completedAt": "2026-12-18T23:14:54.746Z",
+  "environment": "synthetic loopback PostgreSQL",
+  "postgres": "18.3",
+  "requestedSeconds": 60,
+  "rounds": 90,
+  "workerCount": 3,
+  "batchSize": 4,
+  "arrivalsPerRound": [
+    96,
+    24,
+    8
+  ],
+  "serviced": [
+    8640,
+    2160,
+    720
+  ],
+  "firstBatchTenantIndices": [
+    [
+      1,
+      2,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      1,
+      2
+    ]
+  ],
+  "uniqueCompletions": 11520,
+  "durationMs": 60412.7282,
+  "completionsPerSecond": 190.6882927362979,
+  "claimCalls": 3151,
+  "claimLatencyMs": {
+    "p50": 6.345700000001671,
+    "p95": 45.112600000000384
+  },
+  "dueToClaimMs": {
+    "p50": 338.5365,
+    "p95": 917.20025
+  },
+  "scope": "SQL leasing and completion of inert fixture steps. Excludes scheduler interval, HTTP, providers and production effects."
+}

@@ -32,3 +32,7 @@ docs/rc1/b22-b30/evidence/** -text
 docs/rc1/b22-b30/evidence/**/*.log -text -whitespace
 docs/mandates/B22-B30_SUPER_BATCH_2026-12-17.md -text -whitespace
 docs/rc1/b22-b30/history/** -text
+docs/mandates/B22-B30_UNIFIED_FUNCTIONAL_PLATFORM.md -text -whitespace
+docs/mandates/B31-B40_OPERATIONAL_HARDENING.md -text -whitespace
+docs/rc1/b31-b40/evidence/** -text
+docs/rc1/b31-b40/evidence/**/*.log -text -whitespace

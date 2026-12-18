@@ -1,5 +1,7 @@
 # B22–B30 source-qualified evidence index
 
+The [current verification evidence index](B31-B40_EVIDENCE_INDEX.md) links the revised mandate, current candidate, independent CI runs, restore and hosted observations.
+
 ## December 18 local persona continuation
 
 Continuation starts at `da07181669c124efeb446478403bcccfcc1c6891`; compatible I-WAY is `9e5b44d4773c8cc8d347018cb82ff783a5ba12a1`. The [authorization note](B30_PERSONA_AUTHORIZATION_CONTINUATION.md) describes the membership restriction and selected role/RLS predicates. Commands began with local source changes; the [source snapshot](rc1/b22-b30/evidence/da07181669c124efeb446478403bcccfcc1c6891/run-persona-local-01/source-snapshot.json) binds all four changed SQL/test files by raw and normalized-LF SHA256. Later documentation edits supply no new runtime result. These are local synthetic Auth/MFA fixtures, not human authentication or complete persona acceptance.

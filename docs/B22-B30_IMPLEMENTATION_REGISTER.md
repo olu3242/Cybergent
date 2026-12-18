@@ -1,5 +1,7 @@
 # December 17 B22–B30 super-batch implementation and acceptance view
 
+The revised [B22–B30 module and scenario report](B22-B30_MODULE_ENGINE_E2E_CERTIFICATION_REPORT.md) covers the unified mandate supplied December 18. The [operational register](B31-B40_IMPLEMENTATION_REGISTER.md) records the implementation increments since this batch.
+
 **December 18 local continuation:** [governed membership writes and expanded persona checks](B30_PERSONA_AUTHORIZATION_CONTINUATION.md) continue from `da07181669c124efeb446478403bcccfcc1c6891`. There are now 57 local candidate migrations. [Current local execution receipts](B22-B30_EVIDENCE_INDEX.md#december-18-local-persona-continuation) are separate from the 4fa deployment/CI freeze below. Selected role/RLS predicates expand; hosted family #2 and complete-persona acceptance remain unproven. Original acceptance decisions and external blockers persist.
 
 This is the scope-specific view requested by the [owner mandate](mandates/B22-B30_SUPER_BATCH_2026-12-17.md), SHA256 `97ac3ea1301005de4b2fe3a78bbde6151184f3f41d528a0045f8177e0999f59c`. The [existing canonical register](B01-B20_IMPLEMENTATION_REGISTER.md) remains the release authority. Identifiers SB22–SB30 below distinguish this instruction from the older B22–B30 packages; no historical requirement, package, scenario or evidence is renumbered.

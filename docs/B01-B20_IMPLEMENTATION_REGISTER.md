@@ -1,5 +1,9 @@
 # B01–B75 / H01–H10 / W01–W10 implementation and release register
 
+The [B51–B60 hosted execution register](B51-B60_IMPLEMENTATION_REGISTER.md) records the owner-supplied historical project reference, the current access check, and the requirement to configure the dedicated database before deploying the candidate.
+
+The current [B31–B40 implementation register](B31-B40_IMPLEMENTATION_REGISTER.md) records this continuation of the two consolidated mandates. The earlier entries below retain their historical source and acceptance decisions.
+
 ## December 18 local authorization continuation
 
 Continuation from `da07181669c124efeb446478403bcccfcc1c6891`, implemented/pushed as `c66c997aa524dc7bd866a7a93c80a0bce8d63719`, closes direct authenticated membership writes that could avoid the existing invitation/managed-access checks. The additive 57th migration retains governed provisioning, reads, service authority and revocation triggers. The [persona authorization note](B30_PERSONA_AUTHORIZATION_CONTINUATION.md) records 14 selected RPC operations across eight personas, core RLS reads and migration/rollback limits. Full local verification passed781+8 skips/default and789/789/native,57 migrations/42 named checks, SDK/types/lint/build; [actual source-qualified receipts](B22-B30_EVIDENCE_INDEX.md#december-18-local-persona-continuation) preserve earlier failures and invocation/source limits. This is representative local coverage, not acceptance of every persona permission or hosted family #2.

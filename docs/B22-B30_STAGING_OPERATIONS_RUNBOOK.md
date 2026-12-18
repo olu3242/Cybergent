@@ -1,5 +1,7 @@
 # B22–B30 staging operations and recovery
 
+Apply the [current staging runbook](B31-B40_STAGING_OPERATIONS_RUNBOOK.md) for the revised mandates, including physical backup verification, candidate identity and separate human gates.
+
 ## December 18 local candidate addition
 
 The [persona authorization continuation](B30_PERSONA_AUTHORIZATION_CONTINUATION.md) adds migration `20261218222118_b30_governed_membership_writes.sql` as number57. Review/apply the complete candidate chain only after the existing isolated-backend authorization gates are satisfied. Authenticated clients must use the existing governed provisioning/invitation/managed-access functions for membership changes. Preserve the new restricted membership ACL and removed writer policies during application rollback; no membership rows or invalidation triggers are removed. [Local receipts](B22-B30_EVIDENCE_INDEX.md#december-18-local-persona-continuation) do not amend the historical deployed4fa/RC04v7 freeze below. T28 must bind a newly reviewed source/migration tuple before use.
