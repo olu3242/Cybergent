@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { StatusChip } from "@/components/ui/status-chip";
 import type { KeyRow } from "@/lib/data/types";
@@ -31,9 +31,31 @@ function RevealOnce({ issued, onDone }: { issued: Issued; onDone: () => void }) 
 export function KeysAdmin({ slug, keys, connections = [], canEdit, issuable }: { slug: string; keys: KeyRow[]; connections?: { id: string; name: string; status: string }[]; canEdit: boolean; issuable: boolean }) {
   const a = useAdmin(slug);
   const [issued, setIssued] = useState<Issued | null>(null);
+  const [checkedAt, setCheckedAt] = useState(Date.now);
+  useEffect(() => {
+    let next = Infinity;
+    for (const key of keys) {
+      if (!key.revokedAt && key.expiresAt) {
+        const deadline = Date.parse(key.expiresAt);
+        if (deadline > checkedAt && deadline < next) next = deadline;
+      }
+    }
+    if (!Number.isFinite(next)) return;
+    const refresh = () => setCheckedAt(Date.now());
+    const onVisible = () => {
+      if (document.visibilityState === "visible" && Date.now() >= next) refresh();
+    };
+    // Browser timers use a signed 32-bit delay. Long-lived keys need a bounded wakeup.
+    const timer = window.setTimeout(refresh, Math.min(2_147_483_647, Math.max(0, next - Date.now())));
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [checkedAt, keys]);
   const [form, setForm] = useState<{ name: string; scopes: string[]; connectionId: string; broadCompatibility: boolean; expiresAt: string } | null>(null);
   const prefixOf = (id: string | null) => keys.find((k) => k.id === id)?.prefix;
-  const expired = (k: KeyRow) => !!k.expiresAt && Date.parse(k.expiresAt) <= Date.now();
+  const expired = (k: KeyRow) => !!k.expiresAt && Date.parse(k.expiresAt) <= checkedAt;
   const status = (k: KeyRow) => k.revokedAt ? (keys.some((x) => x.rotatedFrom === k.id) ? "Rotated" : "Revoked") : expired(k) ? "Expired" : "Active";
 
   async function issue() {
