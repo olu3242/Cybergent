@@ -51,8 +51,11 @@ jobs:
       - name: Install managed isolated Chromium
         run: npx playwright install --with-deps chromium
       - name: Build actual application styles and protected public bundle
-        run: npm run build
+        run: node scripts/browser-build-provenance.mjs --build
         env:
+          CG_EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+          CG_REQUIRE_CLEAN_SOURCE: "1"
+          CG_DIRECTION_C_BUILD_RECEIPT: .verification/direction-c/builds/build-${{ github.run_id }}-${{ github.run_attempt }}.json
           CG_DEPLOYMENT_MODE: protected_preview
           NEXT_PUBLIC_CG_DEPLOYMENT_MODE: protected_preview
           NEXT_PUBLIC_SUPABASE_URL: ""
@@ -77,6 +80,10 @@ jobs:
       - name: Direction C responsive workspace and accessibility regression
         if: always()
         run: node scripts/verify-direction-c-browser.mjs
+        env:
+          CG_EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+          CG_REQUIRE_CLEAN_SOURCE: "1"
+          CG_DIRECTION_C_BUILD_RECEIPT: .verification/direction-c/builds/build-${{ github.run_id }}-${{ github.run_attempt }}.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,3 +1,4 @@
+import {discardResponseBody} from "@/lib/security/transport-deadline";
 import {safeOperationalMetadata} from "@/lib/security/metadata";
 import {Candidate,ProviderSnapshot,connectorManifest,type ProviderConfig,type CredentialResolver,type ProviderTransport} from "./contracts";
 import {providerSession} from "./bounded-provider";
@@ -11,10 +12,11 @@ const object=(value:unknown):Record<string,unknown>=>{
 
 /** No token storage, redirects, arbitrary hosts, provider writes or implied business enforcement. */
 export async function collectProviderSnapshot(config:ProviderConfig,resolve:CredentialResolver,transport:ProviderTransport=fetch):Promise<ProviderSnapshot>{
+ // Resolver/transport awaits must not change the reviewed binding or scopes.
+ config=structuredClone(config);
  const session=providerSession(transport);
  const base:Omit<ProviderSnapshot,'status'>={observedAt:new Date().toISOString(),provider:config.provider,providerTenant:config.expectedTenant,grantedScopes:[],candidates:[],complete:false,mode:"monitor_only",providerRevocation:"unverified"};
  const fail=(status:ProviderSnapshot["status"]):ProviderSnapshot=>{const failure={...base,candidates:[],complete:false,status};delete failure.permissionInventory;return failure;};
- const finish=():ProviderSnapshot=>{const parsed=ProviderSnapshot.safeParse({...base,status:"observed"});return parsed.success&&safeOperationalMetadata(parsed.data)&&Buffer.byteLength(JSON.stringify(parsed.data))<=131072?parsed.data:fail("invalid_response");};
  let candidateBytes=0;const identifiers=new Set<string>();
  const append=(value:unknown)=>{const parsed=Candidate.safeParse(value);if(!parsed.success||identifiers.has(parsed.data.externalId))throw new Error("invalid_response");const size=Buffer.byteLength(JSON.stringify(parsed.data));if(base.candidates.length===MAX_ITEMS||candidateBytes+size>100000)return false;candidateBytes+=size;identifiers.add(parsed.data.externalId);base.candidates.push(parsed.data);return true;};
  try{
@@ -22,15 +24,22 @@ export async function collectProviderSnapshot(config:ProviderConfig,resolve:Cred
   if(manifest.auth!=="oauth_bearer")return fail("credential_unavailable");
   // The credential store is part of the same bounded read operation. A stuck
   // vault must not hold the worker forever or dispatch GETs after its deadline.
-  const credential=await session.credential(resolve,{workspaceId:config.workspaceId,connectionId:config.connectionId,credentialRef:config.credentialRef});
-  if(!credential||!credential.accessToken||credential.accessToken.length>16000||/[\r\n]/.test(credential.accessToken))return fail("credential_unavailable");
+  const resolved=await session.credential(resolve,{workspaceId:config.workspaceId,connectionId:config.connectionId,credentialRef:config.credentialRef});
+  const credential=resolved?structuredClone(resolved):null;
+  if(!credential||typeof credential.accessToken!=="string"||!credential.accessToken||credential.accessToken.length>16000||/[\r\n]/.test(credential.accessToken))return fail("credential_unavailable");
   if(!Number.isFinite(Date.parse(credential.expiresAt))||Date.parse(credential.expiresAt)<=Date.now())return fail("credential_expired");
   if(!Array.isArray(credential.grantedScopes)||credential.grantedScopes.length>100||credential.grantedScopes.some(scope=>typeof scope!=="string"||scope.length<1||scope.length>200||/\p{Cc}/u.test(scope)))return fail("permission_drift");
   const scopes=[...new Set(credential.grantedScopes)].sort();
   if(!manifest.requiredScopes.every(scope=>scopes.includes(scope))||!scopes.every(scope=>config.approvedScopes.includes(scope)))return fail("permission_drift");
   base.grantedScopes=scopes;
   validateMicrosoft365PermissionPolicy(config,credential);
-  const request=async(url:URL)=>session.json(await session.request(url,credential.accessToken));
+  const current=()=>{if(Date.parse(credential.expiresAt)<=Date.now())throw new Error("credential_expired");validateMicrosoft365PermissionPolicy(config,credential);};
+  const finish=():ProviderSnapshot=>{current();const parsed=ProviderSnapshot.safeParse({...base,status:"observed"});return parsed.success&&safeOperationalMetadata(parsed.data)&&Buffer.byteLength(JSON.stringify(parsed.data))<=131072?parsed.data:fail("invalid_response");};
+  const request=async(url:URL)=>{
+   current();const response=await session.request(url,credential.accessToken);
+   try{current();const body=await session.json(response);current();return body;}
+   catch(error){discardResponseBody(response);throw error;}
+  };
   if(config.provider==="microsoft365"){
    const tenant=object(await request(new URL("https://graph.microsoft.com/v1.0/organization?$select=id")));
    const organizations=tenant.value;if(!Array.isArray(organizations)||organizations.length!==1||object(organizations[0]).id!==config.expectedTenant)return fail("tenant_mismatch");
@@ -73,5 +82,5 @@ export async function collectProviderSnapshot(config:ProviderConfig,resolve:Cred
    if(typeof result.user_id!=="string"||!result.user_id)return fail("invalid_response");base.complete=true;
   }
   return finish();
- }catch(error){return fail(error instanceof Error&&error.message==="invalid_response"?"invalid_response":error instanceof Error&&error.message==='permission_drift'?'permission_drift':"provider_unavailable");}
+ }catch(error){return fail(error instanceof Error&&error.message==="invalid_response"?"invalid_response":error instanceof Error&&error.message==='permission_drift'?'permission_drift':error instanceof Error&&error.message==='credential_expired'?'credential_expired':"provider_unavailable");}
 }

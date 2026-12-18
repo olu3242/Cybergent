@@ -14,8 +14,9 @@ export function OnboardingOperations({ slug, roles, sample, initialState = null 
   const [state, setState] = useState<OnboardingState | null>(initialState), [error, setError] = useState(""), [busy, setBusy] = useState(false);
   const [draft, setDraft] = useState<Partial<OnboardingProfile>>(initialState?.profile.profile ?? {}), [challenge, setChallenge] = useState<Challenge | null>(null);
   const [inviteEmail, setInviteEmail] = useState(""), [inviteRole, setInviteRole] = useState("security_admin"), [invitationLink, setInvitationLink] = useState("");
-  const canManage = !sample && roles.some((r) => r === "owner" || r === "security_admin");
-  const owner = !sample && roles.includes("owner"), endpoint = `/api/v1/workspaces/${encodeURIComponent(slug)}/onboarding`;
+  const offboarded = state?.current.state === "service_offboarded";
+  const canManage = !sample && !offboarded && roles.some((r) => r === "owner" || r === "security_admin");
+  const owner = !sample && !offboarded && roles.includes("owner"), endpoint = `/api/v1/workspaces/${encodeURIComponent(slug)}/onboarding`;
   const load = useCallback(async (replaceDraft = false) => {
     if (sample) return;
     try {
@@ -46,6 +47,7 @@ export function OnboardingOperations({ slug, roles, sample, initialState = null 
   return <>
     <Section title="Resumable organization setup" description="Save the business scope once. The existing durable workflow evaluates discovery, source freshness, posture and current connector evidence; independent reviews remain explicit." actions={<Button size="sm" disabled={busy} onClick={() => void load(true)}>Reload checkpoint</Button>}>
       {error && <p role="alert" className="mb-4 text-sm text-bad">{error}</p>}
+      {offboarded && <p className="mb-4 text-sm text-ink-muted">Local service authority has been revoked. Retained setup history is available; reactivation requires a separately reviewed recovery. Downstream containment remains unverified.</p>}
       {!state ? <p className="text-sm text-ink-muted">Setup evidence is unavailable until this workspace and its onboarding migration are accessible.</p> : <>
         <p role="status" className="mb-4 text-sm">Current checkpoint: <strong>{titleCase(state.current.state)}</strong>. Domain control: {state.current.domain_control}. Legal organization identity: unverified.</p>
         <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); void change({ operation: "save_profile", revision: state.profile.revision, profile: { ...draft, objectives: lines((draft.objectives ?? []).join("\n")), security_requirements: lines((draft.security_requirements ?? []).join("\n")), applications: draft.applications ?? [], terms_version: "service-evaluation-v1", terms_accepted: draft.terms_accepted === true } }); }}>

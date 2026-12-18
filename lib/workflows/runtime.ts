@@ -104,18 +104,25 @@ export async function runWorkflowSteps(db: RpcClient, registry: Registry, { limi
     }
     let saved: unknown;
     try {
-      const result = await db.rpc("complete_workflow_step", {
+      const result = await db.rpc("complete_workflow_step_receipt", {
         p_step: ctx.stepId, p_lease: ctx.lease, p_result: outcome.result, p_output: outcome.output ?? {},
         p_error: outcome.error === "no_handler" ? "no_handler" : outcome.error ? "handler_failed" : null,
       });
       if (result.error) { summary.unrecorded++; return; }
       saved = result.data;
     } catch { summary.unrecorded++; return; }
-    if (saved === false) { summary.fenced++; return; }
-    if (saved !== true) { summary.unrecorded++; return; }
-    if (outcome.result === "retry") summary.retried++;
-    else if (outcome.result === "failed") summary.failed++;
-    else summary.completed++;
+    const receipt = saved && typeof saved === "object" && !Array.isArray(saved) ? saved as Record<string, unknown> : null;
+    if (!receipt || receipt.version !== 1 || receipt.step_id !== ctx.stepId) { summary.unrecorded++; return; }
+    if (receipt.recorded === false && receipt.fenced === true && receipt.state === "fenced") { summary.fenced++; return; }
+    if (receipt.recorded !== true || receipt.fenced !== false) { summary.unrecorded++; return; }
+    // Only persisted SQL state distinguishes a scheduled retry from exhaustion.
+    // Attempt numbers do not reveal a step's configured maximum attempts.
+    if (outcome.result === "retry" && receipt.state === "scheduled" && receipt.retry_scheduled === true && receipt.retry_exhausted === false) summary.retried++;
+    else if ((outcome.result === "retry" || outcome.result === "failed") && receipt.state === "failed"
+      && receipt.retry_scheduled === false && receipt.retry_exhausted === (outcome.result === "retry")) summary.failed++;
+    else if ((outcome.result === "done" || outcome.result === "skipped") && receipt.state === outcome.result
+      && receipt.retry_scheduled === false && receipt.retry_exhausted === false) summary.completed++;
+    else summary.unrecorded++;
   };
   // The budget is cooperative: stop dispatching new handlers, await every started
   // handler, and leave unstarted leases for normal fenced recovery. No hard SQL

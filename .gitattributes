@@ -26,3 +26,9 @@ docs/rc1/b51-b75/evidence/** -text
 docs/rc1/b51-b75/evidence/**/*.log -text -whitespace
 docs/mandates/B51-B75_FINAL_PRODUCT_COMPLETION_MANDATE.md -text -whitespace
 docs/rc1/b51-b75/history/** -text
+
+# December 17 super-batch observations retain exact original receipt bytes.
+docs/rc1/b22-b30/evidence/** -text
+docs/rc1/b22-b30/evidence/**/*.log -text -whitespace
+docs/mandates/B22-B30_SUPER_BATCH_2026-12-17.md -text -whitespace
+docs/rc1/b22-b30/history/** -text

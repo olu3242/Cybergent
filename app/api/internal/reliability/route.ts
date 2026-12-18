@@ -5,6 +5,8 @@ import { sendNotification } from "@/lib/server/notification-delivery";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { runWorkflowSteps, WORKFLOWS, type RunSummary } from "@/lib/workflows";
 import { deploymentMode, previewUnavailable } from "@/lib/hosting/deployment-mode";
+import { boundedRpcClient } from "@/lib/workflows/rpc-deadline";
+import { withTransportDeadline } from "@/lib/security/transport-deadline";
 
 export const maxDuration = 60;
 
@@ -16,14 +18,15 @@ type Stage = "ok" | "unavailable" | "disabled" | "not_run" | "degraded";
 export async function POST(req: Request) {
   if (deploymentMode().restricted) return json(previewUnavailable, 503);
   const secret = process.env.CG_RELIABILITY_SECRET;
-  const db = supabaseAdmin();
-  if (!secret || !db) return problem(503, "Scheduler is not configured");
+  const rawDb = supabaseAdmin();
+  if (!secret || !rawDb) return problem(503, "Scheduler is not configured");
   if (!timingSafeEqual(digest(req.headers.get("authorization") ?? ""), digest(`Bearer ${secret}`))) {
     return problem(401, "Unauthorized");
   }
 
   // Only server-created identifiers and fixed codes/counters enter the tick ledger.
   const started = performance.now(), worker = randomUUID();
+  const invocation=boundedRpcClient(rawDb,{budgetMs:45_000}),db=invocation.db;
   const apiKey = process.env.RESEND_API_KEY, sender = process.env.CG_NOTIFICATION_FROM;
   const site = new URL(env.NEXT_PUBLIC_SITE_URL);
   const configured = Boolean(apiKey && sender && site.protocol === "https:");
@@ -32,7 +35,7 @@ export async function POST(req: Request) {
     catch { return { data: null, error: { message: "Runtime dependency unavailable" } }; }
   };
   const begun = await call("begin_reliability_tick", { p_worker: worker, p_registered_handlers: Object.keys(WORKFLOWS).sort(), p_notification_configured: configured });
-  const tickId = begun.data?.tick_id;
+  const tickId = (begun.data as {tick_id?:unknown}|null)?.tick_id;
   if (begun.error || !uuid(tickId)) return problem(503, "Runtime tick journal is unavailable");
   const stages: Record<"expiry" | "pruning" | "assessments" | "workflows" | "notifications", Stage> = { expiry: "not_run", pruning: "not_run", assessments: "not_run", workflows: "not_run", notifications: "not_run" };
   let expired: number | null = null, pruned: number | null = null, assessmentsScheduled: number | null = null;
@@ -40,9 +43,13 @@ export async function POST(req: Request) {
   const notices = { mode: configured ? "configured" : !apiKey && !sender ? "disabled" : "unavailable", claimed: 0, accepted: 0, rejected: 0, retryRequested: 0, unsaved: 0 };
   const finish = async () => {
     const status = stages.expiry !== "ok" ? "failed" : Object.values(stages).some(stage => !["ok", "disabled"].includes(stage)) ? "degraded" : "succeeded";
-    const saved = await call("finish_reliability_tick", { p_tick: tickId, p_summary: { status, stages, expired, pruned, assessmentsScheduled, workflows: workflows === "unavailable" ? null : workflows, notifications: notices } });
-    const recorded = !saved.error && saved.data?.recorded === true && saved.data?.tick_id === tickId;
-    const confirmed = recorded && saved.data.status === status;
+    // Reserve a separate bounded finalization attempt. If work RPC transport was
+    // lost, this records a failed/degraded tick without redispatching that work.
+    const remaining=Math.floor(55_000-(performance.now()-started));
+    const saved = remaining>0 ? await boundedRpcClient(rawDb,{budgetMs:remaining}).db.rpc("finish_reliability_tick", { p_tick: tickId, p_summary: { status, stages, expired, pruned, assessmentsScheduled, workflows: workflows === "unavailable" ? null : workflows, notifications: notices } }) : {data:null,error:{message:"Runtime deadline exceeded"}};
+    const receipt=saved.data as {recorded?:unknown;tick_id?:unknown;status?:unknown}|null;
+    const recorded = !saved.error && receipt?.recorded === true && receipt.tick_id === tickId;
+    const confirmed = recorded && receipt?.status === status;
     const body = { expired, pruned, assessmentsScheduled: assessmentsScheduled ?? "unavailable", workflows,
       ...(notices.mode === "disabled" ? { notifications: "disabled" } : { claimed: notices.claimed, accepted: notices.accepted, rejected: notices.rejected, retryRequested: notices.retryRequested, unsaved: notices.unsaved }),
       tick: recorded ? saved.data : { tick_id: tickId, status: "unrecorded" } };
@@ -59,10 +66,10 @@ export async function POST(req: Request) {
     const remaining = 45_000 - (performance.now() - started);
     if (remaining <= 0) stages.workflows = "degraded";
     else {
-      workflows = await runWorkflowSteps(db, WORKFLOWS, { limit: 20, concurrency: 5, budgetMs: remaining, workerId: worker, tickId });
+      workflows = await withTransportDeadline(Math.floor(remaining),()=>runWorkflowSteps(db, WORKFLOWS, { limit: 20, concurrency: 5, budgetMs: remaining, workerId: worker, tickId }));
       stages.workflows = workflows.failed || workflows.retried || workflows.unrecorded || workflows.deferred ? "degraded" : "ok";
     }
-  } catch { stages.workflows = "unavailable"; }
+  } catch { invocation.close();stages.workflows = "unavailable"; }
   if (!apiKey && !sender) { stages.notifications = "disabled"; return finish(); }
   if (!configured || !apiKey || !sender) { notices.mode = "unavailable"; stages.notifications = "unavailable"; return finish(); }
   const claimed = await call("claim_notifications", { p_limit: 10 });
