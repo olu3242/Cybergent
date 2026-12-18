@@ -1,5 +1,11 @@
 # RC09 independent cybersecurity reviewer handoff
 
+## Current December 17 super-batch review subject
+
+Application/deployed source4faa37e50e57996528208f29f88d9e537628aba8 / I-WAY9e5b44d4773c8cc8d347018cb82ff783a5ba12a1. Use [manifestv7](RC04_RELEASE_MANIFEST.json), [current index](../B22-B30_EVIDENCE_INDEX.md), [scope criteria](../B22-B30_IMPLEMENTATION_REGISTER.md) and [primary raw inventory](b22-b30/evidence/4faa37e50e57996528208f29f88d9e537628aba8/run-01/artifact-inventory.json) to bind the exact pair and later documentation-only handoff. Current source passed617default+8skip/625PG, I-WAY807,56migrations/42checks, types/lint/SDK/build, actual native restoration and controlled browser verification. The semantic ledger qualifies only enumerated controlled-local16workflow/19binding predicates; it is not independent review or whole-product completion.
+
+New internal fixes cover local-offboard/reissue/terminal-billing/invitation boundaries, bounded/unknown worker completion, retry exhaustion, current credentials and immutable workforce evidence/provider configuration. Local offboard does not prove downstream/provider stop. The protected app intentionally disables its backend; actual hosted business/scheduler, real Auth/MFA, live AI/provider/customer evidence and full accessibility assessment remain outstanding. T28 NOT RUN; T32 PARTIAL/UNACCEPTED/release-blocking; T24/T30 approved deferrals NOT RUN. No reviewer is appointed/contacted or sign-off supplied. Prior subjects/results below remain historical and are never relabeled as current-source acceptance.
+
 **Package prepared; no independent reviewer has been appointed, contacted or signed off.** Internal agent review, CI, signed exports and this handoff are not independent external cybersecurity certification. Reviewer selection, conflict/independence declaration, communication permission and access are tracked only in [EXTERNAL_BLOCKERS.md](EXTERNAL_BLOCKERS.md). Production and live customer enforcement remain NO-GO.
 
 ## Current B51–B75 subject and remaining evidence

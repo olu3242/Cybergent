@@ -1,0 +1,13 @@
+{
+  "recordedAt": "2026-12-18T03:39:08.470Z",
+  "ownedBrowserPid": 4866,
+  "browserExitCode": null,
+  "browserExitSignal": "SIGKILL",
+  "browserExitObserved": true,
+  "httpServerListening": false,
+  "allViewChecksFinished": false,
+  "attemptedViews": 0,
+  "totalViews": 1,
+  "failedViewCount": 0,
+  "cleanupPassed": true
+}

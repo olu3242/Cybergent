@@ -1,5 +1,11 @@
 # Security invariants
 
+## December 17 application of existing controls
+
+Local service offboarding and a connector/provider stop are separate facts. A local-revoked label cannot establish acknowledged downstream containment, invalidate an unknown external result or release reserved budgets. Current authenticated downstream enforcement/readback and separately reviewed recovery remain mandatory for any integration requiring them; T32 remains unaccepted until its complete criteria are satisfied. Existing committed outcomes/evidence survive offboarding and restoration, and unknown effects reconcile without duplicate execution. Pending invitations and finite local grants cannot revive cancelled service through ordinary admin or billing assertions. These are applications of existing R04/R08/R16–R18/R25 and P04/P07/P08/P10/P11, not approval of residual downstream exposure.
+
+A transport or worker deadline is not evidence that remote SQL or a provider action rolled back. An unavailable completion receipt stays unrecorded/unknown; it cannot be counted as acknowledged completion, safely retried blindly or refunded. Persisted scheduled-versus-exhausted state determines retry classification. Evidence citations, reviewed adapter identity and tenant/credential scope remain bound across awaits; a model recommendation, source observation or appearance choice cannot grant execution authority. Actual hosted, human, live-model/provider and independent acceptance remain separate from controlled local fixtures.
+
 ## B51–B75 application of existing controls
 
 Optional provider permission observations remain candidates, separate from agent identity, consent, approval and business-execution authority. Current owner/installation/lease expiry fences observations; revocation and restoration cannot revive an earlier optional grant. A Google token absence observation applies only to its exact authenticated customer/user/client readback. It does not prove every credential rotated, a workload stopped or local containment cleared. Lost write responses retain one durable intent and inspect-only reconciliation; unknown effects and reserved budgets survive restore quarantine.

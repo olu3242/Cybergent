@@ -1,0 +1,9 @@
+{"state":"awaiting_encrypted_private_input"}
+file:///C:/Cdev/Cybergents%20TBD/cybergents/.verification/b22-b30/private-preview-input.mjs:12
+for(;;){try{await stat(base+'.encrypted.json');break;}catch{if(Date.now()>deadline)throw new Error('Private input deadline');await new Promise(done=>setTimeout(done,100));}}
+                                                                                         ^
+
+Error: Private input deadline
+    at file:///C:/Cdev/Cybergents%20TBD/cybergents/.verification/b22-b30/private-preview-input.mjs:12:90
+
+Node.js v24.16.0

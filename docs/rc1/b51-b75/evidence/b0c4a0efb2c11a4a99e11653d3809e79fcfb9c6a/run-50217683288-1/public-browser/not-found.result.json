@@ -1,0 +1,52 @@
+{
+  "name": "not-found",
+  "path": "/b51-intentionally-missing",
+  "status": 404,
+  "text": "Nothing here, or nothing you can see.",
+  "observedStatus": 404,
+  "fonts": [
+    {
+      "family": "Instrument Sans Variable",
+      "loaded": true
+    },
+    {
+      "family": "Bricolage Grotesque Variable",
+      "loaded": true
+    }
+  ],
+  "hydrationInteraction": null,
+  "observations": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "reveals": {
+        "observed": 0,
+        "settled": 0
+      },
+      "horizontalOverflow": false,
+      "axeViolations": 0,
+      "axePasses": 18,
+      "axeIncomplete": 0,
+      "screenshot": "not-found.png",
+      "sha256": "f79794daa049ce5d4ec1f4e23b6e56b7fd6719d11d53995a3e3c4a385a6126f7"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "reveals": {
+        "observed": 0,
+        "settled": 0
+      },
+      "horizontalOverflow": false,
+      "axeViolations": 0,
+      "axePasses": 18,
+      "axeIncomplete": 0,
+      "screenshot": "not-found-mobile.png",
+      "sha256": "4614738cdf0bc03d09e82bc960346fc099cdef09fbfcbbbf5a010f94e1fef7ef"
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # RC05 isolated staging configuration and migration package
 
+## Current December 17 super-batch preparation
+
+Use the [current B22–B30 operations runbook](../B22-B30_STAGING_OPERATIONS_RUNBOOK.md), [hosted report](../B22-B30_HOSTED_CERTIFICATION_REPORT.md) and [evidence index](../B22-B30_EVIDENCE_INDEX.md). Exact4faa37e application preview is READY/protected/backend-disabled; the56-file local migration chain and625 native tests passed. SDK0.4/contract3 remain compatible with I-WAY9e5b44d. New migrations must precede normal workers: `b24_workflow_completion_receipts` preserves the boolean API while adding truthful service-only receipts; `b23_customer_lifecycle_stop` adds restrictive terminal authority/legacy cleanup with explicit system attribution and retained uncertainty/evidence. Current restore at4fa passed68 evidence rows and old-authority refusal. These are isolated local proofs, not hosted migration/restore or real Auth/MFA acceptance. No approved Cybergents replacement was identified in the fresh four-account inventory; preserve I-WAY-UAT and all other applications. Existing standing backend BLOCKED and T28/T32/production holds remain unchanged.
+
 ## B51–B75 protected application preview and isolated backend hold
 
 The owner now authorizes an exact-commit protected preview in the existing EduRadius LLC `cybergents-staging` Vercel project. This supersedes older blanket “no deployment authorized” statements below only for that application preview. The dedicated Supabase project/account, hosted scheduler, actual Auth/MFA and compatible persistent I-WAY runtime remain unavailable. No hosted migration, other application's project, paid resource, external notification, model call, payment or live enforcement is activated.

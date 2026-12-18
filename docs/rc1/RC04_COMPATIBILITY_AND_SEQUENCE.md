@@ -1,5 +1,9 @@
 # RC04 compatibility and release sequence
 
+## Current December 17 super-batch pair
+
+Application and deployed preview source4faa37e50e57996528208f29f88d9e537628aba8 / I-WAY9e5b44d4773c8cc8d347018cb82ff783a5ba12a1. Exact-source CI50218355361 and browser50218355352 passed; native625/local restore and protected application5-view checks passed. SDK0.4.0/execution3/fencing3/control1 are unchanged. The additive56-migration chain includes service-only invoker completion receipts and terminal local-offboard enforcement/legacy repair. Apply both new migrations before normal-mode readers/workers require them; the protected preview deliberately uses no backend. Keep deployed application source separate from later documentation/evidence handoff and earlier b0 default verification. [Current evidence](../B22-B30_EVIDENCE_INDEX.md) and the manifest own actual pins/digests. No older executable lacking current expiry/receipt/offboard/fencing controls is a safe rollback. Hosted backend/T28/T32/independent/pilot/live/production holds remain; both draft PRs remain unmerged.
+
 ## B51–B75 current compatibility boundary
 
 The canonical [manifest](RC04_RELEASE_MANIFEST.json) and [single register](../B01-B20_IMPLEMENTATION_REGISTER.md) own the ending source and actual results. This program starts at2fb2cc6 and preserves compatible I-WAY9e5b44d, SDK0.4.0, execution/fencing3 and conformance/recovery control1. The older source/version observations below are historical snapshots, including their then-current labels; they do not verify a later candidate. Both existing PRs remain draft/unmerged, and I-WAY's observed target `ui-opt-001-010` is not a production authorization.

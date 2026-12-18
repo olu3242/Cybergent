@@ -1,0 +1,52 @@
+{
+  "name": "sign-in",
+  "path": "/login",
+  "status": 200,
+  "text": "Sign in to your workspace",
+  "observedStatus": 200,
+  "fonts": [
+    {
+      "family": "Instrument Sans Variable",
+      "loaded": true
+    },
+    {
+      "family": "Bricolage Grotesque Variable",
+      "loaded": true
+    }
+  ],
+  "hydrationInteraction": null,
+  "observations": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "reveals": {
+        "observed": 0,
+        "settled": 0
+      },
+      "horizontalOverflow": false,
+      "axeViolations": 0,
+      "axePasses": 18,
+      "axeIncomplete": 0,
+      "screenshot": "sign-in.png",
+      "sha256": "a9c016fc9b7eb3e9af424fbcc46b826a0b22bb325be6f92caf8f13f731991e88"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "reveals": {
+        "observed": 0,
+        "settled": 0
+      },
+      "horizontalOverflow": false,
+      "axeViolations": 0,
+      "axePasses": 18,
+      "axeIncomplete": 0,
+      "screenshot": "sign-in-mobile.png",
+      "sha256": "4b7feff18aac22c4769b4643b81a11cf8e9eb7d9f4275a8f0157f9961ec07cca"
+    }
+  ]
+}

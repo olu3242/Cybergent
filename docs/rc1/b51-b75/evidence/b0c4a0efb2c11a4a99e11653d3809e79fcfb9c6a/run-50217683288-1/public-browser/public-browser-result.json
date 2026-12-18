@@ -1,0 +1,265 @@
+{
+  "sourceRevision": "b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a",
+  "sourceDirty": false,
+  "startedAt": "2026-12-18T03:32:53.269Z",
+  "mode": "protected_preview",
+  "transport": "actual hydrated loopback Next production server; backend disabled; no actual Auth/MFA",
+  "views": [
+    {
+      "name": "landing",
+      "path": "/",
+      "status": 200,
+      "text": "Cybergents",
+      "observedStatus": 200,
+      "fonts": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "hydrationInteraction": {
+        "kind": "sample scenario decision",
+        "approvalObserved": true,
+        "blockObserved": true,
+        "businessEffect": false
+      },
+      "observations": [
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 1050
+          },
+          "reveals": {
+            "observed": 17,
+            "settled": 17
+          },
+          "horizontalOverflow": false,
+          "axeViolations": 0,
+          "axePasses": 29,
+          "axeIncomplete": 1,
+          "screenshot": "landing.png",
+          "sha256": "2c3d25b4f3d8f02f515741d4fe51cfdad3c2b30cc13f5a83f94c3d73b33249aa"
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "reveals": {
+            "observed": 17,
+            "settled": 17
+          },
+          "horizontalOverflow": false,
+          "axeViolations": 0,
+          "axePasses": 29,
+          "axeIncomplete": 1,
+          "screenshot": "landing-mobile.png",
+          "sha256": "2c541a04b222eb9526a6a665c6ce40e225148909d6547513cc4d9c0215bb3146"
+        }
+      ]
+    },
+    {
+      "name": "sign-in",
+      "path": "/login",
+      "status": 200,
+      "text": "Sign in to your workspace",
+      "observedStatus": 200,
+      "fonts": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "hydrationInteraction": null,
+      "observations": [
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 1050
+          },
+          "reveals": {
+            "observed": 0,
+            "settled": 0
+          },
+          "horizontalOverflow": false,
+          "axeViolations": 0,
+          "axePasses": 18,
+          "axeIncomplete": 0,
+          "screenshot": "sign-in.png",
+          "sha256": "a9c016fc9b7eb3e9af424fbcc46b826a0b22bb325be6f92caf8f13f731991e88"
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "reveals": {
+            "observed": 0,
+            "settled": 0
+          },
+          "horizontalOverflow": false,
+          "axeViolations": 0,
+          "axePasses": 18,
+          "axeIncomplete": 0,
+          "screenshot": "sign-in-mobile.png",
+          "sha256": "4b7feff18aac22c4769b4643b81a11cf8e9eb7d9f4275a8f0157f9961ec07cca"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-unavailable",
+      "path": "/onboarding",
+      "status": 200,
+      "text": "protected preview",
+      "observedStatus": 200,
+      "fonts": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "hydrationInteraction": null,
+      "observations": [
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 1050
+          },
+          "reveals": {
+            "observed": 0,
+            "settled": 0
+          },
+          "horizontalOverflow": false,
+          "axeViolations": 0,
+          "axePasses": 18,
+          "axeIncomplete": 0,
+          "screenshot": "onboarding-unavailable.png",
+          "sha256": "7bed655a479063f02d46a282c877afadaa6053c97121c52ceeb570cedbe8947b"
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "reveals": {
+            "observed": 0,
+            "settled": 0
+          },
+          "horizontalOverflow": false,
+          "axeViolations": 0,
+          "axePasses": 18,
+          "axeIncomplete": 0,
+          "screenshot": "onboarding-unavailable-mobile.png",
+          "sha256": "4361fe3e7c27babc93d649263760726ac74427870149ac3989b95804a06390b9"
+        }
+      ]
+    },
+    {
+      "name": "not-found",
+      "path": "/b51-intentionally-missing",
+      "status": 404,
+      "text": "Nothing here, or nothing you can see.",
+      "observedStatus": 404,
+      "fonts": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "hydrationInteraction": null,
+      "observations": [
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 1050
+          },
+          "reveals": {
+            "observed": 0,
+            "settled": 0
+          },
+          "horizontalOverflow": false,
+          "axeViolations": 0,
+          "axePasses": 18,
+          "axeIncomplete": 0,
+          "screenshot": "not-found.png",
+          "sha256": "f79794daa049ce5d4ec1f4e23b6e56b7fd6719d11d53995a3e3c4a385a6126f7"
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "reveals": {
+            "observed": 0,
+            "settled": 0
+          },
+          "horizontalOverflow": false,
+          "axeViolations": 0,
+          "axePasses": 18,
+          "axeIncomplete": 0,
+          "screenshot": "not-found-mobile.png",
+          "sha256": "4614738cdf0bc03d09e82bc960346fc099cdef09fbfcbbbf5a010f94e1fef7ef"
+        }
+      ]
+    }
+  ],
+  "readiness": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "application": "available",
+      "mode": "protected_preview",
+      "gatewayApi": false,
+      "backend": {
+        "status": "disabled",
+        "verified": false
+      },
+      "hostedCertification": "UNVERIFIED",
+      "releaseDecision": "NO-GO",
+      "sourceRevision": null,
+      "time": "2026-12-18T03:33:00.358Z"
+    },
+    "rejectedMutations": [
+      {
+        "path": "/api/internal/reliability",
+        "status": 503,
+        "code": "PREVIEW_BACKEND_DISABLED"
+      },
+      {
+        "path": "/api/v1/decisions",
+        "status": 503,
+        "code": "PREVIEW_BACKEND_DISABLED"
+      }
+    ],
+    "interpretation": "Actual protected-preview readiness and disabled mutation responses, distinct from successful public page rendering"
+  },
+  "complete": true,
+  "limitations": [
+    "Public pages and labeled client-side demonstration interaction only.",
+    "No sign-in submission, actual human/provider identity, workspace access or hosted enforcement is established.",
+    "Readiness is reported separately from application HTTP availability."
+  ],
+  "cleanup": {
+    "browserPid": 4696,
+    "browserExitObserved": true,
+    "nextPid": 4661,
+    "nextExitObserved": true
+  },
+  "completedAt": "2026-12-18T03:33:00.430Z"
+}
