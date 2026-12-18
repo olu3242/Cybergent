@@ -16,6 +16,7 @@
     "verify:baseline": "node scripts/check-kit.js && node scripts/check-tokens.js",
     "test:pg": "node scripts/verify-postgres.mjs",
     "test:recovery": "node scripts/verify-backup-recovery.mjs",
+    "test:physical-recovery": "node scripts/verify-physical-recovery.mjs",
     "build:sdk": "node scripts/build-connector-sdk.mjs",
     "verify:sdk": "node scripts/build-connector-sdk.mjs --check",
     "verify:report": "node scripts/summarize-verification.mjs"

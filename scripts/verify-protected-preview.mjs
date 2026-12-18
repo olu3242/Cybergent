@@ -27,8 +27,10 @@ export function reviewVerifierDelta(paths){
  return{applicationRuntimeByteIdentical:true,reviewedHarnessDelta:paths.map(path=>({path,kind:path.startsWith('docs/')?'documentation':'verifier_harness'}))};
 }
 async function inputLine(){return new Promise((done,fail)=>{
+ const rawBefore=process.stdin.isRaw;
+ if(process.stdin.isTTY)process.stdin.setRawMode(true);
  let value='';const timer=setTimeout(()=>finish(new Error('Verifier input deadline')),60000);
- function finish(error,result){clearTimeout(timer);process.stdin.off('data',data);process.stdin.off('end',end);process.stdin.pause();if(error)fail(error);else done(result);}
+ function finish(error,result){clearTimeout(timer);process.stdin.off('data',data);process.stdin.off('end',end);if(process.stdin.isTTY)process.stdin.setRawMode(Boolean(rawBefore));process.stdin.pause();if(error)fail(error);else done(result);}
  function end(){finish(new Error('One newline-terminated verifier input is required'));}
  function data(chunk){const index=chunk.indexOf('\n'),part=index<0?chunk:chunk.slice(0,index);if(Buffer.byteLength(value)+Buffer.byteLength(part)>limit)return finish(new Error('Verifier input exceeds16KiB'));value+=part;if(index>=0){if(chunk.slice(index+1).trim())return finish(new Error('Only one verifier input line is allowed'));finish(null,value.replace(/\r$/,''));}}
  process.stdin.setEncoding('utf8');process.stdin.on('data',data);process.stdin.once('end',end);process.stdin.resume();
@@ -53,9 +55,10 @@ async function run(){
  const origin=target.origin,secrets=[...target.searchParams.values()].filter(value=>value.length>=8);
  const sanitize=value=>{let text=String(value);for(const secret of secrets)for(const variant of [secret,encodeURIComponent(secret),encodeURIComponent(encodeURIComponent(secret))])text=text.split(variant).join('[redacted]');return text.replace(/https?:\/\/[^\s<>"'`]+/g,url=>{try{const parsed=new URL(url);return parsed.origin+parsed.pathname;}catch{return '[redacted URL]';}}).slice(0,1600);};
  const output=resolve(root,input.output),part=slash(relative(root,output));
- requireFact(!isAbsolute(relative(root,output))&&new RegExp(`^docs/rc1/b51-b75/evidence/${input.expectedSource}/run-[A-Za-z0-9-]+/hosted-preview$`).test(part),'Fresh source-bound hosted-preview output required');
+ const evidenceRoot=part.startsWith('docs/rc1/b31-b40/evidence/')?'docs/rc1/b31-b40/evidence/':'docs/rc1/b51-b75/evidence/';
+ requireFact(!isAbsolute(relative(root,output))&&new RegExp(`^${evidenceRoot}${input.expectedSource}/run-[A-Za-z0-9-]+/hosted-preview$`).test(part),'Fresh source-bound hosted-preview output required');
  for(let parent=dirname(output);parent!==root;parent=dirname(parent)){try{const item=await lstat(parent);requireFact(item.isDirectory()&&!item.isSymbolicLink(),'Evidence ancestor must be a regular directory');}catch(error){if(error.code!=='ENOENT')throw error;}}
- await mkdir(dirname(output),{recursive:true});requireFact(slash(relative(await realpath(root),await realpath(dirname(output)))).startsWith('docs/rc1/b51-b75/evidence/'),'Evidence parent resolved outside workspace');await mkdir(output);
+ await mkdir(dirname(output),{recursive:true});requireFact(slash(relative(await realpath(root),await realpath(dirname(output)))).startsWith(evidenceRoot),'Evidence parent resolved outside workspace');await mkdir(output);
  const report={type:'authorized-protected-preview-browser-verification',expectedSource:input.expectedSource,deploymentId:input.deploymentId,origin,startedAt:new Date().toISOString(),complete:false,status:'FAILED',views:[],readiness:null,networkIsolation:{enforced:true,blockedOrigins:[],blockedRequestCount:0},limitations:['Temporary deployment-protection sharing is not application authentication or human MFA.','Protected preview backend is disabled; demonstration records are samples.','No email, payment, actual customer submission, hosted enforcement or T28/T32 acceptance is established.']};
  Object.assign(report,{expectedDeploymentSource:input.expectedSource,actualVerifierSource:null,applicationRuntimeByteIdentical:null,reviewedHarnessDelta:null});
  let browserServer,context,anonymous,closing,timedOut=false,phase='source check',firstSharedNavigation=true;

@@ -48,3 +48,17 @@ end $$;
 
 revoke all on function public.route_customer_support_case(uuid,uuid,integer,text,text) from public,anon,service_role;
 grant execute on function public.route_customer_support_case(uuid,uuid,integer,text,text) to authenticated;
+
+-- Keep the existing report's role and commercial projections. The assignment
+-- button needs the same current membership predicate as the claim transaction.
+do $migration$
+declare
+  definition text := pg_get_functiondef('public.customer_service_report(uuid)'::regprocedure);
+  marker text := 'c.*,app.has_role(p_workspace,array[''owner''::public.workspace_role,c.assigned_role]) can_review';
+begin
+  if position(marker in definition)=0 then
+    raise exception 'support case report projection changed; review before migrating';
+  end if;
+  execute replace(definition,marker,marker||
+    ',not exists (select 1 from public.memberships m where m.workspace_id=c.workspace_id and m.user_id=c.assignee_id and m.role in (''owner'',c.assigned_role)) claim_available');
+end $migration$;

@@ -64,9 +64,12 @@ describe('B46–48 local commercial service operations; no charges or outbound d
   await expect(route(1,'claim',OTHER)).rejects.toThrow(/routed support role/);
   await expect(route(1,'claim',ANALYST)).rejects.toThrow(/routed support role/);
   expect(await route(1,'claim',reviewer)).toMatchObject({assignee_id:reviewer,status:'in_review',revision:2});
+  const caseReport = async () => (await user('customer_service_report',[ws])).support_cases.find((item:{id:string})=>item.id===ticket.id);
+  expect(await caseReport()).toMatchObject({claim_available:false,can_review:true});
   await expect(route(1,'escalate',reviewer)).rejects.toThrow(/changed/);
   await expect(route(2,'claim',OWNER)).rejects.toThrow(/current assignee/);
   expect(await route(2,'escalate',reviewer)).toMatchObject({assigned_role:'owner',assignee_id:null,revision:3});
+  expect(await caseReport()).toMatchObject({claim_available:true,can_review:true});
   await expect(route(3,'claim',reviewer)).rejects.toThrow(/routed support role/);
   await expect(route(3,'escalate',OWNER)).rejects.toThrow(/already escalated/);
   expect(await route(3,'claim',OWNER)).toMatchObject({assignee_id:OWNER,revision:4});

@@ -7,7 +7,7 @@ export interface CommercialState {
  pinned_plan:ServicePlanVersion;available_plans:ServicePlanVersion[];usage:Record<string,number>;
  invoices:{id:string;invoice_ref:string;status:string;amount_minor:number;currency:string;sequence:number}[];
  billing_receipts:{provider_event_id:string;sequence:number;event_type:string;occurred_at:string}[];
- support_cases:{id:string;category:string;summary:string;status:string;revision:number;assigned_role:string;assignee_id:string|null;escalated_at:string|null;response_due_at:string;first_response_at:string|null;can_review?:boolean}[];
+ support_cases:{id:string;category:string;summary:string;status:string;revision:number;assigned_role:string;assignee_id:string|null;escalated_at:string|null;response_due_at:string;first_response_at:string|null;can_review?:boolean;claim_available:boolean}[];
  support_history:{case_id:string;revision:number;status:string;reason:string;recorded_at:string}[];
  messages:{id:string;kind:string;summary:string;recorded_at:string}[];
  monitoring:{status:string;next_check_at:string;last_observation:{checked_at?:string}}|null;

@@ -36,7 +36,7 @@ export function CommercialConsole({slug,sample,view,initialState=null}:{slug:str
       <p className="mt-1 break-words text-ink-muted">Routed role {item.assigned_role} · {item.assignee_id ? `Assigned to ${item.assignee_id}` : "Awaiting assignment"} · response target {when(item.response_due_at)} · first response {when(item.first_response_at)}</p>
       {item.escalated_at && <p>Escalated to workspace owners {when(item.escalated_at)}</p>}
       {item.can_review && item.status !== "resolved" && <div className="mt-2 flex flex-wrap gap-2">
-        <Button size="sm" disabled={disabled} onClick={() => void action({operation:"route_support",caseId:item.id,revision:item.revision,action:"claim",reason})}>Assign to me</Button>
+        {item.claim_available && <Button size="sm" disabled={disabled} onClick={() => void action({operation:"route_support",caseId:item.id,revision:item.revision,action:"claim",reason})}>Assign to me</Button>}
         {!item.escalated_at && <Button size="sm" disabled={disabled} onClick={() => void action({operation:"route_support",caseId:item.id,revision:item.revision,action:"escalate",reason})}>Escalate to owner</Button>}
         {(["in_review","resolved"] as const).map(status => <Button key={status} size="sm" disabled={disabled} onClick={() => void action({operation:"review_support",caseId:item.id,revision:item.revision,status,reason})}>{status === "resolved" ? "Resolve case" : "Acknowledge review"}</Button>)}
       </div>}
