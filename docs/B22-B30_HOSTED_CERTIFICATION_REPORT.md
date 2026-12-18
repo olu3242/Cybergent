@@ -1,5 +1,7 @@
 # B22–B30 hosted certification report
 
+**December 18 local continuation:** [membership and persona authorization changes](B30_PERSONA_AUTHORIZATION_CONTINUATION.md) have separate [local receipts](B22-B30_EVIDENCE_INDEX.md#december-18-local-persona-continuation). The recorded protected deployment below remains at4fa with56 migrations in its reviewed tuple; it supplies no hosted verification of the new57-migration SQL candidate. No new hosted/human acceptance is claimed.
+
 This report separates application deployment from backend workflow execution. The [canonical register](B01-B20_IMPLEMENTATION_REGISTER.md), [scope criteria](B22-B30_IMPLEMENTATION_REGISTER.md) and [evidence index](B22-B30_EVIDENCE_INDEX.md) own source-qualified results. No hosted business certification is issued.
 
 ## Ending application observation

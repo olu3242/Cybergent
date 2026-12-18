@@ -1,0 +1,294 @@
+{
+  "recordedAt": "2026-12-18 22:43:00 UTC",
+  "implementationCommit": "c66c997aa524dc7bd866a7a93c80a0bce8d63719",
+  "runs": [
+    {
+      "id": 50402682120,
+      "name": "bounded browser assurance",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 15,
+      "jobs_url": "https://api.github.com/repos/olu3242/Cybergent/actions/runs/50402682120/jobs",
+      "logs_url": "https://api.github.com/repos/olu3242/Cybergent/actions/runs/50402682120/logs",
+      "workflow_id": 455921665
+    },
+    {
+      "id": 50402682247,
+      "name": "ci",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 50,
+      "jobs_url": "https://api.github.com/repos/olu3242/Cybergent/actions/runs/50402682247/jobs",
+      "logs_url": "https://api.github.com/repos/olu3242/Cybergent/actions/runs/50402682247/logs",
+      "workflow_id": 440172887
+    }
+  ],
+  "mainJobs": [
+    {
+      "id": 155508895865,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 50402682247,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Fetch pinned I-WAY integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run npm run verify",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run node -e \"require('node:fs').accessSync('../iway-integration/server/operations-cybergents.mjs')\"",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run npm run lint",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Run npm run verify",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run npm run test:pg",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run npm run verify:report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29
+        }
+      ]
+    }
+  ],
+  "browserJobs": [
+    {
+      "id": 155508896172,
+      "name": "browser",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 50402682120,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Fetch and assert compatible I-WAY source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Match generated SDK to both frozen applications",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Install managed isolated Chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Build actual application styles and protected public bundle",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Actual synthetic business lifecycle and scoped SSR Chromium proof",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Actual hydrated public preview UI and backend-unavailable states",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Direction C responsive workspace and accessibility regression",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29
+        }
+      ]
+    }
+  ],
+  "default": {
+    "passed": 781,
+    "failed": 0,
+    "skipped": 8
+  },
+  "postgresql": {
+    "passed": 789,
+    "failed": 0,
+    "skipped": 0
+  },
+  "iway": {
+    "source": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+    "passed": 807,
+    "failed": 0
+  },
+  "migrations": 57,
+  "namedDatabaseChecks": 42,
+  "browser": {
+    "sourceDirty": false,
+    "scopedSsr": "passed",
+    "hydratedPublic": "passed",
+    "directionC": "passed",
+    "publicViews": 4,
+    "directionCChecks": 54,
+    "directionCFailures": 0,
+    "manualAccessibilityAssessment": "OPEN",
+    "artifactId": 17274790015
+  }
+}

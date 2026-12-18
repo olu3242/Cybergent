@@ -1,5 +1,7 @@
 # RC1 external decisions and access blockers
 
+**December 18 local continuation:** [governed membership writes and selected eight-persona checks](../B30_PERSONA_AUTHORIZATION_CONTINUATION.md) add a57th local candidate migration. [New local receipts](../B22-B30_EVIDENCE_INDEX.md#december-18-local-persona-continuation) are separate from the prior4fa deployment/CI freeze below and resolve no external acceptance gate. Existing owner decisions persist; no repeated access question or new resource is required for this local change.
+
 ## Current December 17 super-batch observation
 
 The [B22–B30 scope view](../B22-B30_IMPLEMENTATION_REGISTER.md) and [new evidence index](../B22-B30_EVIDENCE_INDEX.md) supersede older observations below for the current execution. Local43ac8ed was safely reconciled to remote781bc3b (Direction C retained). Fresh read-only inventories of four connected accounts found no identified approved isolated Cybergents replacement; the historical ref remains inaccessible and ambiguously named projects are not selected automatically. The latest starting protected app deployment is dpl_E4KiGJYXjNMEH7b2hSPmheqKXMdc at781bc3b, READY/target:null; SSO protection remains enabled and branch preview flags remain protected. Ending deployment/health/CI observations retain their own exact source in the new index.
