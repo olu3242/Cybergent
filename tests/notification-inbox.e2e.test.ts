@@ -79,7 +79,7 @@ describe("personal notification inbox", () => {
     await h.db.query(`insert into public.notifications(id,workspace_id,title,recipient_role,recipient_user,recipient_contact) values
       ($1,$3,'Second contact private notice','external_contact',$4,null),
       ($2,$3,'Unbound contact routing','external_contact',null,'synthetic-contact-reference')`, [otherDirect,unbound,ws,otherContact]);
-    const ids = [contactDirect,otherDirect,contactBroadcast,unbound];
+    const ids: string[] = [contactDirect,otherDirect,contactBroadcast,unbound];
     const visible = async (actor: string) => (await h.as(actor, () => h.db.query<{id:string}>(
       "select id from public.notifications where workspace_id=$1 and id=any($2::uuid[])", [ws,ids],
     ))).rows.map(row => row.id).sort();
