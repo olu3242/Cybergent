@@ -74,6 +74,9 @@ jobs:
           CG_BROWSER_CHANNEL: bundled
           CG_EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
           CG_REQUIRE_CLEAN_SOURCE: "1"
+      - name: Direction C responsive workspace and accessibility regression
+        if: always()
+        run: node scripts/verify-direction-c-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -83,3 +86,4 @@ jobs:
           path: |
             cybergents/docs/rc1/b51-b75/evidence/${{ github.event.pull_request.head.sha || github.sha }}/run-${{ github.run_id }}-${{ github.run_attempt }}/**
             cybergents/.verification/b51-browser-vitest.json
+            cybergents/.verification/direction-c/**

@@ -17,7 +17,7 @@ export function Sidebar({ slug, badges }: { slug: string; badges: Partial<Record
   const path = usePathname(), { persona } = usePersona();
   const [open, setOpen] = useState(false);
   return (
-    <aside className="border-b border-line bg-surface/60 backdrop-blur-xl lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:overflow-y-auto lg:border-b-0 lg:border-r">
+    <aside className="cg-sidebar border-b border-line lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:overflow-y-auto lg:border-b-0 lg:border-r">
       <button className="flex w-full items-center justify-between px-5 py-3 text-sm font-semibold lg:hidden" aria-expanded={open} aria-controls="ws-nav" onClick={() => setOpen(!open)}>
         Screens <ChevronDown className={cn("h-4 w-4 transition", open && "rotate-180")} />
       </button>
@@ -30,8 +30,8 @@ export function Sidebar({ slug, badges }: { slug: string; badges: Partial<Record
               const rel = persona?.screens.includes(s.key), Icon = ICON[s.key], n = badges[s.key];
               return (
                 <Link key={s.key} href={href} aria-current={active ? "page" : undefined} onClick={() => setOpen(false)}
-                  className={cn("group relative flex min-h-10 items-center gap-3 rounded-xl px-3 py-2 text-[0.92rem] text-ink-muted transition hover:bg-white/[0.04] hover:text-ink",
-                    active && "bg-accent/10 font-semibold text-ink shadow-[inset_2px_0_0_var(--accent)]")}>
+                  className={cn("group relative flex min-h-10 items-center gap-3 rounded-md border-l-2 border-transparent px-3 py-2 text-[0.92rem] text-ink-muted transition hover:bg-ink/[0.04] hover:text-ink",
+                    active && "bg-accent/[0.08] font-semibold text-accent")}>
                   <Icon className={cn("h-4 w-4 shrink-0", active ? "text-accent" : "text-ink-faint group-hover:text-ink-muted")} aria-hidden="true" />
                   <span className="flex-1">{s.title}</span>
                   {!!n && <span className="rounded-full bg-warn/15 px-2 font-mono text-[0.72rem] font-bold text-warn">{n}<span className="sr-only"> awaiting</span></span>}

@@ -123,7 +123,7 @@ function DraftEditor({ slug, draft, active, agents, onDone }: { slug: string; dr
           <Field label="Policy name">{(id) => <input id={id} className={inputCls} required maxLength={120} value={name} onChange={(e) => { setName(e.currentTarget.value); setDirty(true); }} />}</Field>
           <ol className="space-y-3">
             {rules.map((r, i) => (
-              <li key={r.key} className="rounded-xl border border-line bg-white/[0.02] p-4">
+              <li key={r.key} className="rounded-xl border border-line bg-ink/[0.025] p-4">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-xs text-ink-faint">Rule {i + 1}</span>
                   <Button type="button" size="sm" variant="ghost" aria-label={`Remove rule ${i + 1}`} disabled={rules.length === 1} onClick={() => { setRules(rules.filter((x) => x.key !== r.key)); setDirty(true); }}>Remove</Button>

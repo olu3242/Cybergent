@@ -11,8 +11,8 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
 
 export function Stat({ label, value, hint, className, ...p }: { label: string; value: ReactNode; hint?: string; className?: string } & Record<string, unknown>) {
   return (
-    <div className={cn("glass relative overflow-hidden p-5", className)} {...p}>
-      <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-accent/10 blur-2xl" aria-hidden="true" />
+    <div className={cn("glass cg-stat relative overflow-hidden p-5", className)} {...p}>
+      <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-accent/[0.035] blur-2xl" aria-hidden="true" />
       <div className="text-sm text-ink-muted">{label}</div>
       <div className="mt-1 font-head text-3xl font-semibold tracking-tight" data-value>{value}</div>
       {hint && <div className="mt-1 text-sm text-ink-faint">{hint}</div>}

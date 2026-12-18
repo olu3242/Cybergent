@@ -39,7 +39,7 @@ try{
  const readyStart=Date.now();while(true){if(abort.signal.aborted)throw new Error('Capture aborted');if(child.exitCode!==null)throw new Error('Owned Next server exited before readiness');try{const r=await fetch('http://127.0.0.1:3100/login',{signal:AbortSignal.timeout(2000)});if(r.status===200)break;}catch{}if(Date.now()-readyStart>60000)throw new Error('Loopback Next readiness deadline');await delay(250);}
  browserServer=await chromium.launchServer({...(process.env.CG_BROWSER_CHANNEL==='bundled'?{}:{channel:'chrome'}),headless:true,timeout:30000});browser=await chromium.connect(browserServer.wsEndpoint(),{timeout:10000});
  for(const item of [{name:'landing',path:'/',status:200,text:'Cybergents'},{name:'sign-in',path:'/login',status:200,text:'Sign in to your workspace'},{name:'onboarding-unavailable',path:'/onboarding',status:200,text:'protected preview'},{name:'not-found',path:'/b51-intentionally-missing',status:404,text:'Nothing here, or nothing you can see.'}]){
-  currentContext=await browser.newContext({viewport:{width:1440,height:1050},colorScheme:'dark',reducedMotion:'reduce',timezoneId:'UTC'});
+  currentContext=await browser.newContext({viewport:{width:1440,height:1050},colorScheme:'light',reducedMotion:'reduce',timezoneId:'UTC'});
   const page=await currentContext.newPage();page.setDefaultTimeout(15000);page.setDefaultNavigationTimeout(20000);
   const errors=[];page.on('pageerror',error=>errors.push(error.message.slice(0,300)));
   const response=await page.goto('http://127.0.0.1:3100'+item.path);assert.equal(response.status(),item.status);assert.ok((await page.locator('body').innerText()).toLowerCase().includes(item.text.toLowerCase()));
@@ -48,7 +48,7 @@ try{
   // Hydration is also proved by an actual, explicitly labeled sample-only button.
   let hydrationInteraction=null;
   if(item.name==='landing'){
-   const buttons=page.getByRole('group',{name:'Choose a sample request'}).getByRole('button');await buttons.first().scrollIntoViewIfNeeded();await buttons.first().click();await page.waitForFunction(()=>document.querySelector('[role="group"][aria-label="Choose a sample request"] button')?.getAttribute('aria-pressed')==='true');hydrationInteraction={kind:'sample request selector',firstButtonPressed:true,businessEffect:false};
+   const approval=page.getByRole('group',{name:'Choose a scenario'}).getByRole('button',{name:'Approval Required'});await approval.scrollIntoViewIfNeeded();await approval.click();await page.waitForFunction(()=>document.querySelector('[role="group"][aria-label="Choose a scenario"] button[aria-pressed="true"]')?.textContent?.includes('Approval Required'));const sample=page.getByRole('region',{name:'Security decision scenarios'});await sample.getByRole('button',{name:'Approve',exact:true}).click();await sample.getByText('Approved — request may proceed',{exact:true}).waitFor();await sample.getByRole('button',{name:'Run scenario again'}).click();await sample.getByRole('button',{name:'Block',exact:true}).click();await sample.getByText('Blocked — request denied',{exact:true}).waitFor();hydrationInteraction={kind:'sample scenario decision',approvalObserved:true,blockObserved:true,businessEffect:false};
   }
   const observations=[];
   for(const viewport of [{width:1440,height:1050},{width:390,height:844}]){

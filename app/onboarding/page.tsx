@@ -22,8 +22,8 @@ async function create(form: FormData) {
 export default async function Onboarding({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const db = await supabaseServer();
   if (!db) return (
-    <main id="main" className="grid min-h-screen place-items-center px-5 py-12">
-      <section className="glass-strong ring-gradient w-full max-w-md space-y-4 p-8">
+    <main id="main" className="cg-access-shell grid min-h-screen place-items-center px-5 py-12">
+      <section className="cg-access-card glass-strong w-full max-w-lg space-y-4 p-8 md:p-10">
         <Logo /><h1 className="text-2xl font-semibold">Workspace registration is unavailable</h1>
         <p className="text-ink-muted">{deployment.restricted ? "This protected preview keeps backend operations disabled while isolated staging is configured." : "This deployment has no configured workspace backend."} Registration has not been submitted.</p>
         <ButtonLink href="/w/demo/overview" variant="primary">Explore the sample workspace</ButtonLink>
@@ -36,8 +36,8 @@ export default async function Onboarding({ searchParams }: { searchParams: Promi
   const { error } = await searchParams;
   const field = "min-h-11 w-full rounded-xl border border-line bg-surface px-3.5 text-ink focus:border-accent focus:outline-none";
   return (
-    <main id="main" className="grid min-h-screen place-items-center px-5">
-      <form action={create} className="glass-strong ring-gradient w-full max-w-md space-y-4 p-8">
+    <main id="main" className="cg-access-shell grid min-h-screen place-items-center px-5">
+      <form action={create} className="cg-access-card glass-strong w-full max-w-lg space-y-4 p-8 md:p-10">
         <input type="hidden" name="registrationKey" value={randomUUID()} />
         <Logo />
         <h1 className="pt-4 text-2xl font-semibold">Create your workspace</h1>

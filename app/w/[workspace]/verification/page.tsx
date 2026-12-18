@@ -29,7 +29,7 @@ export default async function Verification({ params }: P) {
           <ul className="mt-4 divide-y divide-line">
             {r.checks.map((c) => <li key={c.key} className="flex items-start justify-between gap-4 py-3"><span><span className="font-medium">{c.label}</span><small className="block text-sm text-ink-muted">{c.detail}</small></span><StatusChip label={c.result} tone={c.tone} /></li>)}
           </ul>
-          <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-line bg-white/[0.02] p-4">
+          <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-line bg-ink/[0.025] p-4">
             <StatusChip label={OUTCOME_LABEL[r.outcome]} tone={OUTCOME_TONE[r.outcome]} />
             <span className="text-ink-muted">{r.reasons.join(" ")}</span>
           </div>

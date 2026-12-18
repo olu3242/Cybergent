@@ -25,11 +25,11 @@ export function DataPanel({ title, cols, rows, empty = "No records yet." }: { ti
         </label>
       </header>
       {rows.length === 0 ? <p className="px-5 py-10 text-center text-ink-muted">{empty}</p> : (
-        <table className="block w-full text-left text-[0.94rem] md:table">
+        <table className="cg-table block w-full text-left text-[0.94rem] md:table">
           <thead className="hidden md:table-header-group"><tr>{cols.map((c) => <th key={c} scope="col" className="px-5 py-3 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-ink-faint">{c}</th>)}</tr></thead>
           <tbody className="block divide-y divide-line md:table-row-group">
             {shown.map((r, i) => (
-              <tr key={i} className="block px-5 py-3 transition hover:bg-white/[0.02] md:table-row md:p-0">
+              <tr key={i} className="block px-5 py-3 transition hover:bg-ink/[0.02] md:table-row md:p-0">
                 {r.map((c, j) => (
                   <td key={j} className="flex items-start justify-between gap-4 py-1 md:table-cell md:px-5 md:py-3.5">
                     <span className="font-mono text-[0.7rem] uppercase text-ink-faint md:hidden">{cols[j]}</span>

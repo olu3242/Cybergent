@@ -83,7 +83,7 @@ export function Field({ label, hint, error, children, className }: { label: stri
 
 export function Check({ label, checked, onChange, hint, disabled }: { label: string; checked: boolean; onChange: (v: boolean) => void; hint?: string; disabled?: boolean }) {
   return (
-    <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-line bg-white/[0.02] px-3.5 py-2.5 text-sm has-[:checked]:border-accent/50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent">
+    <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-line bg-ink/[0.025] px-3.5 py-2.5 text-sm has-[:checked]:border-accent/50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent">
       <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[var(--accent)]" checked={checked} disabled={disabled} onChange={(e) => onChange(e.currentTarget.checked)} />
       <span><span className="font-semibold text-ink">{label}</span>{hint && <small className="block text-ink-faint">{hint}</small>}</span>
     </label>
@@ -131,7 +131,7 @@ export function ConfirmButton({ label, title, body, confirmLabel, onConfirm, dan
         <div className="mt-2 text-sm text-ink-muted">{body}</div>
         <div className="mt-6 flex flex-wrap justify-end gap-2">
           <Button type="button" size="sm" autoFocus onClick={() => setOpen(false)}>Cancel</Button>
-          <Button type="button" size="sm" variant="primary" className={danger ? "bg-bad text-[#1a0306]" : undefined}
+          <Button type="button" size="sm" variant="primary" className={danger ? "bg-bad text-on-accent" : undefined}
             onClick={async () => { setOpen(false); await onConfirm(); }}>{confirmLabel}</Button>
         </div>
       </dialog>

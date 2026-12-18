@@ -1,4 +1,5 @@
 import { deriveAccent, rgbTriplet } from "./contrast";
+import { directionC } from "./theme";
 import type { WorkspaceRole } from "./engine/types";
 import type { ScreenKey } from "./nav";
 
@@ -23,7 +24,7 @@ const RAW: Persona[] = [
   { key: "external-owner", label: "External Agent Owner or Provider", base: "#7E22CE", role: "external_contact", summary: "Your agent's profile, verification requests and explicitly shared case updates.", screens: ["verification", "notifications", "incidents"] },
 ];
 
-export const DEFAULT_ACCENT = "#7FE6C3";
+export const DEFAULT_ACCENT = directionC.accent;
 export const PERSONAS = RAW.map((p) => ({ ...p, accent: deriveAccent(p.base) }));
 export type ResolvedPersona = (typeof PERSONAS)[number];
 export const PERSONA_COOKIE = "cg-persona";

@@ -16,7 +16,7 @@ export default async function Evidence({ params }: P) {
   const n = (a: keyof typeof A) => rows.filter((r) => r.assurance === a).length;
   return (
     <>
-      <PageHeader k="evidence" mode={repo.workspace.mode} actions={<><a className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-accent px-5 font-semibold text-[#04110F] shadow-glow" href={`/api/v1/workspaces/${s}/evidence`} download>
+      <PageHeader k="evidence" mode={repo.workspace.mode} actions={<><a className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-accent px-5 font-semibold text-on-accent shadow-glow" href={`/api/v1/workspaces/${s}/evidence`} download>
         <Download className="h-4 w-4" />{repo.workspace.mode === "sample" ? "Download sample evidence" : "Export evidence (JSON)"}</a><ButtonLink href={`/w/${s}/integrations`}>Inspect coverage</ButtonLink></>} />
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         <Stat label="Verified" value={n("verified")} hint="Protected routes and approval records" />

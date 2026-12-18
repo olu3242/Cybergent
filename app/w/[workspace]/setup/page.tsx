@@ -22,7 +22,7 @@ export default async function Setup({ params }: P) {
           <h2 id="chk" className="text-lg font-semibold">Activation checklist</h2>
           <span className="font-mono text-sm text-ink-muted">{done} of {items.length} complete</span>
         </div>
-        <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/5" role="progressbar" aria-valuenow={done} aria-valuemin={0} aria-valuemax={items.length} aria-label="Activation progress">
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-ink/10" role="progressbar" aria-valuenow={done} aria-valuemin={0} aria-valuemax={items.length} aria-label="Activation progress">
           <div className="h-full rounded-full bg-accent transition-all" style={{ width: `${(done / items.length) * 100}%` }} />
         </div>
         <ol className="mt-6 divide-y divide-line">

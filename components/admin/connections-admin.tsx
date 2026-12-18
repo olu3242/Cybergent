@@ -62,7 +62,7 @@ export function ConnectionsAdmin({ slug, connections, canEdit }: { slug: string;
                   </div>
                   <div className="flex flex-wrap gap-1.5" aria-label="Configured capabilities">
                     {([["Discover", c.discover], ["Verify", c.verify], ["Enforce", c.enforce], ["Confirm", c.confirm]] as const).map(([l, on]) => (
-                      <span key={l} className={on ? "rounded-md border border-line bg-white/[0.05] px-2 py-0.5 text-xs font-semibold text-ink" : "rounded-md px-2 py-0.5 text-xs text-ink-faint line-through decoration-ink-faint/60"}>
+                      <span key={l} className={on ? "rounded-md border border-line bg-ink/[0.045] px-2 py-0.5 text-xs font-semibold text-ink" : "rounded-md px-2 py-0.5 text-xs text-ink-faint line-through decoration-ink-faint/60"}>
                         {l}<span className="sr-only">{on ? ": configured" : ": not configured"}</span>
                       </span>
                     ))}
