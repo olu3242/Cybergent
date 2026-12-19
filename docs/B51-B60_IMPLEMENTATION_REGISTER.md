@@ -1,8 +1,8 @@
 # B51–B60 hosted execution and gap closure
 
-The verified source is `b5429566ebaa7ac130bb34aa68e84692d4731a10`. The candidate stays on the approved draft branch until project access and database configuration satisfy the deployment prerequisite. [Exact-source evidence](B31-B40_EVIDENCE_INDEX.md#verified-application-candidate)
+The recovery and first migration rehearsal used `b5429566ebaa7ac130bb34aa68e84692d4731a10`. The evidence starting point was `8d7df1c`. The pinned I-WAY revision is `9e5b44d4773c8cc8d347018cb82ff783a5ba12a1`. [Exact-source evidence](B31-B40_EVIDENCE_INDEX.md#verified-application-candidate)
 
-**Backend-connected staging certification is blocked on a recoverable backup of the existing database.** On 2026-12-19 UTC, the designated owner completed browser authentication for an isolated Supabase CLI profile and confirmed the Owner role on the organization's team page. The freshly authenticated CLI returned project `fnihmhirznwmvdvbmkbe`, organization `ckegzjkxjjmomzzcvvgo`, region `us-east-1` and status `ACTIVE_HEALTHY`. A separate organization lookup matched the same ID. This supersedes the access blocker recorded for earlier connections.
+**The target-derived logical backup passed recovery. The first rehearsal identified a release-blocking permissions defect in `b542956`.** On 2026-12-19 UTC the designated owner confirmed the organization Owner role. The authenticated CLI confirmed project `fnihmhirznwmvdvbmkbe`, organization `ckegzjkxjjmomzzcvvgo`, region `us-east-1` and status `ACTIVE_HEALTHY`. [Recovery and rehearsal receipt](rc1/b51-b75/evidence/b5429566ebaa7ac130bb34aa68e84692d4731a10/staging/target-derived-logical-recovery.json)
 
 The archived CLI and SQL observations contain only the project metadata, migration identifiers and aggregate counts used below. [Hosted inventory receipt](rc1/b51-b75/evidence/b5429566ebaa7ac130bb34aa68e84692d4731a10/staging/owner-cli-backup-inventory.json)
 
@@ -11,7 +11,7 @@ The archived CLI and SQL observations contain only the project metadata, migrati
 | Provider backup inventory | `backups list` returned zero listed backups and `pitr_enabled=false`. No recovery point was restored. |
 | Database | PostgreSQL 17.12, 33,027,763 bytes at observation. Installed extensions included `pg_cron` 1.6.4, `pg_net` 0.20.4 and `supabase_vault` 0.3.2. |
 | Recovery inventory | One Auth user, zero Storage objects, two enabled cron jobs and one Vault entry. A name-only predicate confirmed that the entry is the staging scheduler credential. No secret value was read. |
-| Backup gate | The standard platform-to-self-hosted restore omits Vault entries and scheduled jobs. A complete rehearsal needs an approved recovery method for the existing scheduler credential and an isolated PostgreSQL 17 restore with jobs and outbound traffic disabled. The target has no verified backup in this run. [Supabase self-hosted restore guide](https://supabase.com/docs/guides/self-hosting/restore-from-platform) · [Vault key portability](https://supabase.com/docs/guides/database/vault#key-portability-and-migration) |
+| Logical recovery | The 19-file encrypted source archive passed a fresh isolated PostgreSQL 17.12 replay in 28.914 seconds. All 65 table contents, six sequences, four migration ledgers, security metadata and two disabled schedule definitions matched. An independent local Vault credential replaced the scheduler bearer in the restore. A disposable clone passed nine synthetic tenant, evidence and workflow checks. Hosted physical restoration remains open. |
 
 ### Migration comparison at `b542956`
 
@@ -27,7 +27,7 @@ The candidate contains 63 SQL migrations with 63 distinct version prefixes. A re
 | `20261204013443` | `rate_bucket_pruning` |
 | `20261204030103` | `workflow_os` |
 
-The remaining 56 versions are absent from the hosted ledger, beginning with `20261204111848_gateway_resume`. Manual schema changes and migration-body equivalence are unverified. After a verified restore, compare the restored schema with a clean seven-migration baseline, then rehearse the reconciled changes locally before applying them to staging. The earlier synthetic recovery exercise covered different data. The hosted reads in this handoff add no application E2E receipts.
+All seven source migration bodies match the frozen files except for one terminal newline in four files. A clean first-seven baseline matched all 421 application schema sections. The 56 files beginning with `20261204111848_gateway_resume` applied in the isolated clone and matched the hosted CLI dry-run plan. The resulting 63-version clone retained table-wide privileges on application relations for low-privilege users. Verification used permission metadata. No destructive operation was exercised. The original application candidate is withheld from staging. [Recovery and rehearsal receipt](rc1/b51-b75/evidence/b5429566ebaa7ac130bb34aa68e84692d4731a10/staging/target-derived-logical-recovery.json)
 
 | Batch | Disposition | Local evidence and outstanding dependency |
 | --- | --- | --- |

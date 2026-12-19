@@ -1,6 +1,6 @@
 # B51–B60 protected staging operations
 
-**Stop at backup verification.** The owner-authenticated CLI confirmed project `fnihmhirznwmvdvbmkbe` in organization `ckegzjkxjjmomzzcvvgo`, healthy in `us-east-1`. The operator separately confirmed the Owner role in the dashboard. The provider backup list returned zero entries and point-in-time recovery was disabled. A target backup has yet to pass an isolated restore. [Current implementation register](B51-B60_IMPLEMENTATION_REGISTER.md) · [B59 security and reliability](B51-B60_SECURITY_RELIABILITY_REPORT.md)
+The original staged database now has a verified logical backup. Its local replay used an independent Vault credential, disabled both schedules and matched the source security catalog. The rehearsal of b542956 exposed excessive table-wide privileges. Observe the current candidate and release decision in the register before any hosted change. [Implementation register](B51-B60_IMPLEMENTATION_REGISTER.md)
 
 | Order | Responsible operator and action | Receipt to retain |
 | --- | --- | --- |
@@ -10,6 +10,12 @@
 | 4. Deploy candidate | After accepted database configuration, release engineer deploys the exact verified SHA to the protected Vercel staging project. Check deployment protection and preview-scoped environment bindings. Probe the authenticated `/api/health` and compare `sourceRevision` to the frozen SHA. | Vercel deployment ID, protected origin, protection response, source revision and health fields. `configured_unverified` requires an authenticated persisted operation to establish connectivity. |
 | 5. Exercise operations | QA and integration owners run synthetic operator, scheduler, integration, concurrent load and recovery journeys within approved budgets. Route each alert to its named responder. Independently read the downstream effect when the operation can affect a business record. | Tenant and actor, UTC interval, request and run IDs, decision, authorized action, durable receipt, readback, latency and cost. Record unattempted or indeterminate cases explicitly. |
 | 6. Decide | Release owner compares results with the published module and scenario denominators, unresolved defects, human acceptance and independent review. | Separate staging, pilot and production decisions with the signer, exact source and supporting receipts. |
+
+## Replaying the target-derived backup
+
+Use the designated Windows user and its protected recovery profile. The private backup directory is `%LOCALAPPDATA%\Cybergents\recovery\b60-fnihmhirznwmvdvbmkbe-20261219T005540Z`. Verify the 19 ciphertext digests against `source-archive-manifest.json` and its fingerprint in the public receipt. Follow `OFFLINE-RESTORE-PROCEDURE.md` and use its tested `Replay-LocalBackup.ps1` driver. It needs PowerShell 7, Python, local Linux Docker and the retained Supabase 17.12.0.002 image.
+
+Keep the container disconnected with no published ports. Disable cron launches and isolate the pg_net worker before import. Check the managed ledgers, source table digests, sequence states, privilege results and replacement credential readback. Exercise synthetic tenant and workflow behavior on a separate clone. Provider physical restoration and protected Vercel-to-scheduler authentication require separate evidence. [Archive manifest fingerprint, timing and verification](rc1/b51-b75/evidence/b5429566ebaa7ac130bb34aa68e84692d4731a10/staging/target-derived-logical-recovery.json)
 
 ## Incident response and rollback
 
