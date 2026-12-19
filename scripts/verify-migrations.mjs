@@ -13,7 +13,39 @@ const rejects = async (p, re, label) => { await assert.rejects(p, re, label); na
 const ok = (cond, label) => { assert.ok(cond, label); namedChecks++; console.log("  ✓", label); };
 
 process.on("unhandledRejection", (e) => { console.error("\n✗", e.message, e.where ? `\n  at ${e.where}` : ""); process.exit(1); });
-const { db, as, one } = await createDb({ log: console.log });
+const { db, as, one } = await createDb({ log: console.log, beforeMigration: async ({ db, file }) => {
+  if (file !== "20261219014000_application_table_privileges.sql") return;
+  // Disposable fixture models managed-platform defaults and existing grants.
+  // Verify metadata only, without exercising any structural privilege.
+  const version = (await db.query("show server_version_num")).rows[0].server_version_num;
+  const structural = Number(version) >= 170000 ? "TRUNCATE, TRIGGER, REFERENCES, MAINTAIN" : "TRUNCATE, TRIGGER, REFERENCES";
+  await db.exec(`
+    create table app.table_acl_fixture (id integer);
+    alter default privileges in schema app, public grant ${structural} on tables to public, anon, authenticated;
+    alter default privileges in schema app grant select on tables to authenticated;
+    grant trigger on app.table_acl_fixture to public;
+    grant ${structural} on public.workspaces to authenticated with grant option;
+    grant references (id) on app.table_acl_fixture to anon with grant option;
+  `);
+} });
+await db.exec("create table public.future_acl_fixture (id integer); create table app.future_acl_fixture (id integer);");
+const privileges = await one(`
+  with inspected(relation) as (values ('app.table_acl_fixture'::regclass), ('public.workspaces'::regclass),
+    ('app.future_acl_fixture'::regclass), ('public.future_acl_fixture'::regclass)),
+  callers(name) as (values ('anon'::name), ('authenticated'::name))
+  select (
+    select bool_and(not has_table_privilege(callers.name, relation, case
+      when current_setting('server_version_num')::integer >= 170000 then 'TRUNCATE, TRIGGER, REFERENCES, MAINTAIN'
+      else 'TRUNCATE, TRIGGER, REFERENCES' end)
+      and not has_any_column_privilege(callers.name, relation, 'REFERENCES'))
+    from inspected cross join callers
+  ) as structurally_restricted,
+  has_table_privilege('authenticated', 'app.future_acl_fixture', 'SELECT') as future_read,
+  has_table_privilege('authenticated', 'public.workspaces', 'SELECT') as workspace_read,
+  has_table_privilege('service_role', 'public.workspaces', 'TRUNCATE') as service_grant
+`);
+ok(privileges.structurally_restricted, "end users lack structural privileges on existing and future app and public relations");
+ok(privileges.future_read && privileges.workspace_read && privileges.service_grant, "ordinary application access, scoped read defaults and service grants survive structural hardening");
 await db.exec(`insert into auth.users (id) values ('${U1}'), ('${U2}'), ('${U3}');
   insert into auth.mfa_factors (user_id, status) values ('${U1}', 'verified');`);
 
