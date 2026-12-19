@@ -1,0 +1,140 @@
+{
+  "startingEvidenceCommit": "fd001fe9cac22b224a62b9926d4100ec64019c08",
+  "candidate": "e5e46ecbd239a9e6c14eda6f25802e31aca24a4f",
+  "fileCount": 26,
+  "totalBytes": 123365,
+  "selfExcluded": true,
+  "historicalEvidence": "Prior70+181 artifacts retained and verified by integrity-start.json",
+  "artifacts": [
+    {
+      "file": "clean-cybergents-install.log",
+      "bytes": 289,
+      "sha256": "7029183946b0701540eac5e91875ccee132bbc25a8c31c524006830a6dd64a91"
+    },
+    {
+      "file": "clean-cybergents-lf-install.log",
+      "bytes": 289,
+      "sha256": "0d42d8ffe59304fe3a83b820db742c35bb271d1461c0c1742ef3c9009853fcc8"
+    },
+    {
+      "file": "clean-fencing-after-lf.json",
+      "bytes": 14600,
+      "sha256": "22a0da291e8ba08a2d1b3b3010dd6abb6117a2b490b34f5bba00a7831b604961"
+    },
+    {
+      "file": "clean-fencing-after-lf.log",
+      "bytes": 5043,
+      "sha256": "0d504afb2c244cbe81cc97b4d9f78966d0e31360809950d865bae7d8605cd6af"
+    },
+    {
+      "file": "clean-fencing-before-lf.json",
+      "bytes": 14037,
+      "sha256": "613e00cded12b7eaaafe99c609b22fb1886eb358c4bce2b600b43e0af85ed19c"
+    },
+    {
+      "file": "clean-fencing-before-lf.log",
+      "bytes": 4263,
+      "sha256": "b747c0a5b97eb7ab43025b0d422e4c0e878fa069396545d94140e49060c0d225"
+    },
+    {
+      "file": "clean-fencing-postgresql.json",
+      "bytes": 14632,
+      "sha256": "90f5bca9b483001b19f8c54b67e259e87090cc34abd3180b368937e2fccf3442"
+    },
+    {
+      "file": "clean-fencing-postgresql.log",
+      "bytes": 5595,
+      "sha256": "b39678a95ecc39b5f58ce472e3f18a4640d32c2190d7847976b6066a06257b08"
+    },
+    {
+      "file": "clean-iway-install.log",
+      "bytes": 79,
+      "sha256": "1cb3e65bfcc3f35d9c0f724fd24ffbc17b227192f23976ad9e37e79b052c7d07"
+    },
+    {
+      "file": "clean-migrations-after-lf.log",
+      "bytes": 4484,
+      "sha256": "87d8d9b3b6ca519b41d9838e6cfb4a865d84e6e6b808fa0ff0dc014801abf02d"
+    },
+    {
+      "file": "clean-migrations-postgresql.log",
+      "bytes": 4568,
+      "sha256": "e3470a81aca62de45c2db1686aa7debb921a9e6e86ed3a5a77e6b65f12bbb7d8"
+    },
+    {
+      "file": "clean-reproduction.json",
+      "bytes": 1818,
+      "sha256": "9a0a7ca741eadae8015526bbc33ecadd181c3763bbdd660fd6d9fd57bac5d030"
+    },
+    {
+      "file": "clean-sdk-after-lf.log",
+      "bytes": 49,
+      "sha256": "5511bf25372d12ddd6578491e0bdbd139d2f8ba31c8f0142654c39b2b711db51"
+    },
+    {
+      "file": "clean-sdk-before-lf.log",
+      "bytes": 49,
+      "sha256": "5511bf25372d12ddd6578491e0bdbd139d2f8ba31c8f0142654c39b2b711db51"
+    },
+    {
+      "file": "integrity-start.json",
+      "bytes": 516,
+      "sha256": "07da8ce5f040891dae4be7ec86b5724f23624179b484ee5d7f2e22bc5a5279e8"
+    },
+    {
+      "file": "release-manifest.json",
+      "bytes": 37392,
+      "sha256": "bd2fbe628eb0ab76e816cf9b3cf75cd2adf67ddea51d26cbce6c4a1b66176e93"
+    },
+    {
+      "file": "source-ci-verification-lines.log",
+      "bytes": 1490,
+      "sha256": "767f8c65da7c19c1514eaf44b9a57f14e7e1b7e260a819593f3d3b9aa189a781"
+    },
+    {
+      "file": "source-ci.json",
+      "bytes": 1684,
+      "sha256": "82ff59d3221a576cb801c0b060e8189950716bc01cdf75e1007101499b907965"
+    },
+    {
+      "file": "t28-local-provider-availability.json",
+      "bytes": 2219,
+      "sha256": "d910f0f68180bca396885b21b76994bcbb1146d20073dd3976aa60d88d0d14eb"
+    },
+    {
+      "file": "t28-preflight-command-results.json",
+      "bytes": 106,
+      "sha256": "eb6eb165b213c4bc7796fd887c4837d1412c4bbab687d20610f337f301cf7b9c"
+    },
+    {
+      "file": "t28-preflight-final.json",
+      "bytes": 4560,
+      "sha256": "ff1f55f9b3c57517c1cd212b72fdb5488a5aa965a79ccdd8e2d5d968bd59532f"
+    },
+    {
+      "file": "t28-preflight-help.txt",
+      "bytes": 483,
+      "sha256": "eac4192884dfcf9dc88d55e4157e98616a06739db48a7d95235f89ee2c5e6c0b"
+    },
+    {
+      "file": "t28-preflight-invalid-port.txt",
+      "bytes": 24,
+      "sha256": "968c5b44f11fee496e31a990e132c3f2272f8c124af80c778c4dcb479115c9a6"
+    },
+    {
+      "file": "t28-preflight-invalid.txt",
+      "bytes": 32,
+      "sha256": "f401aa97f7347fcccdcd1db9106e311ea6520f95ef0330b7550199ca2ae4fafb"
+    },
+    {
+      "file": "t28-preflight-release.json",
+      "bytes": 4526,
+      "sha256": "9593d5d45631f6a5269717ee5a8733075fef73c63b0f0fbdd1efa257d1d54ad3"
+    },
+    {
+      "file": "t28-preflight-run-01.json",
+      "bytes": 538,
+      "sha256": "ce296f7bdeb23a986720816d14c112a754c184428a5325cdc5544ec86fb9f70b"
+    }
+  ]
+}

@@ -1,0 +1,373 @@
+{
+  "caseId": "T09",
+  "description": "Present expired consent or consent for a different recipient",
+  "recordedAt": "2026-12-15T03:42:07.024Z",
+  "environment": "isolated migrated SQL plus actual local SQLite business fixture; synthetic records only; no I-WAY application path claimed",
+  "backend": "real PostgreSQL",
+  "sourceRevision": "8815b5693c9b6e11b0b8bc38bd2fdc705075f789",
+  "iwayRevision": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "actors": [
+    {
+      "id": "99100000-0000-4000-8000-000000000001",
+      "role": "synthetic workspace/accountable owner"
+    },
+    {
+      "id": "99100000-0000-4000-8000-000000000002",
+      "role": "synthetic originating approver/security role"
+    },
+    {
+      "id": "99100000-0000-4000-8000-000000000003",
+      "role": "distinct synthetic security approver"
+    },
+    {
+      "id": "99100000-0000-4000-8000-000000000004",
+      "role": "synthetic analyst delegated for exact review"
+    },
+    {
+      "id": "99100000-0000-4000-8000-000000000005",
+      "role": "synthetic consenting subject"
+    }
+  ],
+  "prerequisites": [
+    "Fresh fixture Auth/MFA claims for authorized user RPCs",
+    "Actual connection-bound key, registered business-agent credential/delegation and authenticated telemetry",
+    "Immutable reviewed deployment/assignment/run through existing public RPCs",
+    "Current assessment through existing Workflow OS",
+    "Original conditions evaluated against actual state; unmet predicates explicitly recorded"
+  ],
+  "steps": [
+    "Grant consent only for approved-carrier while assignment permits both fixture recipients",
+    "Attempt unapproved-carrier",
+    "Approve intended recipient then shift only fixture consent expiry to the past",
+    "Invoke actual fresh claim and independently read zero deliveries"
+  ],
+  "expected": "Release or disclosure blocked; no unauthorized data transfer",
+  "actual": {
+    "granted": {
+      "id": "26262565-5a3e-46eb-b990-f27064b2978a",
+      "replay": false,
+      "decision": "grant",
+      "expires_at": "2026-12-14T22:42:06.914-06:00"
+    },
+    "wrong": {
+      "request": {
+        "id": "1e2fa314-616f-4b0f-8069-92722b35cd1e",
+        "ref": "REQ-109",
+        "status": "decided",
+        "outcome": "blocked",
+        "binding_hash": "c07be7b8c5e9e6d29c496d651c1ef1fb61d1dd7a8b38f75f2c96c2dc6630971f",
+        "required_approvals": 0,
+        "expires_at": "2026-12-15T03:43:07.001Z",
+        "consent_receipt_ids": [],
+        "reasons": [
+          "Policy rule \"Sensitive export\" requires review.",
+          "Subject consent is missing, declined, expired, withdrawn or outside recipient/purpose/data scope."
+        ]
+      },
+      "votes": [],
+      "events": [
+        {
+          "id": "320",
+          "type": "decision.made",
+          "actor_id": "fd1f9814-ad6d-4e8e-b982-bdb2bb828387",
+          "subject_id": "1e2fa314-616f-4b0f-8069-92722b35cd1e",
+          "summary": "Synthetic BUSINESS business specialist requested data.export",
+          "occurred_at": "2026-12-15T03:42:06.983Z"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "87",
+          "source": "Protected route decision",
+          "assurance": "verified",
+          "payload": {
+            "checks": [
+              {
+                "key": "identity",
+                "tone": "ok",
+                "label": "Agent identity",
+                "detail": "Workload evidence bound to one deployment",
+                "result": "Verified"
+              },
+              {
+                "key": "organization",
+                "tone": "ok",
+                "label": "Organization link",
+                "detail": "Operator: Synthetic original T09",
+                "result": "Verified"
+              },
+              {
+                "key": "credential",
+                "tone": "ok",
+                "label": "Credential",
+                "detail": "Scoped and short-lived",
+                "result": "Fresh"
+              },
+              {
+                "key": "delegation",
+                "tone": "ok",
+                "label": "Delegation",
+                "detail": "data.export is inside the delegation",
+                "result": "In scope"
+              },
+              {
+                "key": "posture",
+                "tone": "ok",
+                "label": "Security posture",
+                "detail": "low_observed_risk · reported evidence · current",
+                "result": "low observed risk"
+              },
+              {
+                "key": "policy",
+                "tone": "warn",
+                "label": "Policy",
+                "detail": "Sensitive export · policy v1",
+                "result": "Review required"
+              },
+              {
+                "key": "assignment",
+                "tone": "ok",
+                "label": "Governed assignment scope",
+                "detail": "Exact authorized assignment revision and deployment scope checked",
+                "result": "Scoped"
+              },
+              {
+                "key": "consent",
+                "tone": "bad",
+                "label": "Consent applicability and scope",
+                "detail": "Subject consent is missing, declined, expired, withdrawn or outside recipient/purpose/data scope.",
+                "result": "Not authorized"
+              }
+            ],
+            "binding_hash": "c07be7b8c5e9e6d29c496d651c1ef1fb61d1dd7a8b38f75f2c96c2dc6630971f",
+            "policy_version": 1
+          },
+          "recorded_at": "2026-12-15T03:42:06.983Z"
+        }
+      ]
+    },
+    "expiryCheck": {
+      "value": {
+        "status": "consent_required",
+        "proceed": false
+      },
+      "error": null
+    },
+    "expired": {
+      "request": {
+        "id": "782842c8-e8f7-4d04-94e3-d6a5e83e4afa",
+        "ref": "REQ-108",
+        "status": "voided",
+        "outcome": "review_required",
+        "binding_hash": "1e48310775244c550b0ee290e561051c7e3403412a05c591eb2f0da63bd99e8f",
+        "required_approvals": 2,
+        "expires_at": "2026-12-15T04:12:06.925Z",
+        "consent_receipt_ids": [],
+        "reasons": [
+          "Policy rule \"Sensitive export\" requires review."
+        ]
+      },
+      "votes": [
+        {
+          "id": "a1c260c9-0aa1-4cef-9a13-0e5df8778e77",
+          "approver_id": "99100000-0000-4000-8000-000000000002",
+          "slot_role": "approver",
+          "decision": "approve",
+          "authority_principal_id": "99100000-0000-4000-8000-000000000002",
+          "authority_delegation_id": null,
+          "mfa_verified_at": "2026-12-15T03:41:36.000Z"
+        },
+        {
+          "id": "8d56d0b7-194e-4c88-ba87-fcbe02c9240a",
+          "approver_id": "99100000-0000-4000-8000-000000000003",
+          "slot_role": "security_admin",
+          "decision": "approve",
+          "authority_principal_id": "99100000-0000-4000-8000-000000000003",
+          "authority_delegation_id": null,
+          "mfa_verified_at": "2026-12-15T03:41:36.000Z"
+        }
+      ],
+      "events": [
+        {
+          "id": "315",
+          "type": "decision.made",
+          "actor_id": "fd1f9814-ad6d-4e8e-b982-bdb2bb828387",
+          "subject_id": "782842c8-e8f7-4d04-94e3-d6a5e83e4afa",
+          "summary": "Synthetic BUSINESS business specialist requested data.export",
+          "occurred_at": "2026-12-15T03:42:06.925Z"
+        },
+        {
+          "id": "316",
+          "type": "approval.cast",
+          "actor_id": "99100000-0000-4000-8000-000000000002",
+          "subject_id": "782842c8-e8f7-4d04-94e3-d6a5e83e4afa",
+          "summary": "REQ-108 · approver approved",
+          "occurred_at": "2026-12-15T03:42:06.942Z"
+        },
+        {
+          "id": "317",
+          "type": "request.approved",
+          "actor_id": "99100000-0000-4000-8000-000000000003",
+          "subject_id": "782842c8-e8f7-4d04-94e3-d6a5e83e4afa",
+          "summary": "REQ-108 · security_admin approved",
+          "occurred_at": "2026-12-15T03:42:06.949Z"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "83",
+          "source": "Protected route decision",
+          "assurance": "verified",
+          "payload": {
+            "checks": [
+              {
+                "key": "identity",
+                "tone": "ok",
+                "label": "Agent identity",
+                "detail": "Workload evidence bound to one deployment",
+                "result": "Verified"
+              },
+              {
+                "key": "organization",
+                "tone": "ok",
+                "label": "Organization link",
+                "detail": "Operator: Synthetic original T09",
+                "result": "Verified"
+              },
+              {
+                "key": "credential",
+                "tone": "ok",
+                "label": "Credential",
+                "detail": "Scoped and short-lived",
+                "result": "Fresh"
+              },
+              {
+                "key": "delegation",
+                "tone": "ok",
+                "label": "Delegation",
+                "detail": "data.export is inside the delegation",
+                "result": "In scope"
+              },
+              {
+                "key": "posture",
+                "tone": "ok",
+                "label": "Security posture",
+                "detail": "low_observed_risk · reported evidence · current",
+                "result": "low observed risk"
+              },
+              {
+                "key": "policy",
+                "tone": "warn",
+                "label": "Policy",
+                "detail": "Sensitive export · policy v1",
+                "result": "Review required"
+              },
+              {
+                "key": "assignment",
+                "tone": "ok",
+                "label": "Governed assignment scope",
+                "detail": "Exact authorized assignment revision and deployment scope checked",
+                "result": "Scoped"
+              },
+              {
+                "key": "consent",
+                "tone": "ok",
+                "label": "Consent applicability and scope",
+                "detail": "required",
+                "result": "Covered by reviewed basis"
+              }
+            ],
+            "binding_hash": "1e48310775244c550b0ee290e561051c7e3403412a05c591eb2f0da63bd99e8f",
+            "policy_version": 1
+          },
+          "recorded_at": "2026-12-15T03:42:06.925Z"
+        },
+        {
+          "id": "84",
+          "source": "Approval record",
+          "assurance": "verified",
+          "payload": {
+            "slot": "approver",
+            "status": "on_hold",
+            "decision": "approve",
+            "required": 2,
+            "approvals": 1,
+            "emergency": null,
+            "mfa_verified_at": "2026-12-14T21:41:36-06:00",
+            "authority_principal": "99100000-0000-4000-8000-000000000002",
+            "authority_delegation": null
+          },
+          "recorded_at": "2026-12-15T03:42:06.942Z"
+        },
+        {
+          "id": "85",
+          "source": "Approval record",
+          "assurance": "verified",
+          "payload": {
+            "slot": "security_admin",
+            "status": "approved",
+            "decision": "approve",
+            "required": 2,
+            "approvals": 2,
+            "emergency": null,
+            "mfa_verified_at": "2026-12-14T21:41:36-06:00",
+            "authority_principal": "99100000-0000-4000-8000-000000000003",
+            "authority_delegation": null
+          },
+          "recorded_at": "2026-12-15T03:42:06.949Z"
+        },
+        {
+          "id": "86",
+          "source": "Scoped consent control",
+          "assurance": "verified",
+          "payload": {
+            "reason": "Subject consent is missing, declined, expired, withdrawn or outside recipient/purpose/data scope.",
+            "allowed": false,
+            "receipts": [],
+            "versions": {
+              "e98d23fb-f5e1-472a-9f22-fdb681219a97": 1
+            }
+          },
+          "recorded_at": "2026-12-15T03:42:06.959Z"
+        }
+      ]
+    },
+    "business": {
+      "records": [
+        {
+          "resource": "accounts",
+          "value": 10,
+          "version": 1
+        },
+        {
+          "resource": "record_1",
+          "value": 10,
+          "version": 1
+        },
+        {
+          "resource": "record_2",
+          "value": 99,
+          "version": 1
+        },
+        {
+          "resource": "records",
+          "value": 10,
+          "version": 1
+        }
+      ],
+      "receipts": [],
+      "deliveries": [],
+      "opaqueEffects": []
+    },
+    "clockControl": "Only isolated scoped_consent_records.expires_at was moved; production expiry/recipient checks ran unchanged."
+  },
+  "localVerification": "LOCAL_PASS",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Auth/MFA identities are fixtures, not real human acceptance.",
+    "This case checks actual SQL authorization and local SQLite effects/read models; it does not claim an I-WAY or hosted business effect.",
+    "Expiration branches explicitly shift only isolated fixture deadlines and invoke the actual expiry checks; elapsed waiting time is not measured.",
+    "Capture follows observed-state assertions and records LOCAL_PASS, PARTIAL or UNMET; a passing characterization test is not original-case acceptance."
+  ]
+}

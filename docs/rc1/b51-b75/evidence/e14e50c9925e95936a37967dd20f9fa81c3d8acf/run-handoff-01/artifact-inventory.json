@@ -1,0 +1,42 @@
+{
+  "source": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "recordedAt": "2026-12-16T03:46:18.833Z",
+  "baseDirectory": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-handoff-01",
+  "classification": "FINAL_DOCUMENTATION_EVIDENCE_HANDOFF_READ_ONLY_OBSERVATIONS",
+  "fileCount": 6,
+  "selfExcluded": true,
+  "hashEncoding": "Exact raw bytes; no normalization",
+  "artifacts": [
+    {
+      "file": "evidence-index.snapshot.md",
+      "bytes": 28233,
+      "sha256": "90a0be06c79864e8494f68b04b8fade93aabf22949160e24321f3c5454be6156"
+    },
+    {
+      "file": "handoff-integrity.json",
+      "bytes": 7480,
+      "sha256": "9a38ea964c8be19678d923d787080d9d635ba1a1a9b0fe950f94bc0d51211eb2"
+    },
+    {
+      "file": "release-manifest.snapshot.json",
+      "bytes": 369798,
+      "sha256": "533b975ab0672bb393d1631893f655d5b39ba54e0a38d11df9d90a71d7f32fc0"
+    },
+    {
+      "file": "remote-observations.json",
+      "bytes": 3428,
+      "sha256": "78c5a3d0196f0f8b74a464d6453a30ba03d57a0288d4dec583b6a3bfcde5897b"
+    },
+    {
+      "file": "t28-preflight.execution.json",
+      "bytes": 340,
+      "sha256": "9d11b35723fd0510052b72eb133340c703e93e62271e731b4df68551689c5ced"
+    },
+    {
+      "file": "t28-preflight.json",
+      "bytes": 4530,
+      "sha256": "dd448e66df5fc5d03ea10506cb160fdb804fc11ab295ac5bf241c03f4fc5b51a"
+    }
+  ]
+}

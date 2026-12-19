@@ -1,0 +1,104 @@
+{
+  "generatedAt": "2026-12-15T02:43:01.050Z",
+  "scope": "Actual local external-agent I-WAY mutation; controlled JWKS/Supabase transports and human MFA fixtures; organization ownership is locally reviewed, no independent business assurance",
+  "initialIdentity": "verified",
+  "initialDelegation": false,
+  "missingAuthorityMutation": false,
+  "signedDelegation": true,
+  "receipt": {
+    "receipt_id": "81ee302e-0ecb-4dc4-adf4-ca16e7676b74",
+    "attempt_id": "9d1a56a7-b858-444e-98bf-f4577915e710",
+    "load_id": "ebb2bbd5-f52c-4877-8f26-4cc9f4870083",
+    "driver_id": "22e5d662-4284-42ff-9e56-dc20ea7f35bb",
+    "vehicle_id": "20773395-a9ba-48f4-b05d-74239040f366",
+    "version": 3,
+    "status": "assigned",
+    "audit_sequence": 12
+  },
+  "before": {
+    "reference": "ILL-e29f79",
+    "customer": "Illustrative Customer",
+    "customerId": null,
+    "dispatcherId": "9f89cd52-9859-40bf-9000-cc5c9af3a949",
+    "commodity": "Illustrative packaged goods",
+    "weightLb": 1000,
+    "stops": [
+      {
+        "id": "stop-0",
+        "type": "pickup",
+        "location": "Illustrative Chicago pickup",
+        "at": "2026-11-02T14:00:00.000Z",
+        "completedAt": null
+      },
+      {
+        "id": "stop-1",
+        "type": "delivery",
+        "location": "Illustrative Madison delivery",
+        "at": "2026-11-03T16:00:00.000Z",
+        "completedAt": null
+      }
+    ],
+    "rateCents": 250000,
+    "charges": [
+      {
+        "label": "Illustrative fuel charge",
+        "amountCents": 25000
+      }
+    ],
+    "factored": false,
+    "factorName": null,
+    "status": "validated",
+    "driverId": null,
+    "vehicleId": null,
+    "fleetId": null,
+    "createdAt": "2026-12-15T02:43:00.862Z",
+    "lifecycleState": "validated",
+    "kind": "load",
+    "id": "ebb2bbd5-f52c-4877-8f26-4cc9f4870083",
+    "tenantId": "90db593c-2a77-404e-8894-47cf51557fd4",
+    "version": 2
+  },
+  "after": {
+    "reference": "ILL-e29f79",
+    "customer": "Illustrative Customer",
+    "customerId": null,
+    "dispatcherId": "9f89cd52-9859-40bf-9000-cc5c9af3a949",
+    "commodity": "Illustrative packaged goods",
+    "weightLb": 1000,
+    "stops": [
+      {
+        "id": "stop-0",
+        "type": "pickup",
+        "location": "Illustrative Chicago pickup",
+        "at": "2026-11-02T14:00:00.000Z",
+        "completedAt": null
+      },
+      {
+        "id": "stop-1",
+        "type": "delivery",
+        "location": "Illustrative Madison delivery",
+        "at": "2026-11-03T16:00:00.000Z",
+        "completedAt": null
+      }
+    ],
+    "rateCents": 250000,
+    "charges": [
+      {
+        "label": "Illustrative fuel charge",
+        "amountCents": 25000
+      }
+    ],
+    "factored": false,
+    "factorName": null,
+    "status": "assigned",
+    "driverId": "22e5d662-4284-42ff-9e56-dc20ea7f35bb",
+    "vehicleId": "20773395-a9ba-48f4-b05d-74239040f366",
+    "fleetId": null,
+    "createdAt": "2026-12-15T02:43:00.862Z",
+    "lifecycleState": "assigned",
+    "kind": "load",
+    "id": "ebb2bbd5-f52c-4877-8f26-4cc9f4870083",
+    "tenantId": "90db593c-2a77-404e-8894-47cf51557fd4",
+    "version": 3
+  }
+}

@@ -3,7 +3,7 @@ import { bindingHash, canonical, decide, evaluateApprovals, refuseVote, type App
 import { handshakeScenarios, createSampleRepo, SAMPLE_RULES } from "@/lib/data/sample";
 
 const now = new Date("2026-12-03T10:45:00Z");
-const fresh = { scope: ["x"], expiresAt: "2026-12-03T11:30:00Z", revokedAt: null };
+const fresh = { scope: ["invoice.read", "invoice.export", "payment.send"], expiresAt: "2026-12-03T11:30:00Z", revokedAt: null };
 const verified = { id: "a1", name: "A", origin: "internal" as const, identity: "verified" as const, operatorVerified: true, posture: "normal" as const, credential: fresh };
 const base = { delegations: [{ id: "d", actions: ["invoice.read"], resources: ["invoices"] }], rules: SAMPLE_RULES, enforceable: true, policyVersion: 1, now };
 
@@ -14,8 +14,8 @@ describe("decide", () => {
     expect(d.enforcement).toBe("enforced");
   });
 
-  it("requires two distinct-role reviewers for an out-of-scope sensitive export", () => {
-    const d = decide({ ...base, agent: verified, proposal: { action: "invoice.export", resource: "invoices", sensitivity: "sensitive", recordCount: 37 } });
+  it("requires two distinct-role reviewers for a delegated sensitive export", () => {
+    const d = decide({ ...base, delegations: [{ id: "export", actions: ["invoice.export"], resources: ["invoices"] }], agent: verified, proposal: { action: "invoice.export", resource: "invoices", sensitivity: "sensitive", recordCount: 37 } });
     expect(d.outcome).toBe("review_required");
     expect(d.requiredApprovals).toBe(2);
     expect(d.approverRoles).toEqual(["approver", "security_admin"]);
@@ -32,6 +32,21 @@ describe("decide", () => {
       const d = decide({ ...base, agent: { ...verified, credential }, proposal: { action: "invoice.read", resource: "invoices", sensitivity: "protected" } });
       expect(d.outcome).toBe("blocked");
     }
+  });
+
+  it("blocks delegation restrictions for amount, destination and sensitivity", () => {
+    const restricted = {
+      id: "d-restricted",
+      actions: ["invoice.export"],
+      resources: ["invoices"],
+      financialLimit: 5000,
+      destinationRestrictions: ["approved-*"],
+      sensitivityRestrictions: ["protected" as const],
+    };
+    expect(decide({
+      ...base, delegations: [restricted], agent: verified,
+      proposal: { action: "invoice.export", resource: "invoices", sensitivity: "sensitive", amount: 6000, destination: "approved-storage" },
+    }).outcome).toBe("blocked");
   });
 
   it("never treats identity as authorization: verified agent with no delegation is blocked on protected data", () => {
@@ -51,7 +66,7 @@ describe("decide", () => {
   });
 
   it("is deterministic", () => {
-    const input = { ...base, agent: verified, proposal: { action: "payment.send", resource: "payments", sensitivity: "sensitive" as const, amount: 9000 } };
+    const input = { ...base, delegations: [{ id: "pay", actions: ["payment.send"], resources: ["payments"] }], agent: verified, proposal: { action: "payment.send", resource: "payments", sensitivity: "sensitive" as const, amount: 9000 } };
     expect(decide(input)).toEqual(decide(input));
     expect(decide(input).approverRoles).toEqual(["approver", "owner"]);
   });
@@ -99,7 +114,7 @@ describe("approvals", () => {
     const one = evaluateApprovals(r, [vote({})], now);
     expect(one.state).toBe("pending");
     expect(one.missingRoles).toEqual(["security_admin"]);
-    const two = evaluateApprovals(r, [vote({}), vote({ approverId: "u2", slotRole: "security_admin", approverRoles: ["security_admin"], decidedAt: "2026-12-03T10:46:00Z" })], now);
+    const two = evaluateApprovals(r, [vote({}), vote({ approverId: "u2", slotRole: "security_admin", approverRoles: ["security_admin"], decidedAt: "2026-12-03T10:45:00Z" })], now);
     expect(two.state).toBe("approved");
   });
 

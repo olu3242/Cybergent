@@ -1,0 +1,16 @@
+
+> cybergents@0.2.0 test:physical-recovery
+> node scripts/verify-physical-recovery.mjs
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+[Error: EBUSY: resource busy or locked, unlink 'C:\Cdev\Cybergents TBD\cybergents\.verification\physical-7vl4ta\source.log'] {
+  errno: -4082,
+  code: 'EBUSY',
+  syscall: 'unlink',
+  path: 'C:\\Cdev\\Cybergents TBD\\cybergents\\.verification\\physical-7vl4ta\\source.log'
+}
+
+Node.js v24.16.0

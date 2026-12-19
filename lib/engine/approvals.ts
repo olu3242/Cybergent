@@ -34,7 +34,7 @@ export interface ApprovalEvaluation {
 
 /** Validate a single vote before accepting it. Returns a reason when it must be refused. */
 export function refuseVote(req: ApprovalRequestState, vote: ApprovalVote, existing: ApprovalVote[], now: Date): string | null {
-  if (now.getTime() >= new Date(req.expiresAt).getTime()) return "Request has expired.";
+  if (!Number.isFinite(now.getTime()) || !Number.isFinite(Date.parse(req.expiresAt)) || now.getTime() >= Date.parse(req.expiresAt)) return "Request has expired.";
   if (vote.bindingHash !== req.bindingHash) return "Approval does not match the exact request; the proposal changed.";
   if (vote.approverId === req.agentId) return "An agent cannot approve its own request.";
   if (!vote.approverRoles.includes(vote.slotRole)) return "Approver does not hold the role for this slot.";
@@ -45,7 +45,7 @@ export function refuseVote(req: ApprovalRequestState, vote: ApprovalVote, existi
     const filled = existing.filter((v) => v.slotRole === vote.slotRole && v.decision === "approve").length;
     if (filled >= slots) return "This approval slot is already filled.";
   }
-  if (!vote.mfaVerifiedAt || now.getTime() - new Date(vote.mfaVerifiedAt).getTime() > MFA_FRESHNESS_MS)
+  if (!vote.mfaVerifiedAt || !Number.isFinite(Date.parse(vote.mfaVerifiedAt)) || Date.parse(vote.mfaVerifiedAt) > now.getTime() || now.getTime() - Date.parse(vote.mfaVerifiedAt) > MFA_FRESHNESS_MS)
     return "A fresh multifactor check is required to decide.";
   return null;
 }
@@ -54,6 +54,9 @@ export function evaluateApprovals(req: ApprovalRequestState, votes: ApprovalVote
   const ignored: ApprovalEvaluation["ignored"] = [];
   const valid: ApprovalVote[] = [];
   for (const v of [...votes].sort((a, b) => a.decidedAt.localeCompare(b.decidedAt))) {
+    if(!Number.isFinite(Date.parse(v.decidedAt))||Date.parse(v.decidedAt)>now.getTime()){
+      ignored.push({vote:v,reason:"Approval timestamp is invalid or in the future."});continue;
+    }
     const why = refuseVote(req, v, valid, new Date(v.decidedAt));
     if (why) ignored.push({ vote: v, reason: why });
     else valid.push(v);
@@ -71,7 +74,7 @@ export function evaluateApprovals(req: ApprovalRequestState, votes: ApprovalVote
 
   if (currentBindingHash !== req.bindingHash) return { ...base, state: "voided" };
   if (rejected.length) return { ...base, state: "rejected" };
+  if (!Number.isFinite(now.getTime()) || !Number.isFinite(Date.parse(req.expiresAt)) || now.getTime() >= Date.parse(req.expiresAt)) return { ...base, state: "expired" };
   if (approvals.length >= req.requiredApprovals && missingRoles.length === 0) return { ...base, state: "approved" };
-  if (now.getTime() >= new Date(req.expiresAt).getTime()) return { ...base, state: "expired" };
   return { ...base, state: "pending" };
 }

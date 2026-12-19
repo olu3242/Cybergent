@@ -1,0 +1,162 @@
+{
+  "recordedAt": "2026-12-18T23:23:54.520Z",
+  "readOnlyAudit": true,
+  "observedCheckout": "02635bb93d88e89b610bf1bed66b8f325efbe7d6",
+  "observedIway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "historicalManifestHashes": {
+    "kit/Test_Matrix.csv": "37ef533c59bdc0e9e8f8e333325546a3288e454ff91db29a10185399fced5337",
+    "kit/Evidence_Log.csv": "b53635529fa36b5fbde463557c8e251c29d8d32353c6486ba9cf71ac699e5096",
+    "docs/rc1/RC03_T_CASE_ACCEPTANCE.md": "ad1b37f50d56b33ef16302f9c183739ce97e9fcbe6bdc3ab5764c312ad54fa2c",
+    "docs/rc1/RC04_RELEASE_MANIFEST.json": "821b21a5bf26f6adb9e7a80c333e5a0b30769206a8e74382a6d5b32c129f0662"
+  },
+  "historicalPreviewCommand": [
+    "node",
+    "scripts/finalize-rc1-case-evidence.mjs",
+    "--source=e30e6114a66a3c6f88adffa13e4e43a504911042",
+    "--iway=92a93a6c03c53384b2cdce429be16c1decacbcc3",
+    "--evidence-root=docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01"
+  ],
+  "historicalPreview": {
+    "mode": "PREVIEW_ONLY",
+    "sourceRevision": "e30e6114a66a3c6f88adffa13e4e43a504911042",
+    "iwayRevision": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+    "originalCaseCount": 37,
+    "receiptFileCount": 34,
+    "originalIdsWithReceipts": 34,
+    "localStatusCounts": {
+      "LOCAL_PASS": 33,
+      "PARTIAL": 1,
+      "UNMET": 0,
+      "NOT RUN": 3
+    },
+    "unexecutedOriginalIds": [
+      "T24",
+      "T28",
+      "T30"
+    ],
+    "ownerApprovedScopeDeferrals": [
+      "T24",
+      "T30"
+    ],
+    "applicabilityPending": [],
+    "actualHumansPending": [
+      "T28"
+    ],
+    "t32Acceptance": "UNACCEPTED",
+    "newEvidenceLogRows": 0,
+    "externalAcceptance": "NOT RUN / PENDING",
+    "files": [
+      "kit/Test_Matrix.csv",
+      "kit/Evidence_Log.csv",
+      "docs/rc1/RC03_T_CASE_ACCEPTANCE.md"
+    ]
+  },
+  "baselineReporter": {
+    "file": "docs/rc1/b31-b40/evidence/53849451d09fcf5721f7acf9feb93a756536858c/baseline/regression-default.json",
+    "sha256": "994b895be77350a52dc59ff20a471f11978d8c89ca809f0be07b85f3b2c83ebc",
+    "startTime": "2026-12-18T22:47:22.557Z",
+    "totalTests": 789
+  },
+  "suites": [
+    {
+      "testPath": "tests/external-lifecycle.e2e.test.ts",
+      "receipts": [
+        "T04"
+      ],
+      "testsInReporter": 3,
+      "passed": 3,
+      "explicitOriginalIdsInTestTitles": 0
+    },
+    {
+      "testPath": "tests/iway-enforcement.e2e.test.ts",
+      "receipts": [
+        "T05",
+        "T07",
+        "T12",
+        "T13",
+        "T19",
+        "T21",
+        "T26-T32"
+      ],
+      "testsInReporter": 15,
+      "passed": 15,
+      "explicitOriginalIdsInTestTitles": 7
+    },
+    {
+      "testPath": "tests/observation-freshness.e2e.test.ts",
+      "receipts": [
+        "T20"
+      ],
+      "testsInReporter": 7,
+      "passed": 7,
+      "explicitOriginalIdsInTestTitles": 0
+    },
+    {
+      "testPath": "tests/rc1-original-sql-cases.e2e.test.ts",
+      "receipts": [
+        "T03",
+        "T10",
+        "T11",
+        "T27"
+      ],
+      "testsInReporter": 4,
+      "passed": 4,
+      "explicitOriginalIdsInTestTitles": 4
+    },
+    {
+      "testPath": "tests/rc1-remaining-authority-cases.e2e.test.ts",
+      "receipts": [
+        "T01",
+        "T02",
+        "T06",
+        "T08",
+        "T09",
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "testsInReporter": 9,
+      "passed": 9,
+      "explicitOriginalIdsInTestTitles": 8
+    },
+    {
+      "testPath": "tests/rc1-remaining-boundary-cases.e2e.test.ts",
+      "receipts": [
+        "T18",
+        "T26",
+        "T29",
+        "T31",
+        "T33",
+        "T34",
+        "T35",
+        "T36",
+        "T37"
+      ],
+      "testsInReporter": 9,
+      "passed": 9,
+      "explicitOriginalIdsInTestTitles": 9
+    },
+    {
+      "testPath": "tests/rc1-remaining-observation-cases.e2e.test.ts",
+      "receipts": [
+        "T17",
+        "T22",
+        "T23",
+        "T25"
+      ],
+      "testsInReporter": 5,
+      "passed": 5,
+      "explicitOriginalIdsInTestTitles": 4
+    }
+  ],
+  "suiteTests": 52,
+  "suitePasses": 52,
+  "receiptCount": 34,
+  "notes": [
+    "Baseline reporter and historical case receipts belong to different source pairs.",
+    "T04 and T20 use dedicated external-lifecycle and observation-freshness emitters with browser evidence. Earlier characterization tests retain their own scope.",
+    "T26 has its own direct receipt. T26-T32 also covers T32 with formally unaccepted disposition.",
+    "CG_CAPTURE_RC1_EVIDENCE=1 plus a fresh CG_RC1_CAPTURE_ROOT below docs/rc1/gap-closure/evidence/<frozen-sha>/<new-run> opt in; general CG_CAPTURE_EVIDENCE can stay 0. The PostgreSQL launcher inherits these variables.",
+    "PREVIEW_ONLY validates proposed classifications without mutating the historical files."
+  ]
+}

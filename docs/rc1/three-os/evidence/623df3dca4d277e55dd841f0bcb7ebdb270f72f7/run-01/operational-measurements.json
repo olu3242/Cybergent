@@ -1,0 +1,72 @@
+{
+  "source": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+  "allSchedulerHttpRequests": 23,
+  "authenticatedTicks": 22,
+  "httpStatuses": {
+    "401": 1,
+    "200": 20,
+    "503": 2
+  },
+  "authenticatedHttpMs": {
+    "n": 22,
+    "min": 12.975100000001476,
+    "median": 60.31259999999929,
+    "p95": 228.1776000000009,
+    "max": 234.55040000000008,
+    "mean": 82.54982727272751
+  },
+  "queueLagMs": {
+    "n": 68,
+    "min": 0.0,
+    "median": 87.419,
+    "p95": 1215.428,
+    "max": 1230.148,
+    "mean": 326.04241176470583
+  },
+  "observedStepExecutionMs": {
+    "n": 68,
+    "min": 3.459,
+    "median": 34.134,
+    "p95": 150.081,
+    "max": 154.082,
+    "mean": 54.93839705882353
+  },
+  "decisionHttpMs": {
+    "n": 7,
+    "min": 15.24330000000009,
+    "median": 18.55080000000089,
+    "p95": 67.91549999999916,
+    "max": 67.91549999999916,
+    "mean": 28.33647142857158
+  },
+  "notificationQueueToFixtureAcceptanceMs": {
+    "n": 11,
+    "min": 20.0,
+    "median": 53.0,
+    "p95": 108.0,
+    "max": 108.0,
+    "mean": 56.54545454545455
+  },
+  "containmentAckMs": [
+    33.336,
+    20.768
+  ],
+  "revocationRequestToDenialMs": 72.12820000000102,
+  "interruptedClaimRecoveryMs": 40.45229999999901,
+  "finalQueue": {
+    "queue_depth": 3,
+    "due": 0,
+    "scheduled": 3,
+    "leased": 0,
+    "expired_leases": 0,
+    "retries": 0,
+    "dead_letters": 0,
+    "oldest_due_at": null,
+    "oldest_lag_ms": 0,
+    "approval_waiting": 0,
+    "oldest_waiting_at": null,
+    "last_run_duration_ms": 380
+  },
+  "nativeRestoreToFencedReviewMs": 2969.547600000001,
+  "method": "Actual bounded local samples. HTTP samples include2deliberate/observed degraded responses; one rejected authentication probe is excluded from authenticated timing. Controlled clocks/lease expiry are recorded in flagship. No production extrapolation."
+}

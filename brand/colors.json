@@ -1,0 +1,63 @@
+{
+  "name": "Cybergents tokens v0.1",
+  "color": {
+    "harbor": {
+      "value": "#14323B",
+      "role": "Primary ink, headers, nav, body text on light"
+    },
+    "tide": {
+      "value": "#1F6F78",
+      "role": "Links, primary actions, active selection"
+    },
+    "paper": {
+      "value": "#EDF1EC",
+      "role": "App background"
+    },
+    "chalk": {
+      "value": "#FAFBF8",
+      "role": "Surfaces, cards, inputs"
+    },
+    "gate": {
+      "value": "#B7791F",
+      "role": "Pending decision, awaiting consent or approval"
+    },
+    "verified": {
+      "value": "#2C7A55",
+      "role": "Independently verified outcome"
+    },
+    "madder": {
+      "value": "#A8323E",
+      "role": "Blocked, denied, revoked, stop"
+    },
+    "unknown": {
+      "value": "#5B4B8A",
+      "role": "Uncertain, reconciling, conflicting evidence"
+    },
+    "stale": {
+      "value": "#7A8A8F",
+      "role": "Stale reporting, observation-only coverage"
+    }
+  },
+  "diagram": {
+    "night": {
+      "value": "#091423",
+      "role": "Workflow diagram background (sampled)"
+    },
+    "panel": {
+      "value": "#12243A",
+      "role": "Diagram node (sampled)"
+    },
+    "panel-active": {
+      "value": "#11312E",
+      "role": "Highlighted diagram node (sampled)"
+    },
+    "mint": {
+      "value": "#7FE6C3",
+      "role": "Diagram accent and arrows (approximate, eyeballed)"
+    },
+    "ember": {
+      "value": "#F0B46A",
+      "role": "Compromise-response panel (approximate, eyeballed)"
+    }
+  }
+}

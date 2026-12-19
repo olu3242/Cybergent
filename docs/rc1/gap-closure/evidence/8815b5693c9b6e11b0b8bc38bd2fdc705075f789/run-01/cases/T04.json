@@ -1,0 +1,1200 @@
+{
+  "description": "Authenticated closure-before-earlier-step delivery, durable worker projection and identical source replay",
+  "originalAcceptance": {
+    "stimulus": "Deliver closure before earlier step event; then resend the step",
+    "expected": "Timeline reconstructs both modes; state stays terminal; event appears once",
+    "evidence": "Times, record count and projected state"
+  },
+  "startingDisposition": "UNMET",
+  "environment": "Isolated migrated SQL/RLS; actual lifecycle ingress and Activity API handlers over loopback HTTP; actual registered Workflow OS handlers; synthetic API keys and Auth claims",
+  "actors": [
+    {
+      "id": "99500000-0000-4000-8000-000000000001",
+      "role": "synthetic workspace owner"
+    },
+    {
+      "id": "d6f841e0-ea87-46d3-a38e-ec9a11cbcd7b",
+      "role": "actual connection-bound telemetry API key"
+    }
+  ],
+  "prerequisites": [
+    "All additive migrations applied",
+    "Actual gateway key verification and source connection binding",
+    "No source-inserted terminal projection fixture"
+  ],
+  "steps": [
+    "Send run.closed over actual authenticated HTTP ingress",
+    "Assert pending source projection before worker",
+    "Run the actual registered worker and read completed terminal state",
+    "Deliver earlier occurrence run.step and identical replay over HTTP",
+    "Run the actual worker again",
+    "Read actual current, occurrence-cutoff and knowledge-cutoff Activity API responses",
+    "Inspect immutable source records and one projection receipt per event"
+  ],
+  "expected": "Both historical modes reconstruct; current terminal state remains completed; each source event is persisted and projected once",
+  "actual": {
+    "workspace": "6f890271-7190-4372-a057-004858fff43f",
+    "connection": "a7954a22-1eb8-4bef-97a8-a039ef5bd0c7",
+    "externalRunId": "T04-fe3b10c6-c7de-4464-a017-ee9429cef799",
+    "sourceTimes": {
+      "closeAt": "2026-12-15T03:41:04.878Z",
+      "stepAt": "2026-12-15T03:40:04.878Z",
+      "occurrenceCutoff": "2026-12-15T03:40:34.878Z",
+      "knowledgeCutoff": "2026-12-14 21:42:05.115886-06"
+    },
+    "close": {
+      "status": 201,
+      "body": {
+        "runId": "3de2e4fd-02f9-4285-abcd-de87231cb08d",
+        "replay": false,
+        "eventId": "b21a92bf-4244-4275-8a5b-810d8f05c96b",
+        "knownAt": "2026-12-14T21:42:04.921172-06:00",
+        "sourceReported": true,
+        "grantsExecutionAuthority": false
+      }
+    },
+    "step": {
+      "status": 201,
+      "body": {
+        "runId": "3de2e4fd-02f9-4285-abcd-de87231cb08d",
+        "replay": false,
+        "eventId": "3cb82f3d-9f05-4866-88f0-c3cb8ae8875d",
+        "knownAt": "2026-12-14T21:42:05.3106-06:00",
+        "sourceReported": true,
+        "grantsExecutionAuthority": false
+      }
+    },
+    "replay": {
+      "status": 200,
+      "body": {
+        "runId": "3de2e4fd-02f9-4285-abcd-de87231cb08d",
+        "replay": true,
+        "eventId": "3cb82f3d-9f05-4866-88f0-c3cb8ae8875d",
+        "knownAt": "2026-12-14T21:42:05.3106-06:00",
+        "sourceReported": true,
+        "grantsExecutionAuthority": false
+      }
+    },
+    "closureWorker": [
+      {
+        "claimed": 13,
+        "completed": 13,
+        "retried": 0,
+        "failed": 0,
+        "fenced": 0,
+        "unrecorded": 0
+      },
+      {
+        "claimed": 0,
+        "completed": 0,
+        "retried": 0,
+        "failed": 0,
+        "fenced": 0,
+        "unrecorded": 0
+      }
+    ],
+    "lateWorker": [
+      {
+        "claimed": 1,
+        "completed": 1,
+        "retried": 0,
+        "failed": 0,
+        "fenced": 0,
+        "unrecorded": 0
+      },
+      {
+        "claimed": 0,
+        "completed": 0,
+        "retried": 0,
+        "failed": 0,
+        "fenced": 0,
+        "unrecorded": 0
+      }
+    ],
+    "terminalBeforeLate": {
+      "state": "completed",
+      "terminal": true,
+      "event_count": 1
+    },
+    "terminalAfterLate": {
+      "state": "completed",
+      "terminal": true,
+      "event_count": 2
+    },
+    "persisted": [
+      {
+        "id": "b21a92bf-4244-4275-8a5b-810d8f05c96b",
+        "source_event_id": "t04-source-closure",
+        "occurred_at": "2026-12-15T03:41:04.878Z",
+        "known_at": "2026-12-15T03:42:04.921Z",
+        "disposition": "applied",
+        "projected_at": "2026-12-15T03:42:05.293Z"
+      },
+      {
+        "id": "3cb82f3d-9f05-4866-88f0-c3cb8ae8875d",
+        "source_event_id": "t04-source-earlier-step",
+        "occurred_at": "2026-12-15T03:40:04.878Z",
+        "known_at": "2026-12-15T03:42:05.310Z",
+        "disposition": "historical",
+        "projected_at": "2026-12-15T03:42:05.347Z"
+      }
+    ],
+    "applicationOutput": {
+      "current": {
+        "status": 200,
+        "body": {
+          "limit": 100,
+          "records": [
+            {
+              "id": "event:37",
+              "type": "workflow.completed",
+              "source": "system",
+              "outcome": "completed",
+              "summary": "External Lifecycle Projection · T04-fe3b10c6-c7de-4464-a017-ee9429cef799 completed",
+              "known_at": "2026-12-14T21:42:05.348004-06:00",
+              "subject_id": "3cb82f3d-9f05-4866-88f0-c3cb8ae8875d",
+              "occurred_at": "2026-12-14T21:42:05.345503-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "external_lifecycle_event"
+            },
+            {
+              "id": "event:36",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "External Lifecycle Projection · T04-fe3b10c6-c7de-4464-a017-ee9429cef799 started",
+              "known_at": "2026-12-14T21:42:05.311409-06:00",
+              "subject_id": "3cb82f3d-9f05-4866-88f0-c3cb8ae8875d",
+              "occurred_at": "2026-12-14T21:42:05.309431-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "external_lifecycle_event"
+            },
+            {
+              "id": "event:35",
+              "type": "workflow.completed",
+              "source": "system",
+              "outcome": "completed",
+              "summary": "External Lifecycle Projection · T04-fe3b10c6-c7de-4464-a017-ee9429cef799 completed",
+              "known_at": "2026-12-14T21:42:05.295006-06:00",
+              "subject_id": "b21a92bf-4244-4275-8a5b-810d8f05c96b",
+              "occurred_at": "2026-12-14T21:42:05.288667-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "external_lifecycle_event"
+            },
+            {
+              "id": "event:34",
+              "type": "workflow.completed",
+              "source": "system",
+              "outcome": "completed",
+              "summary": "Security Assessment · CYBERGENTS-TRACE completed",
+              "known_at": "2026-12-14T21:42:05.251325-06:00",
+              "subject_id": "13aa6fa3-92bf-4913-b08e-f8dc15d27f35",
+              "occurred_at": "2026-12-14T21:42:05.244257-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:33",
+              "type": "workflow.completed",
+              "source": "system",
+              "outcome": "completed",
+              "summary": "Security Assessment · CYBERGENTS-ORACLE completed",
+              "known_at": "2026-12-14T21:42:05.242549-06:00",
+              "subject_id": "9088a314-41f3-4430-836a-db7381d42797",
+              "occurred_at": "2026-12-14T21:42:05.237729-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:32",
+              "type": "workflow.completed",
+              "source": "system",
+              "outcome": "completed",
+              "summary": "Security Assessment · CYBERGENTS-GUARDIAN completed",
+              "known_at": "2026-12-14T21:42:05.236148-06:00",
+              "subject_id": "ac5b50af-6522-4d73-8c83-00fa75f81107",
+              "occurred_at": "2026-12-14T21:42:05.230115-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:31",
+              "type": "workflow.completed",
+              "source": "system",
+              "outcome": "completed",
+              "summary": "Security Assessment · CYBERGENTS-AUDITOR completed",
+              "known_at": "2026-12-14T21:42:05.227302-06:00",
+              "subject_id": "7507e08d-cb42-46af-b933-ab9b6a17d8e2",
+              "occurred_at": "2026-12-14T21:42:05.212224-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:30",
+              "type": "workflow.completed",
+              "source": "system",
+              "outcome": "completed",
+              "summary": "Security Assessment · CYBERGENTS-SENTINEL completed",
+              "known_at": "2026-12-14T21:42:05.21059-06:00",
+              "subject_id": "f754fdf5-92e7-4110-a924-104e0c7a2eeb",
+              "occurred_at": "2026-12-14T21:42:05.19999-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:29",
+              "type": "workflow.completed",
+              "source": "system",
+              "outcome": "completed",
+              "summary": "Security Assessment · CYBERGENTS-VERITAS completed",
+              "known_at": "2026-12-14T21:42:05.198595-06:00",
+              "subject_id": "265396cd-8b8f-43b6-a5be-054f9cb285a0",
+              "occurred_at": "2026-12-14T21:42:05.156775-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:28",
+              "type": "workflow.completed",
+              "source": "system",
+              "outcome": "completed",
+              "summary": "Security Assessment · CYBERGENTS-ORACLE completed",
+              "known_at": "2026-12-14T21:42:05.153224-06:00",
+              "subject_id": "784ba012-079c-41f0-9852-b7a1ff4da51b",
+              "occurred_at": "2026-12-14T21:42:05.151195-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:27",
+              "type": "workflow.completed",
+              "source": "system",
+              "outcome": "completed",
+              "summary": "Security Assessment · CYBERGENTS-AUDITOR completed",
+              "known_at": "2026-12-14T21:42:05.115884-06:00",
+              "subject_id": "d906fa17-6d15-4a1a-88d0-742641761164",
+              "occurred_at": "2026-12-14T21:42:05.11406-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:26",
+              "type": "workflow.completed",
+              "source": "system",
+              "outcome": "completed",
+              "summary": "Security Assessment · CYBERGENTS-TRACE completed",
+              "known_at": "2026-12-14T21:42:05.112075-06:00",
+              "subject_id": "17f414af-28cb-4cf1-963a-43fff9b8c5ec",
+              "occurred_at": "2026-12-14T21:42:05.110627-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:25",
+              "type": "workflow.completed",
+              "source": "system",
+              "outcome": "completed",
+              "summary": "Security Assessment · CYBERGENTS-GUARDIAN completed",
+              "known_at": "2026-12-14T21:42:05.043789-06:00",
+              "subject_id": "6843856e-2c7f-4296-90a1-89c439f9bb6c",
+              "occurred_at": "2026-12-14T21:42:05.043056-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:24",
+              "type": "workflow.completed",
+              "source": "system",
+              "outcome": "completed",
+              "summary": "Security Assessment · CYBERGENTS-VERITAS completed",
+              "known_at": "2026-12-14T21:42:05.041104-06:00",
+              "subject_id": "9728d490-bae5-466e-bc11-ea2bd49e4141",
+              "occurred_at": "2026-12-14T21:42:05.039764-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:23",
+              "type": "workflow.completed",
+              "source": "system",
+              "outcome": "completed",
+              "summary": "Security Assessment · CYBERGENTS-SENTINEL completed",
+              "known_at": "2026-12-14T21:42:05.006329-06:00",
+              "subject_id": "026ef2fe-2491-4052-a5e6-f0ce97a07a4f",
+              "occurred_at": "2026-12-14T21:42:05.003337-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:22",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "External Lifecycle Projection · T04-fe3b10c6-c7de-4464-a017-ee9429cef799 started",
+              "known_at": "2026-12-14T21:42:04.923208-06:00",
+              "subject_id": "b21a92bf-4244-4275-8a5b-810d8f05c96b",
+              "occurred_at": "2026-12-14T21:42:04.909899-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "external_lifecycle_event"
+            },
+            {
+              "id": "event:21",
+              "type": "admin.api_key.issued",
+              "source": "user",
+              "outcome": null,
+              "summary": "Gateway credential issued with explicit connection scope",
+              "known_at": "2026-12-14T21:42:04.877101-06:00",
+              "subject_id": "d6f841e0-ea87-46d3-a38e-ec9a11cbcd7b",
+              "occurred_at": "2026-12-14T21:42:04.874448-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "api_key"
+            },
+            {
+              "id": "event:20",
+              "type": "admin.connection.created",
+              "source": "user",
+              "outcome": null,
+              "summary": "Connection added · Synthetic lifecycle source",
+              "known_at": "2026-12-14T21:42:04.85474-06:00",
+              "subject_id": "a7954a22-1eb8-4bef-97a8-a039ef5bd0c7",
+              "occurred_at": "2026-12-14T21:42:04.840249-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "connection"
+            },
+            {
+              "id": "event:19",
+              "type": "workspace.created",
+              "source": "user",
+              "outcome": null,
+              "summary": "Workspace created with starter policy v1",
+              "known_at": "2026-12-14T21:42:04.795832-06:00",
+              "subject_id": "6f890271-7190-4372-a057-004858fff43f",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "workspace"
+            },
+            {
+              "id": "event:18",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-TRACE started",
+              "known_at": "2026-12-14T21:42:04.795715-06:00",
+              "subject_id": "13aa6fa3-92bf-4913-b08e-f8dc15d27f35",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:17",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-ORACLE started",
+              "known_at": "2026-12-14T21:42:04.795529-06:00",
+              "subject_id": "9088a314-41f3-4430-836a-db7381d42797",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:16",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-GUARDIAN started",
+              "known_at": "2026-12-14T21:42:04.794749-06:00",
+              "subject_id": "ac5b50af-6522-4d73-8c83-00fa75f81107",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:15",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-AUDITOR started",
+              "known_at": "2026-12-14T21:42:04.79459-06:00",
+              "subject_id": "7507e08d-cb42-46af-b933-ab9b6a17d8e2",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:14",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-SENTINEL started",
+              "known_at": "2026-12-14T21:42:04.794412-06:00",
+              "subject_id": "f754fdf5-92e7-4110-a924-104e0c7a2eeb",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:13",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-VERITAS started",
+              "known_at": "2026-12-14T21:42:04.794198-06:00",
+              "subject_id": "265396cd-8b8f-43b6-a5be-054f9cb285a0",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:12",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-ORACLE started",
+              "known_at": "2026-12-14T21:42:04.783281-06:00",
+              "subject_id": "784ba012-079c-41f0-9852-b7a1ff4da51b",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:11",
+              "type": "agent.observation.source_unavailable",
+              "source": "system",
+              "outcome": "source_unavailable",
+              "summary": "CYBERGENTS-ORACLE · authenticated observation source_unavailable; business and human approval state unchanged",
+              "known_at": "2026-12-14T21:42:04.782249-06:00",
+              "subject_id": "e29c601a-32bf-4b4a-99dc-728b8cb92b4b",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "agent"
+            },
+            {
+              "id": "event:10",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-AUDITOR started",
+              "known_at": "2026-12-14T21:42:04.781471-06:00",
+              "subject_id": "d906fa17-6d15-4a1a-88d0-742641761164",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:9",
+              "type": "agent.observation.source_unavailable",
+              "source": "system",
+              "outcome": "source_unavailable",
+              "summary": "CYBERGENTS-AUDITOR · authenticated observation source_unavailable; business and human approval state unchanged",
+              "known_at": "2026-12-14T21:42:04.780571-06:00",
+              "subject_id": "63b02085-fa9a-4617-a8b7-c9c204ae3592",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "agent"
+            },
+            {
+              "id": "event:8",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-TRACE started",
+              "known_at": "2026-12-14T21:42:04.779916-06:00",
+              "subject_id": "17f414af-28cb-4cf1-963a-43fff9b8c5ec",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:7",
+              "type": "agent.observation.source_unavailable",
+              "source": "system",
+              "outcome": "source_unavailable",
+              "summary": "CYBERGENTS-TRACE · authenticated observation source_unavailable; business and human approval state unchanged",
+              "known_at": "2026-12-14T21:42:04.779049-06:00",
+              "subject_id": "e875a414-5b0b-4cbb-92ae-179df343e936",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "agent"
+            },
+            {
+              "id": "event:6",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-GUARDIAN started",
+              "known_at": "2026-12-14T21:42:04.778379-06:00",
+              "subject_id": "6843856e-2c7f-4296-90a1-89c439f9bb6c",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:5",
+              "type": "agent.observation.source_unavailable",
+              "source": "system",
+              "outcome": "source_unavailable",
+              "summary": "CYBERGENTS-GUARDIAN · authenticated observation source_unavailable; business and human approval state unchanged",
+              "known_at": "2026-12-14T21:42:04.777398-06:00",
+              "subject_id": "bb9459dd-d260-48bb-927f-4312c758dd84",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "agent"
+            },
+            {
+              "id": "event:4",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-VERITAS started",
+              "known_at": "2026-12-14T21:42:04.776656-06:00",
+              "subject_id": "9728d490-bae5-466e-bc11-ea2bd49e4141",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:3",
+              "type": "agent.observation.source_unavailable",
+              "source": "system",
+              "outcome": "source_unavailable",
+              "summary": "CYBERGENTS-VERITAS · authenticated observation source_unavailable; business and human approval state unchanged",
+              "known_at": "2026-12-14T21:42:04.775566-06:00",
+              "subject_id": "2bf4f9fb-7212-4631-a2e9-5db3fd3829cf",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "agent"
+            },
+            {
+              "id": "event:2",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-SENTINEL started",
+              "known_at": "2026-12-14T21:42:04.773972-06:00",
+              "subject_id": "026ef2fe-2491-4052-a5e6-f0ce97a07a4f",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:1",
+              "type": "agent.observation.source_unavailable",
+              "source": "system",
+              "outcome": "source_unavailable",
+              "summary": "CYBERGENTS-SENTINEL · authenticated observation source_unavailable; business and human approval state unchanged",
+              "known_at": "2026-12-14T21:42:04.749574-06:00",
+              "subject_id": "4d985ef4-3882-46f6-81a1-5291d4e6fd2f",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "agent"
+            }
+          ],
+          "coverage": {
+            "basis": "retained_recorded_observations",
+            "emptyHistory": false,
+            "latestKnownAt": "2026-12-14T21:42:05.348004-06:00",
+            "recordedCount": 37,
+            "completeHistory": false,
+            "earliestKnownAt": "2026-12-14T21:42:04.749574-06:00",
+            "latestOccurredAt": "2026-12-14T21:42:05.345503-06:00",
+            "earliestOccurredAt": "2026-12-14T21:42:04.733304-06:00",
+            "purgeBoundaryVerified": false,
+            "unknownKnowledgeRecords": 0,
+            "requestedBeforeObservedHistory": false
+          },
+          "knownBefore": null,
+          "limitations": [
+            "This is a bounded view of recorded observations, not a claim that every external event was observed.",
+            "A late observation can refine event history without replacing current authoritative lifecycle or execution state.",
+            "Legacy operational events with unknown receipt time are excluded from knowledge-time queries; no receipt time was fabricated.",
+            "Coverage bounds describe currently retained observations; they do not verify complete collection or a physical retention purge boundary."
+          ],
+          "occurredBefore": null,
+          "unknownKnowledgeExcluded": false,
+          "legacyUnknownKnowledgeRecords": 0,
+          "externalLifecycle": {
+            "runs": [
+              {
+                "id": "3de2e4fd-02f9-4285-abcd-de87231cb08d",
+                "state": "completed",
+                "agentId": "SYNTHETIC-T04-SOURCE",
+                "terminal": true,
+                "eventCount": 2,
+                "projectedAt": "2026-12-14T21:42:05.347101-06:00",
+                "connectionId": "a7954a22-1eb8-4bef-97a8-a039ef5bd0c7",
+                "externalRunId": "T04-fe3b10c6-c7de-4464-a017-ee9429cef799",
+                "latestKnownAt": "2026-12-14T21:42:05.3106-06:00",
+                "sourceReported": true,
+                "grantsExecutionAuthority": false
+              }
+            ],
+            "limit": 100,
+            "records": [
+              {
+                "id": "b21a92bf-4244-4275-8a5b-810d8f05c96b",
+                "runId": "3de2e4fd-02f9-4285-abcd-de87231cb08d",
+                "agentId": "SYNTHETIC-T04-SOURCE",
+                "knownAt": "2026-12-14T21:42:04.921172-06:00",
+                "eventType": "run.closed",
+                "occurredAt": "2026-12-14T21:41:04.878-06:00",
+                "clockStatus": "source_reported",
+                "projectedAt": "2026-12-14T21:42:05.29385-06:00",
+                "connectionId": "a7954a22-1eb8-4bef-97a8-a039ef5bd0c7",
+                "externalRunId": "T04-fe3b10c6-c7de-4464-a017-ee9429cef799",
+                "sourceEventId": "t04-source-closure",
+                "terminalState": "completed",
+                "sourceSequence": "1",
+                "projectionDisposition": "applied"
+              },
+              {
+                "id": "3cb82f3d-9f05-4866-88f0-c3cb8ae8875d",
+                "runId": "3de2e4fd-02f9-4285-abcd-de87231cb08d",
+                "agentId": "SYNTHETIC-T04-SOURCE",
+                "knownAt": "2026-12-14T21:42:05.3106-06:00",
+                "eventType": "run.step",
+                "occurredAt": "2026-12-14T21:40:04.878-06:00",
+                "clockStatus": "source_reported",
+                "projectedAt": "2026-12-14T21:42:05.347101-06:00",
+                "connectionId": "a7954a22-1eb8-4bef-97a8-a039ef5bd0c7",
+                "externalRunId": "T04-fe3b10c6-c7de-4464-a017-ee9429cef799",
+                "sourceEventId": "t04-source-earlier-step",
+                "terminalState": null,
+                "sourceSequence": "2",
+                "projectionDisposition": "historical"
+              }
+            ],
+            "knownBefore": null,
+            "occurredBefore": null,
+            "sourceReported": true,
+            "grantsExecutionAuthority": false,
+            "unknownOccurrenceRecords": 0,
+            "unknownOccurrenceExcluded": false
+          }
+        }
+      },
+      "occurrence": {
+        "status": 200,
+        "body": {
+          "limit": 100,
+          "records": [],
+          "coverage": {
+            "basis": "retained_recorded_observations",
+            "emptyHistory": false,
+            "latestKnownAt": "2026-12-14T21:42:05.348004-06:00",
+            "recordedCount": 37,
+            "completeHistory": false,
+            "earliestKnownAt": "2026-12-14T21:42:04.749574-06:00",
+            "latestOccurredAt": "2026-12-14T21:42:05.345503-06:00",
+            "earliestOccurredAt": "2026-12-14T21:42:04.733304-06:00",
+            "purgeBoundaryVerified": false,
+            "unknownKnowledgeRecords": 0,
+            "requestedBeforeObservedHistory": true
+          },
+          "knownBefore": null,
+          "limitations": [
+            "This is a bounded view of recorded observations, not a claim that every external event was observed.",
+            "A late observation can refine event history without replacing current authoritative lifecycle or execution state.",
+            "Legacy operational events with unknown receipt time are excluded from knowledge-time queries; no receipt time was fabricated.",
+            "Coverage bounds describe currently retained observations; they do not verify complete collection or a physical retention purge boundary."
+          ],
+          "occurredBefore": "2026-12-14T21:40:34.878-06:00",
+          "unknownKnowledgeExcluded": false,
+          "legacyUnknownKnowledgeRecords": 0,
+          "externalLifecycle": {
+            "runs": [
+              {
+                "id": "3de2e4fd-02f9-4285-abcd-de87231cb08d",
+                "state": "running",
+                "agentId": "SYNTHETIC-T04-SOURCE",
+                "terminal": false,
+                "eventCount": 1,
+                "projectedAt": "2026-12-14T21:42:05.347101-06:00",
+                "connectionId": "a7954a22-1eb8-4bef-97a8-a039ef5bd0c7",
+                "externalRunId": "T04-fe3b10c6-c7de-4464-a017-ee9429cef799",
+                "latestKnownAt": "2026-12-14T21:42:05.3106-06:00",
+                "sourceReported": true,
+                "grantsExecutionAuthority": false
+              }
+            ],
+            "limit": 100,
+            "records": [
+              {
+                "id": "3cb82f3d-9f05-4866-88f0-c3cb8ae8875d",
+                "runId": "3de2e4fd-02f9-4285-abcd-de87231cb08d",
+                "agentId": "SYNTHETIC-T04-SOURCE",
+                "knownAt": "2026-12-14T21:42:05.3106-06:00",
+                "eventType": "run.step",
+                "occurredAt": "2026-12-14T21:40:04.878-06:00",
+                "clockStatus": "source_reported",
+                "projectedAt": "2026-12-14T21:42:05.347101-06:00",
+                "connectionId": "a7954a22-1eb8-4bef-97a8-a039ef5bd0c7",
+                "externalRunId": "T04-fe3b10c6-c7de-4464-a017-ee9429cef799",
+                "sourceEventId": "t04-source-earlier-step",
+                "terminalState": null,
+                "sourceSequence": "2",
+                "projectionDisposition": "historical"
+              }
+            ],
+            "knownBefore": null,
+            "occurredBefore": "2026-12-14T21:40:34.878-06:00",
+            "sourceReported": true,
+            "grantsExecutionAuthority": false,
+            "unknownOccurrenceRecords": 0,
+            "unknownOccurrenceExcluded": true
+          }
+        }
+      },
+      "knowledge": {
+        "status": 200,
+        "body": {
+          "limit": 100,
+          "records": [
+            {
+              "id": "event:26",
+              "type": "workflow.completed",
+              "source": "system",
+              "outcome": "completed",
+              "summary": "Security Assessment · CYBERGENTS-TRACE completed",
+              "known_at": "2026-12-14T21:42:05.112075-06:00",
+              "subject_id": "17f414af-28cb-4cf1-963a-43fff9b8c5ec",
+              "occurred_at": "2026-12-14T21:42:05.110627-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:25",
+              "type": "workflow.completed",
+              "source": "system",
+              "outcome": "completed",
+              "summary": "Security Assessment · CYBERGENTS-GUARDIAN completed",
+              "known_at": "2026-12-14T21:42:05.043789-06:00",
+              "subject_id": "6843856e-2c7f-4296-90a1-89c439f9bb6c",
+              "occurred_at": "2026-12-14T21:42:05.043056-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:24",
+              "type": "workflow.completed",
+              "source": "system",
+              "outcome": "completed",
+              "summary": "Security Assessment · CYBERGENTS-VERITAS completed",
+              "known_at": "2026-12-14T21:42:05.041104-06:00",
+              "subject_id": "9728d490-bae5-466e-bc11-ea2bd49e4141",
+              "occurred_at": "2026-12-14T21:42:05.039764-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:23",
+              "type": "workflow.completed",
+              "source": "system",
+              "outcome": "completed",
+              "summary": "Security Assessment · CYBERGENTS-SENTINEL completed",
+              "known_at": "2026-12-14T21:42:05.006329-06:00",
+              "subject_id": "026ef2fe-2491-4052-a5e6-f0ce97a07a4f",
+              "occurred_at": "2026-12-14T21:42:05.003337-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:22",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "External Lifecycle Projection · T04-fe3b10c6-c7de-4464-a017-ee9429cef799 started",
+              "known_at": "2026-12-14T21:42:04.923208-06:00",
+              "subject_id": "b21a92bf-4244-4275-8a5b-810d8f05c96b",
+              "occurred_at": "2026-12-14T21:42:04.909899-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "external_lifecycle_event"
+            },
+            {
+              "id": "event:21",
+              "type": "admin.api_key.issued",
+              "source": "user",
+              "outcome": null,
+              "summary": "Gateway credential issued with explicit connection scope",
+              "known_at": "2026-12-14T21:42:04.877101-06:00",
+              "subject_id": "d6f841e0-ea87-46d3-a38e-ec9a11cbcd7b",
+              "occurred_at": "2026-12-14T21:42:04.874448-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "api_key"
+            },
+            {
+              "id": "event:20",
+              "type": "admin.connection.created",
+              "source": "user",
+              "outcome": null,
+              "summary": "Connection added · Synthetic lifecycle source",
+              "known_at": "2026-12-14T21:42:04.85474-06:00",
+              "subject_id": "a7954a22-1eb8-4bef-97a8-a039ef5bd0c7",
+              "occurred_at": "2026-12-14T21:42:04.840249-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "connection"
+            },
+            {
+              "id": "event:19",
+              "type": "workspace.created",
+              "source": "user",
+              "outcome": null,
+              "summary": "Workspace created with starter policy v1",
+              "known_at": "2026-12-14T21:42:04.795832-06:00",
+              "subject_id": "6f890271-7190-4372-a057-004858fff43f",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "workspace"
+            },
+            {
+              "id": "event:18",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-TRACE started",
+              "known_at": "2026-12-14T21:42:04.795715-06:00",
+              "subject_id": "13aa6fa3-92bf-4913-b08e-f8dc15d27f35",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:17",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-ORACLE started",
+              "known_at": "2026-12-14T21:42:04.795529-06:00",
+              "subject_id": "9088a314-41f3-4430-836a-db7381d42797",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:16",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-GUARDIAN started",
+              "known_at": "2026-12-14T21:42:04.794749-06:00",
+              "subject_id": "ac5b50af-6522-4d73-8c83-00fa75f81107",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:15",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-AUDITOR started",
+              "known_at": "2026-12-14T21:42:04.79459-06:00",
+              "subject_id": "7507e08d-cb42-46af-b933-ab9b6a17d8e2",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:14",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-SENTINEL started",
+              "known_at": "2026-12-14T21:42:04.794412-06:00",
+              "subject_id": "f754fdf5-92e7-4110-a924-104e0c7a2eeb",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:13",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-VERITAS started",
+              "known_at": "2026-12-14T21:42:04.794198-06:00",
+              "subject_id": "265396cd-8b8f-43b6-a5be-054f9cb285a0",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:12",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-ORACLE started",
+              "known_at": "2026-12-14T21:42:04.783281-06:00",
+              "subject_id": "784ba012-079c-41f0-9852-b7a1ff4da51b",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:11",
+              "type": "agent.observation.source_unavailable",
+              "source": "system",
+              "outcome": "source_unavailable",
+              "summary": "CYBERGENTS-ORACLE · authenticated observation source_unavailable; business and human approval state unchanged",
+              "known_at": "2026-12-14T21:42:04.782249-06:00",
+              "subject_id": "e29c601a-32bf-4b4a-99dc-728b8cb92b4b",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "agent"
+            },
+            {
+              "id": "event:10",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-AUDITOR started",
+              "known_at": "2026-12-14T21:42:04.781471-06:00",
+              "subject_id": "d906fa17-6d15-4a1a-88d0-742641761164",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:9",
+              "type": "agent.observation.source_unavailable",
+              "source": "system",
+              "outcome": "source_unavailable",
+              "summary": "CYBERGENTS-AUDITOR · authenticated observation source_unavailable; business and human approval state unchanged",
+              "known_at": "2026-12-14T21:42:04.780571-06:00",
+              "subject_id": "63b02085-fa9a-4617-a8b7-c9c204ae3592",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "agent"
+            },
+            {
+              "id": "event:8",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-TRACE started",
+              "known_at": "2026-12-14T21:42:04.779916-06:00",
+              "subject_id": "17f414af-28cb-4cf1-963a-43fff9b8c5ec",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:7",
+              "type": "agent.observation.source_unavailable",
+              "source": "system",
+              "outcome": "source_unavailable",
+              "summary": "CYBERGENTS-TRACE · authenticated observation source_unavailable; business and human approval state unchanged",
+              "known_at": "2026-12-14T21:42:04.779049-06:00",
+              "subject_id": "e875a414-5b0b-4cbb-92ae-179df343e936",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "agent"
+            },
+            {
+              "id": "event:6",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-GUARDIAN started",
+              "known_at": "2026-12-14T21:42:04.778379-06:00",
+              "subject_id": "6843856e-2c7f-4296-90a1-89c439f9bb6c",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:5",
+              "type": "agent.observation.source_unavailable",
+              "source": "system",
+              "outcome": "source_unavailable",
+              "summary": "CYBERGENTS-GUARDIAN · authenticated observation source_unavailable; business and human approval state unchanged",
+              "known_at": "2026-12-14T21:42:04.777398-06:00",
+              "subject_id": "bb9459dd-d260-48bb-927f-4312c758dd84",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "agent"
+            },
+            {
+              "id": "event:4",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-VERITAS started",
+              "known_at": "2026-12-14T21:42:04.776656-06:00",
+              "subject_id": "9728d490-bae5-466e-bc11-ea2bd49e4141",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:3",
+              "type": "agent.observation.source_unavailable",
+              "source": "system",
+              "outcome": "source_unavailable",
+              "summary": "CYBERGENTS-VERITAS · authenticated observation source_unavailable; business and human approval state unchanged",
+              "known_at": "2026-12-14T21:42:04.775566-06:00",
+              "subject_id": "2bf4f9fb-7212-4631-a2e9-5db3fd3829cf",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "agent"
+            },
+            {
+              "id": "event:2",
+              "type": "workflow.started",
+              "source": "system",
+              "outcome": "running",
+              "summary": "Security Assessment · CYBERGENTS-SENTINEL started",
+              "known_at": "2026-12-14T21:42:04.773972-06:00",
+              "subject_id": "026ef2fe-2491-4052-a5e6-f0ce97a07a4f",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "assessment"
+            },
+            {
+              "id": "event:1",
+              "type": "agent.observation.source_unavailable",
+              "source": "system",
+              "outcome": "source_unavailable",
+              "summary": "CYBERGENTS-SENTINEL · authenticated observation source_unavailable; business and human approval state unchanged",
+              "known_at": "2026-12-14T21:42:04.749574-06:00",
+              "subject_id": "4d985ef4-3882-46f6-81a1-5291d4e6fd2f",
+              "occurred_at": "2026-12-14T21:42:04.733304-06:00",
+              "source_kind": "operational_event",
+              "subject_type": "agent"
+            }
+          ],
+          "coverage": {
+            "basis": "retained_recorded_observations",
+            "emptyHistory": false,
+            "latestKnownAt": "2026-12-14T21:42:05.348004-06:00",
+            "recordedCount": 37,
+            "completeHistory": false,
+            "earliestKnownAt": "2026-12-14T21:42:04.749574-06:00",
+            "latestOccurredAt": "2026-12-14T21:42:05.345503-06:00",
+            "earliestOccurredAt": "2026-12-14T21:42:04.733304-06:00",
+            "purgeBoundaryVerified": false,
+            "unknownKnowledgeRecords": 0,
+            "requestedBeforeObservedHistory": false
+          },
+          "knownBefore": "2026-12-14T21:42:05.115-06:00",
+          "limitations": [
+            "This is a bounded view of recorded observations, not a claim that every external event was observed.",
+            "A late observation can refine event history without replacing current authoritative lifecycle or execution state.",
+            "Legacy operational events with unknown receipt time are excluded from knowledge-time queries; no receipt time was fabricated.",
+            "Coverage bounds describe currently retained observations; they do not verify complete collection or a physical retention purge boundary."
+          ],
+          "occurredBefore": null,
+          "unknownKnowledgeExcluded": true,
+          "legacyUnknownKnowledgeRecords": 0,
+          "externalLifecycle": {
+            "runs": [
+              {
+                "id": "3de2e4fd-02f9-4285-abcd-de87231cb08d",
+                "state": "completed",
+                "agentId": "SYNTHETIC-T04-SOURCE",
+                "terminal": true,
+                "eventCount": 1,
+                "projectedAt": "2026-12-14T21:42:05.29385-06:00",
+                "connectionId": "a7954a22-1eb8-4bef-97a8-a039ef5bd0c7",
+                "externalRunId": "T04-fe3b10c6-c7de-4464-a017-ee9429cef799",
+                "latestKnownAt": "2026-12-14T21:42:04.921172-06:00",
+                "sourceReported": true,
+                "grantsExecutionAuthority": false
+              }
+            ],
+            "limit": 100,
+            "records": [
+              {
+                "id": "b21a92bf-4244-4275-8a5b-810d8f05c96b",
+                "runId": "3de2e4fd-02f9-4285-abcd-de87231cb08d",
+                "agentId": "SYNTHETIC-T04-SOURCE",
+                "knownAt": "2026-12-14T21:42:04.921172-06:00",
+                "eventType": "run.closed",
+                "occurredAt": "2026-12-14T21:41:04.878-06:00",
+                "clockStatus": "source_reported",
+                "projectedAt": "2026-12-14T21:42:05.29385-06:00",
+                "connectionId": "a7954a22-1eb8-4bef-97a8-a039ef5bd0c7",
+                "externalRunId": "T04-fe3b10c6-c7de-4464-a017-ee9429cef799",
+                "sourceEventId": "t04-source-closure",
+                "terminalState": "completed",
+                "sourceSequence": "1",
+                "projectionDisposition": "applied"
+              }
+            ],
+            "knownBefore": "2026-12-14T21:42:05.115-06:00",
+            "occurredBefore": null,
+            "sourceReported": true,
+            "grantsExecutionAuthority": false,
+            "unknownOccurrenceRecords": 0,
+            "unknownOccurrenceExcluded": false
+          }
+        }
+      }
+    },
+    "browser": [
+      {
+        "name": "current-terminal-after-late-step",
+        "urlPath": "/current-terminal-after-late-step",
+        "html": "docs/rc1/gap-closure/evidence/8815b5693c9b6e11b0b8bc38bd2fdc705075f789/run-01/browser/T04/current-terminal-after-late-step.html",
+        "screenshot": "docs/rc1/gap-closure/evidence/8815b5693c9b6e11b0b8bc38bd2fdc705075f789/run-01/browser/T04/current-terminal-after-late-step.png",
+        "sha256": "ef52706a3f688ae8718203d247cde959768b13317fe3edfb3d8c72cef6c40e96",
+        "assertedText": [
+          "T04-fe3b10c6-c7de-4464-a017-ee9429cef799: completed",
+          "2 distinct source events",
+          "Terminal",
+          "t04-source-earlier-step"
+        ],
+        "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+      },
+      {
+        "name": "occurrence-cutoff-before-closure",
+        "urlPath": "/occurrence-cutoff-before-closure",
+        "html": "docs/rc1/gap-closure/evidence/8815b5693c9b6e11b0b8bc38bd2fdc705075f789/run-01/browser/T04/occurrence-cutoff-before-closure.html",
+        "screenshot": "docs/rc1/gap-closure/evidence/8815b5693c9b6e11b0b8bc38bd2fdc705075f789/run-01/browser/T04/occurrence-cutoff-before-closure.png",
+        "sha256": "58d387240a4a1b5be6835561f90b73b2ef63e3a508d90d51bf11980110041ea3",
+        "assertedText": [
+          "T04-fe3b10c6-c7de-4464-a017-ee9429cef799: running",
+          "1 distinct source events",
+          "t04-source-earlier-step"
+        ],
+        "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+      },
+      {
+        "name": "knowledge-cutoff-before-late-step",
+        "urlPath": "/knowledge-cutoff-before-late-step",
+        "html": "docs/rc1/gap-closure/evidence/8815b5693c9b6e11b0b8bc38bd2fdc705075f789/run-01/browser/T04/knowledge-cutoff-before-late-step.html",
+        "screenshot": "docs/rc1/gap-closure/evidence/8815b5693c9b6e11b0b8bc38bd2fdc705075f789/run-01/browser/T04/knowledge-cutoff-before-late-step.png",
+        "sha256": "6ec494924e2d960db7bad7b6b540f7dc60ee67dec1af60bb1d6e66b4eb460dc5",
+        "assertedText": [
+          "T04-fe3b10c6-c7de-4464-a017-ee9429cef799: completed",
+          "1 distinct source events",
+          "t04-source-closure"
+        ],
+        "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+      }
+    ],
+    "predicates": {
+      "bothClocks": true,
+      "terminalStateProjectedByWorker": true,
+      "lateStepCannotReopen": true,
+      "oneRecordPerSourceEvent": true,
+      "oneProjectionPerSourceEvent": true,
+      "grantsExecutionAuthority": false
+    }
+  },
+  "localVerification": "LOCAL_PASS",
+  "evidenceClass": "AUTHENTICATED_HTTP_DURABLE_WORKFLOW_TEMPORAL_APPLICATION_READ",
+  "independentReview": "NOT RUN",
+  "limitations": [
+    "Synthetic claims and API keys in isolated SQL are not hosted identity-provider verification or human acceptance.",
+    "External run status is source reported and cannot grant action authority or independently verify business mutation.",
+    "Browser screenshots render actual SQL-backed server components in Chromium using static SSR transport; no client hydration or real sign-in journey is asserted."
+  ],
+  "caseId": "T04",
+  "recordedAt": "2026-12-15T03:42:09.584Z",
+  "sourceRevision": "8815b5693c9b6e11b0b8bc38bd2fdc705075f789",
+  "iwayRevision": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "backend": "real PostgreSQL",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN"
+}

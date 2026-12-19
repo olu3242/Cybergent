@@ -1,0 +1,520 @@
+
+> cybergents@0.2.0 test:pg
+> node scripts/verify-postgres.mjs
+
+backend PostgreSQL; isolated database cg_test_df370027ca9244a4bb760b48d9041e8c
+applied 20261204000659_core.sql
+applied 20261204001255_hardening.sql
+applied 20261204010307_admin_console.sql
+applied 20261204010413_admin_fk_indexes.sql
+applied 20261204013434_operational_reliability.sql
+applied 20261204013443_rate_bucket_pruning.sql
+applied 20261204030103_workflow_os.sql
+applied 20261204111848_gateway_resume.sql
+applied 20261214150000_discovery_lifecycle.sql
+applied 20261214152000_security_passport.sql
+applied 20261214153000_vertical1_passports.sql
+applied 20261214154000_external_handshake.sql
+applied 20261214160000_w01_passport_discovery.sql
+applied 20261214161000_handshake_hardening.sql
+applied 20261214162000_continuous_posture.sql
+applied 20261214163000_execution_grants.sql
+applied 20261214163100_mfa_future_rejection.sql
+applied 20261214163200_ingestion_rate_limits.sql
+applied 20261214165000_accountability_audits.sql
+applied 20261214165100_governed_workforce.sql
+applied 20261214165200_installation_commercial.sql
+applied 20261214165300_layered_authorization.sql
+applied 20261214165400_supply_chain_intelligence.sql
+applied 20261214170000_transaction_aggregation.sql
+applied 20261214171000_reported_receipts.sql
+applied 20261214172000_workflow_queue_fairness.sql
+applied 20261214173000_scoped_consent.sql
+applied 20261214174000_connection_bound_keys.sql
+applied 20261214175000_authenticated_telemetry_freshness.sql
+applied 20261214224341_originating_authority_binding.sql
+applied 20261214225536_provider_dependency_reassessment.sql
+applied 20261214225620_governed_assignments.sql
+applied 20261214230130_temporal_activity_views.sql
+applied 20261214232218_independent_finality_attestations.sql
+applied 20261215002332_rc1_organization_review_invalidation.sql
+applied 20261215004015_rc1_audit_report_provenance.sql
+applied 20261215011629_rc1_incident_source_availability.sql
+applied 20261215013319_rc1_coordinated_execution_fencing.sql
+applied 20261215014729_rc1_activity_coverage_boundaries.sql
+applied 20261215015927_rc1_conflicting_outcome_evidence.sql
+applied 20261215031506_rc1_external_lifecycle_projection.sql
+applied 20261215031551_rc1_independent_observation_freshness.sql
+applied 20261215150350_os_runtime_operations.sql
+applied 20261215150443_os_security_orchestration.sql
+applied 20261215164841_b21_autonomous_onboarding.sql
+applied 20261215164915_b26_governed_workforce_program.sql
+applied 20261215165144_connector_lifecycle.sql
+applied 20261215165310_b34_conformance_recovery.sql
+applied 20261215170130_b46_commercial_operations.sql
+applied 20261215171852_connector_conformance_dispatch.sql
+applied 20261215175916_b50_owner_restore_quarantine.sql
+applied 20261216010233_b56_reviewed_provider_revocation.sql
+applied 20261216013859_b55_microsoft365_permission_inventory.sql
+applied 20261216015412_b54_provider_reservation_deadline.sql
+applied 20261218025721_b24_workflow_completion_receipts.sql
+applied 20261218025725_b23_customer_lifecycle_stop.sql
+tenancy
+  ✓ member sees only own workspace
+  ✓ other tenant cannot read policies
+  ✓ anon has no table access
+  ✓ anon cannot read leads
+  ✓ slug 'demo' is reserved
+  ✓ anon cannot create workspaces
+  ✓ anon cannot read member security
+  ✓ direct table writes are refused, even for owners (admin functions only)
+  ✓ starter policy v1 active with 4 rules
+  ✓ active policy rules are immutable, even to the table owner
+discovery ingestion
+  ✓ authenticated discovery creates agent and security findings
+  ✓ duplicate discovery ingestion is replayed
+  ✓ discovery events are deduplicated
+  ✓ unmanaged and excessive-permission findings are recorded
+security passport
+  ✓ unreviewed organization remains OV-0
+  ✓ submitted organization evidence cannot assert verification
+  ✓ organization evidence cannot be self-approved
+  ✓ a distinct authorized reviewer can verify organizational evidence
+external handshake
+  ✓ replayed external credential and proof rejected atomically
+  ✓ verified external identity can carry explicit delegation
+  ✓ replay creates no duplicate identity or authority records
+decision → approval → outcome
+  ✓ users cannot record decisions directly
+  ✓ review_required is put on hold
+  ✓ idempotency key replays the same request
+  ✓ one notification per approver role
+  ✓ vote without fresh MFA is refused
+  ✓ AAL2 with a stale TOTP check is refused
+  ✓ vote for a different binding is refused
+  ✓ other tenant cannot vote
+  ✓ first approval keeps the hold (1 of 2)
+  ✓ same person cannot fill a second slot, even holding both roles
+  ✓ second independent approval approves
+  ✓ executing a different payload voids the request
+  ✓ unconfirmed outcome is recorded as unknown, never success
+  ✓ blocked protected request opens incident; local block ≠ provider revocation
+  ✓ a confirmed outcome is recorded after two approvals
+  ✓ request evidence links the decision, two distinct approvals, and outcome receipt
+evidence integrity
+  ✓ evidence rows form a hash chain
+  ✓ evidence is append-only
+  ✓ events are append-only
+  ✓ other tenant cannot read evidence
+  ✓ member security lists MFA readiness
+
+All database checks passed.
+{"namedDatabaseChecks":42,"backend":"PostgreSQL"}
+
+ RUN  v5.1.2 C:/Cdev/Cybergents TBD/cybergents
+
+stderr | tests/iway-enforcement.e2e.test.ts > W04/W10 actual local I-WAY enforcement (requires the independent checkout) > authenticates telemetry, holds for independent approvals, mutates once, persists a real receipt, and contains a subsequent threat
+controlled HTTP /api/v1/requests/REQ-103/outcome 503 {"error":"controlled delivery outage"}
+
+stderr | tests/iway-enforcement.e2e.test.ts > RC03 original case-level controlled local execution > T12 fails closed with a visible dependency issue when the actual authorization HTTP service is unavailable
+controlled HTTP /api/v1/decisions 503 {"error":"controlled authorization dependency unavailable"}
+
+stderr | tests/iway-enforcement.e2e.test.ts > RC03 original case-level controlled local execution > T21 rejects source-event conflicts and disallowed metadata without changing the durable observation
+controlled HTTP /api/v1/discovery/events 409 {"error":"discovery idempotency key reused with different content","code":"CONFLICT"}
+
+stderr | tests/iway-enforcement.e2e.test.ts > RC03 original case-level controlled local execution > T21 rejects source-event conflicts and disallowed metadata without changing the durable observation
+controlled HTTP /api/v1/discovery/events 422 {"error":"Invalid discovery event","issues":[{"code":"custom","path":["payload"],"message":"Raw credentials or oversized metadata are not accepted"}]}
+
+stdout | tests/rc1-coordinated-fencing-sql.e2e.test.ts > Contract 3 SQL final admission and acknowledged containment > reopens actual predecessor contained-without-ack history as pending proof without rewriting old evidence or reviving expired authority
+RC1_LEGACY_CONTAINMENT_UPGRADE {"before":{"status":"contained","local_block_at":"2026-12-18T03:37:14.835Z","connector_ack_at":null,"provider_revoked_at":null},"after":{"status":"open","fencing_state":"pending","local_block_at":"2026-12-18T03:37:14.835Z","connector_ack_at":null,"provider_revoked_at":null}}
+
+ ✓ tests/rc1-coordinated-fencing-sql.e2e.test.ts (9 tests) 27282ms
+   ✓ Contract 3 SQL final admission and acknowledged containment (9)
+     ✓ consumes one final admission without a second claim or budget and refuses success before admission 1606ms
+     ✓ refuses expired, malformed, wrong-epoch and revoked undispatched claims at final admission 1969ms
+     ✓ keeps containment pending until exact held epoch proof is recorded and preserves other bindings 1946ms
+     ✓ holds dispatch when the durable fence authority is unavailable while preserving existing unknown reconciliation 1159ms
+     ✓ refuses rebinding across any unresolved attempt even after expiry and advances epochs only for safe binding changes 2246ms
+     ✓ preserves decimal epochs above the JS safe-integer boundary and never wraps on overflow 575ms
+     ✓ quarantines actual pre-upgrade unconfirmed attempts without deleting completed receipt history 5458ms
+     ✓ queues trusted manual suspension fencing after final admission without automatic response opt-in or false contained success 1047ms
+     ✓ reopens actual predecessor contained-without-ack history as pending proof without rewriting old evidence or reviving expired authority 6349ms
+ ✓ tests/b21-b50-service.e2e.test.ts (2 tests) 21003ms
+   ✓ B50 synthetic SMB onboarding and two-application governed service (2)
+     ✓ runs scoped onboarding, signed initial audit, business mutations and acknowledged containment through actual HTTP scheduler ticks 12604ms
+     ✓ renders sixteen actual scoped workspace surfaces and a saved monitoring/error checkpoint after governed recovery 1881ms
+stderr | tests/iway-enforcement.e2e.test.ts > RC03 original case-level controlled local execution > missing mandatory fencing configuration fails closed before final admission
+controlled HTTP /api/v1/requests/REQ-131/admit 503 {"error":"Mandatory downstream fencing is not configured for this connection","proceed":false}
+
+ ✓ tests/iway-enforcement.e2e.test.ts (15 tests) 28724ms
+   ✓ W04/W10 actual local I-WAY enforcement (requires the independent checkout) (4)
+     ✓ enforces a second independent application's real SQLite mutation using the universal SDK 382ms
+     ✓ authenticates telemetry, holds for independent approvals, mutates once, persists a real receipt, and contains a subsequent threat 482ms
+     ✓ cryptographically verifies an unknown external identity, denies missing authority, then enforces signed delegated execution in I-WAY 1201ms
+   ✓ RC03 original case-level controlled local execution (11)
+     ✓ T05 refuses a known agent with a mismatched workload credential and leaves actual state unchanged 1196ms
+     ✓ T07 requires new review for materially modified approved payload and refuses reuse of its old digest 1353ms
+     ✓ T12 fails closed with a visible dependency issue when the actual authorization HTTP service is unavailable 1793ms
+     ✓ T13 reconciles a lost actual downstream HTTP response to one committed operation without re-execution 2606ms
+     ✓ T19 admits one concurrent duplicate logical operation at the exact assignment budget edge 2000ms
+     ✓ T21 rejects source-event conflicts and disallowed metadata without changing the durable observation 1129ms
+     ✓ T26/T32 rejects an issued claim when authenticated downstream fencing wins before final admission 3374ms
+     ✓ manual suspension fences a final-admitted operation before local consumption without automatic-quarantine opt-in 1516ms
+     ✓ lost downstream acknowledgment leaves containment pending and recovers without another business execution 2471ms
+     ✓ already committed operations reconcile after containment without duplicate execution 1139ms
+     ✓ missing mandatory fencing configuration fails closed before final admission 1055ms
+ ✓ tests/rc1-remaining-boundary-cases.e2e.test.ts (9 tests) 30735ms
+   ✓ RC03 remaining original boundary cases, actual local gateway/SQL/SQLite (9)
+     ✓ T18 inventories enabled alternative routes and blocks missing enforcement including an observation-only connector 2984ms
+     ✓ T26 executes both ordered revocation races and records the claim-wins operation as in flight 3639ms
+     ✓ T29 refuses task input requesting an out-of-scope recipient at the actual scoped adapter 1513ms
+     ✓ T31 rotates the supported connection-bound gateway credential and independently verifies new and old access 2808ms
+     ✓ T33 evidences local containment while a controlled provider revocation dependency is unavailable 2345ms
+     ✓ T34 restores an older actual I-WAY snapshot and rejects its previously issued opaque claim without lowering hold or trusted generation 4239ms
+     ✓ T35 blocks initial decisions, held resumes and every attempt issuer when actual incident authority is unavailable 2990ms
+     ✓ T36 reconciles a prior in-flight write, verifies replacement credential and authorizes fresh work without duplicating the old commit 3719ms
+     ✓ T37 blocks an actual consequential connector without mandatory acknowledged-isolation configuration and exposes manual fallback 1603ms
+ ✓ tests/customer-lifecycle.e2e.test.ts (10 tests) 15519ms
+   ✓ B23/B29 customer lifecycle controls; synthetic local SQL, no provider side effects (9)
+     ✓ activates only the requested configuration and blocks suspended invitation grants 661ms
+     ✓ prepares finite existing service grants and real SQL execution reservations without external mutation 1173ms
+     ✓ revokes local authority and delegated setup exactly once without claiming downstream containment 591ms
+     ✓ blocks older admin reactivation and new local grants while allowing restrictive and metadata changes 940ms
+     ✓ records late ordered failures without reopening a terminal service or accepting renewal 301ms
+     ✓ serializes invitation acceptance behind an actual concurrent PostgreSQL offboard transaction 499ms
+   ✓ B23 restrictive migration of recorded historical cancelled tenants (1)
+     ✓ uses the same private cleanup, repairs stale receipts, and attributes migration/system without an owner session 6512ms
+ ✓ tests/three-os-service.e2e.test.ts (1 test) 14068ms
+   ✓ OS10 unattended governed operational lifecycle (1)
+     ✓ routes authenticated events through actual scheduled HTTP, approval, mutation, containment, advisory analysis, audit and interruption recovery 6614ms
+ ✓ tests/observation-freshness.e2e.test.ts (7 tests) 11479ms
+   ✓ RC1 independent authenticated observation freshness (7)
+     ✓ keeps a real governed run waiting as authenticated heartbeat becomes stale and recovers 2060ms
+     ✓ rejects unauthenticated and wrong-connection heartbeats and ignores old/replayed activity 616ms
+     ✓ restricts new claims and an outstanding final admission when mandatory freshness expires 575ms
+     ✓ protects configuration, source clock and read models with MFA and tenant authorization 839ms
+     ✓ fences stale worker leases and keeps connector failure separate from business state 742ms
+     ✓ rolls back observation state and history if the worker lease expires during evaluation 1197ms
+ ✓ tests/reviewed-recovery.e2e.test.ts (9 tests) 23802ms
+   ✓ B34 reviewed recovery SQL authority and monotonicity (fixture ACKs) (9)
+     ✓ requires current exact independent MFA reviews and rejects direct hold clearing 1818ms
+     ✓ retains the hold through epoch reservation, rejects wrong/stale proof, then queues fresh assessment 1991ms
+     ✓ new containment or removed reviewer authority invalidates pending recovery 674ms
+     ✓ refuses absent, reported, wrong-material and cross-tenant remediation evidence without creating recovery authority 1953ms
+     ✓ requires explicit fresh well-formed ACK timestamps at both inspection and release boundaries 3599ms
+     ✓ requires exactly the inspected downstream identities and receiver generations before any hold can clear 1686ms
+     ✓ invalidates old reviews after another rotation and never reuses stale proof or a second active credential 1571ms
+     ✓ does not resurrect a root delegation revoked before containment while rotating held material 681ms
+     ✓ retains holds for superseded epochs, revoked then restored reviewer authority and expired worker leases independently 5332ms
+ ✓ tests/connection-scope.e2e.test.ts (6 tests) 7281ms
+   ✓ W08/W09 immutable connection-bound gateway authority (6)
+     ✓ requires a valid tenant binding and keeps broad compatibility explicit 334ms
+     ✓ rechecks connection scope in recording, discovery, claim and readiness database functions 440ms
+     ✓ does not confuse fresh attempted decisions or another source's telemetry with fresh bound-source discovery 960ms
+ ✓ tests/rc1-remaining-authority-cases.e2e.test.ts (9 tests) 10345ms
+   ✓ RC03 remaining original authority cases (9)
+     ✓ T01 links an activated deployment and assignment to the only scoped routine read 843ms
+     ✓ T02 waits for scoped consent and both distinct approvals before the matching disclosure 395ms
+     ✓ T06 refuses actual requesting-agent self approval after one of two reviews 803ms
+     ✓ T08 blocks queued work after withdrawal and separately settles an already committed in-flight disclosure 828ms
+     ✓ T09 refuses a different recipient and expired exact consent without any disclosure 643ms
+     ✓ T16 fences fresh concurrent work after suspension and records the connector acknowledgment and in-flight result 616ms
+     ✓ T14 withholds retry and leaves a visible unresolved case after an opaque committed write loses its return 514ms
+     ✓ T15 independently probes a reported success contradicted by permanent no-effect evidence 478ms
+     ✓ a client display clock cannot mutate database freshness or approval authority 1100ms
+ ✓ tests/governed-assignments.e2e.test.ts (9 tests) 15009ms
+   ✓ R02/R06 governed assignments, immutable revisions and ancestor hard budgets (9)
+     ✓ material revision invalidates old actions and preserves spending across stable assignment revisions 588ms
+     ✓ children cannot expand scope, destination, lifetime, delegation depth or hard limits, and cannot create cycles 781ms
+     ✓ consumes cumulative financial and record budgets across siblings and every ancestor atomically 623ms
+     ✓ unknown/in-flight outcomes retain budget until independent final no-effect proof and cannot close a run 3282ms
+     ✓ bounds issued grants by ancestor deadlines and preserves parent lifecycle generations 941ms
+     ✓ rejects known reusable credentials before direct RPC persistence and append-only audit 885ms
+     ✓ admits only the parent action budget across eight independent PostgreSQL claims 2954ms
+ ✓ tests/scoped-consent.e2e.test.ts (8 tests) 7894ms
+   ✓ R03 explicit applicability and purpose/recipient/data/subject-bound consent (8)
+     ✓ a valid subject decision enables only its exact purpose, recipient and data scope at final admission 458ms
+     ✓ representatives need independent explicit subject authority and revocation invalidates their consent 307ms
+ ✓ tests/restore-quarantine.e2e.test.ts (5 tests) 7656ms
+   ✓ owner-only atomic restored-database quarantine; diagnostic scoped-grant fixtures (5)
+     ✓ refuses public/service invocation and explicit target mismatch without changing authority 485ms
+     ✓ invalidates every finite scoped grant atomically and preserves unresolved worst-case provider budget 392ms
+     ✓ rejects old invitation and every archived live workflow lease without dispatching old work 304ms
+ ✓ tests/security-operations.e2e.test.ts (7 tests) 7660ms
+   ✓ W03/W05 integrated security operations on PostgreSQL migrations (7)
+     ✓ blocks protected operations before current assessment and preserves four separate classifications 367ms
+     ✓ rejects unauthorized, cross-tenant, stale-MFA and future-MFA containment policy changes 373ms
+     ✓ authorized local containment stays pending without downstream acknowledgment and deduplicates recovery ticks 473ms
+     ✓ recovers interrupted assessment leases without duplicating assessment history 320ms
+ ✓ tests/rc1-remaining-observation-cases.e2e.test.ts (5 tests) 9533ms
+   ✓ RC03 remaining original observation cases (5)
+     ✓ discovery lifecycle-shaped metadata remains observational; typed lifecycle ingress is required 857ms
+     ✓ T22 exercises read-only review and scoped exports with actual retained-history coverage boundaries 1169ms
+     ✓ T23 recovers an observation-derived assessment projection after durable acceptance and worker interruption 607ms
+     ✓ T25 compares a labeled synthetic shadow dataset and independently verifies zero business writes 1196ms
+ ✓ tests/advisory-blocked-recovery.e2e.test.ts (3 tests) 7168ms
+   ✓ same-policy recovery of never-queued advisory dispatches (3)
+     ✓ queues a previously disabled specialist exactly once after authorized reactivation without renewing policy 711ms
+ ✓ tests/external-lifecycle.e2e.test.ts (3 tests) 9278ms
+   ✓ T04 authenticated external lifecycle projection (3)
+     ✓ delivers closure before an earlier step and replay, projects with the real worker, and reconstructs both clocks 964ms
+     ✓ rejects source identity conflicts, unauthorized connections, unknown authority fields and immutable-log mutation 1798ms
+ ✓ tests/workflow.e2e.test.ts (20 tests) 13906ms
+   ✓ 1 · owner configures the workflow through the console (4)
+     ✓ drafts, edits and publishes policy v2 with a *.export two-person review 341ms
+   ✓ 2-4 · gateway submits, two independent reviewers approve, gateway reports, evidence links it all (4)
+     ✓ puts the synthetic invoice export on hold under the active policy version 454ms
+     ✓ refuses votes without fresh MFA, keeps the hold after one, and blocks the same person from a second slot 462ms
+   ✓ gateway resume (3)
+     ✓ resumes automatically after two approvals and reconciles an uncertain outcome without executing again 887ms
+     ✓ refuses dispatch after the original approval deadline or a loss of enforcement 424ms
+   ✓ 5 · negative cases (9)
+     ✓ denies admin actions to roles without that permission 521ms
+     ✓ marks monitor-only coverage as advisory and never proceeds 626ms
+     ✓ blocks after a delegation expires or is revoked, and when the agent is suspended 694ms
+     ✓ voids an execution whose payload differs from the approved binding 379ms
+     ✓ refuses decisions on a disabled connection while keeping its history 598ms
+     ✓ serializes conflicting policy publications 488ms
+ ✓ tests/provider-revocation.e2e.test.ts (9 tests) 12736ms
+   ✓ B56 durable reviewed provider action on existing workflow queue; fixture provider only (9)
+     ✓ requires current exact independent MFA reviews and blocks direct/cross-tenant writes 1211ms
+     ✓ commits one write intent and independently readbacked receipt without changing local containment 908ms
+     ✓ keeps ambiguous dispatches inspect-only during automatic retry and fresh reconciliation 979ms
+     ✓ permanently expires pending reviews after role removal/regrant and configuration changes 551ms
+     ✓ refuses duplicate unresolved targets while separately authorized security revocation survives billing suspension 505ms
+     ✓ respects full offboarding as an authoritative connection stop without reconnecting for provider writes 541ms
+     ✓ denies direct worker RPCs, nullable proof fields, expired leases and revoked MFA 1736ms
+     ✓ quarantines archived review/reconcile authority while preserving issued intent and immutable receipt history 852ms
+ ✓ tests/emergency-review-worker.e2e.test.ts (2 tests) 8525ms
+ ✓ tests/onboarding.e2e.test.ts (8 tests) 14665ms
+   ✓ B21–B25 attributable onboarding (synthetic fixture; no external certification) (8)
+     ✓ registers a confirmed owner idempotently with an immutable request key 334ms
+     ✓ requires owner fresh MFA and the named confirmed email for a one-use invitation 425ms
+     ✓ refuses tenant crossing, direct writes, stale revisions and wildcard scope 512ms
+     ✓ does not promote reachable connections or declarations into domain and protection proof 1133ms
+     ✓ pins DNS proof and rejects incorrect and stale-lease checkpoints 806ms
+     ✓ binds independent current MFA reviewers and automatically records monitoring only 963ms
+     ✓ leaves absent signing pending and reconciles successful storage after a lost response 2265ms
+     ✓ invalidates exact reviews after profile drift and never restores removed invitation authority 643ms
+ ✓ tests/escalation.e2e.test.ts (13 tests) 12892ms
+   ✓ policy escalation settings (2)
+     ✓ rejects escalation on non-review rules and inconsistent timings 552ms
+     ✓ publishes escalation as part of the versioned, digested policy 627ms
+   ✓ approval escalation run (8)
+     ✓ escalates to backup holders who have not voted, without granting a vote 329ms
+   ✓ engine guarantees (3)
+     ✓ keeps runs inside the workspace and the runtime functions away from users 4306ms
+ ✓ tests/connectors.e2e.test.ts (8 tests) 9013ms
+   ✓ connector source lifecycle, scoped queue and operational evidence (8)
+     ✓ requires owned active connections, authorized roles and fresh MFA without granting enforcement 522ms
+     ✓ runs actual bounded adapter reads through a current durable queue lease without manufacturing identities 529ms
+     ✓ records candidate linking as investigation only and detects scope drift without overwriting unrelated findings 726ms
+ ✓ tests/workforce-program.e2e.test.ts (9 tests) 10951ms
+   ✓ B26–B30/B35 governed workforce program; controlled providers only (9)
+     ✓ maps12 logical duties to the same6 identities and keeps staff/private boundaries 462ms
+     ✓ creates idempotent durable tasks on the existing queue and rejects evidence/scope expansion 956ms
+     ✓ automatically hands policy analysis to assurance under current expiring controls and creates review-only proposals 743ms
+     ✓ retains ambiguous provider reservations across cancellation and requires fresh-MFA reconciliation 325ms
+     ✓ keeps versioned subjective feedback immutable and binds cancellation to current task authority 338ms
+     ✓ quarantines repeated suspicious output and opens a bounded provider circuit without granting recovery authority 1267ms
+     ✓ returns finite authority no later than its exact lease/control and denies expired reservations without a call 405ms
+     ✓ rejects model completion after provider policy revision changes during transport 398ms
+ ✓ tests/rc1-original-sql-cases.e2e.test.ts (4 tests) 10864ms
+   ✓ RC03 original SQL case-level controlled execution (4)
+     ✓ T03 creates and authorizes a bounded registered specialist child with traceable ownership and parent budget 916ms
+     ✓ T10 refuses expired delegated review and duplicate originating authority without counting an eligible second approval 1283ms
+     ✓ T11 refuses wider child authority and excess combined sibling budget while preserving every ancestor ledger 1332ms
+     ✓ T27 distinguishes declined consent, rejected review and timed-out partial approval and denies every branch 2567ms
+ ✓ tests/supply-chain.e2e.test.ts (6 tests) 9496ms
+   ✓ W03 supply-chain evidence changes protected-action eligibility (6)
+     ✓ rejects unauthorized sources and deduplicates authenticated inventory events 1089ms
+     ✓ matches actual stored component inventory against attributed exact-version vulnerability evidence and blocks protected execution 432ms
+     ✓ preserves newer state at equal timestamps and treats expired inventory as missing evidence 451ms
+ ✓ tests/reconciled-golden.e2e.test.ts (2 tests) 8533ms
+   ✓ reconciled golden scenarios with meaningful joined workflows (2)
+     ✓ GS21 propagates attributed provider compromise only to explicit current dependencies in the same tenant/source and handles expiry/revocation 1075ms
+     ✓ GS24 lets two tenant owners establish distinct bounded issuer/organization records without shared data or expanded delegated authority 994ms
+ ✓ tests/microsoft365-permissions.e2e.test.ts (5 tests) 9985ms
+   ✓ B55 current owner permission discovery through existing PostgreSQL connector lease; no live Graph (5)
+     ✓ defaults off and requires exact current observed targets, owner authority, MFA and explicitly approved directory scope 1010ms
+     ✓ persists exact optional read receipts and permission drift without creating identities or granting business authority 421ms
+     ✓ fences claimed permission reads on reconfiguration and rejects forged stale optional receipts 861ms
+     ✓ permanently invalidates a distinct permission owner after role removal/regrant, MFA removal/re-enrollment and account change 680ms
+     ✓ refuses an observation when optional approval expires before atomic receipt completion and fences restored revisions 525ms
+ ✓ tests/audit-package.test.ts (8 tests) 9739ms
+   ✓ signed accountability packages (4)
+     ✓ produces a parseable multipage PDF companion without substituting it for the signed JSON 316ms
+     ✓ verifies through the standalone public-key CLI and rejects a modified exported file 869ms
+   ✓ audit sharing, access and legal-hold database controls (4)
+     ✓ audits access and rejects expired and revoked bearer shares 463ms
+     ✓ preserves immutable evidence and confines legal holds to the tenant owner 508ms
+     ✓ collects every declared source from actual migrated SQL tables and exposes missing-source errors 479ms
+ ✓ tests/organization-assurance-regression.test.ts (4 tests) 10591ms
+   ✓ RC01-ID-002 organization evidence review reversal (4)
+     ✓ exports a signed OV-0 Passport after supporting proof is rejected and fences posture 349ms
+     ✓ requires an explicit reassessment despite alternative valid evidence and preserves reviewer boundaries 1299ms
+     ✓ repairs existing stale current assurance without changing valid or revoked organizations 447ms
+ ✓ tests/connector-conformance.e2e.test.ts (6 tests) 10955ms
+   ✓ conformance requests remain bounded current authority on the existing queue (6)
+     ✓ rejects unauthorized owners, stale MFA, unprotected connectors and client proof recording 431ms
+     ✓ queues one bounded authorization and persists unavailable verifier as retry without qualification 774ms
+     ✓ refuses forged nonce and failed business predicates even at the trusted SQL boundary 434ms
+ ✓ tests/layered-authorization.e2e.test.ts (8 tests) 16464ms
+   ✓ W04 layered and emergency authorization through the existing vote and execution engines (8)
+     ✓ enforces named sequential three-person review and issues only one actual fresh execution claim 1219ms
+     ✓ delegated approval is exact-action scoped, cannot duplicate the originating reviewer, and revocation invalidates it 517ms
+     ✓ expired delegated authority is rejected by the final execution boundary despite an approved request 312ms
+     ✓ a different originating principal cannot borrow an earlier exact-transaction approval 726ms
+     ✓ material restriction changes and credential replacement require a fresh request even when transaction parameters match 2092ms
+     ✓ emergency review cannot override denial and requires documented necessity, independent reviewers, exact scope and fresh MFA 1492ms
+ ✓ tests/agent-remediation-validation.e2e.test.ts (4 tests) 13564ms
+   ✓ held remediation validation completion; current context and trusted-service ACK fixtures (4)
+     ✓ records exactly one current held-readiness evidence item for a valid ACK without releasing execution 771ms
+     ✓ rejects otherwise valid scope, nonce and agent ACK substitutions after a successful current-context lookup 1490ms
+     ✓ rejects an exact fresh ACK whose receiver reports held=false without recording readiness or recovery 808ms
+     ✓ rechecks current authorizer role and finite authority after context lookup, even if membership is restored 3432ms
+ ✓ tests/passport-discovery.test.ts (8 tests) 9641ms
+   ✓ W01 real migration controls in PGlite (synthetic records) (5)
+     ✓ requires DNS control and independent organizational evidence; OV-3 remains unavailable 877ms
+ ✓ tests/performance.e2e.test.ts (3 tests) 7737ms
+   ✓ W09/W10 controlled performance observations (3)
+     ✓ measures real assessment, local suspension and pending-containment notification without claiming downstream success 434ms
+ ✓ tests/transaction-aggregation.e2e.test.ts (9 tests) 12224ms
+   ✓ W04 cumulative transaction admission (synthetic PostgreSQL records) (9)
+     ✓ aggregates different agents representing the same principal and rechecks already-reserved actions before a claim 785ms
+     ✓ serializes cumulative action reservations across eight independent PostgreSQL sessions 3215ms
+ ✓ tests/persona-authorization.e2e.test.ts (8 tests) 9034ms
+   ✓ eight persona identities retain actual server role and tenant boundaries (8)
+     ✓ integration-admin: connection administration obeys membership and never crosses tenants 308ms
+ ✓ tests/commercial-operations.e2e.test.ts (6 tests) 11713ms
+   ✓ B46–48 local commercial service operations; no charges or outbound delivery (6)
+     ✓ pins the exact current-owner request before ordered activation and caps optional installs without weakening protection 839ms
+     ✓ rejects gaps, stale/legacy events and shortened periods while retaining idempotent authenticated invoice history 863ms
+     ✓ creates idempotent scoped support tasks and restricts case transitions to current routed authority 479ms
+     ✓ executes expiring current-role in-app monitoring on the existing queue with deduplicated response-target observations 1628ms
+     ✓ preserves containment and export on payment failure and terminates monitoring after safe offboard 734ms
+ ✓ tests/security-orchestration.e2e.test.ts (4 tests) 10126ms
+   ✓ OS01/02/04/06/07 existing-queue security orchestration (4)
+     ✓ requires owner authority and fresh MFA for the bounded advisory opt-in 1202ms
+     ✓ routes one material finding through assessment to all six governed advisory identities without manual analysis dispatch 667ms
+     ✓ records disabled specialists and policies explicitly while preserving tenant isolation and existing quotas 702ms
+     ✓ rolls back deterministic assessment effects when the lease expires before atomic completion 683ms
+ ✓ tests/workflow-fairness.e2e.test.ts (6 tests) 8280ms
+   ✓ W09 fair, prioritized durable workflow admission (6)
+     ✓ prevents a tenant flood from monopolizing a batch while retaining full capacity 444ms
+     ✓ preserves SKIP LOCKED fencing across independent concurrent PostgreSQL workers 327ms
+ ✓ tests/reliability.test.ts (9 tests) 8695ms
+   ✓ request expiry (1)
+     ✓ makes a late vote and a scheduler run produce one event and evidence record per request 445ms
+   ✓ notification delivery (3)
+     ✓ leases each eligible recipient once, retries, and fences stale acknowledgments 309ms
+     ✓ does not reissue work to a removed member or retry a fifth failed attempt 409ms
+   ✓ shared rate limiter (2)
+     ✓ consumes one budget across independent clients and separates different operations 306ms
+ ✓ tests/audit-storage-regression.test.ts (5 tests) 10983ms
+   ✓ RC01-ID-003 trusted audit storage (5)
+     ✓ denies direct inserts and storage RPC execution to every user role and anonymous callers 838ms
+     ✓ stores signed server exports for each current reviewer, logs atomically and retains user-scoped reads 640ms
+     ✓ rejects actors without a current reviewer membership in the requested tenant 409ms
+     ✓ preserves immutable legacy rows and offline verification while refusing old and new shares 404ms
+ ✓ tests/runtime-operations.e2e.test.ts (6 tests) 8907ms
+   ✓ existing scheduler durable operational receipts (6)
+     ✓ isolates tenant queue health and keeps worker identities/private ledgers inaccessible 568ms
+     ✓ persists sanitized terminal tick receipts once and refuses secret/error payload fields 664ms
+     ✓ authenticates actual route invocations before writes and persists SQL-backed success receipts 665ms
+ ✓ tests/workflow-completion-receipts.e2e.test.ts (5 tests) 6795ms
+ ✓ tests/connector-current-authority.e2e.test.ts (5 tests) 6626ms
+   ✓ independent internal regression: optional connector current authority (5)
+     ✓ does not resolve provider credentials after the installation authorizer loses its role 314ms
+ ✓ tests/commercial.e2e.test.ts (8 tests) 9415ms
+   ✓ W08 service entitlements, installation and safe transitions (local fixtures) (8)
+     ✓ enforces tenant isolation and permits no direct customer subscription changes 402ms
+     ✓ requires current owner authorization before a signed-provider fixture can activate paid entitlements 358ms
+     ✓ grants managed service reviewers explicit tenant-limited roles and requires fresh MFA 526ms
+     ✓ preserves protection through payment failure and requires fresh MFA for offboarding 630ms
+ ✓ tests/workforce.e2e.test.ts (4 tests) 7782ms
+   ✓ W07 governed specialist database workflow (deterministic fallback) (4)
+     ✓ refuses unauthorized role and cross-tenant evidence requests 421ms
+     ✓ executes a durable evidence-attributed fallback and preserves the original forensic evidence 907ms
+     ✓ revoked specialist lifecycle fences queued work and prevents authority restoration under retired identities 791ms
+ ✓ tests/temporal-activity.e2e.test.ts (3 tests) 7589ms
+   ✓ refuses another tenant, anonymous callers and unbounded queries 333ms
+ ✓ tests/handshake-db.e2e.test.ts (6 tests) 9283ms
+   ✓ W02 tenant, replay and delegated-authority database boundaries (6)
+     ✓ limits issuer administration to a tenant owner or security administrator 368ms
+     ✓ keeps identity separate from delegated authority and requires proof of possession 360ms
+     ✓ reserves replay identifiers atomically without duplicate credentials or identities 408ms
+     ✓ scopes subjects and replay identifiers to an issuer and never overwrites internal agents 305ms
+     ✓ does not revive revoked credentials and invalidates in-flight issuer verification after edits 374ms
+     ✓ rejects issuer scope expansion and recursively revokes child authority 1274ms
+ ✓ tests/browser-build-provenance.test.ts (4 tests) 1049ms
+   ✓ actual build provenance; local synthetic files, not hosted attestation (4)
+     ✓ rejects changed BUILD_ID, critical manifest and served asset bytes 508ms
+ ✓ tests/operating-assurance.test.ts (13 tests) 2085ms
+   ✓ B62/B71 offline operating measurement and declared-input economics (13)
+     ✓ writes source-qualified analysis once and refuses overwrite or repository escape 1997ms
+ ✓ tests/deployment-mode.test.ts (21 tests) 562ms
+   ✓ B57/B74 protected preview deployment boundary (21)
+     ✓ disables all clients with inherited keys for public protected/malformed mode: protected_preview (protected_preview) 351ms
+ ✓ tests/audit-share-rate.e2e.test.ts (3 tests) 6799ms
+ ✓ tests/automation-operations.test.ts (13 tests) 553ms
+   ✓ Automations operational observation boundary (10)
+     ✓ keeps a registered active definition separate from configuration, handler and trigger observations 322ms
+ ✓ tests/provider-revocation.test.ts (14 tests) 222ms
+ ✓ tests/handshake-route.e2e.test.ts (4 tests) 7916ms
+ ✓ tests/reference-fencing.test.ts (4 tests) 713ms
+   ✓ Independent reference application's actual SQLite fencing boundary (fixture authorization transport) (4)
+     ✓ quarantines an opened archive so pre-restore authorization cannot revive 550ms
+ ✓ tests/microsoft365-permissions.test.ts (11 tests) 206ms
+ ✓ tests/connectors.test.ts (12 tests) 204ms
+ ✓ tests/workforce-connector-boundaries.test.ts (11 tests) 127ms
+ ✓ tests/integration-adapter.test.ts (13 tests) 122ms
+ ✓ tests/recovery-protocol.test.ts (3 tests) 137ms
+ ✓ tests/connector-conformance.test.ts (7 tests) 113ms
+ ✓ tests/audit-route.test.ts (10 tests) 158ms
+ ✓ tests/transport-deadlines.test.ts (8 tests) 146ms
+ ✓ tests/fencing-protocol.test.ts (5 tests) 155ms
+ ✓ tests/runtime-worker.test.ts (11 tests) 67ms
+ ✓ tests/workforce-provider.test.ts (22 tests) 108ms
+ ✓ tests/reference-governance.test.ts (2 tests) 191ms
+ ✓ tests/metadata-security.test.ts (2 tests) 80ms
+ ✓ tests/handshake.test.ts (7 tests) 82ms
+ ✓ tests/commercial-billing-route.test.ts (7 tests) 107ms
+ ✓ tests/engine.test.ts (18 tests) 124ms
+ ✓ tests/installation-billing.test.ts (4 tests) 83ms
+ ✓ tests/provider-actions-route.test.ts (3 tests) 62ms
+ ✓ tests/governance-ingress.test.ts (3 tests) 63ms
+ ✓ tests/runtime-rpc-deadline.test.ts (7 tests) 38ms
+ ✓ tests/reliability-deadline.test.ts (4 tests) 71ms
+ ✓ tests/workforce-deadline.test.ts (2 tests) 35ms
+ ✓ tests/handshake-fetch.test.ts (6 tests) 31ms
+ ✓ tests/connector-resolver-deadline.test.ts (2 tests) 24ms
+ ✓ tests/protected-preview-verifier.test.ts (7 tests) 29ms
+ ✓ tests/approval-freshness.test.ts (5 tests) 22ms
+ ✓ tests/workforce.test.ts (5 tests) 33ms
+ ✓ tests/supply-chain.test.ts (4 tests) 32ms
+ ✓ tests/execution-contract.test.ts (1 test) 44ms
+ ✓ tests/personas.test.ts (2 tests) 16ms
+ ✓ tests/reported-outcome-label.test.ts (2 tests) 10ms
+ ✓ tests/auth-callback.test.ts (10 tests) 27ms
+ ✓ tests/audit-classifications.test.ts (1 test) 8ms
+ ✓ tests/advisory-quota-concurrency.e2e.test.ts (1 test) 8714ms
+   ✓ shared advisory quotas and admission lock ordering (1)
+     ✓ finishes assessment and admission-order reads concurrently, preserving joint 10/100 quotas 1375ms
+ ✓ tests/runtime-process-recovery.e2e.test.ts (1 test) 8917ms
+   ✓ actual process termination and durable worker replacement (1)
+     ✓ retains a killed worker's claim, replaces its expired lease and rejects its delayed completion 791ms
+ ✓ tests/postgres-concurrency.test.ts (2 tests) 11973ms
+   ✓ real PostgreSQL concurrent replay (2)
+     ✓ commits exactly one credential across eight independent database sessions 6725ms
+     ✓ issues exactly one protected execution grant across eight independent sessions 5243ms
+
+ Test Files  93 passed (93)
+      Tests  625 passed (625)
+   Start at  21:36:48
+   Duration  202.71s (tests 87%, import 12%, transform 1%)
+
+    Isolate  93 workers spawned · ~519ms startup each (spawn + environment, per file)
+             at least ~11.55s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Cdev/Cybergents TBD/cybergents/.verification/regression-postgresql.json

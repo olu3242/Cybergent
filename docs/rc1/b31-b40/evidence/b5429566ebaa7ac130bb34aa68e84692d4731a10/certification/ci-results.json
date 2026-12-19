@@ -1,0 +1,224 @@
+{
+  "source": "b5429566ebaa7ac130bb34aa68e84692d4731a10",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "jobs": [
+    {
+      "runId": 50410255125,
+      "jobs": [
+        {
+          "jobId": 155534601817,
+          "name": "verify",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Initialize containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch pinned I-WAY integration",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm ci",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run verify",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm ci",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node -e \"require('node:fs').accessSync('../iway-integration/server/operations-cybergents.mjs')\"",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run lint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run verify",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run test:pg",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install Chromium for the hydrated operator check",
+              "conclusion": "success"
+            },
+            {
+              "name": "Hydrated desktop and mobile workspace settings",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm run verify:report",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Stop containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "runId": 50410255206,
+      "jobs": [
+        {
+          "jobId": 155534602400,
+          "name": "browser",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Initialize containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch and assert compatible I-WAY source",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm ci",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm ci",
+              "conclusion": "success"
+            },
+            {
+              "name": "Match generated SDK to both frozen applications",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install managed isolated Chromium",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build actual application styles and protected public bundle",
+              "conclusion": "success"
+            },
+            {
+              "name": "Actual synthetic business lifecycle and scoped SSR Chromium proof",
+              "conclusion": "success"
+            },
+            {
+              "name": "Hydrated desktop and mobile workspace settings",
+              "conclusion": "success"
+            },
+            {
+              "name": "Actual hydrated public preview UI and backend-unavailable states",
+              "conclusion": "success"
+            },
+            {
+              "name": "Direction C responsive workspace and accessibility regression",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Stop containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "suites": {
+    "default": {
+      "passed": 811,
+      "failed": 0,
+      "skipped": 10
+    },
+    "native": {
+      "passed": 819,
+      "failed": 0,
+      "skipped": 2
+    },
+    "iway": {
+      "passed": 807,
+      "failed": 0,
+      "skipped": 0
+    },
+    "dedicatedSettingsBrowser": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "migrations": 63,
+  "namedDatabaseChecksPerBackend": 42,
+  "scans": {
+    "scopedSsr": 36,
+    "hydratedPublic": 8,
+    "directionC": 54,
+    "hydratedSettings": 6,
+    "automatedAxeViolations": 0,
+    "scope": "104 overlapping viewport/state scans, synthetic Auth; manual accessibility acceptance open"
+  },
+  "artifactIds": [
+    17276188862,
+    17276377593
+  ]
+}

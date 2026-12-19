@@ -1,0 +1,12 @@
+{
+  "recordedAt": "2026-12-15T22:29:19.3138371Z",
+  "freePhysicalMemoryKiB": 23760,
+  "totalPhysicalMemoryKiB": 16453048,
+  "status": "Browser capture blocked during recorded attempts; no successful new capture",
+  "failedSources": [
+    "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+    "d8d7b203eccc83a27544fc6523fcd74a45794741"
+  ],
+  "ownerQuestion": "Pending: free memory or finish with browser evidence blocked",
+  "ownedCleanup": "Expired headless capture process terminated; owned loopback PostgreSQL listener55439 stopped after checks"
+}

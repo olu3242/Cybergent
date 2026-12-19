@@ -1,11 +1,9 @@
 import type { Cell } from "./data-panel";
 import type { RequestRow } from "@/lib/data/types";
 import { ROLE_LABEL } from "@/lib/format";
+import { REQUEST_STATUS_LABEL as STATUS_LABEL } from "@/lib/data/status-label";
 
-export const STATUS_LABEL: Record<RequestRow["status"], string> = {
-  decided: "Decided", on_hold: "On hold", approved: "Approved", rejected: "Rejected", expired: "Expired",
-  voided: "Voided", executed: "Verified", outcome_unknown: "Unknown",
-};
+export { STATUS_LABEL };
 
 /** The decision cell a reviewer sees: outcome, but monitor-only and holds are called out explicitly. */
 export function decisionCell(r: RequestRow): Cell {

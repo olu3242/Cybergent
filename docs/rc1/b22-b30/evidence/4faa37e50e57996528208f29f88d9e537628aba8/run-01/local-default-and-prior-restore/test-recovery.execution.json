@@ -1,0 +1,10 @@
+{
+  "source": "b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "command": "npm run test:recovery",
+  "startedAt": "2026-12-18T03:30:48.9840582Z",
+  "finishedAt": "2026-12-18T03:31:07.9207398Z",
+  "exitCode": 0,
+  "backend": "PostgreSQL18.3 loopback55439",
+  "sourceStatus": "Clean committed application; user-owned unrelated untracked files excluded from source scopes"
+}

@@ -1,5 +1,5 @@
 import { anyMatch, matches } from "./match";
-import type { Check, Decision, DecisionInput, Delegation, PolicyRule, RuleResponse, WorkspaceRole } from "./types";
+import type { ActionProposal, Check, Decision, DecisionInput, Delegation, PolicyRule, RuleResponse, WorkspaceRole } from "./types";
 
 const SEVERITY: Record<RuleResponse, number> = { block: 4, review: 3, restricted: 2, monitor: 1, allow: 0 };
 const DEFAULT_REVIEW_APPROVALS = 2;
@@ -12,6 +12,16 @@ export function coveringDelegation(delegations: Delegation[], action: string, re
   return delegations.find(
     (d) => isActive(d, now) && d.actions.some((a) => matches(a, action)) && d.resources.some((r) => matches(r, resource)),
   );
+}
+
+export function delegationRestrictionsSatisfied(delegation: Delegation, proposal: ActionProposal, now: Date) {
+  if (!isActive(delegation, now)) return false;
+  if (delegation.financialLimit != null && (proposal.amount ?? 0) > delegation.financialLimit) return false;
+  if (delegation.destinationRestrictions?.length) {
+    if (!proposal.destination || !delegation.destinationRestrictions.some((pattern) => matches(pattern, proposal.destination ?? ""))) return false;
+  }
+  if (delegation.sensitivityRestrictions?.length && !delegation.sensitivityRestrictions.includes(proposal.sensitivity)) return false;
+  return true;
 }
 
 /**
@@ -51,6 +61,7 @@ export function decide(input: DecisionInput): Decision {
   // 3. Credential freshness
   const cred = agent.credential;
   const credFresh = !!cred && isActive(cred, now);
+  const credentialCovers = !!cred && cred.scope.some((scope) => matches(scope, proposal.action));
   checks.push({
     key: "credential",
     label: "Credential",
@@ -63,6 +74,7 @@ export function decide(input: DecisionInput): Decision {
   // 4. Delegation (authorization is independent of identity)
   const activeDelegations = delegations.filter((d) => isActive(d, now));
   const covering = coveringDelegation(delegations, proposal.action, proposal.resource, now);
+  const restrictionBlocked = !!covering && !delegationRestrictionsSatisfied(covering, proposal, now);
   checks.push({
     key: "delegation",
     label: "Delegation",
@@ -74,13 +86,21 @@ export function decide(input: DecisionInput): Decision {
   });
 
   // 5. Posture (never read missing evidence as safe)
-  const postureTone = agent.posture === "normal" ? "ok" : agent.posture === "insufficient_evidence" ? "mute" : "warn";
+  const assessment = agent.assessment;
+  const assessmentFresh = !assessment || (!!assessment.assessedAt && !!assessment.expiresAt
+    && Number.isFinite(Date.parse(assessment.assessedAt)) && Date.parse(assessment.assessedAt) <= now.getTime()
+    && Date.parse(assessment.expiresAt) > now.getTime()
+    && assessment.assessedRevision === assessment.revision && assessment.policyVersion === input.policyVersion);
+  const unsafeAssessment = !!assessment && (!assessmentFresh
+    || ["critical_risk", "high_risk", "insufficient_evidence"].includes(assessment.classification));
+  const postureTone = unsafeAssessment ? "bad" : agent.posture === "normal" ? "ok" : agent.posture === "insufficient_evidence" ? "mute" : "warn";
   checks.push({
     key: "posture",
     label: "Security posture",
-    detail: agent.posture === "insufficient_evidence" ? "Insufficient evidence is not treated as safe" : `Posture is ${agent.posture}`,
+    detail: assessment ? `${assessment.classification} · ${assessment.confidence} evidence · ${assessmentFresh ? "current" : "reassessment required"}`
+      : agent.posture === "insufficient_evidence" ? "Insufficient evidence is not treated as safe" : `Posture is ${agent.posture}`,
     tone: postureTone,
-    result: { normal: "Normal", elevated: "Elevated", dormant: "Dormant", insufficient_evidence: "Insufficient evidence" }[agent.posture],
+    result: assessment ? assessment.classification.replaceAll("_", " ") : { normal: "Normal", elevated: "Elevated", dormant: "Dormant", insufficient_evidence: "Insufficient evidence" }[agent.posture],
   });
 
   // 6. Policy rules
@@ -95,17 +115,27 @@ export function decide(input: DecisionInput): Decision {
   let requiredApprovals = 0;
   let approverRoles: WorkspaceRole[] = [];
 
+  const inactive = agent.lifecycle != null && agent.lifecycle !== "active";
   const hardBlock =
-    (protectedTarget && (agent.identity === "unverified" || !credFresh)) ||
-    (protectedTarget && activeDelegations.length === 0) ||
+    inactive ||
+    (protectedTarget && (agent.identity !== "verified" || !credFresh || !credentialCovers)) ||
+    (protectedTarget && !covering) ||
+    (protectedTarget && (unsafeAssessment || agent.posture === "insufficient_evidence" || agent.posture === "dormant")) ||
     agent.operatorVerified === false;
 
   if (hardBlock) {
     outcome = "blocked";
-    if (protectedTarget && agent.identity === "unverified") reasons.push("Protected target requires a verified identity.");
+    if (inactive) reasons.push(`Agent is ${agent.lifecycle} in the registry.`);
+    if (protectedTarget && agent.identity !== "verified") reasons.push("Protected target requires a verified identity.");
     if (protectedTarget && !credFresh) reasons.push("Protected target requires a fresh scoped credential.");
+    if (protectedTarget && credFresh && !credentialCovers) reasons.push("Credential scope does not cover the requested action.");
+    if (protectedTarget && !covering) reasons.push("No active delegation covers this action and resource; human review cannot expand originating authority.");
     if (protectedTarget && activeDelegations.length === 0) reasons.push("No active delegation for this agent.");
+    if (protectedTarget && (unsafeAssessment || agent.posture === "insufficient_evidence" || agent.posture === "dormant")) reasons.push("Protected execution requires current, sufficient security posture evidence without high or critical risk.");
     if (agent.operatorVerified === false) reasons.push("Operator relationship is refuted.");
+  } else if (restrictionBlocked) {
+    outcome = "blocked";
+    reasons.push("The delegation does not permit this destination, sensitivity or financial limit.");
   } else if (worst?.response === "block") {
     outcome = "blocked";
     reasons.push(`Policy rule "${worst.name}" blocks this request.`);

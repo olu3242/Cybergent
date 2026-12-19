@@ -1,0 +1,30 @@
+{
+  "source": "d8d7b203eccc83a27544fc6523fcd74a45794741",
+  "iwaySource": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "status": "FAILED; overall capture test timeout",
+  "baseDirectory": "docs/rc1/b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-01",
+  "selfExcluded": true,
+  "fileCount": 4,
+  "artifacts": [
+    {
+      "file": "raw/golden-browser-failed.execution.json",
+      "bytes": 570,
+      "sha256": "8ed69b694a4b6e39c9e65e792b93bda8655202cfa1246a0e6dd3fef1b16686ad"
+    },
+    {
+      "file": "raw/golden-browser-failed.log",
+      "bytes": 1192,
+      "sha256": "f1bb9a781bd2196a26c95ef4ca438d713854b170ead28157a7ec225315b8f2d3"
+    },
+    {
+      "file": "raw/golden-browser-failed.vitest.json",
+      "bytes": 2507,
+      "sha256": "03c8014283c3a576f5b3afad83f67c4883ec05067c006eed72f4379350a770e6"
+    },
+    {
+      "file": "README.md",
+      "bytes": 911,
+      "sha256": "702b13ef20cc6643f721879a9735de54d9efea8dc98eba80e9c9e68d50c690e2"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "startedAt": "2026-12-18T03:57:25.6102241Z",
+  "dataDirectory": "C:\\Cdev\\Cybergents TBD\\.local\\postgres-data",
+  "exitCode": 0,
+  "scope": "Stopped only the dedicated locally owned verification cluster started for this task after all database checks finished",
+  "loopbackPort": 55439,
+  "finishedAt": "2026-12-18T03:57:27.4914771Z",
+  "source": "4faa37e50e57996528208f29f88d9e537628aba8"
+}

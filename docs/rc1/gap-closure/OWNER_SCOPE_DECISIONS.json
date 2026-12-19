@@ -1,0 +1,24 @@
+{
+  "type": "owner-rc1-scope-decision",
+  "recordedAt": "2026-12-15T03:31:56.016898Z",
+  "recordedAtMeaning": "Agent receipt recording time; no invented owner-signature timestamp",
+  "source": "Explicit user reply in this Codex session",
+  "question": "Approve the prepared RC1 scope dispositions in docs/rc1/gap-closure/T24_T30_SCOPE_DECISIONS.md: defer optional Ask Cybergents (T24) and governed MCP (T30), preserve their original requirements and NOT RUN status, and disclose the interoperability limits? Neither deferral accepts a scenario or authorizes release.",
+  "answer": "Approve both deferrals",
+  "decisions": {
+    "T24": "OWNER_APPROVED_RC1_SCOPE_DEFERRAL; NOT RUN; original requirement preserved",
+    "T30": "OWNER_APPROVED_RC1_SCOPE_DEFERRAL; NOT RUN; original requirement and R05/R16 preserved"
+  },
+  "doesNotAuthorize": [
+    "scenario acceptance or N/A",
+    "Ask or MCP implementation",
+    "PR merge",
+    "hosted testing",
+    "live enforcement",
+    "production"
+  ],
+  "customerFacingLimitations": [
+    "Optional Ask Cybergents is outside RC1 delivered scope.",
+    "Governed MCP is outside RC1 delivered scope; REST/SDK evidence is not verified MCP security coverage."
+  ]
+}

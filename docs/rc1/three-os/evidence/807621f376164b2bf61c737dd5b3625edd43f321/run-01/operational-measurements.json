@@ -1,0 +1,77 @@
+{
+  "source": "807621f376164b2bf61c737dd5b3625edd43f321",
+  "localFullSuiteSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+  "nativeRestoreSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+  "allSchedulerHttpRequests": 24,
+  "authenticatedTicks": 23,
+  "unacknowledgedOrRejectedAuthenticationRequests": 1,
+  "httpStatuses": {
+    "200": 22,
+    "401": 1,
+    "503": 1
+  },
+  "authenticatedHttpMs": {
+    "n": 23,
+    "min": 10.021300000000338,
+    "median": 83.83259999999973,
+    "p95": 531.4179000000004,
+    "max": 789.7437999999984,
+    "mean": 149.7770565217394
+  },
+  "queueLagMs": {
+    "n": 68,
+    "min": 0.0,
+    "median": 199.656,
+    "p95": 1800.051,
+    "max": 1831.745,
+    "mean": 491.4311470588235
+  },
+  "observedStepExecutionMs": {
+    "n": 68,
+    "min": 3.728,
+    "median": 45.745000000000005,
+    "p95": 338.4,
+    "max": 348.3,
+    "mean": 101.16485294117648
+  },
+  "decisionHttpMs": {
+    "n": 7,
+    "min": 12.380999999999403,
+    "median": 36.56410000000142,
+    "p95": 411.7694999999985,
+    "max": 411.7694999999985,
+    "mean": 85.66545714285712
+  },
+  "notificationQueueToFixtureAcceptanceMs": {
+    "n": 12,
+    "min": 23.0,
+    "median": 56.5,
+    "p95": 461.0,
+    "max": 461.0,
+    "mean": 123.33333333333333
+  },
+  "notificationFixtureAcceptances": 12,
+  "containmentAcknowledgments": 2,
+  "containmentAckMs": [
+    38.348,
+    18.547
+  ],
+  "revocationRequestToDenialMs": 85.51250000000073,
+  "interruptedClaimRecoveryMs": 34.569900000002235,
+  "finalQueue": {
+    "queue_depth": 3,
+    "due": 0,
+    "scheduled": 3,
+    "leased": 0,
+    "expired_leases": 0,
+    "retries": 0,
+    "dead_letters": 0,
+    "oldest_due_at": null,
+    "oldest_lag_ms": 0,
+    "approval_waiting": 0,
+    "oldest_waiting_at": null,
+    "last_run_duration_ms": 537
+  },
+  "nativeRestoreToFencedReviewMs": 2969.547600000001,
+  "method": "Actual bounded807 local flagship samples; no production extrapolation. Authenticated timings require durable tick IDs. Status/probe/ACK/mail/queue counts are derived from raw trace. Controlled clocks/expiry are recorded. Native restore is a separate623 observation."
+}

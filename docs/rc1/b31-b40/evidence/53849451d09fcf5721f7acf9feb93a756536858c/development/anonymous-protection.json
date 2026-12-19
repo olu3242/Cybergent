@@ -1,0 +1,10 @@
+{
+  "origin": "https://cybergents-staging-6ev314x1q-eduradiusllc.vercel.app",
+  "observedAt": "2026-12-18T23:23:28.998Z",
+  "anonymousHttpStatus": 302,
+  "barrierObserved": true,
+  "barrierKind": "vercel_sso_redirect",
+  "redirectOrigin": "https://vercel.com",
+  "redirectPath": "/sso-api",
+  "targetOrigin": "https://cybergents-staging-6ev314x1q-eduradiusllc.vercel.app"
+}

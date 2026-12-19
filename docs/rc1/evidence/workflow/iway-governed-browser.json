@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-12-15T02:42:59.879Z",
+  "scope": "Actual local I-WAY UI after the governed synthetic mutation from this integrated test",
+  "loadId": "f40ae0a1-5b31-46ad-9111-3a9f379d2da4",
+  "loadReference": "ILL-35b510",
+  "version": 3,
+  "receipt": {
+    "receipt_id": "7a1b0d11-f98d-4e68-88dd-ac6a5b6b503d",
+    "attempt_id": "76a89dc8-1ec1-4bb8-be1d-5799d5dc8bda",
+    "load_id": "f40ae0a1-5b31-46ad-9111-3a9f379d2da4",
+    "driver_id": "324d8ca2-913a-4d1c-8bbd-81875ec0ecf2",
+    "vehicle_id": "da0c8ecd-d11c-4685-87cf-d6f8c85107d9",
+    "version": 3,
+    "status": "assigned",
+    "audit_sequence": 14
+  },
+  "visibleReference": "ILL-35b510",
+  "screenshot": "iway-governed-assignment.png",
+  "limitations": [
+    "Headless installed Chrome; synthetic records and fixture human Auth/MFA claims in Cybergents; actual local I-WAY login, SQLite mutation and immutable receipt.",
+    "No hosted or customer UAT evidence."
+  ]
+}

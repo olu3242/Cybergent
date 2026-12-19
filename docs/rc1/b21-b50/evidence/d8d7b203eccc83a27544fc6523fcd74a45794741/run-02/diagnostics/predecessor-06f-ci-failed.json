@@ -1,0 +1,27 @@
+{
+  "requestedRepository": "olu3242/Cybergent",
+  "requestedSource": "06f8d9c9eebcb273287e8321fae44a2700cea2b8",
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "workflow_runs": [
+        {
+          "id": 49650652735,
+          "name": "ci",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_number": 32,
+          "jobs_url": "https://api.github.com/repos/olu3242/Cybergent/actions/runs/49650652735/jobs",
+          "logs_url": "https://api.github.com/repos/olu3242/Cybergent/actions/runs/49650652735/logs",
+          "workflow_id": 440172887
+        }
+      ]
+    },
+    "isError": false
+  }
+}

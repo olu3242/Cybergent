@@ -1,0 +1,123 @@
+{
+  "caseId": "T22",
+  "description": "Read-only reviewer queries before actual earliest recorded observation",
+  "recordedAt": "2026-12-15T03:49:27.749Z",
+  "sourceRevision": "e30e6114a66a3c6f88adffa13e4e43a504911042",
+  "iwayRevision": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "backend": "real PostgreSQL",
+  "environment": "Isolated migrated SQL/RLS; actual application handlers and UI server-component route fixture over loopback HTTP; synthetic source records and Auth/MFA claims only",
+  "actors": [
+    {
+      "id": "99700000-0000-4000-8000-000000000001",
+      "role": "owner"
+    },
+    {
+      "id": "99700000-0000-4000-8000-000000000003",
+      "role": "security_admin"
+    },
+    {
+      "id": "99700000-0000-4000-8000-000000000002",
+      "role": "auditor (read-only reviewer)"
+    },
+    {
+      "id": "99700000-0000-4000-8000-000000000004",
+      "role": "analyst"
+    }
+  ],
+  "prerequisites": [
+    "Actual migrated tables, grants, RLS and server functions",
+    "Connection-bound key authenticated by actual gateway route for source ingestion",
+    "No hosted data or real personal records"
+  ],
+  "steps": [
+    "Seed actual current evidence and read earliest recorded occurrence independently",
+    "Query actual historical API a day before that earliest record using auditor role",
+    "Attempt retention and sharing changes as auditor and capture real refusals",
+    "Generate an authorized server-signed redacted audit and read the actual scoped evidence export"
+  ],
+  "expected": "Field and export permissions hold; history shows coverage boundary",
+  "actual": {
+    "workspace": "1bf86612-ef1d-4d4c-9074-0f2097c5cb43",
+    "role": "auditor",
+    "earliestRecorded": "2026-12-14 21:49:27.253563-06",
+    "requestedOccurrenceCutoff": "2026-12-14T03:49:27.253Z",
+    "history": {
+      "status": 200,
+      "body": {
+        "limit": 100,
+        "records": [],
+        "coverage": {
+          "basis": "retained_recorded_observations",
+          "emptyHistory": false,
+          "latestKnownAt": "2026-12-14T21:49:27.396882-06:00",
+          "recordedCount": 46,
+          "completeHistory": false,
+          "earliestKnownAt": "2026-12-14T21:49:27.255149-06:00",
+          "latestOccurredAt": "2026-12-14T21:49:27.395921-06:00",
+          "earliestOccurredAt": "2026-12-14T21:49:27.253563-06:00",
+          "purgeBoundaryVerified": false,
+          "unknownKnowledgeRecords": 0,
+          "requestedBeforeObservedHistory": true
+        },
+        "knownBefore": null,
+        "limitations": [
+          "This is a bounded view of recorded observations, not a claim that every external event was observed.",
+          "A late observation can refine event history without replacing current authoritative lifecycle or execution state.",
+          "Legacy operational events with unknown receipt time are excluded from knowledge-time queries; no receipt time was fabricated.",
+          "Coverage bounds describe currently retained observations; they do not verify complete collection or a physical retention purge boundary."
+        ],
+        "occurredBefore": "2026-12-13T21:49:27.253-06:00",
+        "unknownKnowledgeExcluded": false,
+        "legacyUnknownKnowledgeRecords": 0,
+        "externalLifecycle": {
+          "runs": [],
+          "limit": 100,
+          "records": [],
+          "knownBefore": null,
+          "occurredBefore": "2026-12-13T21:49:27.253-06:00",
+          "sourceReported": true,
+          "grantsExecutionAuthority": false,
+          "unknownOccurrenceRecords": 0,
+          "unknownOccurrenceExcluded": true
+        }
+      }
+    },
+    "explicitCoverageBoundary": true,
+    "refusals": [
+      {
+        "label": "change retention",
+        "message": "workspace owner required"
+      },
+      {
+        "label": "create share",
+        "message": "workspace owner required"
+      }
+    ],
+    "redactedExport": {
+      "id": "72e92f4d-df46-4b79-a03f-41bff300300e",
+      "payloadHash": "edd0875fbea144f7545f86147a6717527910a1ab7d51ffe2dc4bcc967c71ab18",
+      "kid": "rc1-observation",
+      "verified": true,
+      "containsPrivatePrincipal": false
+    },
+    "evidenceExport": {
+      "status": 200,
+      "recordCount": 7
+    },
+    "predicates": {
+      "readOnlyMutationRefusal": true,
+      "authorizedScopedExport": true,
+      "historyCoverageBoundary": true
+    }
+  },
+  "localVerification": "LOCAL_PASS",
+  "evidenceClass": "ROLE_EXPORT_CONTROLS_WITH_ACTUAL_RETAINED_OBSERVATION_BOUNDARY",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Synthetic actor claims are fixtures, not a hosted login or human acceptance.",
+    "Loopback UI routing executes the actual server component/data loader and Next notFound boundary; no hydrated-browser journey is asserted.",
+    "The API exposes scoped retained observation bounds, a pre-coverage indicator and explicit completeness/purge limitations. This does not establish physical retention purge behavior.",
+    "No evidence was deleted. Physical retention purging is disabled; the probe uses the actual first recorded coverage, not configured retention days or an expired share."
+  ]
+}

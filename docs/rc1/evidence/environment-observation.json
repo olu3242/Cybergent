@@ -1,0 +1,391 @@
+{
+  "recordedAt": "2026-12-15T00:34:31.089Z",
+  "ownerFacingDate": "2026-12-14",
+  "timezone": "America/Chicago",
+  "method": "Connected metadata inventory and read-only HTTP; no secret values exported",
+  "cybergents": {
+    "projectId": "prj_wtRlB7v3EWRLMU8cOazlZuaaBh1X",
+    "teamId": "team_zNHlJbJHa4YZFwN4p9lcHzEH",
+    "projectName": "cybergents-staging",
+    "nodeVersion": "22.x",
+    "protection": {
+      "sso": {
+        "enabled": true,
+        "deploymentType": "all_except_custom_domains"
+      },
+      "password": {
+        "enabled": false,
+        "deploymentType": null
+      },
+      "trustedIps": {
+        "enabled": false,
+        "deploymentType": null,
+        "addresses": [],
+        "protectionMode": null
+      }
+    },
+    "deployment": {
+      "id": "dpl_HT4xGXUNmVctYr4ogAUZxsxe2pcJ",
+      "sha": "08d0c4f2b54e0f7f7d3c7d977d6f6b6704ed83cd",
+      "branch": "b01-consolidated",
+      "url": "cybergents-staging-a3guxq819-eduradiusllc.vercel.app",
+      "state": "READY",
+      "target": null
+    },
+    "health": {
+      "path": "/api/health",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "mode": "live",
+        "gatewayApi": false,
+        "time": "2026-12-15T00:21:23.021Z"
+      }
+    },
+    "variables": [
+      {
+        "name": "NEXT_PUBLIC_SITE_URL",
+        "targets": [
+          "production",
+          "preview",
+          "development"
+        ],
+        "classification": "public-or-config",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "NEXT_PUBLIC_SUPABASE_URL",
+        "targets": [
+          "preview",
+          "production",
+          "development"
+        ],
+        "classification": "public-or-config",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+        "targets": [
+          "preview",
+          "production",
+          "development"
+        ],
+        "classification": "public-or-config",
+        "valueValidation": "not decrypted or validated"
+      }
+    ]
+  },
+  "iway": {
+    "projectId": "prj_7uof3CdmN1QvzKxETkXvHjlrLjVm",
+    "teamId": "team_zNHlJbJHa4YZFwN4p9lcHzEH",
+    "projectName": "iway-auth-staging",
+    "nodeVersion": "24.x",
+    "protection": {
+      "sso": {
+        "enabled": false,
+        "deploymentType": null
+      },
+      "password": {
+        "enabled": false,
+        "deploymentType": null
+      },
+      "trustedIps": {
+        "enabled": false,
+        "deploymentType": null,
+        "addresses": [],
+        "protectionMode": null
+      }
+    },
+    "deployment": {
+      "id": "dpl_CGPijZSGvUc9o4JD3wRD7WW3qLZe",
+      "sha": "9ed3a76bc3ee2226bd87c07657a22734f08cba00",
+      "branch": "cybergents-w04-enforcement",
+      "url": "iway-auth-staging-o4wbb3aoz-eduradiusllc.vercel.app",
+      "state": "READY",
+      "target": null
+    },
+    "healthProbe": {
+      "path": "/api/health",
+      "status": 404,
+      "interpretation": "This path returned404; not proof of Operations runtime readiness"
+    },
+    "variables": [
+      {
+        "name": "IWAY_UAT_ACCOUNT_HELP_KEY",
+        "targets": [
+          "preview"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "IWAY_CAPTURE_STORAGE_APPROVED",
+        "targets": [
+          "preview"
+        ],
+        "classification": "public-or-config",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "IWAY_UAT_ACTIVATION_EXPIRES_AT",
+        "targets": [
+          "preview"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "IWAY_UAT_ACTIVATION_ROSTER",
+        "targets": [
+          "preview"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "IWAY_AUTH_ENABLED",
+        "targets": [
+          "preview"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "IWAY_UAT_ENABLED",
+        "targets": [
+          "preview"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "IWAY_AUTH_APPROVED_ORIGIN",
+        "targets": [
+          "preview"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "IWAY_AUTH_SCHEMA_APPROVED",
+        "targets": [
+          "preview"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "IWAY_UAT_SCHEMA_APPROVED",
+        "targets": [
+          "preview"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "IWAY_SUPABASE_PUBLISHABLE_KEY",
+        "targets": [
+          "preview"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "IWAY_SESSION_ENCRYPTION_KEY",
+        "targets": [
+          "preview"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "IWAY_AUTH_DATABASE_URL",
+        "targets": [
+          "preview"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "IWAY_UAT_DATABASE_URL",
+        "targets": [
+          "preview"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "IWAY_OPERATIONS_DATABASE_URL",
+        "targets": [
+          "preview"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "IWAY_STAGING_VERCEL_PROJECT_ID",
+        "targets": [
+          "preview"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "IWAY_AUTH_ORIGIN",
+        "targets": [
+          "preview"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "IWAY_AUTH_PROVIDER",
+        "targets": [
+          "preview"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "PORT",
+        "targets": [
+          "production"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "DATABASE_URL",
+        "targets": [
+          "production"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "PGSSL",
+        "targets": [
+          "production"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "SUPABASE_SERVICE_ROLE_KEY",
+        "targets": [
+          "production"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "SUPABASE_PROJECT_REF",
+        "targets": [
+          "production"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "OPENAI_API_KEY",
+        "targets": [
+          "production",
+          "preview"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "IWAY_AUTH_ORIGIN",
+        "targets": [
+          "production"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "IWAY_AUTH_PROVIDER",
+        "targets": [
+          "production"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "IWAY_AUTH_CLIENT_ID",
+        "targets": [
+          "production"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      },
+      {
+        "name": "IWAY_AUTH_CLIENT_SECRET",
+        "targets": [
+          "production"
+        ],
+        "classification": "secret",
+        "valueValidation": "not decrypted or validated"
+      }
+    ]
+  },
+  "supabase": {
+    "connectedAccountsChecked": 4,
+    "historicalCybergentsRef": "fnihmhirznwmvdvbmkbe",
+    "historicalProjectAccessible": false,
+    "replacementSelected": false,
+    "iwayUat": {
+      "ref": "zolwjyhbfsxbdwyiwkbt",
+      "postgresMajor": 17,
+      "publicTableCount": 0,
+      "migrationNames": [
+        {
+          "version": "20261011055816",
+          "name": "iway_early_access"
+        },
+        {
+          "version": "20261011060000",
+          "name": "registration_role_prerequisites"
+        },
+        {
+          "version": "20261011062148",
+          "name": "registration_login"
+        },
+        {
+          "version": "20261011174100",
+          "name": "operations_persistence_readiness"
+        },
+        {
+          "version": "20261011210552",
+          "name": "operations_active_principal_rls"
+        },
+        {
+          "version": "20261011220000",
+          "name": "operations_actor_evidence"
+        },
+        {
+          "version": "20261011221000",
+          "name": "operations_dispatcher_directory"
+        },
+        {
+          "version": "20261011222000",
+          "name": "operations_runtime_read_role"
+        },
+        {
+          "version": "20261126180726",
+          "name": "uat_authentication_runtime"
+        },
+        {
+          "version": "20261126201006",
+          "name": "uat_private_document_captures"
+        }
+      ]
+    },
+    "ownerDecision": "Leave hosted validation BLOCKED; never repurpose I-WAY-UAT or other application databases; no new project/costs authorized"
+  },
+  "limitations": [
+    "READY preview and health200 do not establish database/Auth/MFA/connector operational protection.",
+    "Owner explicitly withheld hosted enforcement pending a dedicated isolated project/account.",
+    "No hosted migrations, credential decryption/copying, test business mutations or provider calls were performed."
+  ]
+}

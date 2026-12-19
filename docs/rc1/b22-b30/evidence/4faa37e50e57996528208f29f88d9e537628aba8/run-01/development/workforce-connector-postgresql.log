@@ -1,0 +1,26 @@
+
+ RUN  v5.1.2 C:/Cdev/Cybergents TBD/cybergents
+
+ ✓ tests/workforce-program.e2e.test.ts (9 tests) 29412ms
+   ✓ B26–B30/B35 governed workforce program; controlled providers only (9)
+     ✓ maps12 logical duties to the same6 identities and keeps staff/private boundaries 2684ms
+     ✓ creates idempotent durable tasks on the existing queue and rejects evidence/scope expansion 4414ms
+     ✓ automatically hands policy analysis to assurance under current expiring controls and creates review-only proposals 3414ms
+     ✓ reserves bounded provider cost/tokens, persists exact usage provenance and denies duplicate dispatch 408ms
+     ✓ retains ambiguous provider reservations across cancellation and requires fresh-MFA reconciliation 451ms
+     ✓ keeps versioned subjective feedback immutable and binds cancellation to current task authority 463ms
+     ✓ quarantines repeated suspicious output and opens a bounded provider circuit without granting recovery authority 1463ms
+     ✓ returns finite authority no later than its exact lease/control and denies expired reservations without a call 748ms
+ ✓ tests/workforce.e2e.test.ts (4 tests) 10111ms
+   ✓ W07 governed specialist database workflow (deterministic fallback) (4)
+     ✓ refuses unauthorized role and cross-tenant evidence requests 389ms
+     ✓ executes a durable evidence-attributed fallback and preserves the original forensic evidence 1750ms
+     ✓ revoked specialist lifecycle fences queued work and prevents authority restoration under retired identities 920ms
+ ✓ tests/connector-current-authority.e2e.test.ts (5 tests) 5982ms
+
+ Test Files  3 passed (3)
+      Tests  18 passed (18)
+   Start at  20:59:47
+   Duration  49.42s (tests 95%, import 4%)
+
+JSON report written to C:/Cdev/Cybergents TBD/cybergents/.verification/b22-b30/workforce-connector-postgresql.json

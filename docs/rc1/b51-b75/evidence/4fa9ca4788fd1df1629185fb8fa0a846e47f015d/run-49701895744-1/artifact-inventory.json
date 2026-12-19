@@ -1,0 +1,277 @@
+{
+  "source": "4fa9ca4788fd1df1629185fb8fa0a846e47f015d",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "run": 49701895744,
+  "attempt": 1,
+  "status": "FAILED",
+  "businessAssertions": "PASSED",
+  "scopedSurfaces": "PASSED",
+  "publicBrowser": "PASSED 4 views desktop/mobile",
+  "scopedBrowser": "FAILED Passports mobile overflow",
+  "baseDirectory": "docs/rc1/b51-b75/evidence/4fa9ca4788fd1df1629185fb8fa0a846e47f015d/run-49701895744-1",
+  "recordedAt": "2026-12-16T02:37:05.444Z",
+  "fileCount": 52,
+  "selfExcluded": true,
+  "artifacts": [
+    {
+      "file": "browser-vitest.json",
+      "bytes": 3090,
+      "sha256": "f5f298bb328b5a7ed8e8218b593cc8921e96400153c360872b1596899ac70305"
+    },
+    {
+      "file": "browser/B51-cancellation-probe/capture-cleanup.json",
+      "bytes": 257,
+      "sha256": "ac50d44f8b105280c69bfa1fd7368ef709c18112b87169305d349d63c6655486"
+    },
+    {
+      "file": "browser/B51-cancellation-probe/capture-failure.json",
+      "bytes": 235,
+      "sha256": "2cfb7eb3a9f1ae040c7fd763759cf7a981ce6666f9c1ff3aba39fdcef7172051"
+    },
+    {
+      "file": "browser/B51-cancellation-probe/expected-cancellation-result.json",
+      "bytes": 884,
+      "sha256": "3129873f654707196fd60e5cf63863faed01e1f6408412be293d047eecc7961d"
+    },
+    {
+      "file": "browser/B52/billing-mobile.png",
+      "bytes": 122438,
+      "sha256": "438948e1859e18ae859426553503a090b3d71c82a3f2d8299d18a005265e38d5"
+    },
+    {
+      "file": "browser/B52/billing.html",
+      "bytes": 57405,
+      "sha256": "50bf1f6e4e112201741a809bd49e562946435b90246765f5290a9575cad509e3"
+    },
+    {
+      "file": "browser/B52/billing.png",
+      "bytes": 195033,
+      "sha256": "6dfbb214a9a5bdaf8aac987a14f28c15c427fbe9f629a535530e916f501f9c75"
+    },
+    {
+      "file": "browser/B52/billing.result.json",
+      "bytes": 2670,
+      "sha256": "17898c9f7659687dc605fbc8bc3e35c27566f3b180ea3d45079f9ec9bbde68da"
+    },
+    {
+      "file": "browser/B52/capture-cleanup.json",
+      "bytes": 249,
+      "sha256": "91d6d46c41438b2d0ccdcf0f9ac15ec38eb5608c4001689666c33464e1edf2a2"
+    },
+    {
+      "file": "browser/B52/capture-failure.json",
+      "bytes": 249,
+      "sha256": "a815ae4324fdc266cf48683abebfeba95d3729ee3e815a427d147f2933e15261"
+    },
+    {
+      "file": "browser/B52/integrations-mobile.png",
+      "bytes": 249530,
+      "sha256": "c7ec7e9a34d322a26488f7c40ab85c0582ef84e84a825b99bb430a4fc2cc5b53"
+    },
+    {
+      "file": "browser/B52/integrations.html",
+      "bytes": 72809,
+      "sha256": "b0af40bf952336cd6cd5fe9364b68fb7d014e476fa4ce8068881f1947ec0735c"
+    },
+    {
+      "file": "browser/B52/integrations.png",
+      "bytes": 330698,
+      "sha256": "3f954cf52814e8131845a4b39f5f2012b216df0ec1627bf3d8aaf406d8f45515"
+    },
+    {
+      "file": "browser/B52/integrations.result.json",
+      "bytes": 2694,
+      "sha256": "d0f7d9e38fc040036206bad6fc4d01b440c11c1574f77e8ff3e3f45c43f87c62"
+    },
+    {
+      "file": "browser/B52/onboarding-mobile.png",
+      "bytes": 537046,
+      "sha256": "82c983c0f78e96493007a4404ff0e03a8525f154c47233f8d10d2352657140af"
+    },
+    {
+      "file": "browser/B52/onboarding-monitoring-mobile.png",
+      "bytes": 536473,
+      "sha256": "388d690d49861a71ed7f14d6c51f63b828b4a59cb0cf047b42962dc3be752db1"
+    },
+    {
+      "file": "browser/B52/onboarding-monitoring.html",
+      "bytes": 95498,
+      "sha256": "d34769767f884cd5d79024053362a7c9188894c583d2c98c2faeeb548fcb7710"
+    },
+    {
+      "file": "browser/B52/onboarding-monitoring.png",
+      "bytes": 595425,
+      "sha256": "17b188e7141bbbedf0520f99107d950cd336b3aaec18d8dc9e2ed5bb97a1838e"
+    },
+    {
+      "file": "browser/B52/onboarding-monitoring.result.json",
+      "bytes": 2726,
+      "sha256": "95c7b923d8d81bf1d81bd5eccea9946a08c3d37d81f6f95ea3cafa6aa7a6f255"
+    },
+    {
+      "file": "browser/B52/onboarding.html",
+      "bytes": 97345,
+      "sha256": "8f2f085214164cc868fa6fdd04ec4eec9db0b018b84f73f70534eb440f412887"
+    },
+    {
+      "file": "browser/B52/onboarding.png",
+      "bytes": 590616,
+      "sha256": "564f91980ca961f20b43d99cf3e1e62124170398d64bb270eb1c231caba66147"
+    },
+    {
+      "file": "browser/B52/onboarding.result.json",
+      "bytes": 2683,
+      "sha256": "6fadfd641774cdf7942a39b5343840b754f7cbcb85782e29b68b6beaa219c91a"
+    },
+    {
+      "file": "browser/B52/passports.html",
+      "bytes": 59632,
+      "sha256": "c5ed820ab1a5bd056c1b401a62563f988346b1143b4fe2ba5445426a403f44a2"
+    },
+    {
+      "file": "browser/B52/passports.png",
+      "bytes": 179490,
+      "sha256": "e98958a3ad49ad1ce532c46f8baa22c707f0b16c7b09d4cbe1bbab8862377b40"
+    },
+    {
+      "file": "browser/B52/settings-mobile.png",
+      "bytes": 291583,
+      "sha256": "54eed568cffc4ca6b59d090e85586020ab2fe9525dab241ef0b5349de5f3db02"
+    },
+    {
+      "file": "browser/B52/settings.html",
+      "bytes": 74548,
+      "sha256": "a338f211ab2d6442ac7aeebb0222fcb6efa3fb70b912a616d0c19f70f9a7aa72"
+    },
+    {
+      "file": "browser/B52/settings.png",
+      "bytes": 362983,
+      "sha256": "786a5957c0f784d40b08f46a2b0bc0a1689d22ced996ffa6cdcd229839206c2e"
+    },
+    {
+      "file": "browser/B52/settings.result.json",
+      "bytes": 2660,
+      "sha256": "08c6f85c1b6096d15b61dd47f0d896777f516f756b3d61cf7c35a59ed8a67802"
+    },
+    {
+      "file": "browser/B52/support-mobile.png",
+      "bytes": 92819,
+      "sha256": "67458d828ae295c3e1544bb386d692920c1fd612484984656ad5b8f1ec5af981"
+    },
+    {
+      "file": "browser/B52/support.html",
+      "bytes": 58037,
+      "sha256": "a7d27065012983afc0a291c616fc539baa63e4677694f3e57b59e202d27ac2cb"
+    },
+    {
+      "file": "browser/B52/support.png",
+      "bytes": 180795,
+      "sha256": "09b5b10e734985a00de64bb740e05df5d53cbbb9e30f1da8c0fb455256d7d21e"
+    },
+    {
+      "file": "browser/B52/support.result.json",
+      "bytes": 2627,
+      "sha256": "e036c76db95d46279ba8370ba1f268d53c17ce05ee7f736767619d2563769591"
+    },
+    {
+      "file": "browser/B52/workforce-mobile.png",
+      "bytes": 299375,
+      "sha256": "bfc79abdfa8495654166f094818f2e0bb1676d81d6f08411aebd1a88fab690b7"
+    },
+    {
+      "file": "browser/B52/workforce.html",
+      "bytes": 74896,
+      "sha256": "55d796910d40dfcbe5c6f5eab23c2d538c7b71e1578a543f732bf59d9089c778"
+    },
+    {
+      "file": "browser/B52/workforce.png",
+      "bytes": 360432,
+      "sha256": "7c7b41ed5d070617eb4df72a435944c990ff8793b7e5b628eb221d175ff5bf96"
+    },
+    {
+      "file": "browser/B52/workforce.result.json",
+      "bytes": 2662,
+      "sha256": "b70f1447f71a37cd052b61b041e6e463f72dc09a3763aa26b192719bcb6ab975"
+    },
+    {
+      "file": "github-run-state.json",
+      "bytes": 3444,
+      "sha256": "e18e20d17b11fa8d7200e32316287e9f99a1e67aa7ce26d08812f56c96ec2a62"
+    },
+    {
+      "file": "public-browser/landing-mobile.png",
+      "bytes": 1110141,
+      "sha256": "b1a7cc7898fdeb2b3f1648fabf4e07cecf981cabea6e3ed4a6a3ceae77b09214"
+    },
+    {
+      "file": "public-browser/landing.png",
+      "bytes": 1313293,
+      "sha256": "edc796e32b278a03ebb5e7dbd330579f60eca638de516e33d28582ef19ca101e"
+    },
+    {
+      "file": "public-browser/landing.result.json",
+      "bytes": 1223,
+      "sha256": "51480c758987924179736a358f83dbe4af6f5f8085981293e9487102e7952b2c"
+    },
+    {
+      "file": "public-browser/next-runtime.log",
+      "bytes": 143,
+      "sha256": "fdde52852dab6310b27b91f7234ee8e33dc2d43bcea359307156184a244a7c16"
+    },
+    {
+      "file": "public-browser/not-found-mobile.png",
+      "bytes": 24734,
+      "sha256": "437acbc5157ca60c91fb688b8c745b5a941e4cad3a735b90537a32aff61f2d9e"
+    },
+    {
+      "file": "public-browser/not-found.png",
+      "bytes": 28734,
+      "sha256": "af08a45520bc35914375f6062f3391d5de208033d088362545132e57c6659d9c"
+    },
+    {
+      "file": "public-browser/not-found.result.json",
+      "bytes": 1177,
+      "sha256": "93d4effd921a5a7174a6e572d2b57307471940178c585d6fe094da50568de16c"
+    },
+    {
+      "file": "public-browser/onboarding-unavailable-mobile.png",
+      "bytes": 36063,
+      "sha256": "fe61d07fc793c432cd7832a8393efe148e0a90fab6dfbb94e21bb4f4dc0d6e3b"
+    },
+    {
+      "file": "public-browser/onboarding-unavailable.png",
+      "bytes": 47338,
+      "sha256": "8c4db5683fc430f86c193fe042fe3e05dd0cdad94ee5fda69f357463cbbebae5"
+    },
+    {
+      "file": "public-browser/onboarding-unavailable.result.json",
+      "bytes": 1181,
+      "sha256": "d14bea1eb6818587e5d6f4685a5b11055bb33196f5b1ce910a3a2f2e26a229ba"
+    },
+    {
+      "file": "public-browser/public-browser-result.json",
+      "bytes": 7174,
+      "sha256": "f3b689d6a92181f7a463e3b22b397ce4cee2fd10040b58a22f4a20a6b030da8f"
+    },
+    {
+      "file": "public-browser/sign-in-mobile.png",
+      "bytes": 35994,
+      "sha256": "42f43214eaa0a9aa21318f89e15bf1b8c54cd0071bea89be2d93b728fedb6639"
+    },
+    {
+      "file": "public-browser/sign-in.png",
+      "bytes": 57249,
+      "sha256": "1b4276ca2eabdc49375c761488f6147503e843db3a7f5161fcacd51238887ce0"
+    },
+    {
+      "file": "public-browser/sign-in.result.json",
+      "bytes": 1139,
+      "sha256": "7d65dc3a69afd56555920085275c8353018a73c852b7fec6e692154e9e7326cf"
+    },
+    {
+      "file": "synthetic-smb-service.json",
+      "bytes": 224330,
+      "sha256": "81c67abd0a6864ee043fc19be009fa5ad28f550b3c8f9dad54fb1818e02d1945"
+    }
+  ]
+}

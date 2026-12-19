@@ -1,0 +1,274 @@
+
+> cybergents@0.2.0 verify
+> npm run verify:baseline && npm run verify:sdk && npm run typecheck && npm run test && npm run test:db && npm run build
+
+
+> cybergents@0.2.0 verify:baseline
+> node scripts/check-kit.js && node scripts/check-tokens.js
+
+OK: R01-R18 all have tests (37 test rows; all NOT RUN)
+OK: 14 tokens in sync
+
+> cybergents@0.2.0 verify:sdk
+> node scripts/build-connector-sdk.mjs --check
+
+Connector SDK matches its authoritative source.
+
+> cybergents@0.2.0 typecheck
+> tsc --noEmit
+
+
+> cybergents@0.2.0 test
+> vitest run --reporter=default --reporter=json --outputFile=.verification/regression-default.json
+
+
+ RUN  v5.1.2 C:/Cdev/Cybergents TBD/cybergents
+
+ ✓ tests/performance.e2e.test.ts (3 tests) 7681ms
+   ✓ W09/W10 controlled performance observations (3)
+     ✓ measures real workflow assessment, containment, revocation and durable notification creation 379ms
+ ✓ tests/reliability.test.ts (9 tests) 7906ms
+ ✓ tests/audit-package.test.ts (8 tests) 10260ms
+   ✓ signed accountability packages (4)
+     ✓ verifies through the standalone public-key CLI and rejects a modified exported file 1736ms
+ ✓ tests/workflow.e2e.test.ts (20 tests) 10390ms
+   ✓ 2-4 · gateway submits, two independent reviewers approve, gateway reports, evidence links it all (4)
+     ✓ puts the synthetic invoice export on hold under the active policy version 562ms
+   ✓ 5 · negative cases (9)
+     ✓ blocks after a delegation expires or is revoked, and when the agent is suspended 591ms
+ ✓ tests/scoped-consent.e2e.test.ts (8 tests) 8381ms
+ ✓ tests/security-operations.e2e.test.ts (7 tests) 8061ms
+   ✓ W03/W05 integrated security operations on PostgreSQL migrations (7)
+     ✓ blocks protected operations before current assessment and preserves four separate classifications 490ms
+ ✓ tests/workforce.e2e.test.ts (4 tests) 6746ms
+   ✓ W07 governed specialist database workflow (deterministic fallback) (4)
+     ✓ executes a durable evidence-attributed fallback and preserves the original forensic evidence 459ms
+ ✓ tests/reconciled-golden.e2e.test.ts (2 tests) 7290ms
+   ✓ reconciled golden scenarios with meaningful joined workflows (2)
+     ✓ GS21 propagates attributed provider compromise only to explicit current dependencies in the same tenant/source and handles expiry/revocation 1192ms
+ ↓ tests/postgres-concurrency.test.ts (2 tests | 2 skipped)
+ ✓ tests/transaction-aggregation.e2e.test.ts (9 tests | 1 skipped) 7690ms
+   ✓ W04 cumulative transaction admission (synthetic PostgreSQL records) (9)
+     ✓ aggregates different agents representing the same principal and rechecks already-reserved actions before a claim 432ms
+ ✓ tests/governed-assignments.e2e.test.ts (9 tests | 1 skipped) 8263ms
+   ✓ R02/R06 governed assignments, immutable revisions and ancestor hard budgets (9)
+     ✓ material revision invalidates old actions and preserves spending across stable assignment revisions 361ms
+ ✓ tests/escalation.e2e.test.ts (13 tests) 7169ms
+   ✓ policy escalation settings (2)
+     ✓ publishes escalation as part of the versioned, digested policy 430ms
+ ✓ tests/supply-chain.e2e.test.ts (6 tests) 7403ms
+ ✓ tests/layered-authorization.e2e.test.ts (8 tests) 7756ms
+ ✓ tests/passport-discovery.test.ts (7 tests) 6041ms
+ ✓ tests/handshake-db.e2e.test.ts (6 tests) 5362ms
+stderr | tests/iway-enforcement.e2e.test.ts > W04/W10 actual local I-WAY enforcement (requires the independent checkout) > authenticates telemetry, holds for independent approvals, mutates once, persists a real receipt, and contains a subsequent threat
+controlled HTTP /api/v1/requests/REQ-103/outcome 503 {"error":"controlled delivery outage"}
+
+ ✓ tests/iway-enforcement.e2e.test.ts (4 tests) 8360ms
+   ✓ W04/W10 actual local I-WAY enforcement (requires the independent checkout) (4)
+     ✓ enforces a second independent application's real SQLite mutation using the universal SDK 399ms
+     ✓ authenticates telemetry, holds for independent approvals, mutates once, persists a real receipt, and contains a subsequent threat 467ms
+     ✓ cryptographically verifies an unknown external identity, denies missing authority, then enforces signed delegated execution in I-WAY 393ms
+ ✓ tests/connection-scope.e2e.test.ts (6 tests) 5594ms
+   ✓ W08/W09 immutable connection-bound gateway authority (6)
+     ✓ does not confuse fresh attempted decisions or another source's telemetry with fresh bound-source discovery 405ms
+ ✓ tests/handshake-route.e2e.test.ts (4 tests) 5403ms
+ ✓ tests/commercial.e2e.test.ts (8 tests) 5203ms
+ ✓ tests/handshake.test.ts (7 tests) 74ms
+ ✓ tests/metadata-security.test.ts (2 tests) 64ms
+ ✓ tests/integration-adapter.test.ts (10 tests) 70ms
+ ✓ tests/engine.test.ts (18 tests) 67ms
+ ✓ tests/governance-ingress.test.ts (3 tests) 52ms
+ ✓ tests/approval-freshness.test.ts (5 tests) 22ms
+ ✓ tests/workflow-fairness.e2e.test.ts (6 tests | 1 skipped) 5016ms
+ ✓ tests/installation-billing.test.ts (4 tests) 61ms
+ ✓ tests/supply-chain.test.ts (4 tests) 25ms
+ ✓ tests/handshake-fetch.test.ts (6 tests) 29ms
+ ✓ tests/workforce.test.ts (5 tests) 27ms
+ ✓ tests/personas.test.ts (1 test) 7ms
+ ✓ tests/audit-classifications.test.ts (1 test) 7ms
+ ✓ tests/temporal-activity.e2e.test.ts (3 tests) 4373ms
+
+ Test Files  33 passed | 1 skipped (34)
+      Tests  213 passed | 5 skipped (218)
+   Start at  17:38:57
+   Duration  47.89s (tests 86%, import 11%, transform 2%)
+
+    Isolate  34 workers spawned · ~425ms startup each (spawn + environment, per file)
+             at least ~3.19s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Cdev/Cybergents TBD/cybergents/.verification/regression-default.json
+
+> cybergents@0.2.0 test:db
+> node scripts/verify-migrations.mjs
+
+applied 20261204000659_core.sql
+applied 20261204001255_hardening.sql
+applied 20261204010307_admin_console.sql
+applied 20261204010413_admin_fk_indexes.sql
+applied 20261204013434_operational_reliability.sql
+applied 20261204013443_rate_bucket_pruning.sql
+applied 20261204030103_workflow_os.sql
+applied 20261204111848_gateway_resume.sql
+applied 20261214150000_discovery_lifecycle.sql
+applied 20261214152000_security_passport.sql
+applied 20261214153000_vertical1_passports.sql
+applied 20261214154000_external_handshake.sql
+applied 20261214160000_w01_passport_discovery.sql
+applied 20261214161000_handshake_hardening.sql
+applied 20261214162000_continuous_posture.sql
+applied 20261214163000_execution_grants.sql
+applied 20261214163100_mfa_future_rejection.sql
+applied 20261214163200_ingestion_rate_limits.sql
+applied 20261214165000_accountability_audits.sql
+applied 20261214165100_governed_workforce.sql
+applied 20261214165200_installation_commercial.sql
+applied 20261214165300_layered_authorization.sql
+applied 20261214165400_supply_chain_intelligence.sql
+applied 20261214170000_transaction_aggregation.sql
+applied 20261214171000_reported_receipts.sql
+applied 20261214172000_workflow_queue_fairness.sql
+applied 20261214173000_scoped_consent.sql
+applied 20261214174000_connection_bound_keys.sql
+applied 20261214175000_authenticated_telemetry_freshness.sql
+applied 20261214224341_originating_authority_binding.sql
+applied 20261214225536_provider_dependency_reassessment.sql
+applied 20261214225620_governed_assignments.sql
+applied 20261214230130_temporal_activity_views.sql
+applied 20261214232218_independent_finality_attestations.sql
+tenancy
+  ✓ member sees only own workspace
+  ✓ other tenant cannot read policies
+  ✓ anon has no table access
+  ✓ anon cannot read leads
+  ✓ slug 'demo' is reserved
+  ✓ anon cannot create workspaces
+  ✓ anon cannot read member security
+  ✓ direct table writes are refused, even for owners (admin functions only)
+  ✓ starter policy v1 active with 4 rules
+  ✓ active policy rules are immutable, even to the table owner
+discovery ingestion
+  ✓ authenticated discovery creates agent and security findings
+  ✓ duplicate discovery ingestion is replayed
+  ✓ discovery events are deduplicated
+  ✓ unmanaged and excessive-permission findings are recorded
+security passport
+  ✓ unreviewed organization remains OV-0
+  ✓ submitted organization evidence cannot assert verification
+  ✓ organization evidence cannot be self-approved
+  ✓ a distinct authorized reviewer can verify organizational evidence
+external handshake
+  ✓ replayed external credential and proof rejected atomically
+  ✓ verified external identity can carry explicit delegation
+  ✓ replay creates no duplicate identity or authority records
+decision → approval → outcome
+  ✓ users cannot record decisions directly
+  ✓ review_required is put on hold
+  ✓ idempotency key replays the same request
+  ✓ one notification per approver role
+  ✓ vote without fresh MFA is refused
+  ✓ AAL2 with a stale TOTP check is refused
+  ✓ vote for a different binding is refused
+  ✓ other tenant cannot vote
+  ✓ first approval keeps the hold (1 of 2)
+  ✓ same person cannot fill a second slot, even holding both roles
+  ✓ second independent approval approves
+  ✓ executing a different payload voids the request
+  ✓ unconfirmed outcome is recorded as unknown, never success
+  ✓ blocked protected request opens incident; local block ≠ provider revocation
+  ✓ a confirmed outcome is recorded after two approvals
+  ✓ request evidence links the decision, two distinct approvals, and outcome receipt
+evidence integrity
+  ✓ evidence rows form a hash chain
+  ✓ evidence is append-only
+  ✓ events are append-only
+  ✓ other tenant cannot read evidence
+  ✓ member security lists MFA readiness
+
+All database checks passed.
+{"namedDatabaseChecks":42,"backend":"PGlite"}
+
+> cybergents@0.2.0 build
+> next build
+
+   ▲ Next.js 15.5.29
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 19.1s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/16) ...
+   Generating static pages (4/16) 
+   Generating static pages (8/16) 
+   Generating static pages (12/16) 
+ ✓ Generating static pages (16/16)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                                    Size  First Load JS
+┌ ƒ /                                                       59.1 kB         172 kB
+├ ƒ /_not-found                                               224 B         103 kB
+├ ƒ /.well-known/cybergents-passport-jwks.json                224 B         103 kB
+├ ƒ /api/early-access                                         224 B         103 kB
+├ ƒ /api/health                                               224 B         103 kB
+├ ƒ /api/internal/reliability                                 224 B         103 kB
+├ ƒ /api/v1/audit-shares/[token]                              224 B         103 kB
+├ ƒ /api/v1/billing/events                                    224 B         103 kB
+├ ƒ /api/v1/connections/[id]/check                            224 B         103 kB
+├ ƒ /api/v1/decisions                                         224 B         103 kB
+├ ƒ /api/v1/discovery/events                                  224 B         103 kB
+├ ƒ /api/v1/handshake                                         224 B         103 kB
+├ ƒ /api/v1/reconciliation/no-effect                          224 B         103 kB
+├ ƒ /api/v1/requests/[ref]/outcome                            224 B         103 kB
+├ ƒ /api/v1/requests/[ref]/resume                             224 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/activity                        224 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/admin/[op]                      224 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/aggregation                     224 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/assignments                     224 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/audit                           224 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/consent                         224 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/evidence                        224 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/findings                        224 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/installation                    224 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/issuers                         224 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/organizations                   224 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/outcome-verifiers               224 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/passports/[stableId]            224 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/passports/[stableId]/export     224 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/requests/[ref]/authorization    224 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/requests/[ref]/votes            224 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/security                        224 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/service                         224 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/specialists                     224 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/supply-chain                    224 B         103 kB
+├ ƒ /auth/callback                                            224 B         103 kB
+├ ƒ /auth/signout                                             224 B         103 kB
+├ ƒ /login                                                  1.39 kB         186 kB
+├ ƒ /onboarding                                               168 B         106 kB
+├ ƒ /w                                                        168 B         106 kB
+├ ƒ /w/[workspace]                                            224 B         103 kB
+├ ƒ /w/[workspace]/activity                                 5.42 kB         122 kB
+├ ƒ /w/[workspace]/agents                                   3.05 kB         160 kB
+├ ƒ /w/[workspace]/agents/[agentId]                           14 kB         237 kB
+├ ƒ /w/[workspace]/approvals                                  199 B         123 kB
+├ ƒ /w/[workspace]/approvals/[ref]                          6.51 kB         201 kB
+├ ƒ /w/[workspace]/automations                              1.43 kB         124 kB
+├ ƒ /w/[workspace]/evidence                                 2.76 kB         126 kB
+├ ƒ /w/[workspace]/incidents                                2.08 kB         125 kB
+├ ƒ /w/[workspace]/integrations                             7.65 kB         155 kB
+├ ƒ /w/[workspace]/keys                                     10.2 kB         127 kB
+├ ƒ /w/[workspace]/notifications                              199 B         123 kB
+├ ƒ /w/[workspace]/overview                                   195 B         123 kB
+├ ƒ /w/[workspace]/people                                     199 B         123 kB
+├ ƒ /w/[workspace]/policies                                 10.6 kB         235 kB
+├ ƒ /w/[workspace]/setup                                    9.47 kB         126 kB
+└ ƒ /w/[workspace]/verification                             8.46 kB         125 kB
++ First Load JS shared by all                                103 kB
+  ├ chunks/1255-b84741b894bb9354.js                         46.6 kB
+  ├ chunks/4bd1b696-f785427dddbba9fb.js                     54.2 kB
+  └ other shared chunks (total)                                2 kB
+
+
+ƒ Middleware                                                96.2 kB
+
+ƒ  (Dynamic)  server-rendered on demand
+

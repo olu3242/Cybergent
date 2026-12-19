@@ -1,0 +1,53 @@
+{
+  "name": "sign-in",
+  "path": "/login",
+  "status": 200,
+  "text": "Sign in to your workspace",
+  "observedStatus": 200,
+  "url": "https://cybergents-staging-9el6lkwtl-eduradiusllc.vercel.app/login",
+  "fonts": [
+    {
+      "family": "Instrument Sans Variable",
+      "loaded": true
+    },
+    {
+      "family": "Bricolage Grotesque Variable",
+      "loaded": true
+    }
+  ],
+  "observations": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "reveals": {
+        "observed": 0,
+        "settled": 0
+      },
+      "horizontalOverflow": false,
+      "axeViolations": 0,
+      "axePasses": 17,
+      "axeIncomplete": 1,
+      "screenshot": "sign-in.png",
+      "sha256": "9ee0dbbdb301a347574c8985c51d2aac7c83e820d7c14d3815a53b854e7396c3"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "reveals": {
+        "observed": 0,
+        "settled": 0
+      },
+      "horizontalOverflow": false,
+      "axeViolations": 0,
+      "axePasses": 17,
+      "axeIncomplete": 1,
+      "screenshot": "sign-in-mobile.png",
+      "sha256": "8b6916d3969a4d5cf07ac3e5fadc88ed83350a25d5fc25c4b02647222b946aea"
+    }
+  ],
+  "pageErrors": []
+}

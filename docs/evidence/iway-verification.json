@@ -1,0 +1,19 @@
+{
+  "recordedAt": "2026-12-14T23:30:19.0652651Z",
+  "repository": "olu3242/I-WAY",
+  "branch": "cybergents-w04-enforcement",
+  "commit": "9ed3a76bc3ee2226bd87c07657a22734f08cba00",
+  "command": "npm run verify",
+  "passed": 789,
+  "failed": 0,
+  "skipped": 0,
+  "sourceChecks": "passed",
+  "siteBuild": "passed",
+  "automatedIpScan": "passed; human review remains required",
+  "siteContracts": "passed",
+  "rawLocalLogSha256": "03400cb2638c19dbc8010cc8b81a24e790f6face17dcff77bff7900e8f984cf0",
+  "draftReview": "https://github.com/olu3242/I-WAY/pull/28",
+  "limitations": [
+    "Local isolated synthetic execution only. No hosted conformance, external independent security assessment or production release."
+  ]
+}

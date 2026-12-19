@@ -1,0 +1,1110 @@
+{
+  "source": "4faa37e50e57996528208f29f88d9e537628aba8",
+  "deploymentId": "dpl_H9shXe6y1Nd9KFCAAB8ushTGnPze",
+  "events": [
+    {
+      "created": 1797565395397,
+      "date": 1797565395397,
+      "type": "stdout",
+      "text": "Running build in Washington, D.C., USA (East) – iad1",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565395398,
+      "date": 1797565395398,
+      "type": "stdout",
+      "text": "Build machine configuration: 2 cores, 8 GB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565395450,
+      "date": 1797565395450,
+      "type": "stdout",
+      "text": "Cloning github.com/olu3242/Cybergent (Branch: b01-consolidated, Commit: 4faa37e)",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565399526,
+      "date": 1797565399526,
+      "type": "stdout",
+      "text": "Cloning completed: 4.076s",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565399632,
+      "date": 1797565399632,
+      "type": "stdout",
+      "text": "Restored build cache from previous deployment (E4KiGJYXjNMEH7b2hSPmheqKXMdc)",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565400266,
+      "date": 1797565400266,
+      "type": "stdout",
+      "text": "Running \"vercel build\"",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565400277,
+      "date": 1797565400277,
+      "type": "stderr",
+      "text": "Vercel CLI 69.2.0",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565400739,
+      "date": 1797565400739,
+      "type": "stderr",
+      "text": "Warning: Detected \"engines\": { \"node\": \">=20\" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version",
+      "level": "warning",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565400756,
+      "date": 1797565400756,
+      "type": "stdout",
+      "text": "Installing dependencies...",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565401242,
+      "date": 1797565401242,
+      "type": "stderr",
+      "text": "npm warn Unknown env config \"cache-dir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.",
+      "level": "warning",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565401766,
+      "date": 1797565401766,
+      "type": "stdout",
+      "text": "",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565401766,
+      "date": 1797565401766,
+      "type": "stdout",
+      "text": "up to date in 874ms",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565401767,
+      "date": 1797565401767,
+      "type": "stdout",
+      "text": "",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565401767,
+      "date": 1797565401767,
+      "type": "stdout",
+      "text": "165 packages are looking for funding",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565401767,
+      "date": 1797565401767,
+      "type": "stdout",
+      "text": "  run `npm fund` for details",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565401803,
+      "date": 1797565401803,
+      "type": "stdout",
+      "text": "Detected Next.js version: 15.5.29",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565401810,
+      "date": 1797565401810,
+      "type": "stdout",
+      "text": "Running \"npm run build\"",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565401924,
+      "date": 1797565401924,
+      "type": "stderr",
+      "text": "npm warn Unknown env config \"cache-dir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.",
+      "level": "warning",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565401940,
+      "date": 1797565401940,
+      "type": "stdout",
+      "text": "",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565401940,
+      "date": 1797565401940,
+      "type": "stdout",
+      "text": "> cybergents@0.2.0 build",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565401940,
+      "date": 1797565401940,
+      "type": "stdout",
+      "text": "> next build",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565401940,
+      "date": 1797565401940,
+      "type": "stdout",
+      "text": "",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565403299,
+      "date": 1797565403299,
+      "type": "stdout",
+      "text": "   ▲ Next.js 15.5.29",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565403299,
+      "date": 1797565403299,
+      "type": "stdout",
+      "text": "",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565403339,
+      "date": 1797565403339,
+      "type": "stdout",
+      "text": "   Creating an optimized production build ...",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565415479,
+      "date": 1797565415479,
+      "type": "stdout",
+      "text": " ✓ Compiled successfully in 9.1s",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565415482,
+      "date": 1797565415482,
+      "type": "stdout",
+      "text": "   Linting and checking validity of types ...",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565436111,
+      "date": 1797565436111,
+      "type": "stdout",
+      "text": "   Collecting page data ...",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565438144,
+      "date": 1797565438144,
+      "type": "stdout",
+      "text": "   Generating static pages (0/19) ...",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565439184,
+      "date": 1797565439184,
+      "type": "stdout",
+      "text": "   Generating static pages (4/19) \r",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565439185,
+      "date": 1797565439185,
+      "type": "stdout",
+      "text": "   Generating static pages (9/19) \r",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565439185,
+      "date": 1797565439185,
+      "type": "stdout",
+      "text": "   Generating static pages (14/19) \r",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565439185,
+      "date": 1797565439185,
+      "type": "stdout",
+      "text": " ✓ Generating static pages (19/19)",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565440344,
+      "date": 1797565440344,
+      "type": "stdout",
+      "text": "   Finalizing page optimization ...",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565440346,
+      "date": 1797565440346,
+      "type": "stdout",
+      "text": "   Collecting build traces ...",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448094,
+      "date": 1797565448094,
+      "type": "stdout",
+      "text": "",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448108,
+      "date": 1797565448108,
+      "type": "stdout",
+      "text": "Route (app)                                                    Size  First Load JS",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448109,
+      "date": 1797565448109,
+      "type": "stdout",
+      "text": "┌ ƒ /                                                         63 kB         169 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448109,
+      "date": 1797565448109,
+      "type": "stdout",
+      "text": "├ ƒ /_not-found                                               239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448109,
+      "date": 1797565448109,
+      "type": "stdout",
+      "text": "├ ƒ /.well-known/cybergents-passport-jwks.json                239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448109,
+      "date": 1797565448109,
+      "type": "stdout",
+      "text": "├ ƒ /api/early-access                                         239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448109,
+      "date": 1797565448109,
+      "type": "stdout",
+      "text": "├ ƒ /api/health                                               239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448110,
+      "date": 1797565448110,
+      "type": "stdout",
+      "text": "├ ƒ /api/internal/reliability                                 239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448111,
+      "date": 1797565448111,
+      "type": "stdout",
+      "text": "├ ƒ /api/v1/audit-shares/[token]                              239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448111,
+      "date": 1797565448111,
+      "type": "stdout",
+      "text": "├ ƒ /api/v1/billing/events                                    239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448111,
+      "date": 1797565448111,
+      "type": "stdout",
+      "text": "├ ƒ /api/v1/connections/[id]/check                            239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448111,
+      "date": 1797565448111,
+      "type": "stdout",
+      "text": "├ ƒ /api/v1/decisions                                         239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448111,
+      "date": 1797565448111,
+      "type": "stdout",
+      "text": "├ ƒ /api/v1/discovery/events                                  239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448111,
+      "date": 1797565448111,
+      "type": "stdout",
+      "text": "├ ƒ /api/v1/handshake                                         239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448111,
+      "date": 1797565448111,
+      "type": "stdout",
+      "text": "├ ƒ /api/v1/lifecycle/events                                  239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    "[28 items omitted]",
+    {
+      "created": 1797565448114,
+      "date": 1797565448114,
+      "type": "stdout",
+      "text": "├ ƒ /api/v1/workspaces/[slug]/supply-chain                    239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448114,
+      "date": 1797565448114,
+      "type": "stdout",
+      "text": "├ ƒ /auth/callback                                            239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448114,
+      "date": 1797565448114,
+      "type": "stdout",
+      "text": "├ ƒ /auth/signout                                             239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448114,
+      "date": 1797565448114,
+      "type": "stdout",
+      "text": "├ ƒ /login                                                  1.33 kB         185 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448114,
+      "date": 1797565448114,
+      "type": "stdout",
+      "text": "├ ƒ /onboarding                                               171 B         106 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448114,
+      "date": 1797565448114,
+      "type": "stdout",
+      "text": "├ ƒ /onboarding/invitation                                  1.81 kB         115 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448114,
+      "date": 1797565448114,
+      "type": "stdout",
+      "text": "├ ƒ /w                                                        171 B         106 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448114,
+      "date": 1797565448114,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]                                            239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448114,
+      "date": 1797565448114,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/activity                                   184 B         122 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448114,
+      "date": 1797565448114,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/agents                                   4.14 kB         162 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448114,
+      "date": 1797565448114,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/agents/[agentId]                         9.56 kB         238 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448114,
+      "date": 1797565448114,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/approvals                                2.07 kB         124 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448114,
+      "date": 1797565448114,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/approvals/[ref]                          7.98 kB         201 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448114,
+      "date": 1797565448114,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/automations                              2.06 kB         129 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448114,
+      "date": 1797565448114,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/billing                                    186 B         131 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/evidence                                 4.32 kB         127 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/incidents                                7.98 kB         130 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/integrations                             9.91 kB         163 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/keys                                     6.58 kB         129 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/notifications                            2.07 kB         124 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/overview                                 2.07 kB         124 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/passports                                  138 B         126 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/people                                   2.07 kB         124 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/policies                                 11.6 kB         236 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/posture                                    137 B         126 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/settings                                   191 B         131 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/setup                                    5.28 kB         136 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/support                                    186 B         131 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/verification                             4.74 kB         127 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "└ ƒ /w/[workspace]/workforce                                  182 B         127 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "+ First Load JS shared by all                                103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "  ├ chunks/1255-b84741b894bb9354.js                         46.6 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "  ├ chunks/4bd1b696-f785427dddbba9fb.js                     54.2 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "  └ other shared chunks (total)                             1.94 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448115,
+      "date": 1797565448115,
+      "type": "stdout",
+      "text": "ƒ Middleware                                                67.1 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448116,
+      "date": 1797565448116,
+      "type": "stdout",
+      "text": "",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448116,
+      "date": 1797565448116,
+      "type": "stdout",
+      "text": "ƒ  (Dynamic)  server-rendered on demand",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448116,
+      "date": 1797565448116,
+      "type": "stdout",
+      "text": "",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448351,
+      "date": 1797565448351,
+      "type": "stdout",
+      "text": "Traced Next.js server files in: 84.848ms",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448808,
+      "date": 1797565448808,
+      "type": "stdout",
+      "text": "Created all serverless functions in: 456.416ms",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565448902,
+      "date": 1797565448902,
+      "type": "stdout",
+      "text": "Collected static files (public/, static/, .next/static): 18.357ms",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565449037,
+      "date": 1797565449037,
+      "type": "stderr",
+      "text": "Build Completed in /vercel/output [48s]",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565449066,
+      "date": 1797565449066,
+      "type": "stdout",
+      "text": "Deploying outputs...",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565455454,
+      "date": 1797565455454,
+      "type": "stdout",
+      "text": "Deployment completed",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565455466,
+      "date": 1797565455466,
+      "type": "stdout",
+      "text": "Creating build cache...",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565471624,
+      "date": 1797565471624,
+      "type": "stdout",
+      "text": "Created build cache: 16s",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565471624,
+      "date": 1797565471624,
+      "type": "stdout",
+      "text": "Uploading build cache [261.04 MB]",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797565476839,
+      "date": 1797565476839,
+      "type": "stdout",
+      "text": "Build cache uploaded: 5.215s",
+      "info": {
+        "type": "build",
+        "name": "bld_bujlpdaqv",
+        "entrypoint": "."
+      }
+    }
+  ]
+}

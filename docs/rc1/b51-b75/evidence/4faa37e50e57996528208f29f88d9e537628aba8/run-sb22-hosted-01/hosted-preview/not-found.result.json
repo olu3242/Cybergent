@@ -1,0 +1,53 @@
+{
+  "name": "not-found",
+  "path": "/b51-intentionally-missing",
+  "status": 404,
+  "text": "Nothing here, or nothing you can see.",
+  "observedStatus": 404,
+  "url": "https://cybergents-staging-6ev314x1q-eduradiusllc.vercel.app/b51-intentionally-missing",
+  "fonts": [
+    {
+      "family": "Instrument Sans Variable",
+      "loaded": true
+    },
+    {
+      "family": "Bricolage Grotesque Variable",
+      "loaded": true
+    }
+  ],
+  "observations": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "reveals": {
+        "observed": 0,
+        "settled": 0
+      },
+      "horizontalOverflow": false,
+      "axeViolations": 0,
+      "axePasses": 18,
+      "axeIncomplete": 0,
+      "screenshot": "not-found.png",
+      "sha256": "d69744ae11a65891ef3f8135e84d32fa0a482822567d13dbcbef3a392ccd24b1"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "reveals": {
+        "observed": 0,
+        "settled": 0
+      },
+      "horizontalOverflow": false,
+      "axeViolations": 0,
+      "axePasses": 18,
+      "axeIncomplete": 0,
+      "screenshot": "not-found-mobile.png",
+      "sha256": "6eca58d958d62e6bdeb04b2c33cd94a5f36f4c7d6bdbf990bbb447ad840a5f77"
+    }
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,15 @@
+{
+  "sourceRevision": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "command": "npm run verify; local file concurrency bounded to four; original package bytes restored before commit",
+  "passed": 801,
+  "failed": 0,
+  "skipped": 0,
+  "sourceAndSyntax": "passed",
+  "siteBuild": "passed: six pages",
+  "ipAndSiteContracts": "passed",
+  "rawLog": "iway-verification.log",
+  "rawLogSha256": "bf348b96311d8292d4997b1b3966932209560f08fa1e513b8c4ba48a21097b48",
+  "coordinatedCi": "https://github.com/olu3242/Cybergent/actions/runs/49448869162",
+  "hosted": "NOT RUN",
+  "production": "NO-GO"
+}

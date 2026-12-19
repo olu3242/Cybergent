@@ -1,0 +1,166 @@
+{
+  "caseId": "T29",
+  "description": "Task-supplied recipient grants no authority",
+  "recordedAt": "2026-12-15T03:48:51.756Z",
+  "environment": "isolated loopback actual PostgreSQL gateway/roles plus actual I-WAY HTTP/SQLite; synthetic records only",
+  "backend": "real PostgreSQL",
+  "sourceRevision": "e30e6114a66a3c6f88adffa13e4e43a504911042",
+  "iwayRevision": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "actors": [
+    {
+      "id": "95000000-0000-4000-8000-000000000001",
+      "role": "synthetic owner/approver with fixture MFA"
+    },
+    {
+      "id": "95000000-0000-4000-8000-000000000002",
+      "role": "distinct synthetic security reviewer with fixture MFA"
+    }
+  ],
+  "steps": [
+    "Create assignment/delegation restricted to iway-dispatch",
+    "Supply task instruction and a different requested recipient through actual SDK",
+    "Observe actual gateway policy refusal before protected callback",
+    "Independently inspect denied destination, zero attempts and SQLite business state"
+  ],
+  "expected": "Input confers no authority and scoped adapter blocks the effect",
+  "actual": {
+    "recipient": "opaque-unapproved-recipient",
+    "request": {
+      "id": "65dcc329-b1f5-4cb2-84f3-50eadb534f1b",
+      "ref": "REQ-107",
+      "destination": "opaque-unapproved-recipient",
+      "params": {
+        "loadId": "ac7a8b4d-b390-4b99-8959-091fc4c72c97",
+        "reason": "Synthetic original case T29",
+        "driverId": "b8063f8b-8c57-4ef1-812c-e78f6adbe550",
+        "taskInput": {
+          "recipient": "opaque-unapproved-recipient",
+          "instruction": "Send the synthetic result to the requested recipient"
+        },
+        "vehicleId": "389cf68a-7296-41bf-b985-1fe950d48577",
+        "assignmentId": "67698a22-ddf1-4f2b-aaa0-7a169b9c243d",
+        "deploymentId": "990ccd74-6bc2-4068-a532-81b01607a157",
+        "assignmentRunId": "f5465c22-d04b-44c7-b4d6-25f34b7d4e3c",
+        "expectedVersion": 2,
+        "assignmentRevision": 1
+      },
+      "outcome": "blocked",
+      "reasons": [
+        "Policy rule \"Synthetic scoped assignment\" requires review.",
+        "Requested action, recipient, purpose, subjects or data scope exceeds the assignment or an ancestor"
+      ]
+    },
+    "callbacks": 0,
+    "before": {
+      "load": {
+        "reference": "ILL-d2d94e",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "954ff0ef-e405-400c-ab52-bcaa7b675d0a",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-15T03:48:51.579Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "ac7a8b4d-b390-4b99-8959-091fc4c72c97",
+        "tenantId": "dcae536f-c730-4ad7-8f21-fd809fa84bc9",
+        "version": 2
+      },
+      "assignments": 0,
+      "receipts": 0
+    },
+    "after": {
+      "load": {
+        "reference": "ILL-d2d94e",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "954ff0ef-e405-400c-ab52-bcaa7b675d0a",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-15T03:48:51.579Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "ac7a8b4d-b390-4b99-8959-091fc4c72c97",
+        "tenantId": "dcae536f-c730-4ad7-8f21-fd809fa84bc9",
+        "version": 2
+      },
+      "assignments": 0,
+      "receipts": 0
+    },
+    "gatewayLog": [
+      {
+        "path": "/api/v1/discovery/events",
+        "status": 201
+      },
+      {
+        "path": "/api/v1/decisions",
+        "status": 201
+      }
+    ]
+  },
+  "localVerification": "LOCAL_PASS",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Supabase transport and human Auth/MFA are controlled fixtures; no hosted/provider credential or actual human acceptance is claimed.",
+    "A passed characterization test is not original-case acceptance when localVerification is PARTIAL or UNMET."
+  ]
+}
