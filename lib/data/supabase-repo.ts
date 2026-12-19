@@ -1,6 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { deriveIdentity } from "@/lib/engine/identity";
+import { currentCredentialDeadline, deriveIdentity } from "@/lib/engine/identity";
 import { recordedOutcomeLabel as labelize } from "./status-label";
 import type { Check, WorkspaceRole } from "@/lib/engine/types";
 import type { WorkspaceRepo } from "./repo";
@@ -23,7 +23,7 @@ const isActive = (x: Row, now = Date.now()) => !x.revoked_at && (!x.expires_at |
 // Internal agents: the identity label reflects credential evidence on file (same rule the gateway applies per request).
 const agentRow = (a: Row): AgentRow => ({
   id: a.id, stableId: a.stable_id, name: a.name, origin: a.origin, posture: a.posture,
-  identity: a.origin === "internal" ? deriveIdentity({ credentialActive: (a.agent_credentials ?? []).some((c: Row) => isActive(c)), runtimeBinding: a.runtime_binding }) : a.identity,
+  identity: a.origin === "internal" ? deriveIdentity({ credentialActive: currentCredentialDeadline(a.agent_credentials ?? [], Date.now()) !== null, runtimeBinding: a.runtime_binding }) : a.identity,
   operator: a.operator, operatorVerified: a.operator_verified, lastObservedAt: a.last_observed_at, connection: a.connections?.name ?? null,
   status: a.status ?? "active", owner: a.owner ?? null,
 });

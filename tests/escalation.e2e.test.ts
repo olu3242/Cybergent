@@ -175,6 +175,15 @@ describe("approval escalation run", () => {
     expect(delivered.map((d) => d.user_id).sort()).toEqual([OWNER, APPR2, SEC].sort());
   });
 
+  it("records an early settlement check as rescheduled while the approval remains on hold", async () => {
+    const originalDeadline = (await steps(req.id)).find(step => step.step_key === "settle")!.due_at;
+    await makeDue(req.id, "settle");
+    expect(await runWorkflowSteps(db, WORKFLOWS)).toMatchObject({ claimed: 1, rescheduled: 1, completed: 0, retried: 0 });
+    expect((await steps(req.id)).find(step => step.step_key === "settle")).toMatchObject({ status: "scheduled", due_at: originalDeadline });
+    expect(await run(req.id)).toMatchObject({ status: "running" });
+    expect((await h.one("select status from public.action_requests where id = $1", [req.id])).status).toBe("on_hold");
+  });
+
   it("expires the hold at its original deadline and records the expiry once", async () => {
     await h.db.query("update public.action_requests set expires_at = now() - interval '1 second' where id = $1", [req.id]);
     await makeDue(req.id, "settle");

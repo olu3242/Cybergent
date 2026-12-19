@@ -21,12 +21,12 @@ export interface StepContext {
 /** A handler either reports a result for the runtime to record, or completed the step itself in the same transaction as its work. */
 export type StepOutcome =
   | { result: "done" | "skipped" | "retry" | "failed"; output?: Record<string, unknown>; error?: string }
-  | { completed: true; fenced?: boolean; retryScheduled?: boolean; retryExhausted?: boolean; output?: unknown };
+  | { completed: true; fenced?: boolean; rescheduled?: boolean; retryScheduled?: boolean; retryExhausted?: boolean; output?: unknown };
 
 export type StepHandler = (db: RpcClient, ctx: StepContext) => Promise<StepOutcome>;
 export type Registry = Record<string, StepHandler>;
 
-export interface RunSummary { claimed: number; completed: number; retried: number; failed: number; fenced: number; unrecorded: number; deferred?: number }
+export interface RunSummary { claimed: number; completed: number; rescheduled: number; retried: number; failed: number; fenced: number; unrecorded: number; deferred?: number }
 
 const handlerKey = (definition: string, step: string) => `${definition}.${step}`;
 
@@ -36,6 +36,7 @@ export function atomicStepResult(data: unknown): StepOutcome {
   const out = data as Record<string, unknown>;
   if (out.fenced !== true && out.completed !== true && out.rescheduled !== true) throw new Error("Invalid atomic workflow acknowledgment");
   return { completed: true, fenced: out.fenced === true,
+    ...(out.rescheduled === true ? {rescheduled:true} : {}),
     ...(out.retry_scheduled === true ? {retryScheduled:true} : {}),
     ...(out.retry_exhausted === true ? {retryExhausted:true} : {}),output: out };
 }
@@ -80,7 +81,7 @@ export async function runWorkflowSteps(db: RpcClient, registry: Registry, { limi
       if (receipt.error || recorded?.recorded !== true || recorded.claims !== rows.length || recorded.tick_id !== tickId || (workerId && recorded.worker_id !== workerId)) throw new Error("Claim attribution unavailable");
     } catch { throw new Error("Workflow claim attribution is temporarily unavailable"); }
   }
-  const summary: RunSummary = { claimed: rows.length, completed: 0, retried: 0, failed: 0, fenced: 0, unrecorded: 0 };
+  const summary: RunSummary = { claimed: rows.length, completed: 0, rescheduled: 0, retried: 0, failed: 0, fenced: 0, unrecorded: 0 };
 
   // Steps of different runs are independent; one failure never blocks the rest of the batch.
   const execute = async (row: ClaimedRow) => {
@@ -99,6 +100,7 @@ export async function runWorkflowSteps(db: RpcClient, registry: Registry, { limi
       if (outcome.fenced) summary.fenced++;
       else if(outcome.retryExhausted) summary.failed++;
       else if(outcome.retryScheduled) summary.retried++;
+      else if (outcome.rescheduled) summary.rescheduled++;
       else summary.completed++;
       return;
     }

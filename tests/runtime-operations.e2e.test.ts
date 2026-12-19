@@ -51,6 +51,16 @@ describe('existing scheduler durable operational receipts',()=>{
   const old=await begin();await h.db.query("update app.reliability_ticks set started_at=clock_timestamp()-interval '4 minutes' where id=$1",[old.tick_id]);
   await begin();const receipt=await h.one('select status,summary from app.reliability_ticks where id=$1',[old.tick_id]);expect(receipt).toMatchObject({status:'interrupted',summary:{reason:'worker_interrupted'}});
  });
+ it('persists successful scheduled checkpoints separately from terminal completions',async()=>{
+  const started=await begin();
+  const summary={...good(),workflows:{...good().workflows,claimed:1,rescheduled:1}};
+  const invalid={...summary,workflows:{...summary.workflows,rescheduled:-1}};
+  expect((await rpc('finish_reliability_tick',{p_tick:started.tick_id,p_summary:invalid})).error).not.toBeNull();
+  const saved=await rpc('finish_reliability_tick',{p_tick:started.tick_id,p_summary:summary});
+  expect(saved.data).toMatchObject({recorded:true,status:'succeeded'});
+  const row=await h.one('select summary from app.reliability_ticks where id=$1',[started.tick_id]);
+  expect(row.summary.workflows).toMatchObject({claimed:1,rescheduled:1,completed:0,retried:0});
+ });
  it('attributes only current existing leases to an authenticated invocation without creating authority',async()=>{
   const started=await begin(),claimed=(await rpc('claim_workflow_steps',{p_limit:1})).data[0];expect(claimed).toBeDefined();
   const args={p_tick:started.tick_id,p_claims:[{step_id:claimed.step_id,lease_token:claimed.lease_token}]};

@@ -4,6 +4,20 @@
 // Direct verification of partner-issued credentials (JWKS/OIDC/SPIFFE federation) is Phase 3.
 import type { IdentityStatus } from "./types";
 
+/** The evidence that an agent has a current credential lasts until the last such credential expires. */
+export function currentCredentialDeadline(
+  credentials: ReadonlyArray<{ revoked_at: string | null; expires_at: string }>,
+  now: number,
+): number | null {
+  let deadline: number | null = null;
+  for (const credential of credentials) {
+    if (credential.revoked_at !== null) continue;
+    const expiry = Date.parse(credential.expires_at);
+    if (expiry > now && (deadline === null || expiry > deadline)) deadline = expiry;
+  }
+  return deadline;
+}
+
 export function deriveIdentity(e: { credentialActive: boolean; runtimeBinding: string | null | undefined }): IdentityStatus {
   if (!e.credentialActive) return "unverified";
   return e.runtimeBinding ? "verified" : "partial";

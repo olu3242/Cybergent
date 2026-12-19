@@ -46,6 +46,15 @@ describe('B62/B71 offline operating measurement and declared-input economics',()
   expect(result.metrics?.queueLagMs).toMatchObject({recorded:false,n:0,p95:null});expect(result.metrics?.lifecycleElapsedMs.onboardingToMonitoring).toBeNull();
   expect(result.metrics?.providerChargedCost).toBeNull();expect(result.metrics?.customerEffortMinutes).toBeNull();
  });
+ it('separates new terminal and rescheduled acknowledgments without reclassifying legacy journals',()=>{
+  const source=trace();
+  const scheduler=()=>summarizeOperationalEvidence(source).metrics!.scheduler;
+  expect(scheduler()).toMatchObject({acknowledgedRuntimeCompletions:4,terminalStepAcknowledgments:null,rescheduledStepAcknowledgments:null});
+  Object.assign(source.ticks[1]!.body.workflows!,{rescheduled:2});
+  expect(scheduler()).toMatchObject({acknowledgedRuntimeCompletions:6,terminalStepAcknowledgments:null,rescheduledStepAcknowledgments:null});
+  Object.assign(source.ticks[2]!.body.workflows!,{rescheduled:0});
+  expect(scheduler()).toMatchObject({acknowledgedRuntimeCompletions:6,terminalStepAcknowledgments:4,rescheduledStepAcknowledgments:2});
+ });
  it('refuses duplicate receipts, fabricated source identifiers and reversed lifecycle clocks',()=>{
   const repeated=trace();repeated.ticks[2]!.body.tick=repeated.ticks[1]!.body.tick;expect(()=>summarizeOperationalEvidence(repeated)).toThrow(/Repeated tick/);
   const fake=trace();fake.sourceRevision='latest';expect(()=>summarizeOperationalEvidence(fake)).toThrow(/source pin/);

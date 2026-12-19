@@ -203,7 +203,7 @@ it("authenticates the scheduled invocation and runs expiry with email disabled",
     const response = await post("Bearer synthetic-scheduler-secret");
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ expired: 2, pruned: 2, assessmentsScheduled: 2, notifications: "disabled",
-      workflows: { claimed: 0, completed: 0, retried: 0, failed: 0, fenced: 0, unrecorded: 0 },tick:{recorded:true,tick_id:tickId,status:"succeeded"} });
+      workflows: { claimed: 0, completed: 0, rescheduled: 0, retried: 0, failed: 0, fenced: 0, unrecorded: 0 },tick:{recorded:true,tick_id:tickId,status:"succeeded"} });
     expect(rpc.mock.calls.map(([name])=>name)).toEqual(["begin_reliability_tick","expire_requests","prune_rate_buckets","schedule_security_assessments","claim_workflow_steps","finish_reliability_tick"]);
     expect(rpc.mock.calls[0]![1]).toMatchObject({p_notification_configured:false,p_registered_handlers:expect.arrayContaining(["security_assessment.assess"])});
   } finally {

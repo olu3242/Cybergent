@@ -1,5 +1,11 @@
 import { z } from "zod";
 
+export const RegistrationDetails = z.object({
+  name: z.string().trim().min(1).max(120),
+  slug: z.string().regex(/^[a-z0-9][a-z0-9-]{1,40}$/),
+}).strict();
+export const WorkspaceRegistration = RegistrationDetails.extend({ registrationKey: z.string().uuid() });
+
 export const OnboardingProfile = z.object({
   organization_name: z.string().trim().min(1).max(120),
   domain: z.string().trim().toLowerCase().min(3).max(253).regex(/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$/),

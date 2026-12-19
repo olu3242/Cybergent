@@ -132,13 +132,21 @@ export function summarizeOperationalEvidence(golden,restore,options={}){
   const authenticated=golden.ticks.filter(t=>t.body?.tick?.recorded===true&&typeof t.body.tick.tick_id==='string'),ids=authenticated.map(t=>t.body.tick.tick_id);assert.equal(new Set(ids).size,ids.length,'Repeated tick IDs would inflate observations');
   const m=golden.measurements??{},gateway=golden.gatewayReceipts.filter(r=>r.path==='/api/v1/decisions'),nonBarrier=gateway.filter(r=>r.includesDeliberateClaimBarrier!==true);
   const statusCounts={};for(const tick of golden.ticks){safe(tick.status,'HTTP status');assert.ok(tick.status>=100&&tick.status<=599,'HTTP status range');statusCounts[tick.status]=(statusCounts[tick.status]??0)+1;}
-  const known=authenticated.filter(t=>Number.isSafeInteger(t.body?.workflows?.completed)&&t.body.workflows.completed>=0),completions=known.reduce((sum,t)=>sum+t.body.workflows.completed,0);safe(completions,'runtime completion count');
+  const known=authenticated.filter(t=>Number.isSafeInteger(t.body?.workflows?.completed)&&t.body.workflows.completed>=0);
+  const classified=known.filter(t=>Object.hasOwn(t.body.workflows,'rescheduled'));
+  const reschedules=safe(classified.reduce((sum,t)=>sum+safe(t.body.workflows.rescheduled,'rescheduled step count'),0),'total rescheduled steps');
+  const completeClassification=classified.length>0 && classified.length===authenticated.length;
+  // Older journals include rescheduled steps in completed. Preserve that
+  // historical aggregate and only publish separate counts for complete traces.
+  const recordedCompletions=safe(known.reduce((sum,t)=>sum+t.body.workflows.completed,0),'runtime completion count');
+  const completions=safe(recordedCompletions+reschedules,'runtime acknowledgment count');
   // The harness supplies its actual monotonic journey duration. SQL/source clocks
   // and HTTP observation clocks can differ, especially in deliberate clock tests.
   // Never infer an elapsed-capacity denominator by mixing those clocks.
   const windowMs=m.durationMs===undefined||m.durationMs===null?null:number(m.durationMs,'recorded monotonic observation window');
   result.sourceRevision=golden.sourceRevision;result.iwayRevision=golden.iwayRevision;result.backend=golden.backend;result.recordedAt=recordedTime(golden.recordedAt,'recordedAt');
   result.metrics={scheduler:{httpRequests:golden.ticks.length,authenticatedReceipts:authenticated.length,statusCounts,httpLatencyMs:observed(authenticated.map(t=>number(t.latencyMs,'tick latency'))),knownCompletionReceipts:known.length,acknowledgedRuntimeCompletions:completions,observationWindowMs:windowMs,
+    terminalStepAcknowledgments:completeClassification?recordedCompletions:null,rescheduledStepAcknowledgments:completeClassification?reschedules:null,
     observedRuntimeCompletionsPerSecond:windowMs>0&&known.length===authenticated.length?completions/(windowMs/1000):null,
     meaning:'Existing runtime acknowledgments, including rescheduling semantics; not business transactions or capacity. Denominator is the explicitly recorded monotonic journey duration, including fixture-human waits/faults.'},
    decisionHttpMs:observed(nonBarrier.map(r=>number(r.durationMs,'decision duration'))),excludedDeliberateDecisionBarriers:gateway.length-nonBarrier.length,

@@ -46,7 +46,8 @@ beforeAll(async () => {
       const response = await h.db.query(`select * from public.${table} where ${filters.map(([key], i) => `${key}=$${i + 1}`).join(" and ")}`, filters.map(([, value]) => value));
       if (table === "agents") for (const row of response.rows) Object.assign(row, {
         organizations: await h.one("select * from public.organizations where workspace_id=$1 and id=$2", [ws, row.organization_id]),
-        delegations: [], agent_credentials: [],
+        delegations: [],
+        agent_credentials: (await h.db.query("select kind,scope,expires_at,revoked_at,fingerprint from public.agent_credentials where workspace_id=$1 and agent_id=$2", [ws, row.id])).rows,
       });
       return { data: JSON.parse(JSON.stringify(response.rows)), error: null };
     });
@@ -63,6 +64,54 @@ beforeAll(async () => {
   } };
 }, 60_000);
 afterAll(async () => { await h?.db.close(); });
+
+describe("internal passport credential lifecycle", () => {
+  async function issuedIdentity(stableId: string) {
+    const response = await exportPassport(new Request("https://local.cybergents.invalid/api", {
+      method: "POST", headers: { host: "local.cybergents.invalid", "content-type": "application/json" }, body: "{}",
+    }), { params: Promise.resolve({ slug: "rc1-assurance", stableId }) });
+    expect(response.status, await response.clone().text()).toBe(201);
+    const manifest = await response.json();
+    const verified = await verifyPassport(manifest.signature, {
+      issuer: "https://local.cybergents.invalid", keys: passportPublicKeys(passportKeys(state.signingKeys)).keys,
+    });
+    const stored = await h.one("select expires_at from public.passport_exports where id=$1 and workspace_id=$2", [manifest.id, ws]);
+    expect(new Date(stored.expires_at).toISOString()).toBe(manifest.expiresAt);
+    expect(verified.payload.exp).toBe(Math.floor(Date.parse(manifest.expiresAt) / 1000));
+    return { identity: (verified.payload.passport as { agent: { identity: string } }).agent.identity, expiresAt: manifest.expiresAt };
+  }
+
+  it("uses the last current credential for bound issuance and recomputes after each authorized revocation", async () => {
+    const stableId = "B62-BOUND";
+    const agent = await h.one("insert into public.agents(workspace_id,stable_id,name,origin,runtime_binding) values($1,$2,'Synthetic bound workload','internal','fixture-runtime') returning id", [ws, stableId]);
+    async function registerCredential(minutes: number) {
+      const expiry = new Date(Date.now() + minutes * 60_000).toISOString();
+      const credential = await rpc(owner, "admin_add_credential", [ws, agent.id, {
+        kind: "workload_jwt", fingerprint: `B62-SYNTHETIC-${minutes}`, scope: ["fixture.read"], expires_at: expiry,
+      }]);
+      return { id: credential.id, expiry };
+    }
+    const earlier = await registerCredential(4);
+    const later = await registerCredential(8);
+    expect(await issuedIdentity(stableId)).toEqual({ identity: "verified", expiresAt: later.expiry });
+    await rpc(owner, "admin_revoke_credential", [ws, later.id]);
+    expect(await issuedIdentity(stableId)).toEqual({ identity: "verified", expiresAt: earlier.expiry });
+    await rpc(owner, "admin_revoke_credential", [ws, earlier.id]);
+    expect((await issuedIdentity(stableId)).identity).toBe("unverified");
+  });
+
+  it("retains the assessment deadline for partial identity and disregards an expired credential and stored identity label", async () => {
+    const stableId = "B62-UNBOUND";
+    const assessmentExpiry = new Date(Date.now() + 120_000).toISOString();
+    const agent = await h.one("insert into public.agents(workspace_id,stable_id,name,origin,identity,passport_expires_at) values($1,$2,'Synthetic unbound workload','internal','verified',$3) returning id", [ws, stableId, assessmentExpiry]);
+    await h.db.query("insert into public.agent_credentials(workspace_id,agent_id,kind,fingerprint,expires_at) values($1,$2,'workload_jwt','B62-SYNTHETIC-EXPIRED',now() - interval '1 minute')", [ws, agent.id]);
+    expect(await issuedIdentity(stableId)).toEqual({ identity: "unverified", expiresAt: assessmentExpiry });
+    await rpc(owner, "admin_add_credential", [ws, agent.id, {
+      kind: "workload_jwt", fingerprint: "B62-SYNTHETIC-PARTIAL", scope: ["fixture.read"], expires_at: expires(),
+    }]);
+    expect(await issuedIdentity(stableId)).toEqual({ identity: "partial", expiresAt: assessmentExpiry });
+  });
+});
 
 describe("RC01-ID-002 organization evidence review reversal", () => {
   it("exports a signed OV-0 Passport after supporting proof is rejected and fences posture", async () => {

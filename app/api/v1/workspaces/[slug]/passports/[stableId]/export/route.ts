@@ -1,5 +1,6 @@
 import { canManage } from "@/lib/admin/schemas";
 import { env } from "@/lib/env";
+import { currentCredentialDeadline, deriveIdentity } from "@/lib/engine/identity";
 import { PASSPORT_AUDIENCE, passportKeys, signPassport } from "@/lib/identity/passport";
 import { json, problem, sameOrigin } from "@/lib/server/http";
 import { supabaseServer } from "@/lib/supabase/server";
@@ -24,6 +25,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   if (error) return problem(500, "Unable to read agent passport");
   if (!agent) return problem(404, "Agent not found");
 
+  const now = new Date();
+  const credentialDeadline = agent.origin === "internal"
+    ? currentCredentialDeadline(agent.agent_credentials ?? [], now.getTime())
+    : null;
   const payload = {
     type: "cybergents.agent-security-passport",
     version: 2,
@@ -39,7 +44,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
       organization: agent.organizations ? { ...agent.organizations,
         effectiveAssurance: agent.organizations.revoked_at || agent.organizations.status !== "verified" || !agent.organizations.expires_at || Date.parse(agent.organizations.expires_at) <= Date.now() ? "OV-0" : agent.organizations.assurance,
         effectiveStatus: agent.organizations.revoked_at ? "revoked" : agent.organizations.expires_at && Date.parse(agent.organizations.expires_at) <= Date.now() ? "expired" : agent.organizations.status } : null,
-      identity: agent.identity,
+      identity: agent.origin === "internal"
+        ? deriveIdentity({ credentialActive: credentialDeadline !== null, runtimeBinding: agent.runtime_binding })
+        : agent.identity,
       posture: agent.posture,
       evidenceConfidence: agent.evidence_confidence,
       lifecycle: agent.status,
@@ -61,8 +68,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
     })),
   };
   const exportId = crypto.randomUUID();
-  const now = new Date();
-  const expiry = Math.min(now.getTime() + 3_600_000, agent.passport_expires_at ? new Date(agent.passport_expires_at).getTime() : Infinity);
+  const expiry = Math.min(
+    now.getTime() + 3_600_000,
+    agent.passport_expires_at ? new Date(agent.passport_expires_at).getTime() : Infinity,
+    credentialDeadline ?? Infinity,
+  );
   if (expiry <= now.getTime()) return problem(409, "Passport assessment has expired; reassessment is required");
   let signed;
   try {

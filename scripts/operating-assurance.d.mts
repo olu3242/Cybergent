@@ -12,7 +12,7 @@ export function sampleStats(values:unknown[]):Statistics;
 export interface OperationalSummary {
  sourceRevision:string|null;iwayRevision:string|null;backend:string|null;recordedAt:string|null;
  metrics:null|{
-  scheduler:{httpRequests:number;authenticatedReceipts:number;knownCompletionReceipts:number;acknowledgedRuntimeCompletions:number;observationWindowMs:number|null;observedRuntimeCompletionsPerSecond:number|null;httpLatencyMs:Observation};
+  scheduler:{httpRequests:number;authenticatedReceipts:number;knownCompletionReceipts:number;acknowledgedRuntimeCompletions:number;terminalStepAcknowledgments:number|null;rescheduledStepAcknowledgments:number|null;observationWindowMs:number|null;observedRuntimeCompletionsPerSecond:number|null;httpLatencyMs:Observation};
   decisionHttpMs:Observation;queueLagMs:Observation;claimExecutionMs:Observation;containmentAckMs:Observation;notificationQueueToFixtureAcceptanceMs:Observation;
   lifecycleElapsedMs:{recordedJourney:number|null;onboardingToMonitoring:number|null;onboardingToReviewedProtection:number|null;onboardingToSignedAudit:number|null};
   finalQueue:Record<string,number|null>|null;providerChargedCost:null;customerEffortMinutes:null;
