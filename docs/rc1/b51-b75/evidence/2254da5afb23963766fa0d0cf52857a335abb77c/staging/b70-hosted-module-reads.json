@@ -1,0 +1,693 @@
+{
+  "candidate": "2254da5afb23963766fa0d0cf52857a335abb77c",
+  "project_ref": "fnihmhirznwmvdvbmkbe",
+  "organization_id": "ckegzjkxjjmomzzcvvgo",
+  "surface": "Supabase Auth and PostgREST under real end-user sessions; no browser or Next.js API execution claimed",
+  "modules": [
+    {
+      "module": "M01",
+      "name": "Security overview",
+      "engines": "E2/3/4/6",
+      "source": "lib/data/supabase-repo.ts#overview",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-20T16:13:51.141376+00:00",
+      "measurements": {
+        "agents": 5,
+        "action_requests": 0,
+        "connections": 0,
+        "incidents": 0
+      },
+      "scope": "Bounded inputs to overview metrics; counts are observed sample sizes, no risk drilldown.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-20T16:13:52.244204+00:00",
+      "elapsed_ms": 1103,
+      "provider_request_ids": [
+        "01a2943b-1dc7-7b8e-9beb-15ab2e80aa26",
+        "01a2943b-1ee3-704c-84da-34360229e643",
+        "01a2943b-2006-7f6b-b882-ee6cd6f2a46e",
+        "01a2943b-210b-790a-a78b-5c295a9d3734"
+      ]
+    },
+    {
+      "module": "M02",
+      "name": "Workspace setup",
+      "engines": "E1/8/9",
+      "source": "lib/onboarding/read.ts",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-20T16:13:52.244240+00:00",
+      "scope": "Workspace onboarding-state read; no registration, invitation, activation, or integration was initiated.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-20T16:13:52.559045+00:00",
+      "elapsed_ms": 315,
+      "provider_request_ids": [
+        "01a2943b-2228-74cb-9c78-fab7c3b5fdb1"
+      ]
+    },
+    {
+      "module": "M03",
+      "name": "Billing and entitlements",
+      "engines": "E9",
+      "source": "lib/commercial/data.ts",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-20T16:13:52.559086+00:00",
+      "scope": "Tenant commercial report; neither a billing event nor sandbox subscription change.",
+      "report_available": true,
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-20T16:13:52.847237+00:00",
+      "elapsed_ms": 288,
+      "provider_request_ids": [
+        "01a2943b-234b-7cfc-a8bc-474c03f085cc"
+      ]
+    },
+    {
+      "module": "M04",
+      "name": "Support",
+      "engines": "E9/7",
+      "source": "lib/commercial/data.ts",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-20T16:13:52.847261+00:00",
+      "scope": "Existing synthetic case visible in normal customer service report.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-20T16:13:53.081593+00:00",
+      "elapsed_ms": 234,
+      "provider_request_ids": [
+        "01a2943b-2470-770b-b8ac-d3df5177ad87"
+      ]
+    },
+    {
+      "module": "M05",
+      "name": "Workspace settings",
+      "engines": "E1/9/7",
+      "source": "app/w/[workspace]/settings/page.tsx",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-20T16:13:53.081611+00:00",
+      "revision": 3,
+      "scope": "Versioned settings history. Sensitive mutations require fresh MFA.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-20T16:13:53.349834+00:00",
+      "elapsed_ms": 268,
+      "provider_request_ids": [
+        "01a2943b-2554-7b71-87b4-3fa58b30066a"
+      ]
+    },
+    {
+      "module": "M06",
+      "name": "Agent registry",
+      "engines": "E2",
+      "source": "lib/data/supabase-repo.ts#agents",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-20T16:13:53.349853+00:00",
+      "bounded_row_count": 5,
+      "scope": "Registry list, no identity issuance or revocation.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-20T16:13:53.502670+00:00",
+      "elapsed_ms": 153,
+      "provider_request_ids": [
+        "01a2943b-2664-7715-9726-0322f747d2ca"
+      ]
+    },
+    {
+      "module": "M07",
+      "name": "External verification",
+      "engines": "E2/8",
+      "source": "app/w/[workspace]/verification/page.tsx",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-20T16:13:53.502783+00:00",
+      "issuer_count_bounded": 0,
+      "handshake_count_bounded": 0,
+      "scope": "Issuer and handshake lists; no independent vendor/operator verification.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-20T16:13:53.881485+00:00",
+      "elapsed_ms": 379,
+      "provider_request_ids": [
+        "01a2943b-26fd-70f6-9a83-1a04e53323ae",
+        "01a2943b-277e-7888-87a7-d88acbd0dc3e"
+      ]
+    },
+    {
+      "module": "M08",
+      "name": "Security Passports",
+      "engines": "E2/7",
+      "source": "components/workspace/agent-assurance.tsx; app/api/v1/workspaces/[slug]/passports/[stableId]/route.ts",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-20T16:13:53.881504+00:00",
+      "bounded_row_count": 0,
+      "scope": "Selected tenant agent and read only its passport export metadata. No signing or export.",
+      "agent_selected": true,
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-20T16:13:54.381913+00:00",
+      "elapsed_ms": 500,
+      "provider_request_ids": [
+        "01a2943b-288c-7311-9f50-deb8992e8c3a",
+        "01a2943b-2972-7fd0-a2e5-913e93f6f669"
+      ]
+    },
+    {
+      "module": "M09",
+      "name": "Continuous posture",
+      "engines": "E3/2",
+      "source": "app/api/v1/workspaces/[slug]/security/route.ts",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-20T16:13:54.381933+00:00",
+      "scope": "Selected workload posture projection. No assessment or remediation.",
+      "agent_selected": true,
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-20T16:13:54.681742+00:00",
+      "elapsed_ms": 300,
+      "provider_request_ids": [
+        "01a2943b-2a83-7914-a4f5-9d0f244ca25e",
+        "01a2943b-2b06-7d3c-8612-8a2d5b1626df"
+      ]
+    },
+    {
+      "module": "M10",
+      "name": "Policies and guardrails",
+      "engines": "E4/5",
+      "source": "lib/data/supabase-repo.ts#policy",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-20T16:13:54.681759+00:00",
+      "active_policy_versions": [
+        1
+      ],
+      "scope": "Active policy projection; no simulation, publication, rollback or downstream enforcement.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-20T16:13:54.860376+00:00",
+      "elapsed_ms": 179,
+      "provider_request_ids": [
+        "01a2943b-2bbd-723c-94d6-c8e99229cece"
+      ]
+    },
+    {
+      "module": "M11",
+      "name": "Approval inbox",
+      "engines": "E5/4",
+      "source": "lib/data/supabase-repo.ts#requests",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-20T16:13:54.860427+00:00",
+      "bounded_row_count": 0,
+      "scope": "Pending-request lookup; human approval, MFA and resumption not exercised.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-20T16:13:55.101663+00:00",
+      "elapsed_ms": 241,
+      "provider_request_ids": [
+        "01a2943b-2c61-767e-ba57-50204e84a8b5"
+      ]
+    },
+    {
+      "module": "M12",
+      "name": "Automations",
+      "engines": "E1-E9 shared",
+      "source": "lib/data/supabase-repo.ts#automations",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-20T16:13:55.101674+00:00",
+      "catalog_rows": 17,
+      "catalog_active": 16,
+      "active_bindings": 19,
+      "inactive_workflows": [
+        "credential_hygiene"
+      ],
+      "scope": "Shared catalogue and workspace runtime health. Execution, dispatch, lease and scheduled receipts require separate evidence.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-20T16:13:55.576322+00:00",
+      "elapsed_ms": 475,
+      "provider_request_ids": [
+        "01a2943b-2d36-736e-b162-ce19fccb005a",
+        "01a2943b-2e3d-7857-af49-2e06ea32fde1"
+      ]
+    },
+    {
+      "module": "M13",
+      "name": "Security workforce",
+      "engines": "E3/4/7",
+      "source": "lib/workforce/data.ts",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-20T16:13:55.576371+00:00",
+      "bounded_specialist_count": 6,
+      "scope": "Specialist registry and workforce state. No model invocation or specialist action.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-20T16:13:55.951572+00:00",
+      "elapsed_ms": 375,
+      "provider_request_ids": [
+        "01a2943b-2f1d-7090-817b-66679e720ade",
+        "01a2943b-2ff4-7bd3-bc81-280c38c0d59e"
+      ]
+    },
+    {
+      "module": "M14",
+      "name": "Activity timeline",
+      "engines": "E7",
+      "source": "lib/data/supabase-repo.ts#events",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-20T16:13:55.951598+00:00",
+      "bounded_row_count": 5,
+      "scope": "Tenant activity timeline metadata; no downstream receipt implied.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-20T16:13:56.117593+00:00",
+      "elapsed_ms": 166,
+      "provider_request_ids": [
+        "01a2943b-3090-7f7d-8fb0-b031376a420b"
+      ]
+    },
+    {
+      "module": "M15",
+      "name": "Incidents and containment",
+      "engines": "E6/3/5",
+      "source": "lib/data/supabase-repo.ts#incidents",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-20T16:13:56.117611+00:00",
+      "bounded_row_count": 0,
+      "scope": "Incident list; containment and recovery not requested.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-20T16:13:56.298319+00:00",
+      "elapsed_ms": 181,
+      "provider_request_ids": [
+        "01a2943b-316b-7b80-a840-69e20aae160c"
+      ]
+    },
+    {
+      "module": "M16",
+      "name": "Notifications",
+      "engines": "E5/6/7",
+      "source": "lib/data/notification-inbox.ts; app/w/[workspace]/notifications/page.tsx",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-20T16:13:56.298340+00:00",
+      "visible_notification_count": 0,
+      "scope": "Personal inbox and current personal preference read. No preference mutation.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-20T16:13:56.431763+00:00",
+      "elapsed_ms": 133,
+      "provider_request_ids": [
+        "01a2943b-31e8-7012-9df2-77ea6df3afa8"
+      ]
+    },
+    {
+      "module": "M17",
+      "name": "Audit and evidence",
+      "engines": "E7",
+      "source": "lib/data/supabase-repo.ts#evidence",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-20T16:13:56.431784+00:00",
+      "bounded_row_count": 2,
+      "scope": "Evidence list; no audit package/retention export or content disclosure.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-20T16:13:56.687593+00:00",
+      "elapsed_ms": 256,
+      "provider_request_ids": [
+        "01a2943b-327a-7158-8688-e952cace3597"
+      ]
+    },
+    {
+      "module": "M18",
+      "name": "Integrations and coverage",
+      "engines": "E8/2/4",
+      "source": "lib/data/supabase-repo.ts#connections",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-20T16:13:56.687614+00:00",
+      "bounded_row_count": 0,
+      "scope": "Connector coverage projection. No connector or external verification call.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-20T16:13:56.808258+00:00",
+      "elapsed_ms": 121,
+      "provider_request_ids": [
+        "01a2943b-336a-71d7-9e52-e36f70e2aad7"
+      ]
+    },
+    {
+      "module": "M19",
+      "name": "Gateway keys",
+      "engines": "E1/8/4",
+      "source": "lib/data/supabase-repo.ts#keys",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-20T16:13:56.808274+00:00",
+      "bounded_row_count": 0,
+      "scope": "Gateway key metadata; no secret, prefix, issuance, rotation or revocation.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-20T16:13:56.943783+00:00",
+      "elapsed_ms": 135,
+      "provider_request_ids": [
+        "01a2943b-33e9-7831-9eb0-aafa880c91c9"
+      ]
+    },
+    {
+      "module": "M20",
+      "name": "People, roles and security",
+      "engines": "E1/5",
+      "source": "lib/data/supabase-repo.ts#people",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-20T16:13:56.943802+00:00",
+      "bounded_member_count": 1,
+      "scope": "Authenticated membership/security roster; no human MFA, invitation, grant or session revocation.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-20T16:13:57.087065+00:00",
+      "elapsed_ms": 143,
+      "provider_request_ids": [
+        "01a2943b-3484-76ee-bc62-9faf6e521b16"
+      ]
+    }
+  ],
+  "hosted_module_full_acceptance": 0,
+  "preflight": {
+    "deployment": {
+      "project_id": "prj_wtRlB7v3EWRLMU8cOazlZuaaBh1X",
+      "team_id": "team_zNHlJbJHa4YZFwN4p9lcHzEH",
+      "source": "2254da5afb23963766fa0d0cf52857a335abb77c",
+      "branch": "b01-consolidated",
+      "deployment_id": "dpl_3BGGZSRBgdjrD2Mt3uSmrX36DbeX",
+      "immutable_host": "cybergents-staging-q6jp5o805-eduradiusllc.vercel.app",
+      "target": "preview",
+      "state": "READY",
+      "sso_protection": "all_except_custom_domains",
+      "verified_at_utc": "2026-12-20T16:13:31.523594+00:00",
+      "evidence_source": "Vercel project and immutable deployment management API, read-only"
+    },
+    "matched_migration_count": 66,
+    "exact_bodies": 62,
+    "historic_lf_variants": 4,
+    "catalog": {
+      "routine_count": 360,
+      "routines_sha256": "14ab2ea511571628a445d859530c8ac5050064599f4a88e61beb30e6ee79f77e",
+      "trigger_count": 126,
+      "triggers_sha256": "feaf1cb5b64b40b813780307aaf3bbdf82ccd9e76532002f8c85934ca50f05bd",
+      "unknown_webhook_triggers": 0
+    },
+    "auth_hooks_confirmed_disabled": 6,
+    "auth_hooks_checked_utc": "2026-12-20T16:13:39.043972+00:00"
+  },
+  "started_utc": "2026-12-20T16:13:46.642581+00:00",
+  "actors": {
+    "a": {
+      "synthetic_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "role": "workspace owner"
+    }
+  },
+  "agent_projection_reads": {
+    "status": "PASS",
+    "checks": {
+      "bounded_registry_has_expected_shape": true,
+      "detail_resolves_for_scoped_agent": true,
+      "passport_resolves_for_scoped_agent": true,
+      "registry_empty_list": true,
+      "detail_maybe_single_returns_null": true,
+      "passport_maybe_single_returns_null": true,
+      "every_read_has_provider_correlation": true
+    },
+    "requests": [
+      {
+        "step": "registry_present",
+        "http_status": 200,
+        "request_id": "01a2943b-38cc-7833-a3f9-ecf77c416924",
+        "elapsed_ms": 365,
+        "at_utc": "2026-12-20T16:13:58.326Z"
+      },
+      {
+        "step": "detail_present",
+        "http_status": 200,
+        "request_id": "01a2943b-39c5-770c-9b1f-e36f9dc232d3",
+        "elapsed_ms": 98,
+        "at_utc": "2026-12-20T16:13:58.453Z"
+      },
+      {
+        "step": "passport_present",
+        "http_status": 200,
+        "request_id": "01a2943b-3a30-760d-9008-8ec32150565e",
+        "elapsed_ms": 102,
+        "at_utc": "2026-12-20T16:13:58.558Z"
+      },
+      {
+        "step": "registry_absent",
+        "http_status": 200,
+        "request_id": "01a2943b-3a90-7c92-90e9-b248eaee2873",
+        "elapsed_ms": 97,
+        "at_utc": "2026-12-20T16:13:58.656Z"
+      },
+      {
+        "step": "detail_absent",
+        "http_status": 200,
+        "request_id": "01a2943b-3b1c-7166-85a1-f907c889f40e",
+        "elapsed_ms": 132,
+        "at_utc": "2026-12-20T16:13:58.790Z"
+      },
+      {
+        "step": "passport_absent",
+        "http_status": 200,
+        "request_id": "01a2943b-3b7d-7469-809a-0ceab95d7d9d",
+        "elapsed_ms": 98,
+        "at_utc": "2026-12-20T16:13:58.889Z"
+      }
+    ],
+    "positive_fixture_present": true,
+    "positive_join_behavior": "observed_on_existing_fixture",
+    "scope": "Read-only Supabase JS queries from the frozen source, under the existing synthetic owner. Row and credential values omitted. No export, signature or protected application operation.",
+    "select_source": "lib/data/agent-projections.ts",
+    "source_sha256": "b35b1ab8a04e90c91190262e227e2598cf99d2054b1e9532975b24b394ef3049",
+    "select_sha256": {
+      "REGISTRY_AGENT_SELECT": "7437f1f8b1cd9b3a4eba26aa53d59cd955aec03c8631eadcc0675f7b6e40f904",
+      "DETAIL_AGENT_SELECT": "fac9e1a394bc7405b3a1145e08c8ed7eed25a12630ca1c6b1d7615a89bddb466",
+      "PASSPORT_AGENT_SELECT": "fbc700aedc86253ff43a4cafd02c46c28fac0143ae8437502d33c37f2cbb614d"
+    }
+  },
+  "status": "COMPLETE_PARTIAL_SCOPE",
+  "session_signout": {
+    "a": "confirmed"
+  },
+  "finished_utc": "2026-12-20T16:13:59.048377+00:00",
+  "requests": [
+    {
+      "step": "module_session_a",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:50.328113+00:00",
+      "provider_request_id": "01a2943b-16a3-7dbc-89a6-105cccad17d2"
+    },
+    {
+      "step": "module_session_a",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:50.609159+00:00",
+      "provider_request_id": "01a2943b-1aa7-7f7b-8718-dc22825f988d"
+    },
+    {
+      "step": "module_session_a",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:51.141221+00:00",
+      "provider_request_id": "01a2943b-1bad-764b-8d01-3fbba763d04c"
+    },
+    {
+      "step": "M01",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:51.424399+00:00",
+      "provider_request_id": "01a2943b-1dc7-7b8e-9beb-15ab2e80aa26"
+    },
+    {
+      "step": "M01",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:51.720994+00:00",
+      "provider_request_id": "01a2943b-1ee3-704c-84da-34360229e643"
+    },
+    {
+      "step": "M01",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:51.972055+00:00",
+      "provider_request_id": "01a2943b-2006-7f6b-b882-ee6cd6f2a46e"
+    },
+    {
+      "step": "M01",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:52.244142+00:00",
+      "provider_request_id": "01a2943b-210b-790a-a78b-5c295a9d3734"
+    },
+    {
+      "step": "M02",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:52.558986+00:00",
+      "provider_request_id": "01a2943b-2228-74cb-9c78-fab7c3b5fdb1"
+    },
+    {
+      "step": "M03",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:52.847137+00:00",
+      "provider_request_id": "01a2943b-234b-7cfc-a8bc-474c03f085cc"
+    },
+    {
+      "step": "M04",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:53.081510+00:00",
+      "provider_request_id": "01a2943b-2470-770b-b8ac-d3df5177ad87"
+    },
+    {
+      "step": "M05",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:53.349762+00:00",
+      "provider_request_id": "01a2943b-2554-7b71-87b4-3fa58b30066a"
+    },
+    {
+      "step": "M06",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:53.502575+00:00",
+      "provider_request_id": "01a2943b-2664-7715-9726-0322f747d2ca"
+    },
+    {
+      "step": "M07",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:53.630127+00:00",
+      "provider_request_id": "01a2943b-26fd-70f6-9a83-1a04e53323ae"
+    },
+    {
+      "step": "M07",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:53.881428+00:00",
+      "provider_request_id": "01a2943b-277e-7888-87a7-d88acbd0dc3e"
+    },
+    {
+      "step": "M08",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:54.129560+00:00",
+      "provider_request_id": "01a2943b-288c-7311-9f50-deb8992e8c3a"
+    },
+    {
+      "step": "M08",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:54.381836+00:00",
+      "provider_request_id": "01a2943b-2972-7fd0-a2e5-913e93f6f669"
+    },
+    {
+      "step": "M09",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:54.536738+00:00",
+      "provider_request_id": "01a2943b-2a83-7914-a4f5-9d0f244ca25e"
+    },
+    {
+      "step": "M09",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:54.681691+00:00",
+      "provider_request_id": "01a2943b-2b06-7d3c-8612-8a2d5b1626df"
+    },
+    {
+      "step": "M10",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:54.860306+00:00",
+      "provider_request_id": "01a2943b-2bbd-723c-94d6-c8e99229cece"
+    },
+    {
+      "step": "M11",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:55.101623+00:00",
+      "provider_request_id": "01a2943b-2c61-767e-ba57-50204e84a8b5"
+    },
+    {
+      "step": "M12",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:55.358487+00:00",
+      "provider_request_id": "01a2943b-2d36-736e-b162-ce19fccb005a"
+    },
+    {
+      "step": "M12",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:55.576114+00:00",
+      "provider_request_id": "01a2943b-2e3d-7857-af49-2e06ea32fde1"
+    },
+    {
+      "step": "M13",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:55.709331+00:00",
+      "provider_request_id": "01a2943b-2f1d-7090-817b-66679e720ade"
+    },
+    {
+      "step": "M13",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:55.951473+00:00",
+      "provider_request_id": "01a2943b-2ff4-7bd3-bc81-280c38c0d59e"
+    },
+    {
+      "step": "M14",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:56.117527+00:00",
+      "provider_request_id": "01a2943b-3090-7f7d-8fb0-b031376a420b"
+    },
+    {
+      "step": "M15",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:56.298252+00:00",
+      "provider_request_id": "01a2943b-316b-7b80-a840-69e20aae160c"
+    },
+    {
+      "step": "M16",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:56.431694+00:00",
+      "provider_request_id": "01a2943b-31e8-7012-9df2-77ea6df3afa8"
+    },
+    {
+      "step": "M17",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:56.687531+00:00",
+      "provider_request_id": "01a2943b-327a-7158-8688-e952cace3597"
+    },
+    {
+      "step": "M18",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:56.808209+00:00",
+      "provider_request_id": "01a2943b-336a-71d7-9e52-e36f70e2aad7"
+    },
+    {
+      "step": "M19",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:56.943676+00:00",
+      "provider_request_id": "01a2943b-33e9-7831-9eb0-aafa880c91c9"
+    },
+    {
+      "step": "M20",
+      "status": 200,
+      "at_utc": "2026-12-20T16:13:57.086975+00:00",
+      "provider_request_id": "01a2943b-3484-76ee-bc62-9faf6e521b16"
+    },
+    {
+      "step": "sign_out_session_a",
+      "status": 204,
+      "at_utc": "2026-12-20T16:13:59.048337+00:00",
+      "provider_request_id": "01a2943b-3c21-778b-b273-66e355eaea11"
+    }
+  ],
+  "total_full_modules_accepted": 0,
+  "read_pass_count": 20,
+  "read_fail_count": 0,
+  "read_not_run_count": 0
+}

@@ -1,5 +1,15 @@
 # B51–B60 hosted certification report
 
+## B60-C and B61–B70
+
+On December 20, the single forward migration brought the dedicated database to the exact rehearsed 66-version state. Vercel built source `2254da5afb23963766fa0d0cf52857a335abb77c` on `b01-consolidated` and marked protected Preview `dpl_3BGGZSRBgdjrD2Mt3uSmrX36DbeX` READY. Both the immutable and branch URLs returned HTTP 302 to Vercel SSO for an anonymous health request. Protected application health needs an authorized session. [Immutable Preview](https://cybergents-staging-q6jp5o805-eduradiusllc.vercel.app) · [Final release evidence](rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b70-release-and-qualification.json)
+
+The intermediate candidate `ad88705968966552a1a9e892b7ac3f94cc9973ff` was assessed against the same 22 B22 families, 20 B40 families and 20 B60 families. Whole-family passes remain 0/22, 0/20 and 0/20 respectively. The December 19 database check found 38 due steps and zero active leases. At that observation there was no verified recurring application tick. Real physical restoration of the hosted project, authorized model execution, the I-WAY native pilot and designated human acceptance are still open. [Continuation evidence](rc1/b51-b75/evidence/ad88705968966552a1a9e892b7ac3f94cc9973ff/staging/b60c-b70-execution.json) · [Current batch decisions](B51-B60_IMPLEMENTATION_REGISTER.md#b60-c-and-b61b70-pilot-qualification)
+
+At the deployed SHA, 20/20 authenticated module entry reads and six exact registry, detail and passport queries succeeded. The module session yielded 38 unique provider request IDs. A separate synthetic owner submitted the same registration twice and obtained one workspace, entitlement and onboarding run, with 23 provider request IDs. Both sessions signed out. Whole-module acceptance remains 0/20 and whole-domain acceptance 0/9. [Module entries and projections](rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b70-hosted-module-reads.json) · [Registration replay](rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b61-owner-registration-replay.json)
+
+## Earlier B60 execution
+
 The corrected candidate `399a0bd9b65d0a51b2eee53d62bd188cf726fa86` reached READY on the Cybergents protected Preview. Two forward-only migrations corrected excessive grants found while rehearsing the original `b542956`. The target-derived backup passed isolated recovery before the corrected 58-migration transaction was applied on staging. Independent reads matched the 65-version ledger and rehearsed schema. [Recovery receipt](rc1/b51-b75/evidence/b5429566ebaa7ac130bb34aa68e84692d4731a10/staging/target-derived-logical-recovery.json) · [Hosted release receipt](rc1/b51-b75/evidence/399a0bd9b65d0a51b2eee53d62bd188cf726fa86/staging/hosted-execution.json)
 
 **Zero of 20 B60 families meet their complete hosted criteria.** Vercel verified the candidate source on deployment `dpl_ANmu8uaPL52wTy7qjVqm5ByLChsi` and the `b01-consolidated` alias. The platform readiness state and direct authenticated database probes each verify a different part of deployment health. The older Preview's health response belongs to its historical revision. [Current protected deployment](https://cybergents-staging-q0t803mwz-eduradiusllc.vercel.app) · [Historical protected health](rc1/b51-b75/evidence/4faa37e50e57996528208f29f88d9e537628aba8/run-sb22-hosted-01/hosted-preview/protected-preview-result.json)
@@ -20,7 +30,7 @@ B40 numbers refer to the supplied B31–B40 sequence. B60 splits the B40 restora
 | 6 | Human approvals, rejection, expiry and revocation | 5 | BLOCKED | Bind the exact action to independent human reviewers, MFA, expiry, rejection or withdrawal, denied stale resumption and approved effect. |
 | 7 | Scheduler, leases, fencing, retry and dead-letter recovery | 7, 8 | BLOCKED | Actual hosted scheduler invocation, interrupted worker, replacement claim, fenced stale result, bounded retry and attributable dead-letter resolution. |
 | 8 | Agent discovery, passports, posture and revocation | 9 | BLOCKED | Controlled issuer and bound connector, scoped passport, actual posture reassessment, revoked credential refusal and resulting UI state. |
-| 9 | Policy configuration and actual enforcement | 10 | BLOCKED | Correlate a versioned draft, simulation, human acceptance, active decision, enforced operation and authorized rollback. |
+| 9 | Policy configuration and actual enforcement | 10 | PARTIAL | A staging owner with MFA created, saved and discarded a policy draft. Independent readback confirmed the four active rules were preserved. Simulation, reviewed activation, enforcement and rollback still need a correlated trace. [Draft lifecycle](rc1/b51-b75/evidence/399a0bd9b65d0a51b2eee53d62bd188cf726fa86/staging/b70-governed-config-operations.json) |
 | 10 | Native I-WAY allowed, blocked and approval-required operations | 11 | BLOCKED | Compatible I-WAY staging receiver, isolated synthetic operations, denial before effect and governed resumption with native receipts. |
 | 11 | Downstream receipts and unknown-outcome reconciliation | 12 | BLOCKED | Distinguish dispatch, acknowledgement and effect, preserve ambiguity, reconcile against an independently attributable downstream observation. |
 | 12 | Connector synchronization, outage and recovery | 13 | BLOCKED | Exercise a scoped connector through installation, outage, bounded retry, revocation and restored synchronization. |
@@ -39,7 +49,7 @@ Each partial row retains its outstanding acceptance conditions. None earns a who
 | --- | ---: | ---: | ---: | --- |
 | B22 | 0 | 0 | 22 | Families 1, 2, 18, 20 and 21 have scoped hosted or target-derived observations. |
 | B40 | 0 | 0 | 20 | Families 1, 2, 3, 16, 19 and 20 have partial evidence. |
-| B60 | 0 | 0 | 20 | Families 1, 2, 3, 15, 18, 19 and 20 have partial evidence. |
+| B60 | 0 | 0 | 20 | Families 1, 2, 3, 9, 15, 18, 19 and 20 have partial evidence. |
 | Configuration lifecycle | 0 | 0 | 11 | Default workspace data, catalogue settings and the personal inbox change have receipts. All eleven families lack a complete provision-through-rollback trace. |
 
 The failure column counts a completed whole-family test that returned a failing result. A missing prerequisite or an unissued operation counts in the blocked column. The first isolated rehearsal's privilege finding and the guarded transaction retry are recorded separately in the source-specific evidence.

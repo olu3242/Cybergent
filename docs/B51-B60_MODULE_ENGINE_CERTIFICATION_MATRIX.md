@@ -1,5 +1,13 @@
 # B51–B60 module and engine certification matrix
 
+## B60-C and B61–B70
+
+At the deployed final SHA, the scoped synthetic owner read all 20 module entries through Supabase. Existing and absent agent reads passed for registry, detail and passport projections. A separate owner verified idempotent registration and the unpriced trial entitlement. These operations cover specific database-backed paths for M02, M03 and M06–M08. Each module still needs its protected UI, applicable mutations and recovery evidence. [All 20 per-module results](rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b70-hosted-module-reads.json) · [Registration and entitlement](rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b61-owner-registration-replay.json)
+
+Final source `2254da5a` extends the identity changes to M06 agent registry, M07 external verification and M08 Security Passports. CI covered current and expired supporting evidence, issuer rotation and revocation, suspended agents, database errors and genuinely absent rows. The hosted IAM findings and the outcome for each direct module entry are recorded against the deployed SHA. [Final qualification](rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b70-release-and-qualification.json)
+
+The register below retains the 20 canonical module IDs, their nine engine mappings and the earlier direct backend observations. The intermediate candidate changed M02 workspace creation and retry, M06/M08 internal agent identity and passport issuance, and M12/M14 runtime outcome reporting. Each is locally qualified against its scoped behavior. The 20 module rows and nine domain rows still require their individual protected UI and engine acceptance traces. [Current source and receipts](rc1/b51-b75/evidence/ad88705968966552a1a9e892b7ac3f94cc9973ff/staging/b60c-b70-execution.json) · [Per-batch status](B51-B60_IMPLEMENTATION_REGISTER.md#b60-c-and-b61b70-pilot-qualification)
+
 B51–B60 uses the [canonical 16-column module and engine matrix](B31-B40_MODULE_ENGINE_CERTIFICATION_MATRIX.md#module-matrix). Its 20 module rows and nine logical domains retain their identifiers. Each row specifies the actual interface and backing data, configuration, trigger, workflow ownership, authorization, local and hosted E2E status, recovery evidence and outstanding work. [Engine domain criteria](B31-B40_MODULE_ENGINE_CERTIFICATION_MATRIX.md#engine-domains-and-execution-boundaries) · [Source-specific changes](B31-B40_MODULE_ENGINE_CERTIFICATION_MATRIX.md#continuation-changes)
 
 ## How B60 scenarios use the canonical rows

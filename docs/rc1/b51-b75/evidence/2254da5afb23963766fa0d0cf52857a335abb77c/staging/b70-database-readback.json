@@ -1,0 +1,314 @@
+{
+  "source": "2254da5afb23963766fa0d0cf52857a335abb77c",
+  "project": "fnihmhirznwmvdvbmkbe",
+  "organization": "ckegzjkxjjmomzzcvvgo",
+  "independent_schema_ledger_readback": {
+    "observed_utc": "2026-12-20 16:15:56.893463+00",
+    "database_matches": true,
+    "pg17_12": true,
+    "unrelated_catalog_matches": true,
+    "corrected_schema": true,
+    "previous_schema": false,
+    "historical_ledger_unchanged": true,
+    "exact_new_ledger_row": true,
+    "exact_corrected_routine": true,
+    "execution_authority_unchanged": true,
+    "ledger_versions": 66,
+    "application_schema_sha256": "8660c31f684716952d68ae48aee31549b81ff3462b41e83926495d5ca3c9a735"
+  },
+  "post_change_database_snapshot": {
+    "effective_rls": {
+      "effective_column_reference_pairs": 0,
+      "exposed_unprotected_table_pairs": 0
+    },
+    "global_queue_sample": {
+      "current_leases": 0,
+      "database_bytes": 43742899,
+      "due_steps": 52,
+      "enabled_database_jobs": 2,
+      "failed_database_jobs_last_hour": 0,
+      "max_connections": 60,
+      "observed_utc": "2026-12-20T16:16:02.090908+00:00",
+      "oldest_due_step_seconds": 138722.631,
+      "open_connections": 7,
+      "successful_database_jobs_last_hour": 120,
+      "tenants_with_due_steps": 4,
+      "workflow_runs": 50,
+      "workflow_steps": 52,
+      "workspaces": 4
+    },
+    "integrity": {
+      "invalid_constraints": 0,
+      "invalid_indexes": 0
+    },
+    "journal_and_workers": {
+      "advisory_dispatch_records": 0,
+      "completed_steps": 0,
+      "failed_runs": 0,
+      "failed_steps": 0,
+      "matching_staff_read_policies": 1,
+      "recorded_step_claims": 0,
+      "recorded_ticks": 0,
+      "scheduled_with_prior_attempt": 0,
+      "stale_leased_steps": 0,
+      "succeeded_ticks": 0
+    },
+    "observed_at": "2026-12-20 16:16:02.009578+00",
+    "scheduled_database_jobs": {
+      "jobs": [
+        {
+          "active": true,
+          "database_failed": 0,
+          "database_succeeded": 60,
+          "job_id": 1,
+          "last_hour": 60
+        },
+        {
+          "active": true,
+          "database_failed": 0,
+          "database_succeeded": 60,
+          "job_id": 2,
+          "last_hour": 60
+        }
+      ]
+    },
+    "structural_privileges": {
+      "active_callback_functions": 6,
+      "denied_callback_invocations": 12,
+      "denied_sequence_checks": 30,
+      "permitted_service_usage": 5,
+      "remaining_structural_grants": 0,
+      "structural_checks": 1000,
+      "unresolved_creator_defaults": 0
+    },
+    "usage": {
+      "database_bytes": 43742899,
+      "named_supavisor_sessions": 0,
+      "open_database_backends": 7,
+      "postgres_connection_limit": 60
+    },
+    "workflow_catalogue": {
+      "active": 16,
+      "bindings": 19,
+      "catalogue": 17,
+      "missing_bindings": 0,
+      "planned_hygiene_inactive": true,
+      "unexpected_bindings": 0
+    }
+  },
+  "actual_sql_role_read_checks": {
+    "scope": "Separate read-only PostgreSQL ROLE transactions, no JWT subject, no application, gateway, provider or browser requests; writer privileges inspected without invocation.",
+    "roles": {
+      "anon": {
+        "advisory_rows_visible_without_subject": null,
+        "begin_tick_rpc_execute_grant": false,
+        "configure_advisory_rpc_execute_grant": false,
+        "effective_role": "anon",
+        "finish_tick_rpc_execute_grant": false,
+        "no_subject_claim": true,
+        "read_only": true,
+        "record_claims_rpc_execute_grant": false,
+        "reliability_tick_steps": {
+          "direct_select_statement_permitted": false,
+          "direct_table_mutation_grant": false,
+          "rls_enabled": true,
+          "table_select_grant": false
+        },
+        "reliability_ticks": {
+          "direct_select_statement_permitted": false,
+          "direct_table_mutation_grant": false,
+          "rls_enabled": true,
+          "table_select_grant": false
+        },
+        "runtime_state_rpc_execute_grant": false,
+        "runtime_state_without_workspace_subject_denied": true,
+        "security_advisory_dispatches": {
+          "direct_select_statement_permitted": false,
+          "direct_table_mutation_grant": false,
+          "rls_enabled": true,
+          "table_select_grant": false
+        },
+        "security_advisory_policies": {
+          "direct_select_statement_permitted": false,
+          "direct_table_mutation_grant": false,
+          "rls_enabled": true,
+          "table_select_grant": false
+        }
+      },
+      "authenticated": {
+        "advisory_rows_visible_without_subject": 0,
+        "begin_tick_rpc_execute_grant": false,
+        "configure_advisory_rpc_execute_grant": true,
+        "effective_role": "authenticated",
+        "finish_tick_rpc_execute_grant": false,
+        "no_subject_claim": true,
+        "read_only": true,
+        "record_claims_rpc_execute_grant": false,
+        "reliability_tick_steps": {
+          "direct_select_statement_permitted": false,
+          "direct_table_mutation_grant": false,
+          "rls_enabled": true,
+          "table_select_grant": false
+        },
+        "reliability_ticks": {
+          "direct_select_statement_permitted": false,
+          "direct_table_mutation_grant": false,
+          "rls_enabled": true,
+          "table_select_grant": false
+        },
+        "runtime_state_rpc_execute_grant": true,
+        "runtime_state_without_workspace_subject_denied": true,
+        "security_advisory_dispatches": {
+          "direct_select_statement_permitted": false,
+          "direct_table_mutation_grant": false,
+          "rls_enabled": true,
+          "table_select_grant": false
+        },
+        "security_advisory_policies": {
+          "direct_select_statement_permitted": true,
+          "direct_table_mutation_grant": false,
+          "rls_enabled": true,
+          "table_select_grant": true
+        }
+      },
+      "service_role": {
+        "advisory_rows_visible_without_subject": null,
+        "begin_tick_rpc_execute_grant": true,
+        "configure_advisory_rpc_execute_grant": false,
+        "effective_role": "service_role",
+        "finish_tick_rpc_execute_grant": true,
+        "no_subject_claim": true,
+        "read_only": true,
+        "record_claims_rpc_execute_grant": true,
+        "reliability_tick_steps": {
+          "direct_select_statement_permitted": false,
+          "direct_table_mutation_grant": false,
+          "rls_enabled": true,
+          "table_select_grant": false
+        },
+        "reliability_ticks": {
+          "direct_select_statement_permitted": false,
+          "direct_table_mutation_grant": false,
+          "rls_enabled": true,
+          "table_select_grant": false
+        },
+        "runtime_state_rpc_execute_grant": false,
+        "runtime_state_without_workspace_subject_denied": true,
+        "security_advisory_dispatches": {
+          "direct_select_statement_permitted": false,
+          "direct_table_mutation_grant": false,
+          "rls_enabled": true,
+          "table_select_grant": false
+        },
+        "security_advisory_policies": {
+          "direct_select_statement_permitted": false,
+          "direct_table_mutation_grant": false,
+          "rls_enabled": true,
+          "table_select_grant": false
+        }
+      }
+    },
+    "matches_reviewed_grants_and_denials": true
+  },
+  "compiled_registry": {
+    "source": "2254da5afb23963766fa0d0cf52857a335abb77c",
+    "definitions": 16,
+    "bound_handlers": 19,
+    "keys_matched_hosted_expected_set": true
+  },
+  "december_19_comparison": {
+    "earlier_queue": {
+      "current_leases": 0,
+      "database_bytes": 42456755,
+      "due_steps": 38,
+      "enabled_database_jobs": 2,
+      "failed_database_jobs_last_hour": 0,
+      "max_connections": 60,
+      "observed_utc": "2026-12-19 16:46:27.938119+00",
+      "oldest_due_step_seconds": "54148.532",
+      "open_connections": 8,
+      "successful_database_jobs_last_hour": 120,
+      "tenants_with_due_steps": 3,
+      "workflow_runs": 37,
+      "workflow_steps": 38,
+      "workspaces": 3
+    },
+    "new_minus_earlier_queue": {
+      "current_leases": 0,
+      "database_bytes": 1286144,
+      "due_steps": 14,
+      "enabled_database_jobs": 0,
+      "failed_database_jobs_last_hour": 0,
+      "max_connections": 0,
+      "oldest_due_step_seconds": 84574.099,
+      "open_connections": -1,
+      "successful_database_jobs_last_hour": 0,
+      "tenants_with_due_steps": 1,
+      "workflow_runs": 13,
+      "workflow_steps": 14,
+      "workspaces": 1
+    },
+    "prior_permission_and_configuration_counts": {
+      "invalid_app_constraints": 0,
+      "invalid_app_indexes": 0,
+      "denied_structural_privilege_checks": 1000,
+      "denied_counter_privilege_checks": 30,
+      "denied_callback_execute_checks": 12,
+      "service_usage_preserved": 5,
+      "installed_callbacks_preserved": 6,
+      "unresolved_creator_defaults": 0,
+      "low_privilege_app_tables_accessible_with_rls_off": 0,
+      "workflow_catalogue": 17,
+      "active_definitions": 16,
+      "matching_handler_bindings": 19
+    },
+    "prior_advisors": {
+      "utc": "2026-12-19T17:04:49.588108+00:00",
+      "cli_exit": 0,
+      "scope": "security warn or higher",
+      "findings": 114,
+      "classified": [
+        {
+          "name": "authenticated_security_definer_function_executable",
+          "level": "warn",
+          "count": 113
+        },
+        {
+          "name": "auth_leaked_password_protection",
+          "level": "warn",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "current_security_advisors": {
+    "utc": "2026-12-20T16:16:17.312281+00:00",
+    "scope": "security warnings and errors",
+    "total": 114,
+    "grouped": [
+      {
+        "level": "warn",
+        "name": "auth_leaked_password_protection",
+        "count": 1
+      },
+      {
+        "level": "warn",
+        "name": "authenticated_security_definer_function_executable",
+        "count": 113
+      }
+    ]
+  },
+  "local_recovery_shutdown": {
+    "utc": "2026-12-20T16:12:46.286152473Z",
+    "dedicated_tmpfs_disposed": true,
+    "exit_code": 0,
+    "network": "none",
+    "exposed_ports": 0,
+    "other_containers_stopped": 0,
+    "encrypted_archive_retained": true
+  },
+  "receipt_scope": "Live staging catalog, effective privileges, limited role-bound reads and aggregate operational observations. A successful PostgreSQL cron entry does not establish Vercel invocation. No application tick or external receipt was issued by this check.",
+  "mounts_or_resources_provisioned": 0,
+  "hosted_writes": 0,
+  "server_cpu_memory_or_invoice_delta_measured": false
+}

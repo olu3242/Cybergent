@@ -1,5 +1,19 @@
 # B51–B60 protected staging operations
 
+## B60-C recovery and release
+
+The December 20 reference release is `2254da5afb23963766fa0d0cf52857a335abb77c` on `dpl_3BGGZSRBgdjrD2Mt3uSmrX36DbeX`. The branch alias and immutable URL both enforced Vercel SSO. Start subsequent work by verifying that exact project, organization, protected deployment and current ledger. The post-release schema is `8660c31f684716952d68ae48aee31549b81ff3462b41e83926495d5ca3c9a735`. [Verified release](rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b70-release-and-qualification.json)
+
+The pre-change recovery point for the 65-version database is in the owner-only directory `%LOCALAPPDATA%\Cybergents\recovery\b60-fnihmhirznwmvdvbmkbe-20261219T005540Z\b70-prechange-20261219T163722Z`. Its 19 encrypted files occupy 8,292,402 bytes. Check `source-archive-manifest.json` against SHA-256 `49cc8ff25bce858191466da695a7c771905da55ae7fa669f1ef635c5dea83f92` and verify every ciphertext digest before import. Only the designated Windows user/profile can decrypt this copy. The app and managed-service data were captured before the later synthetic draft and settings checks. Preserve those later event receipts during recovery planning.
+
+Use the fresh directory's `Replay-LocalBackup.ps1` with the retained Supabase 17.12 image. It starts a disposable instance with no network or published ports, disables cron and fences the network worker. Its Linux bootstrap requires LF line endings. It reconstructs the provider reference constraint from its frozen migration so its parsed definition matches the source exactly. The complete readback matched 162 table counts and contents, four migration ledgers and all 41 compared catalogue categories after six documented identity and ACL representation mappings. The database uses tmpfs. The encrypted archive is the durable recovery point after the container stops. [Recovery and constraint receipt](rc1/b51-b75/evidence/ad88705968966552a1a9e892b7ac3f94cc9973ff/staging/b60c-b70-execution.json)
+
+For the 66th migration, the release changes the permitted counters in `finish_reliability_tick`. The source-bound rehearsal verifies the previous definition, grants, ledger and a full schema fingerprint, applies the exact Git migration, then restores the original routine and ledger locally. Before a hosted retry after a timeout, perform the independent readback. The expected outcomes are the exact pre-change and post-change fingerprints. Any other result requires database-owner reconciliation. The synthetic operations recorded after the backup have their own audit history. A full restore rolls that later history back as well.
+
+For hosted scheduling, platform operations must designate the machine principal, its target environment and its credential custody. A protected Preview URL alone cannot identify a principal. Keep the original SQL expiry job distinct from the application tick, verify the permitted recurring caller and capture a real tick ID and terminal step readback before accepting worker operation. Independent human acceptance belongs to the T28 participants and T32 reviewer. [B60-C qualification](B51-B60_IMPLEMENTATION_REGISTER.md#b60-c-and-b61b70-pilot-qualification)
+
+## Earlier B60 procedure
+
 The recoverable baseline precedes the atomic staging migration from seven versions to 65. Corrected source `399a0bd9b65d0a51b2eee53d62bd188cf726fa86` runs on the protected Preview for `b01-consolidated`. For a future release, first capture and rehearse against its own current baseline. Replaying this historical backup onto the live staging database would discard changes made since capture. [Implementation register](B51-B60_IMPLEMENTATION_REGISTER.md) · [Actual release and readback](rc1/b51-b75/evidence/399a0bd9b65d0a51b2eee53d62bd188cf726fa86/staging/hosted-execution.json)
 
 | Order | Responsible operator and action | Receipt to retain |

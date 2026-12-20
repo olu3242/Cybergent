@@ -1,0 +1,435 @@
+{
+  "baseline": "463ae1907278105f61336a2dd5a5c2292d218588",
+  "previous_application": "399a0bd9b65d0a51b2eee53d62bd188cf726fa86",
+  "source": "ad88705968966552a1a9e892b7ac3f94cc9973ff",
+  "compatible_iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "branch": "b01-consolidated",
+  "environment": "dedicated Cybergents staging and isolated local tests",
+  "pre_change_hosted_database": {
+    "project": "fnihmhirznwmvdvbmkbe",
+    "organization": "ckegzjkxjjmomzzcvvgo",
+    "utc": "2026-12-19T16:36:48.056893+00:00",
+    "checks": {
+      "ledger65": [
+        {
+          "exact_git_bodies": 61,
+          "historical_full_rows_preserved": true,
+          "hosted": 65,
+          "known_terminal_newline_only": 4,
+          "matching_expected_stored_bodies": 65,
+          "matching_names": 65
+        }
+      ],
+      "privileges65": [
+        {
+          "active_callback_functions": 6,
+          "denied_callback_invocations": 12,
+          "denied_sequence_checks": 30,
+          "permitted_service_usage": 5,
+          "remaining_structural_grants": 0,
+          "structural_checks": 1000,
+          "unresolved_creator_defaults": 0
+        }
+      ],
+      "rls65": [
+        {
+          "effective_column_reference_pairs": 0,
+          "exposed_unprotected_table_pairs": 0
+        }
+      ],
+      "workflow65": [
+        {
+          "active": 16,
+          "bindings": 19,
+          "catalogue": 17,
+          "missing_bindings": 0,
+          "planned_hygiene_inactive": true,
+          "unexpected_bindings": 0
+        }
+      ]
+    }
+  },
+  "previous_deployment": {
+    "id": "dpl_ANmu8uaPL52wTy7qjVqm5ByLChsi",
+    "ready": "READY",
+    "url": "cybergents-staging-q0t803mwz-eduradiusllc.vercel.app",
+    "sha": "399a0bd9b65d0a51b2eee53d62bd188cf726fa86",
+    "trusted_sources_configured": false
+  },
+  "source_changes": [
+    {
+      "criterion": "B61 resilient workspace registration",
+      "paths": [
+        "app/onboarding/actions.ts",
+        "app/api/v1/onboarding/route.ts",
+        "lib/onboarding/registration.ts"
+      ],
+      "expected": "Repeated owner-authorized registration after a lost reply reuses the same workspace, entitlement and onboarding run.",
+      "local": "10 targeted cases passed, including repeat submission after committed transaction."
+    },
+    {
+      "criterion": "B62 current internal identity and bounded passport expiry",
+      "paths": [
+        "lib/engine/identity.ts",
+        "app/api/v1/workspaces/[slug]/passports/[stableId]/export/route.ts"
+      ],
+      "expected": "Both the registry and new passport use active credentials, and positive credential-backed identity ends by the last supporting credential's deadline.",
+      "local": "17 focused cases passed with zero skips."
+    },
+    {
+      "criterion": "B64 recurring step accounting",
+      "paths": [
+        "lib/workflows/runtime.ts",
+        "scripts/operating-assurance.mjs",
+        "supabase/migrations/20261219170004_runtime_rescheduled_counter.sql"
+      ],
+      "expected": "A successfully rescheduled step remains pending, receives the new counter and does not count as a terminal step. Historical mixed observations retain uncertainty.",
+      "local": "55 focused cases passed with zero skips."
+    }
+  ],
+  "handoff_gates": {
+    "production": "NO-GO",
+    "pilot": "NO-GO",
+    "iway_receiver": "pending isolated receiver, synthetic tenant and permitted auth method",
+    "t28": "designated humans required",
+    "t32": "UNACCEPTED",
+    "live_model_calls_this_batch": 0
+  },
+  "ci": {
+    "candidate": "ad88705968966552a1a9e892b7ac3f94cc9973ff",
+    "completed": true,
+    "suites": [
+      {
+        "suite": "regression-default.json",
+        "passed": 821,
+        "failed": 0,
+        "skipped": 10,
+        "total": 831
+      },
+      {
+        "suite": "regression-postgresql.json",
+        "passed": 829,
+        "failed": 0,
+        "skipped": 2,
+        "total": 831
+      }
+    ],
+    "pinned_iway": {
+      "passed": 807,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hydrated_settings_cases": 2,
+    "bounded_public_views": 4,
+    "urls": [
+      "https://github.com/olu3242/Cybergent/actions/runs/50512667655",
+      "https://github.com/olu3242/Cybergent/actions/runs/50512667732"
+    ],
+    "selected_native_suite_counts_by_batch": {
+      "B61": {
+        "registration-form.e2e.test.ts": {
+          "passed": 2
+        },
+        "onboarding.e2e.test.ts": {
+          "passed": 8
+        },
+        "customer-lifecycle.e2e.test.ts": {
+          "passed": 10
+        }
+      },
+      "B62": {
+        "organization-assurance-regression.test.ts": {
+          "passed": 6
+        },
+        "passport-discovery.test.ts": {
+          "passed": 8
+        },
+        "posture-credential-expiry.e2e.test.ts": {
+          "passed": 3
+        }
+      },
+      "B63": {
+        "layered-authorization.e2e.test.ts": {
+          "passed": 8
+        },
+        "security-operations.e2e.test.ts": {
+          "passed": 7
+        }
+      },
+      "B64": {
+        "runtime-operations.e2e.test.ts": {
+          "passed": 7
+        },
+        "runtime-process-recovery.e2e.test.ts": {
+          "passed": 1
+        },
+        "workflow-fairness.e2e.test.ts": {
+          "passed": 6
+        },
+        "postgres-concurrency.test.ts": {
+          "passed": 2
+        }
+      },
+      "B65": {
+        "workforce-program.e2e.test.ts": {
+          "passed": 9
+        },
+        "governed-assignments.e2e.test.ts": {
+          "passed": 9
+        },
+        "workforce-deadline.test.ts": {
+          "passed": 2
+        }
+      },
+      "B66": {
+        "escalation.e2e.test.ts": {
+          "passed": 14
+        },
+        "approval-freshness.test.ts": {
+          "passed": 5
+        },
+        "scoped-consent.e2e.test.ts": {
+          "passed": 8
+        }
+      },
+      "B67": {
+        "reviewed-recovery.e2e.test.ts": {
+          "passed": 9
+        },
+        "security-orchestration.e2e.test.ts": {
+          "passed": 4
+        },
+        "reliability-notification-claims.test.ts": {
+          "passed": 12
+        }
+      },
+      "B68": {
+        "iway-enforcement.e2e.test.ts": {
+          "passed": 15
+        },
+        "connector-current-authority.e2e.test.ts": {
+          "passed": 5
+        },
+        "connector-conformance.e2e.test.ts": {
+          "passed": 6
+        }
+      },
+      "B69": {
+        "installation-billing.test.ts": {
+          "passed": 4
+        },
+        "audit-package.test.ts": {
+          "passed": 8
+        },
+        "notification-inbox.e2e.test.ts": {
+          "passed": 4
+        }
+      },
+      "B70": {
+        "operating-assurance.test.ts": {
+          "passed": 14
+        },
+        "customer-lifecycle.e2e.test.ts": {
+          "passed": 10
+        }
+      }
+    },
+    "interpretation": "Selected suites overlap across batches. CI does not exercise the hosted protected Preview."
+  },
+  "prechange_queue": {
+    "current_leases": 0,
+    "database_bytes": 42456755,
+    "due_steps": 38,
+    "enabled_database_jobs": 2,
+    "failed_database_jobs_last_hour": 0,
+    "max_connections": 60,
+    "observed_utc": "2026-12-19 16:46:27.938119+00",
+    "oldest_due_step_seconds": "54148.532",
+    "open_connections": 8,
+    "successful_database_jobs_last_hour": 120,
+    "tenants_with_due_steps": 3,
+    "workflow_runs": 37,
+    "workflow_steps": 38,
+    "workspaces": 3
+  },
+  "recovery": {
+    "historical_source_replay": {
+      "utc": "2026-12-19T16:50:46.3331694+00:00",
+      "manifest_sha256": "a7b7bee981c04e0c4cba9338aae8a429d791a22b1a8e037d6e1a695ecbe5156a",
+      "archived_files": 19,
+      "elapsed_seconds": 1018.379,
+      "network": "none",
+      "ports": 0,
+      "verified_restore": true,
+      "replay_id": "offline-replay-e1e60b2289c4",
+      "container_stopped": true
+    },
+    "fresh_65_source_backup": {
+      "captured_utc": "2026-12-19T16:51:28.4691842+00:00",
+      "count": 19,
+      "bytes": 8292402,
+      "manifest_sha256": "49cc8ff25bce858191466da695a7c771905da55ae7fa669f1ef635c5dea83f92"
+    },
+    "fresh_cut": {
+      "source_checks": 11,
+      "differences": [],
+      "manifest_sha256": "49cc8ff25bce858191466da695a7c771905da55ae7fa669f1ef635c5dea83f92",
+      "observed_utc": "2026-12-19T16:53:08.7444395+00:00"
+    },
+    "custody": "Owner-only Windows CurrentUser DPAPI and SYSTEM ACL; current hosted Vault credential/root not exported.",
+    "fresh_storage_relative": "%LOCALAPPDATA%/Cybergents/recovery/b60-fnihmhirznwmvdvbmkbe-20261219T005540Z/b70-prechange-20261219T163722Z",
+    "first_fresh_bootstrap_attempt": "Exited before import. Embedded shell line endings were corrected to match the verified bootstrap bytes.",
+    "fresh_verification_first_pass": "162/162 table counts and digests and all four ledgers matched. One expanded BETWEEN constraint had different expression grouping after pg_dump replay; the frozen source predicate was reconstructed on the offline copy.",
+    "hosted_physical_verified": false,
+    "fresh_completed_readback": {
+      "status": "CHECKS_MATCH",
+      "verified_utc": "2026-12-19T11:02:34.273664-06:00",
+      "verification_elapsed_ms": 20390,
+      "catalog_categories": 41,
+      "unexplained": 0,
+      "allowlisted": 6,
+      "counts": {
+        "source": 162,
+        "restore": 162,
+        "missing": 0,
+        "additional": 0,
+        "different": 0
+      },
+      "content_validation": {
+        "source": 162,
+        "restore": 162,
+        "missing": 0,
+        "additional": 0,
+        "different": 0
+      },
+      "ledgers": {
+        "application": {
+          "source": 65,
+          "restore": 65,
+          "identical": true
+        },
+        "auth": {
+          "source": 85,
+          "restore": 85,
+          "identical": true
+        },
+        "realtime": {
+          "source": 101,
+          "restore": 101,
+          "identical": true
+        },
+        "storage": {
+          "source": 84,
+          "restore": 84,
+          "identical": true
+        },
+        "source_matches_candidate_65": true,
+        "restore_matches_candidate_65": true
+      },
+      "import_start": "2026-12-19T10:57:23.551521-06:00",
+      "import_elapsed_s": [
+        16.73,
+        3.713,
+        1.906
+      ],
+      "exact_provider_check_constraint": true
+    },
+    "fresh_rehearsal_details": "Initial fresh instance failed before import due to a CRLF bootstrap; retry used the original LF bytes. An offline-only constraint recreation from its source migration restored the exact parsed BETWEEN expression and all catalogue comparisons passed. Only the listed database identity/ACL representation mappings are accepted."
+  },
+  "baseline_governed_operations": {
+    "source": "399a0bd9b65d0a51b2eee53d62bd188cf726fa86",
+    "direct_hosted": true,
+    "passed": 17,
+    "failed": 0,
+    "provider_request_ids": 33,
+    "artifact": "../../399a0bd9b65d0a51b2eee53d62bd188cf726fa86/staging/b70-governed-config-operations.json",
+    "scope": "Real owner, TOTP, governed draft/discard and settings restore. Active policy and original display verified."
+  },
+  "security_advisors": {
+    "utc": "2026-12-19T17:04:49.588108+00:00",
+    "cli_exit": 0,
+    "scope": "security warn or higher",
+    "findings": 114,
+    "classified": [
+      {
+        "name": "authenticated_security_definer_function_executable",
+        "level": "warn",
+        "count": 113
+      },
+      {
+        "name": "auth_leaked_password_protection",
+        "level": "warn",
+        "count": 1
+      }
+    ]
+  },
+  "project_plan_observations": {
+    "supabase": "not exposed by organization inventory",
+    "vercel": "existing Hobby from B60 operator",
+    "paid_infrastructure_provisioned": false,
+    "provider_invoice_delta": null
+  },
+  "native_pinned_regression": {
+    "normal_selected_repetitions": 3,
+    "pass": 3,
+    "fail": 0,
+    "inconclusive_full_module_at_240s": 1,
+    "full_pinned_ci_pass": 807,
+    "native_operations_receiver_calls": 0,
+    "historical_intermittent_not_fixed": true
+  },
+  "release_gates": {
+    "staging": "GO for verified scope only",
+    "full_hosted": "NO-GO",
+    "controlled_pilot": "NO-GO",
+    "production": "NO-GO",
+    "fully_hosted": {
+      "modules": [
+        0,
+        20
+      ],
+      "engine_domains": [
+        0,
+        9
+      ],
+      "os_layers": [
+        0,
+        3
+      ],
+      "active_workflows": [
+        0,
+        16
+      ],
+      "bindings": [
+        0,
+        19
+      ],
+      "configuration_lifecycles": [
+        0,
+        11
+      ],
+      "all_personas": [
+        0,
+        8
+      ],
+      "b22": [
+        0,
+        22
+      ],
+      "b40": [
+        0,
+        20
+      ],
+      "b60": [
+        0,
+        20
+      ],
+      "b61_b70": [
+        0,
+        10
+      ]
+    },
+    "persona_note": "Prior scoped owner and auditor checks are genuine; no role is credited as a complete hosted protected-UI persona journey."
+  },
+  "scheduler_machine_auth": "Automatic approval review rejected obtaining and using the existing project OIDC identity against the protected Preview; explicit Preview-only operator authorization was requested. No protected machine access operation was executed."
+}

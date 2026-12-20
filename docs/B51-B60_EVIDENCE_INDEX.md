@@ -1,5 +1,22 @@
 # B51–B60 evidence index
 
+## B60-C and B61–B70
+
+Final application source `2254da5afb23963766fa0d0cf52857a335abb77c` passed 824 default tests with ten skips, 832 PostgreSQL tests with two skips and all 807 pinned I-WAY tests. All three suites recorded zero failures. The bounded browser job completed 18 SQL-backed Chromium views and four hydrated public views in CI. [Final application CI](https://github.com/olu3242/Cybergent/actions/runs/50647771223) · [Final browser assurance](https://github.com/olu3242/Cybergent/actions/runs/50647771217) · [Reversible migration rehearsal](rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b70-runtime-migration-rehearsal.json) · [Independent hosted readback](rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b70-hosted-runtime-migration.json)
+
+The intermediate candidate `ad88705968966552a1a9e892b7ac3f94cc9973ff` passed 821 default tests (10 skipped), 829 native PostgreSQL tests (two skipped) and 807 pinned I-WAY tests (zero skipped). All three suites recorded zero failures. The separate hydrated settings job passed both desktop and mobile cases. Bounded browser assurance completed its four public views. These jobs used isolated CI services. [Candidate CI](https://github.com/olu3242/Cybergent/actions/runs/50512667655) · [Candidate browser assurance](https://github.com/olu3242/Cybergent/actions/runs/50512667732)
+
+| Receipt | Scope |
+| --- | --- |
+| [Final staging qualification](rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b70-release-and-qualification.json) | Application and database source, release gates, CI and recovery, measured hosting observations, evidence ownership and outstanding decisions. |
+| [Module and passport reads](rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b70-hosted-module-reads.json) | 20 module entries, six projected reads and 38 unique request IDs. |
+| [Synthetic registration replay](rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b61-owner-registration-replay.json) | Two successful real registration calls, one workspace, one unpriced trial and the same durable onboarding run. |
+| [Consolidated execution receipt](rc1/b51-b75/evidence/ad88705968966552a1a9e892b7ac3f94cc9973ff/staging/b60c-b70-execution.json) | Verified source, environment, backup, measured queue state, tests and release boundaries. |
+| [Scoped policy and configuration](rc1/b51-b75/evidence/399a0bd9b65d0a51b2eee53d62bd188cf726fa86/staging/b70-governed-config-operations.json) | 17 passed checks and 33 provider IDs on the previous deployed 65-version baseline. The synthetic owner discarded the policy draft, restored the workspace name, removed the temporary factor and signed out. |
+| [Independent I-WAY repetitions and local recovery](rc1/b51-b75/evidence/ad88705968966552a1a9e892b7ac3f94cc9973ff/development/iway-and-local-recovery.json) | Three ordinary competing-acceptance tests passed on the pinned checkout. The local logical and physical PostgreSQL 18 recovery suites passed with candidate migrations. The receipt includes the preceding inconclusive run and initial local setup error. |
+
+## Earlier B60 evidence
+
 The deployed application source is `399a0bd9b65d0a51b2eee53d62bd188cf726fa86`. Corrected-source CI passed 814 default tests with 10 skips, 822 native PostgreSQL tests with two skips, and all 807 tests against the independent I-WAY pin. Each suite had zero failures. The settings browser tests ran separately. Bounded browser assurance also passed. [Main CI](https://github.com/olu3242/Cybergent/actions/runs/50425155855) · [Browser CI](https://github.com/olu3242/Cybergent/actions/runs/50425156833)
 
 The earlier `b542956` runs established the original 63-migration baseline. The B60 register retains that historical evidence and records the two forward corrections and the actual staging deployment separately. [Original execution index](B31-B40_EVIDENCE_INDEX.md) · [B60 family ledger](B51-B60_HOSTED_CERTIFICATION_REPORT.md)

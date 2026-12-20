@@ -1,0 +1,332 @@
+{
+  "kind": "Static inventory of authenticated-callable SECURITY DEFINER interfaces",
+  "observed_at": "2026-12-20T16:03:44.841489+00:00",
+  "source_sha": "2254da5afb23963766fa0d0cf52857a335abb77c",
+  "environment": "Development evidence from the verified offline PostgreSQL 17.12 staging restore",
+  "snapshot": {
+    "database": "b60_restore",
+    "transport": "local Unix socket",
+    "network": "none",
+    "published_ports": 0,
+    "transaction": "REPEATABLE READ READ ONLY",
+    "ledger_matches_candidate_prefix": 65,
+    "last_applied_version": "20261219014001",
+    "pending_candidate_version": "20261219170004",
+    "pending_change": "Only the service-role finish_reliability_tick counter contract changes in the 66th migration.",
+    "ledger_versions_sha256": "19f911b892d2ac68f38d9b5f4d60cc59e74922daca041e6f805ed2d1cf6b8b36",
+    "catalog_signature_acl_and_body_digest_sha256": "d6c42b13a3b58fa94fb01118bd184f2d8f2c63430deaad8fee875617d5ab06f1"
+  },
+  "population": {
+    "schemas_checked": [
+      "public",
+      "graphql_public"
+    ],
+    "kind": "PostgreSQL functions with prosecdef and effective EXECUTE for authenticated",
+    "warning_equivalent_signatures": 113,
+    "distinct_names": 111,
+    "public_schema_signatures": 113,
+    "graphql_public_schema_signatures": 0,
+    "also_executable_by_anon": 0,
+    "extension_owned": 0,
+    "rpc_invocations_during_review": 0
+  },
+  "comparison": {
+    "hosted_authenticated_security_definer_warnings": 113,
+    "separate_hosted_auth_configuration_warnings": 1,
+    "warning_comparison": "Cardinality agrees with the hosted advisor category. The available hosted receipt contains counts only, so a signature-by-signature match is unverified.",
+    "hosted_receipt": "docs/rc1/b51-b75/evidence/ad88705968966552a1a9e892b7ac3f94cc9973ff/staging/b60c-b70-execution.json"
+  },
+  "rpc_purposes": [
+    {
+      "group": "Workspace, membership and onboarding",
+      "count": 17,
+      "signatures": [
+        "accept_onboarding_invitation",
+        "admin_change_workspace_settings",
+        "admin_managed_access",
+        "approve_onboarding_activation",
+        "complete_onboarding_activation",
+        "create_workspace",
+        "invite_onboarding_administrator",
+        "issue_onboarding_domain_challenge",
+        "member_security",
+        "onboarding_state",
+        "propose_onboarding_activation",
+        "register_organization_workspace",
+        "request_onboarding_evaluation",
+        "revoke_onboarding_domain_authorization",
+        "revoke_onboarding_invitation",
+        "save_onboarding_profile",
+        "workspace_settings_history"
+      ]
+    },
+    {
+      "group": "Audit, activity, retention and notifications",
+      "count": 7,
+      "signatures": [
+        "activity_as_of",
+        "create_audit_share",
+        "external_lifecycle_history",
+        "record_evidence_access",
+        "revoke_audit_share",
+        "set_evidence_retention",
+        "update_notification_inbox"
+      ]
+    },
+    {
+      "group": "Agent, issuer, credential and organization identity",
+      "count": 10,
+      "signatures": [
+        "add_organization_evidence",
+        "admin_add_credential",
+        "admin_revoke_credential",
+        "admin_save_agent",
+        "admin_save_trusted_issuer",
+        "agent_operational_state",
+        "begin_organization_domain_challenge",
+        "review_organization_evidence",
+        "revoke_organization_evidence",
+        "save_organization"
+      ]
+    },
+    {
+      "group": "Consent, delegation and human approval",
+      "count": 14,
+      "signatures": [
+        "admin_create_delegation",
+        "admin_revoke_delegation",
+        "cast_vote",
+        "complete_emergency_review",
+        "configure_consent_applicability",
+        "delegate_approval_authority",
+        "record_scoped_consent",
+        "register_consent_subject",
+        "register_self_consent_subject",
+        "request_emergency_authorization",
+        "revoke_approval_authority",
+        "strengthen_request_approvals",
+        "withdraw_approval",
+        "withdraw_scoped_consent"
+      ]
+    },
+    {
+      "group": "Policy, governed deployment and assignment",
+      "count": 15,
+      "signatures": [
+        "admin_create_policy_draft",
+        "admin_discard_policy_draft",
+        "admin_publish_policy",
+        "admin_save_policy_draft",
+        "authorize_governance_assignment",
+        "configure_independent_outcome_verifier",
+        "configure_transaction_aggregation",
+        "create_governance_assignment",
+        "register_governed_deployment",
+        "review_independent_outcome_verifier",
+        "revise_governance_assignment",
+        "revoke_governed_deployment",
+        "set_assignment_run_status",
+        "set_assignment_status",
+        "start_assignment_run"
+      ]
+    },
+    {
+      "group": "Connector, gateway and provider controls",
+      "count": 19,
+      "signatures": [
+        "admin_installation_action",
+        "admin_issue_api_key/6",
+        "admin_issue_api_key/8",
+        "admin_issue_api_key/9",
+        "admin_revoke_api_key",
+        "admin_save_connection",
+        "admin_set_connection_status",
+        "configure_connector_installation",
+        "configure_microsoft365_permission_inventory",
+        "connector_conformance_state",
+        "connector_lifecycle_state",
+        "connector_manifest",
+        "link_connector_candidate",
+        "pause_connector_installation",
+        "propose_provider_revocation",
+        "reconcile_provider_revocation",
+        "request_connector_conformance",
+        "request_connector_sync",
+        "review_provider_revocation"
+      ]
+    },
+    {
+      "group": "Assessment, intelligence and incident response",
+      "count": 11,
+      "signatures": [
+        "admin_security_intelligence_source",
+        "configure_observation_freshness",
+        "configure_security_advisory",
+        "configure_security_response",
+        "ingest_security_intelligence",
+        "prepare_agent_remediation",
+        "propose_agent_recovery",
+        "request_agent_remediation_validation",
+        "request_security_assessment",
+        "review_agent_recovery",
+        "review_security_finding"
+      ]
+    },
+    {
+      "group": "Commercial entitlements and customer support",
+      "count": 9,
+      "signatures": [
+        "admin_service_transition",
+        "admin_support_case",
+        "configure_customer_success",
+        "customer_service_report",
+        "publish_service_plan_version",
+        "request_customer_support",
+        "request_service_plan_version",
+        "review_customer_support",
+        "route_customer_support_case"
+      ]
+    },
+    {
+      "group": "Specialists, workforce and workflow supervision",
+      "count": 11,
+      "signatures": [
+        "automation_runtime_state",
+        "cancel_workforce_task",
+        "configure_workforce_controls",
+        "manage_security_specialist",
+        "reconcile_workforce_provider_call",
+        "record_workforce_feedback",
+        "request_specialist_analysis",
+        "request_workforce_task",
+        "resume_workforce_specialist",
+        "review_workforce_policy_proposal",
+        "workforce_state"
+      ]
+    }
+  ],
+  "primary_guard_patterns": [
+    {
+      "group": "Checks the authenticated account, registration or invitation recipient",
+      "count": 3,
+      "examples": [
+        "accept_onboarding_invitation",
+        "create_workspace",
+        "register_organization_workspace"
+      ]
+    },
+    {
+      "group": "Uses an explicit workspace role/staff predicate or row filter",
+      "count": 22,
+      "examples": [
+        "activity_as_of",
+        "add_organization_evidence",
+        "agent_operational_state"
+      ]
+    },
+    {
+      "group": "Calls the shared tenant-role guard",
+      "count": 75,
+      "examples": [
+        "admin_add_credential",
+        "admin_create_delegation",
+        "admin_create_policy_draft"
+      ]
+    },
+    {
+      "group": "Checks workspace membership or ownership inline",
+      "count": 3,
+      "examples": [
+        "admin_change_workspace_settings",
+        "register_self_consent_subject",
+        "update_notification_inbox"
+      ]
+    },
+    {
+      "group": "Delegates to a routine with the shared tenant-role guard",
+      "count": 3,
+      "examples": [
+        "admin_issue_api_key/6",
+        "admin_issue_api_key/8",
+        "customer_service_report"
+      ]
+    },
+    {
+      "group": "Checks record-bound actor, delegation or representative authority",
+      "count": 5,
+      "examples": [
+        "cast_vote",
+        "record_scoped_consent",
+        "revoke_approval_authority"
+      ]
+    },
+    {
+      "group": "Reads versioned global connector metadata",
+      "count": 1,
+      "examples": [
+        "connector_manifest"
+      ]
+    },
+    {
+      "group": "Checks the platform-admin role",
+      "count": 1,
+      "examples": [
+        "publish_service_plan_version"
+      ]
+    }
+  ],
+  "direct_mfa_body_patterns": [
+    {
+      "group": "No direct call to either measured MFA guard in the body",
+      "count": 66,
+      "examples": [
+        "accept_onboarding_invitation",
+        "activity_as_of",
+        "add_organization_evidence"
+      ]
+    },
+    {
+      "group": "Rejects a non-fresh MFA claim on at least one path",
+      "count": 14,
+      "examples": [
+        "admin_change_workspace_settings",
+        "admin_managed_access",
+        "admin_service_transition"
+      ]
+    },
+    {
+      "group": "Calls require_fresh_approval_mfa",
+      "count": 33,
+      "examples": [
+        "authorize_governance_assignment",
+        "cast_vote",
+        "complete_emergency_review"
+      ]
+    }
+  ],
+  "review_notes": {
+    "counting": "Each signature has one primary guard classification and one purpose. Overloads are distinguished by argument count. MFA is an independent body-level measurement. Direct guard counts do not prove every branch must pass the guard.",
+    "shared_role": "app.require_role checks auth.uid() and app.has_role, which resolves workspace_id, user_id and the allowed role against memberships. app.is_staff uses app.has_role with its staff-role allowlist.",
+    "delegated": "Two admin_issue_api_key compatibility signatures forward to the nine-parameter guarded implementation. customer_service_report enters app.customer_service_report_before_b46, which calls app.require_role; the outer report also filters financial/support fields.",
+    "record_bound": "cast_vote admits a tenant-scoped approved role or a valid delegated principal, with fresh MFA and actor restrictions. record_scoped_consent checks caller ownership or independently verified scoped representation. Withdrawals have owner/role alternatives.",
+    "mfa": "Both observed helpers check AAL2 and a recent TOTP, phone or WebAuthn method timestamp. admin_service_transition applies its MFA check for offboarding. A zero direct-helper flag does not establish that MFA is unnecessary or absent through another layer.",
+    "exceptions": "create_workspace creates a new tenant for its authenticated owner. register_organization_workspace requires confirmed identity and rechecks ownership on replay. accept_onboarding_invitation binds a confirmed recipient to the scoped invitation. connector_manifest returns the current version of global connector metadata. publish_service_plan_version checks platform-admin status and fresh MFA.",
+    "unclassified_primary_guard_signatures": 0,
+    "owner_review_pending_signatures": 113,
+    "outstanding": [
+      "Purpose-specific role authorization and MFA requirements of each of the 113 signatures.",
+      "All paths through delegated approvals, representative consent, support routing, conditional operations and self-service onboarding.",
+      "Provider-side leaked password protection setting, entitlement and designated acceptance."
+    ],
+    "example_regression_sources": [
+      "tests/persona-rpc-permissions.e2e.test.ts",
+      "tests/workspace-settings.e2e.test.ts",
+      "tests/onboarding.e2e.test.ts",
+      "tests/scoped-consent.e2e.test.ts",
+      "tests/approval-freshness.test.ts",
+      "tests/connector-current-authority.e2e.test.ts",
+      "tests/commercial-operations.e2e.test.ts"
+    ],
+    "acceptance": "Static triage only. IAM owner acceptance and certifying all RPC paths remain open. No grants, revocations or schema changes were made."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "classification": "Hosted staging PostgreSQL schema and migration ledger",
+  "release": {
+    "started": "2026-12-20T16:10:45.987319+00:00",
+    "submitted_until": "2026-12-20T16:10:48.531080+00:00",
+    "observed": "2026-12-20T16:10:52.125472+00:00",
+    "candidate": "2254da5afb23963766fa0d0cf52857a335abb77c",
+    "project": "fnihmhirznwmvdvbmkbe",
+    "organization": "ckegzjkxjjmomzzcvvgo",
+    "payload_sha256": "e8dea3522f2042d10131aec8f4fff07095dcad7e9771b268d3f6749688ee06fa",
+    "transport": "success",
+    "before": "previous_65",
+    "after": "candidate_66",
+    "readback": {
+      "observed_utc": "2026-12-20 16:10:51.05272+00",
+      "database_matches": true,
+      "pg17_12": true,
+      "unrelated_catalog_matches": true,
+      "corrected_schema": true,
+      "previous_schema": false,
+      "historical_ledger_unchanged": true,
+      "exact_new_ledger_row": true,
+      "exact_corrected_routine": true,
+      "execution_authority_unchanged": true,
+      "ledger_versions": 66,
+      "application_schema_sha256": "8660c31f684716952d68ae48aee31549b81ff3462b41e83926495d5ca3c9a735"
+    },
+    "seconds": 6.137
+  },
+  "migration_version": "20261219170004",
+  "migration_name": "runtime_rescheduled_counter",
+  "migration_source_sha256": "f6c4e8f119df1e605909304673bd5b4e0987f6a4505ae0d2423cacea3be4d2d9",
+  "guarded_outcomes": {
+    "previous_ledger_rows_preserved": 65,
+    "new_exact_ledger_rows": 1,
+    "other_user_table_writes": 0,
+    "function_oid_owner_acl_preserved": true,
+    "changed_routines": 1,
+    "other_application_catalog_sha256": "16da487856db213a4ec0b69e1ee173dcdf24b17cb59f1d3f4ae49854511bc053",
+    "anon_function_execute": false,
+    "authenticated_function_execute": false,
+    "service_role_function_execute": true,
+    "lock_timeout_ms": 2000,
+    "statement_timeout_ms": 25000
+  },
+  "rehearsal_receipt": "b70-runtime-migration-rehearsal.json",
+  "provider_submissions": 1,
+  "application_scheduler_invocation_exercised": false
+}
