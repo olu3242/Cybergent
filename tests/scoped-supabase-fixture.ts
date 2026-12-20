@@ -1,4 +1,5 @@
 import type {createDb} from "../scripts/db-harness.mjs";
+import { agentProjectionSql } from "./agent-projection-fixture";
 type SqlHarness=Awaited<ReturnType<typeof createDb>>;
 const queues=new WeakMap<SqlHarness,Promise<unknown>>();
 
@@ -26,9 +27,9 @@ export function createScopedSupabaseFixture(h:SqlHarness,actor:string,claims?:{a
       });}catch(error){const e=error as Error&{code?:string};return {data:null,count:null,error:{message:e.message,code:e.code}};}
     };
     const builder={select:(selected:string,options?:{count?:string})=>{
-      if(table==="agents"&&selected==="*, connections(name), agent_credentials(expires_at, revoked_at)"){
-        // Match the real reader's bounded PostgREST relation projection using actual RLS SQL.
-        columns="agents.*, (select json_build_object('name',c.name) from public.connections c where c.id=agents.connection_id and c.workspace_id=agents.workspace_id) connections, (select coalesce(json_agg(json_build_object('expires_at',cr.expires_at,'revoked_at',cr.revoked_at)),'[]') from public.agent_credentials cr where cr.agent_id=agents.id and cr.workspace_id=agents.workspace_id) agent_credentials";
+      const agentProjection=table==="agents"?agentProjectionSql(selected,"agents"):null;
+      if(agentProjection){
+        columns=agentProjection;
       }else{if(selected!=="*"&&!/^[a-z_, ]+$/.test(selected))throw new Error("Unsupported fixture select");columns=selected;}
       wantCount=options?.count==="exact";return builder;},
       eq:(column:string,value:unknown)=>{if(!/^[a-z_]+$/.test(column))throw new Error("Unexpected fixture column");filters.push([column,value]);return builder;},

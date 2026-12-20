@@ -2,6 +2,7 @@
 // Actual loopback scheduler HTTP, gateway/worker handlers, migrated SQL and I-WAY
 // SQLite. Auth/MFA, signing trust and mail-provider transport are controlled fixtures.
 import {afterAll,beforeAll,describe,expect,it,vi} from "vitest";
+import { agentProjectionSql } from "./agent-projection-fixture";
 import {createServer,type Server} from "node:http";
 import {randomUUID,createHash} from "node:crypto";
 import {existsSync} from "node:fs";
@@ -73,7 +74,8 @@ function client(actor=OWNER,service=false):any{
   if(!/^[a-z_]+$/.test(table))throw new Error("Unexpected fixture table");let columns="*",limit=1000,sort="",count=false;const filters:[string,unknown][]=[],inFilters:[string,string[]][]=[];
   const read=async()=>{try{return await scoped(async()=>{const clauses=[...filters.map(([k],i)=>`b.${k}=$${i+1}`),...inFilters.map(([k],i)=>`b.${k}=any($${filters.length+i+1}::uuid[])`)],where=clauses.length?" where "+clauses.join(" and "):"",values=[...filters.map(([,v])=>v),...inFilters.map(([,v])=>v)];const data=(await h.db.query(`select to_jsonb(selected_row) data from (select ${columns} from public.${table} b${where}${sort} limit ${limit}) selected_row`,values)).rows.map(row=>row.data);return {data:JSON.parse(JSON.stringify(data)),count:count?(await h.one(`select count(*)::int n from public.${table} b${where}`,values)).n:undefined,error:null};});}catch(e){return {data:null,error:{message:(e as Error).message,code:(e as {code?:string}).code}};}};
   const b:any={select:(selected:string,opts?:{count?:string})=>{
-   if(table==="agents"&&selected==="*, organizations(*), delegations(*), agent_credentials(*)")columns="b.*,(select to_jsonb(o) from public.organizations o where o.id=b.organization_id and o.workspace_id=b.workspace_id) organizations,(select coalesce(jsonb_agg(d),'[]') from public.delegations d where d.agent_id=b.id and d.workspace_id=b.workspace_id) delegations,(select coalesce(jsonb_agg(c),'[]') from public.agent_credentials c where c.agent_id=b.id and c.workspace_id=b.workspace_id) agent_credentials";
+   const agentProjection=table==="agents"?agentProjectionSql(selected,"b"):null;
+   if(agentProjection)columns=agentProjection;
    else if(table==="workflow_runs"&&selected==="*, workflow_steps(step_key, status, due_at, attempts, output, lease_until, finished_at, last_error)")columns="b.*,(select coalesce(jsonb_agg(s),'[]') from public.workflow_steps s where s.run_id=b.id and s.workspace_id=b.workspace_id) workflow_steps";
    else {if(selected!=="*"&&!/^[a-z_, ]+$/.test(selected))throw new Error("Unexpected select");columns=selected;}count=opts?.count==="exact";return b;
   },eq:(k:string,v:unknown)=>{if(!/^[a-z_]+$/.test(k))throw new Error("Unexpected column");filters.push([k,v]);return b;},in:(k:string,values:string[])=>{if(table!=="action_requests"||k!=="id"||!Array.isArray(values)||values.length>50||values.some(value=>!/^[0-9a-f-]{36}$/i.test(value)))throw new Error("Unexpected bounded request-ID filter");inFilters.push([k,values]);return b;},order:(k:string,opts?:{ascending?:boolean})=>{if(!/^[a-z_]+$/.test(k))throw new Error("Unexpected order");sort=` order by b.${k} ${opts?.ascending===false?"desc":"asc"}`;return b;},limit:(n:number)=>{if(!Number.isInteger(n)||n<1||n>1000)throw new Error("Unexpected limit");limit=n;return b;},

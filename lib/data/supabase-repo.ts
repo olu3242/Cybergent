@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { currentCredentialDeadline, deriveIdentity } from "@/lib/engine/identity";
+import { currentAgentIdentity } from "@/lib/engine/identity";
+import { DETAIL_AGENT_SELECT, REGISTRY_AGENT_SELECT } from "./agent-projections";
 import { recordedOutcomeLabel as labelize } from "./status-label";
 import type { Check, WorkspaceRole } from "@/lib/engine/types";
 import type { WorkspaceRepo } from "./repo";
@@ -20,10 +21,9 @@ const must = <T,>(r: { data: T | null; error: { message: string } | null }): T =
 
 const isActive = (x: Row, now = Date.now()) => !x.revoked_at && (!x.expires_at || new Date(x.expires_at).getTime() > now);
 
-// Internal agents: the identity label reflects credential evidence on file (same rule the gateway applies per request).
 const agentRow = (a: Row): AgentRow => ({
   id: a.id, stableId: a.stable_id, name: a.name, origin: a.origin, posture: a.posture,
-  identity: a.origin === "internal" ? deriveIdentity({ credentialActive: currentCredentialDeadline(a.agent_credentials ?? [], Date.now()) !== null, runtimeBinding: a.runtime_binding }) : a.identity,
+  identity: currentAgentIdentity(a, Date.now()).identity,
   operator: a.operator, operatorVerified: a.operator_verified, lastObservedAt: a.last_observed_at, connection: a.connections?.name ?? null,
   status: a.status ?? "active", owner: a.owner ?? null,
 });
@@ -119,11 +119,11 @@ export function createSupabaseRepo(db: SupabaseClient, ws: WorkspaceSummary): Wo
     },
 
     async agents() {
-      return (must(await db.from("agents").select("*, connections(name), agent_credentials(expires_at, revoked_at)").eq("workspace_id", W).order("stable_id")) as Row[]).map(agentRow);
+      return (must(await db.from("agents").select(REGISTRY_AGENT_SELECT).eq("workspace_id", W).order("stable_id")) as Row[]).map(agentRow);
     },
 
     async agent(stableId) {
-      const a = (await db.from("agents").select("*, connections(name), delegations(*), agent_credentials(id, kind, scope, fingerprint, expires_at, revoked_at)").eq("workspace_id", W).eq("stable_id", stableId).maybeSingle()).data as Row | null;
+      const a = must(await db.from("agents").select(DETAIL_AGENT_SELECT).eq("workspace_id", W).eq("stable_id", stableId).maybeSingle()) as Row | null;
       if (!a) return null;
       const byNewest = (x: Row, y: Row) => String(y.created_at ?? y.expires_at).localeCompare(String(x.created_at ?? x.expires_at));
       const d: AgentDetail = {

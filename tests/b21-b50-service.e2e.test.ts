@@ -2,6 +2,7 @@
 // Actual loopback scheduler HTTP, gateway/worker handlers, migrated SQL and I-WAY
 // SQLite. Auth/MFA, signing trust and mail-provider transport are controlled fixtures.
 import {afterAll,beforeAll,describe,expect,it,vi} from "vitest";
+import { agentProjectionSql } from "./agent-projection-fixture";
 import {createServer,type Server} from "node:http";
 import {randomUUID,createHash} from "node:crypto";
 import {existsSync} from "node:fs";
@@ -105,8 +106,8 @@ function client(actor=OWNER,service=false):any{
   if(!/^[a-z_]+$/.test(table))throw new Error("Unexpected fixture table");let columns="*",limit=1000,count=false,requireCurrentExpiry=false;const filters:[string,unknown,boolean][]=[],inFilters:[string,string[]][]=[],nullFilters:string[]=[],sorts:string[]=[];
   const read=async()=>{try{return await scoped(async()=>{const clauses=[...filters.map(([k,,not],i)=>k==="agents.origin"?`exists(select 1 from public.agents a where a.id=b.agent_id and a.workspace_id=b.workspace_id and a.origin${not?"<>":"="}$${i+1})`:`b.${k}${not?"<>":"="}$${i+1}`),...inFilters.map(([k],i)=>`b.${k}=any($${filters.length+i+1}::uuid[])`),...nullFilters.map(k=>`b.${k} is null`),...(requireCurrentExpiry?["(b.expires_at is null or b.expires_at > current_timestamp)"]:[])],where=clauses.length?" where "+clauses.join(" and "):"",values=[...filters.map(([,v])=>v),...inFilters.map(([,v])=>v)],sort=sorts.length?" order by "+sorts.join(","):"";const data=(await h.db.query(`select to_jsonb(selected_row) data from (select ${columns} from public.${table} b${where}${sort} limit ${limit}) selected_row`,values)).rows.map(row=>row.data);return {data:JSON.parse(JSON.stringify(data)),count:count?(await h.one(`select count(*)::int n from public.${table} b${where}`,values)).n:undefined,error:null};});}catch(e){return {data:null,error:{message:(e as Error).message,code:(e as {code?:string}).code}};}};
   const b:any={select:(selected:string,opts?:{count?:string})=>{
-   if(table==="agents"&&selected==="*, organizations(*), delegations(*), agent_credentials(*)")columns="b.*,(select to_jsonb(o) from public.organizations o where o.id=b.organization_id and o.workspace_id=b.workspace_id) organizations,(select coalesce(jsonb_agg(d),'[]') from public.delegations d where d.agent_id=b.id and d.workspace_id=b.workspace_id) delegations,(select coalesce(jsonb_agg(c),'[]') from public.agent_credentials c where c.agent_id=b.id and c.workspace_id=b.workspace_id) agent_credentials";
-   else if(table==="agents"&&selected==="*, connections(name), agent_credentials(expires_at, revoked_at)")columns="b.*,(select jsonb_build_object('name',c.name) from public.connections c where c.id=b.connection_id and c.workspace_id=b.workspace_id) connections,(select coalesce(jsonb_agg(jsonb_build_object('expires_at',c.expires_at,'revoked_at',c.revoked_at)),'[]') from public.agent_credentials c where c.agent_id=b.id and c.workspace_id=b.workspace_id) agent_credentials";
+   const agentProjection=table==="agents"?agentProjectionSql(selected,"b"):null;
+   if(agentProjection)columns=agentProjection;
    else if(table==="workflow_runs"&&selected==="*, workflow_steps(step_key, status, due_at, attempts, output, lease_until, finished_at, last_error)")columns="b.*,(select coalesce(jsonb_agg(s),'[]') from public.workflow_steps s where s.run_id=b.id and s.workspace_id=b.workspace_id) workflow_steps";
    else if(table==="action_requests"&&selected.startsWith("*, approval_votes(decision, slot_role, decided_at, approver_id)")){
     if(!["*, approval_votes(decision, slot_role, decided_at, approver_id)","*, approval_votes(decision, slot_role, decided_at, approver_id), agents!inner(origin)"].includes(selected))throw new Error("Unexpected request projection");
