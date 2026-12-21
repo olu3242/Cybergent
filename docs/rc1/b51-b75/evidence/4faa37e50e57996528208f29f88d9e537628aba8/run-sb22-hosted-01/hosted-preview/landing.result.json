@@ -1,0 +1,53 @@
+{
+  "name": "landing",
+  "path": "/",
+  "status": 200,
+  "text": "Cybergents",
+  "observedStatus": 200,
+  "url": "https://cybergents-staging-6ev314x1q-eduradiusllc.vercel.app/",
+  "fonts": [
+    {
+      "family": "Instrument Sans Variable",
+      "loaded": true
+    },
+    {
+      "family": "Bricolage Grotesque Variable",
+      "loaded": true
+    }
+  ],
+  "observations": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "reveals": {
+        "observed": 17,
+        "settled": 17
+      },
+      "horizontalOverflow": false,
+      "axeViolations": 0,
+      "axePasses": 29,
+      "axeIncomplete": 1,
+      "screenshot": "landing.png",
+      "sha256": "00542e0eea6ebaec35a15007975f5da52288f32c12679d5f57d9c113be0af2fb"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "reveals": {
+        "observed": 17,
+        "settled": 17
+      },
+      "horizontalOverflow": false,
+      "axeViolations": 0,
+      "axePasses": 29,
+      "axeIncomplete": 1,
+      "screenshot": "landing-mobile.png",
+      "sha256": "d7eefac27dd184c55511c4f1a598c91961cc4511c8448a24c25e5818c9ceac34"
+    }
+  ],
+  "pageErrors": []
+}

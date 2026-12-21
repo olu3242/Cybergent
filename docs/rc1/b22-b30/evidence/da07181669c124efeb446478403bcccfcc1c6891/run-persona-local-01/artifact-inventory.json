@@ -1,0 +1,80 @@
+{
+  "type": "cybergents-local-persona-continuation-inventory",
+  "recordedAt": "2026-12-18T22:44:22.864Z",
+  "implementationCommit": "c66c997aa524dc7bd866a7a93c80a0bce8d63719",
+  "selfExcluded": "artifact-inventory.json",
+  "artifacts": [
+    {
+      "path": "ci-browser.log",
+      "bytes": 85842,
+      "sha256": "e1e7453c86ae08e1927015080773f917e611e0fcb71f09e75bc2137d37d7457c"
+    },
+    {
+      "path": "ci-main.log",
+      "bytes": 691339,
+      "sha256": "bfbce87ef490dcfc653cb517e8e586051edacb0e509b5085ba25147b4b7870a8"
+    },
+    {
+      "path": "ci-result.json",
+      "bytes": 7762,
+      "sha256": "697f9731c0816a561cbcc8e4081c69106eecc7203b62b6e408f1c642c204bb20"
+    },
+    {
+      "path": "lint-final.log",
+      "bytes": 41,
+      "sha256": "d1223270d23621c0ccb9868a1b33d30044dce08a922829aa0142b3816008c957"
+    },
+    {
+      "path": "local-result.json",
+      "bytes": 2298,
+      "sha256": "d375bcdc32512046d311da34254a9a19a9d0c18841443ed23b0d83cd3eb4eed2"
+    },
+    {
+      "path": "preserved-postgresql-concurrent-stopped.log",
+      "bytes": 21589,
+      "sha256": "6d21748415af6066a95562d5db51a686a551a27e14e541506619e995ce08e00c"
+    },
+    {
+      "path": "preserved-rpc-fixture-failure.json",
+      "bytes": 48601,
+      "sha256": "d4769fbf7fe06b380748023b2422a6c89b82c65775919304a86716ba156e88d1"
+    },
+    {
+      "path": "preserved-typecheck-error.log",
+      "bytes": 855,
+      "sha256": "721d2dc851e0faaba0387d74d2c5d7657771397319b03845ac27ed21c3a78131"
+    },
+    {
+      "path": "regression-default.json",
+      "bytes": 352760,
+      "sha256": "b64d0c1822375d505903649de3b78e7c4a84de35479353b34d4fad93f51ad291"
+    },
+    {
+      "path": "regression-postgresql.json",
+      "bytes": 352834,
+      "sha256": "dd34beaf314768eff780eecc5c1862b67b8536c9052500286011630299671a51"
+    },
+    {
+      "path": "rpc-focused-final.json",
+      "bytes": 42877,
+      "sha256": "77d51c51e5118bfbecb928b8565b025d83af69edcdb9d6dd9ab391a4bec6b25b"
+    },
+    {
+      "path": "source-snapshot.json",
+      "bytes": 11778,
+      "sha256": "8b571d85c3c9987e1a7855d8ef298b97672e788126b39874a4b29b6d8ee781a5"
+    },
+    {
+      "path": "verify-default.log",
+      "bytes": 41264,
+      "sha256": "a1763418e7e1ca349274e2bdfd107d7962f8f71c2e7e7f498f25f7bdc84ed622"
+    },
+    {
+      "path": "verify-postgresql.log",
+      "bytes": 42473,
+      "sha256": "ae06e933dfc0f58bd8e25ceb41f38e206cb41fe1015cf2e072026d9924658130"
+    }
+  ],
+  "artifactCount": 14,
+  "totalBytes": 1702313
+}

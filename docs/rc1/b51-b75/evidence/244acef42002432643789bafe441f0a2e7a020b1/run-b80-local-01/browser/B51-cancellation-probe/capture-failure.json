@@ -1,0 +1,12 @@
+{
+  "status": "FAILED",
+  "page": "launch",
+  "phase": "launch",
+  "recordedAt": "2026-12-21T21:10:22.721Z",
+  "reason": "Browser launch cancelled during fixture teardown",
+  "accessibilityFailure": null,
+  "attemptedViews": 0,
+  "totalViews": 1,
+  "failedViews": [],
+  "completedPackage": false
+}

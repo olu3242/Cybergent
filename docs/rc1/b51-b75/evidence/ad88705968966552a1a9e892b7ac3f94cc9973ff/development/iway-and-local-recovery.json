@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "cybergents_source": "ad88705968966552a1a9e892b7ac3f94cc9973ff",
+  "environment": "Local development, synthetic fixtures, loopback connections",
+  "hosted_acceptance": false,
+  "iway_compatibility": {
+    "batch": "B68",
+    "repository": "olu3242/I-WAY",
+    "source_sha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+    "node": "v24.16.0",
+    "file": "tests/operations-invitations.test.mjs",
+    "test_case": "competing acceptance requests create exactly one account and one identity binding",
+    "expected": "Exactly one account and one identity binding result from the existing competing acceptance requests fixture.",
+    "historical_failure": {
+      "ci": "https://github.com/olu3242/Cybergent/actions/runs/50429815231/attempts/1",
+      "passed": 806,
+      "failed": 1,
+      "skipped": 0,
+      "observed": "One competing acceptance test failed during database trigger initialization."
+    },
+    "previous_complete_ci_successes": [
+      "https://github.com/olu3242/Cybergent/actions/runs/50429815231/attempts/2",
+      "https://github.com/olu3242/Cybergent/actions/runs/50509326076"
+    ],
+    "source_observation": "The fixture opens multiple connections. Each connection initializes the shared SQLite schema. The duplicate trigger error is consistent with overlapping initialization before the test could establish the account and binding result.",
+    "preceding_local_module_attempt": {
+      "status": "INCONCLUSIVE",
+      "time_limit_seconds": 240,
+      "observed": "Full invitation module exceeded the local timeout; no completed TAP counts were collected."
+    },
+    "selected_attempts": [
+      {
+        "number": 1,
+        "correlation_id": "ef7e8048-556a-48a8-9512-4a824218141e",
+        "started_utc": "2026-12-19T16:49:10.276398+00:00",
+        "finished_utc": "2026-12-19T16:49:24.633925+00:00",
+        "elapsed_seconds": 14.357,
+        "status": "PASS",
+        "suite_counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "acceptance_case_passed": true
+      },
+      {
+        "number": 2,
+        "correlation_id": "a8d724d5-ffd4-4589-a282-e4ad92a321b3",
+        "started_utc": "2026-12-19T16:49:24.634369+00:00",
+        "finished_utc": "2026-12-19T16:49:28.867666+00:00",
+        "elapsed_seconds": 4.233,
+        "status": "PASS",
+        "suite_counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "acceptance_case_passed": true
+      },
+      {
+        "number": 3,
+        "correlation_id": "9b1587dc-d044-41f8-9f82-c89afed42ada",
+        "started_utc": "2026-12-19T16:49:28.867865+00:00",
+        "finished_utc": "2026-12-19T16:49:32.921729+00:00",
+        "elapsed_seconds": 4.054,
+        "status": "PASS",
+        "suite_counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "acceptance_case_passed": true
+      }
+    ],
+    "summary": {
+      "selected_passed": 3,
+      "selected_failed": 0,
+      "selected_skipped": 0,
+      "tracked_changes_after": 0,
+      "disposable_checkout_removed": true,
+      "hosted_receiver_calls": 0
+    },
+    "open": "The intermittent initialization error remains an upstream issue until the independent owner addresses it. A hosted receiver, scoped credentials and independent native effect readback are still required."
+  },
+  "logical_restore": {
+    "batches": [
+      "B60-C",
+      "B69",
+      "B70"
+    ],
+    "entrypoint": "npm run test:recovery",
+    "environment": "Fresh local PostgreSQL 18, loopback, authenticated temporary cluster",
+    "preceding_setup_attempt": {
+      "status": "SETUP_FAILED",
+      "observed_utc": "2026-12-19T16:50:43.462555+00:00",
+      "cause": "Windows initdb interpreted --pwfile=- as a filename. The test suite had not started.",
+      "scratch_removed": true
+    },
+    "expected": "Restore the synthetic snapshot, prove evidence integrity and tenant isolation, quarantine archived authority, and exclude the later marker.",
+    "status": "PASS",
+    "started_utc": "2026-12-19T16:54:37.186805+00:00",
+    "finished_utc": "2026-12-19T16:55:45.451989+00:00",
+    "backup_bytes": 1605702,
+    "backup_ms": 7521.536800000002,
+    "archive_sha256": "da93960479219a27cc01edaee57bc704dc374b7e83bdbee032024fd0f5dcf922",
+    "restored_review_ms": 13772.0068,
+    "evidence_rows_recovered": 68,
+    "chain_integrity": "passed",
+    "cross_tenant_read": "denied",
+    "restored_authority": "fenced",
+    "historical_ticks": 1,
+    "historical_claims": 1,
+    "post_snapshot_marker_absent": true,
+    "archive_digest_rechecked": true,
+    "ephemeral_cluster_removed": true,
+    "private_report_sha256": "8501e10aa5bdbb16b51b157d6a9d2f9ce4009c4df5157e7831206a5a0d0c1230"
+  },
+  "physical_restore": {
+    "batches": [
+      "B60-C",
+      "B69",
+      "B70"
+    ],
+    "entrypoint": "npm run test:physical-recovery",
+    "environment": "two isolated synthetic loopback PostgreSQL clusters",
+    "postgres_version": "pg_basebackup (PostgreSQL) 18.3",
+    "expected": "Verify the original and restored archive manifests, recover the pre-backup case, deny outsider reads and keep archived workflow execution quarantined.",
+    "status": "PASS",
+    "started_utc": "2026-12-19T16:50:43.465728+00:00",
+    "finished_utc": "2026-12-19T16:53:22.684328+00:00",
+    "migrations": 66,
+    "files": 1935,
+    "manifest_sha256": "bf83a87918de0fc1f85e6a96493695ea9ecac670480cf6a23ec261d38997c6f7",
+    "backup_ms": 30520,
+    "verified_restore_to_review_ms": 71124,
+    "archive_verified": true,
+    "copy_verified": true,
+    "distinct_data_directory": true,
+    "owner_read": true,
+    "outsider_read": false,
+    "marker_absent": true,
+    "workflow_status": "cancelled",
+    "step_status": "cancelled",
+    "quarantined": true,
+    "disposable_clusters_removed": true,
+    "private_report_sha256": "ed4ad342aff223b1f689eefaac1ea2d2357bea17278e9fac61ce00f0acfe1e86"
+  },
+  "scope": "Both restores used disposable local PostgreSQL clusters. Provider physical restoration, deployed scheduler delivery, human approval and native I-WAY hosted pilot acceptance remain outside these observations."
+}

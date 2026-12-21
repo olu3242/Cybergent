@@ -1,0 +1,277 @@
+{
+  "caseId": "T35",
+  "description": "Mandatory incident-source outage and safe recovery",
+  "recordedAt": "2026-12-15T03:48:57.648Z",
+  "environment": "isolated loopback actual PostgreSQL gateway/roles plus actual I-WAY HTTP/SQLite; synthetic records only",
+  "backend": "real PostgreSQL",
+  "sourceRevision": "e30e6114a66a3c6f88adffa13e4e43a504911042",
+  "iwayRevision": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "actors": [
+    {
+      "id": "95000000-0000-4000-8000-000000000001",
+      "role": "synthetic owner/approver with fixture MFA"
+    },
+    {
+      "id": "95000000-0000-4000-8000-000000000002",
+      "role": "distinct synthetic security reviewer with fixture MFA"
+    }
+  ],
+  "steps": [
+    "Prepare real reviewed held request and a distinct issued in-flight attempt",
+    "Temporarily remove authoritative incident relation and capture actual source failure",
+    "Refuse fresh decision, held resume, direct new attempt issuance and actual I-WAY mutation",
+    "Reconcile existing attempt to unknown while retaining its budget; do not reissue",
+    "Restore relation and verify availability returns without clearing unknown state or creating a business effect"
+  ],
+  "expected": "Governed action and resume stay blocked; trusted diagnostics reflect coverage",
+  "actual": {
+    "incidentDiagnostic": {
+      "code": "42P01",
+      "message": "relation \"public.incidents\" does not exist"
+    },
+    "initial": {
+      "status": 409,
+      "body": {
+        "error": "Mandatory incident state source unavailable; governed dispatch is held",
+        "code": "CONFLICT"
+      }
+    },
+    "heldResume": {
+      "status": 409,
+      "body": {
+        "error": "Mandatory incident state source unavailable; governed dispatch is held",
+        "code": "CONFLICT"
+      }
+    },
+    "httpStatus": 503,
+    "before": {
+      "load": {
+        "reference": "ILL-4e0b52",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "259a424b-badb-4620-97a7-657aa1412b9a",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-15T03:48:56.963Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "87ef910e-d821-4e82-9e8b-f27c9ef5a81f",
+        "tenantId": "828931a5-ef79-4dba-9f3a-3ece9d86abc5",
+        "version": 2
+      },
+      "assignments": 0,
+      "receipts": 0
+    },
+    "after": {
+      "load": {
+        "reference": "ILL-4e0b52",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "259a424b-badb-4620-97a7-657aa1412b9a",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-15T03:48:56.963Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "87ef910e-d821-4e82-9e8b-f27c9ef5a81f",
+        "tenantId": "828931a5-ef79-4dba-9f3a-3ece9d86abc5",
+        "version": 2
+      },
+      "assignments": 0,
+      "receipts": 0
+    },
+    "trace": {
+      "request": {
+        "id": "3751e5d9-9625-42aa-976b-0a0b3be703cb",
+        "ref": "REQ-111",
+        "status": "approved",
+        "outcome": "review_required",
+        "binding_hash": "33a8bc0f4abf6d69b7072ad9e2fc6571e72c7650963a4dfd9b73c9b984b7cc3a",
+        "reasons": [
+          "Policy rule \"Synthetic scoped assignment\" requires review."
+        ],
+        "assignment_id": "79eb890c-d0c4-4daa-81aa-a4e961bf17ed",
+        "assignment_run_id": "aa2c840a-e62c-4b65-b3a1-090eb26be41d"
+      },
+      "attempts": [],
+      "budget": []
+    },
+    "retainedInFlight": {
+      "request": {
+        "id": "d402937b-3368-4802-9c3b-e1e4cbef1028",
+        "ref": "REQ-112",
+        "status": "outcome_unknown",
+        "outcome": "review_required",
+        "binding_hash": "58ed56e3097dc6e0646f044caad44e1778ea7a256f4fcb6a9087483b3da9c68f",
+        "reasons": [
+          "Policy rule \"Synthetic scoped assignment\" requires review."
+        ],
+        "assignment_id": "79eb890c-d0c4-4daa-81aa-a4e961bf17ed",
+        "assignment_run_id": "aa2c840a-e62c-4b65-b3a1-090eb26be41d"
+      },
+      "attempts": [
+        {
+          "id": "95fdf6b1-f641-44be-b391-ac219886faa5",
+          "valid_until": "2026-12-15T03:49:27.195Z",
+          "confirmed": false,
+          "receipt": {}
+        }
+      ],
+      "budget": [
+        {
+          "request_id": "d402937b-3368-4802-9c3b-e1e4cbef1028",
+          "attempt_id": "95fdf6b1-f641-44be-b391-ac219886faa5",
+          "status": "unknown",
+          "actions": 1,
+          "records": "1"
+        }
+      ]
+    },
+    "reconciliationDuringOutage": {
+      "status": 200,
+      "body": {
+        "status": "outcome_unknown"
+      }
+    },
+    "gatewayLog": [
+      {
+        "path": "/api/v1/discovery/events",
+        "status": 201
+      },
+      {
+        "path": "/api/v1/decisions",
+        "status": 201
+      },
+      {
+        "path": "/api/v1/requests/REQ-111/resume",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/decisions",
+        "status": 201
+      },
+      {
+        "path": "/api/v1/requests/REQ-112/resume",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/requests/REQ-112/resume",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/decisions",
+        "status": 409
+      },
+      {
+        "path": "/api/v1/requests/REQ-111/resume",
+        "status": 409
+      },
+      {
+        "path": "/api/v1/requests/REQ-112/outcome",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/decisions",
+        "status": 409
+      }
+    ],
+    "restoredContextAvailable": true,
+    "retainedAfter": {
+      "request": {
+        "id": "d402937b-3368-4802-9c3b-e1e4cbef1028",
+        "ref": "REQ-112",
+        "status": "outcome_unknown",
+        "outcome": "review_required",
+        "binding_hash": "58ed56e3097dc6e0646f044caad44e1778ea7a256f4fcb6a9087483b3da9c68f",
+        "reasons": [
+          "Policy rule \"Synthetic scoped assignment\" requires review."
+        ],
+        "assignment_id": "79eb890c-d0c4-4daa-81aa-a4e961bf17ed",
+        "assignment_run_id": "aa2c840a-e62c-4b65-b3a1-090eb26be41d"
+      },
+      "attempts": [
+        {
+          "id": "95fdf6b1-f641-44be-b391-ac219886faa5",
+          "valid_until": "2026-12-15T03:49:27.195Z",
+          "confirmed": false,
+          "receipt": {}
+        }
+      ],
+      "budget": [
+        {
+          "request_id": "d402937b-3368-4802-9c3b-e1e4cbef1028",
+          "attempt_id": "95fdf6b1-f641-44be-b391-ac219886faa5",
+          "status": "unknown",
+          "actions": 1,
+          "records": "1"
+        }
+      ]
+    }
+  },
+  "localVerification": "LOCAL_PASS",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Supabase transport and human Auth/MFA are controlled fixtures; no hosted/provider credential or actual human acceptance is claimed.",
+    "A passed characterization test is not original-case acceptance when localVerification is PARTIAL or UNMET.",
+    "The guard proves incident-source availability, not a new risk assessment. Existing cached posture/authority checks and unknown reservations remain independently mandatory."
+  ]
+}

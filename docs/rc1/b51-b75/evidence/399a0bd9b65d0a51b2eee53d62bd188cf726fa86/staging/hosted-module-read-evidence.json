@@ -1,0 +1,415 @@
+{
+  "candidate": "399a0bd9b65d0a51b2eee53d62bd188cf726fa86",
+  "project_ref": "fnihmhirznwmvdvbmkbe",
+  "organization_id": "ckegzjkxjjmomzzcvvgo",
+  "surface": "Supabase Auth and PostgREST under real end-user sessions; no browser or Next.js API execution claimed",
+  "modules": [
+    {
+      "module": "M01",
+      "name": "Security overview",
+      "engines": "E2/3/4/6",
+      "source": "lib/data/supabase-repo.ts#overview",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-19T01:53:03.416769+00:00",
+      "measurements": {
+        "agents": 5,
+        "action_requests": 0,
+        "connections": 0,
+        "incidents": 0
+      },
+      "scope": "Bounded inputs to overview metrics; counts are observed sample sizes, no risk drilldown.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-19T01:53:04.599036+00:00",
+      "elapsed_ms": 1182,
+      "provider_request_ids": [
+        "01a28c00-ab0c-7ebb-8ea8-ad79dfc004f9",
+        "01a28c00-acb5-7f83-b73e-799f12b0fae7",
+        "01a28c00-ad7d-7a35-8869-daf79c0f5309",
+        "01a28c00-ae7c-701c-b9c2-f0bd1b32564e"
+      ]
+    },
+    {
+      "module": "M02",
+      "name": "Workspace setup",
+      "engines": "E1/8/9",
+      "source": "lib/onboarding/read.ts",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-19T01:53:04.599109+00:00",
+      "scope": "Workspace onboarding-state read; no registration, invitation, activation, or integration was initiated.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-19T01:53:04.998238+00:00",
+      "elapsed_ms": 399,
+      "provider_request_ids": [
+        "01a28c00-afe3-744e-ae26-e974338875df"
+      ]
+    },
+    {
+      "module": "M03",
+      "name": "Billing and entitlements",
+      "engines": "E9",
+      "source": "lib/commercial/data.ts",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-19T01:53:04.998259+00:00",
+      "scope": "Tenant commercial report; neither a billing event nor sandbox subscription change.",
+      "report_available": true,
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-19T01:53:05.197110+00:00",
+      "elapsed_ms": 199,
+      "provider_request_ids": [
+        "01a28c00-b143-7303-a901-9ce33329e855"
+      ]
+    },
+    {
+      "module": "M04",
+      "name": "Support",
+      "engines": "E9/7",
+      "source": "lib/commercial/data.ts",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-19T01:53:05.197139+00:00",
+      "scope": "Existing synthetic case visible in normal customer service report.",
+      "synthetic_case_id": "e4ad527b-f5e1-46b9-9702-320b352b346a",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-19T01:53:05.484620+00:00",
+      "elapsed_ms": 287,
+      "provider_request_ids": [
+        "01a28c00-b23e-7542-a8f4-c2144cd40597"
+      ]
+    },
+    {
+      "module": "M05",
+      "name": "Workspace settings",
+      "engines": "E1/9/7",
+      "source": "app/w/[workspace]/settings/page.tsx",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-19T01:53:05.484641+00:00",
+      "revision": 1,
+      "scope": "Versioned settings history. Sensitive mutations require fresh MFA.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-19T01:53:05.657252+00:00",
+      "elapsed_ms": 173,
+      "provider_request_ids": [
+        "01a28c00-b32a-7474-b06d-6105d46fadbb"
+      ]
+    },
+    {
+      "module": "M06",
+      "name": "Agent registry",
+      "engines": "E2",
+      "source": "lib/data/supabase-repo.ts#agents",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-19T01:53:05.657271+00:00",
+      "bounded_row_count": 5,
+      "scope": "Registry list, no identity issuance or revocation.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-19T01:53:05.983475+00:00",
+      "elapsed_ms": 326,
+      "provider_request_ids": [
+        "01a28c00-b3d9-7b50-8eb7-75f7b1781dcc"
+      ]
+    },
+    {
+      "module": "M07",
+      "name": "External verification",
+      "engines": "E2/8",
+      "source": "app/w/[workspace]/verification/page.tsx",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-19T01:53:05.983498+00:00",
+      "issuer_count_bounded": 0,
+      "handshake_count_bounded": 0,
+      "scope": "Issuer and handshake lists; no independent vendor/operator verification.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-19T01:53:06.348941+00:00",
+      "elapsed_ms": 365,
+      "provider_request_ids": [
+        "01a28c00-b51e-73d7-a591-d85c096499d0",
+        "01a28c00-b5da-7051-b6e8-2419871251d8"
+      ]
+    },
+    {
+      "module": "M08",
+      "name": "Security Passports",
+      "engines": "E2/7",
+      "source": "components/workspace/agent-assurance.tsx; app/api/v1/workspaces/[slug]/passports/[stableId]/route.ts",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-19T01:53:06.348964+00:00",
+      "bounded_row_count": 0,
+      "scope": "Selected tenant agent and read only its passport export metadata. No signing or export.",
+      "synthetic_agent_id": "1f814ce1-9971-4943-afed-f0947eebf128",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-19T01:53:06.920828+00:00",
+      "elapsed_ms": 572,
+      "provider_request_ids": [
+        "01a28c00-b697-79f3-b13e-a84ed03151e5",
+        "01a28c00-b7e4-77fe-a332-0de54d571357"
+      ]
+    },
+    {
+      "module": "M09",
+      "name": "Continuous posture",
+      "engines": "E3/2",
+      "source": "app/api/v1/workspaces/[slug]/security/route.ts",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-19T01:53:06.920906+00:00",
+      "scope": "Selected workload posture projection. No assessment or remediation.",
+      "synthetic_agent_id": "1f814ce1-9971-4943-afed-f0947eebf128",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-19T01:53:07.379974+00:00",
+      "elapsed_ms": 459,
+      "provider_request_ids": [
+        "01a28c00-b8c0-7fd6-95e9-6884cb1e68c1",
+        "01a28c00-b956-7f65-84e0-ab3372ecd690"
+      ]
+    },
+    {
+      "module": "M10",
+      "name": "Policies and guardrails",
+      "engines": "E4/5",
+      "source": "lib/data/supabase-repo.ts#policy",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-19T01:53:07.380010+00:00",
+      "active_policy_versions": [
+        1
+      ],
+      "scope": "Active policy projection; no simulation, publication, rollback or downstream enforcement.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-19T01:53:07.736919+00:00",
+      "elapsed_ms": 357,
+      "provider_request_ids": [
+        "01a28c00-bac5-71f4-9cd5-ce043c1f522e"
+      ]
+    },
+    {
+      "module": "M11",
+      "name": "Approval inbox",
+      "engines": "E5/4",
+      "source": "lib/data/supabase-repo.ts#requests",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-19T01:53:07.736943+00:00",
+      "bounded_row_count": 0,
+      "scope": "Pending-request lookup; human approval, MFA and resumption not exercised.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-19T01:53:07.900906+00:00",
+      "elapsed_ms": 164,
+      "provider_request_ids": [
+        "01a28c00-bbf0-7a1d-9558-2fe9bb5b8ad4"
+      ]
+    },
+    {
+      "module": "M12",
+      "name": "Automations",
+      "engines": "E1-E9 shared",
+      "source": "lib/data/supabase-repo.ts#automations",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-19T01:53:07.900925+00:00",
+      "catalog_rows": 17,
+      "catalog_active": 16,
+      "scope": "Shared catalogue and workspace runtime health; no workflow dispatch or lease proof.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-19T01:53:08.254895+00:00",
+      "elapsed_ms": 354,
+      "provider_request_ids": [
+        "01a28c00-bc90-76d2-b20e-ecc2c20484b0",
+        "01a28c00-bd2b-713a-a206-ffc7cdc47192"
+      ]
+    },
+    {
+      "module": "M13",
+      "name": "Security workforce",
+      "engines": "E3/4/7",
+      "source": "lib/workforce/data.ts",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-19T01:53:08.254943+00:00",
+      "bounded_specialist_count": 6,
+      "scope": "Specialist registry and workforce state. No model invocation or specialist action.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-19T01:53:08.616994+00:00",
+      "elapsed_ms": 362,
+      "provider_request_ids": [
+        "01a28c00-bdf0-7ce7-9062-aa90c57e72ec",
+        "01a28c00-beae-7b45-8afc-66afc6f8df9a"
+      ]
+    },
+    {
+      "module": "M14",
+      "name": "Activity timeline",
+      "engines": "E7",
+      "source": "lib/data/supabase-repo.ts#events",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-19T01:53:08.617041+00:00",
+      "bounded_row_count": 5,
+      "scope": "Tenant activity timeline metadata; no downstream receipt implied.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-19T01:53:08.808227+00:00",
+      "elapsed_ms": 191,
+      "provider_request_ids": [
+        "01a28c00-bf6c-7369-9418-2ea0196b1627"
+      ]
+    },
+    {
+      "module": "M15",
+      "name": "Incidents and containment",
+      "engines": "E6/3/5",
+      "source": "lib/data/supabase-repo.ts#incidents",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-19T01:53:08.808246+00:00",
+      "bounded_row_count": 0,
+      "scope": "Incident list; containment and recovery not requested.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-19T01:53:09.148318+00:00",
+      "elapsed_ms": 340,
+      "provider_request_ids": [
+        "01a28c00-c04c-71eb-8291-fda572b74678"
+      ]
+    },
+    {
+      "module": "M16",
+      "name": "Notifications",
+      "engines": "E5/6/7",
+      "source": "lib/data/notification-inbox.ts; app/w/[workspace]/notifications/page.tsx",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-19T01:53:09.148341+00:00",
+      "visible_notification_count": 0,
+      "scope": "Personal inbox read. The separate B-owner preference probe tests saved view readback.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-19T01:53:09.294772+00:00",
+      "elapsed_ms": 146,
+      "provider_request_ids": [
+        "01a28c00-c174-7e98-be2d-edca7c2f08b0"
+      ]
+    },
+    {
+      "module": "M17",
+      "name": "Audit and evidence",
+      "engines": "E7",
+      "source": "lib/data/supabase-repo.ts#evidence",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-19T01:53:09.294793+00:00",
+      "bounded_row_count": 0,
+      "scope": "Evidence list; no audit package/retention export or content disclosure.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-19T01:53:09.470660+00:00",
+      "elapsed_ms": 176,
+      "provider_request_ids": [
+        "01a28c00-c20c-763f-bdbc-4b03970d4c7a"
+      ]
+    },
+    {
+      "module": "M18",
+      "name": "Integrations and coverage",
+      "engines": "E8/2/4",
+      "source": "lib/data/supabase-repo.ts#connections",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-19T01:53:09.470714+00:00",
+      "bounded_row_count": 0,
+      "scope": "Connector coverage projection. No connector or external verification call.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-19T01:53:09.778756+00:00",
+      "elapsed_ms": 308,
+      "provider_request_ids": [
+        "01a28c00-c2c5-79f1-af10-e53d043322c2"
+      ]
+    },
+    {
+      "module": "M19",
+      "name": "Gateway keys",
+      "engines": "E1/8/4",
+      "source": "lib/data/supabase-repo.ts#keys",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-19T01:53:09.778775+00:00",
+      "bounded_row_count": 0,
+      "scope": "Gateway key metadata; no secret, prefix, issuance, rotation or revocation.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-19T01:53:10.023111+00:00",
+      "elapsed_ms": 244,
+      "provider_request_ids": [
+        "01a28c00-c3e4-715e-90fe-7d93cfd26b4c"
+      ]
+    },
+    {
+      "module": "M20",
+      "name": "People, roles and security",
+      "engines": "E1/5",
+      "source": "lib/data/supabase-repo.ts#people",
+      "actor_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "transport": "end-user PostgREST",
+      "started_utc": "2026-12-19T01:53:10.023131+00:00",
+      "bounded_member_count": 1,
+      "scope": "Authenticated membership/security roster; no human MFA, invitation, grant or session revocation.",
+      "outcome": "PARTIAL_AUTHORIZED_READ",
+      "finished_utc": "2026-12-19T01:53:10.166867+00:00",
+      "elapsed_ms": 144,
+      "provider_request_ids": [
+        "01a28c00-c4e4-79ff-9218-0c484b6f7a62"
+      ]
+    }
+  ],
+  "hosted_module_full_acceptance": 0,
+  "actors": {
+    "a": {
+      "synthetic_id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+      "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+      "role": "workspace owner"
+    },
+    "b": {
+      "synthetic_id": "cff7f934-59f5-4e1b-b00a-128d6543f28d",
+      "workspace_id": "2ff0f9f2-dc92-4853-acee-f316497a7082",
+      "role": "workspace owner"
+    }
+  },
+  "started_utc": "2026-12-19T01:53:03.416633+00:00",
+  "personal_view_round_trip": {
+    "actor_id": "cff7f934-59f5-4e1b-b00a-128d6543f28d",
+    "workspace_id": "2ff0f9f2-dc92-4853-acee-f316497a7082",
+    "scope": "Personal view preference only",
+    "original": "all",
+    "change_verified": true,
+    "restored": true,
+    "provider_request_ids": [
+      "01a28c00-c626-7a8b-92be-757424427ad7",
+      "01a28c00-c6c5-76c9-998e-be377aa196fb",
+      "01a28c00-c747-797c-abdf-a8ed0d7ed57e",
+      "01a28c00-c854-740d-93d5-33e094d7dd51"
+    ]
+  },
+  "status": "COMPLETE_PARTIAL_SCOPE",
+  "finished_utc": "2026-12-19T01:53:11.261775+00:00"
+}

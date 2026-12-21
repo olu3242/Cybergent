@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "currency": "USD",
+  "revenuePerTenantMicros": { "value": 2000000000, "basis": "assumption", "sourceRef": "assumption:BRD-low-price-hypothesis-divided-by-12" },
+  "activeTenants": { "value": 10, "basis": "assumption", "sourceRef": "assumption:B71-active-tenants" },
+  "fixedMonthlyCosts": [
+    { "value": 12000000000, "basis": "assumption", "sourceRef": "assumption:B71-shared-monthly-overhead" }
+  ],
+  "variableCosts": [
+    { "category": "infrastructure", "unit": "decision", "monthlyQuantity": null, "assumedSamplesPerMonth": 1000, "unitCostMicros": 10000, "basis": "assumption", "sourceRef": "assumption:B71-infrastructure-per-decision" },
+    { "category": "storage", "unit": "logical_MiB_month", "monthlyQuantity": null, "assumedSamplesPerMonth": 30, "unitCostMicros": 1000, "basis": "assumption", "sourceRef": "assumption:B71-average-retained-footprint" },
+    { "category": "ai", "unit": "token", "monthlyQuantity": "1000000", "unitCostMicros": 10, "basis": "assumption", "sourceRef": "assumption:B71-model-workload" },
+    { "category": "scheduling", "unit": "step_claim", "monthlyQuantity": null, "assumedSamplesPerMonth": 1000, "unitCostMicros": 1000, "basis": "assumption", "sourceRef": "assumption:B71-claim-workload" },
+    { "category": "connector", "unit": "connection_month", "monthlyQuantity": null, "assumedSamplesPerMonth": 1, "unitCostMicros": 15000000, "basis": "assumption", "sourceRef": "assumption:B71-configured-connection-cost" },
+    { "category": "notification", "unit": "fixture_acceptance", "monthlyQuantity": null, "assumedSamplesPerMonth": 1000, "unitCostMicros": 10000, "basis": "assumption", "sourceRef": "assumption:B71-notice-transport" },
+    { "category": "support", "unit": "staff_minute", "monthlyQuantity": "90", "unitCostMicros": 1500000, "basis": "assumption", "sourceRef": "assumption:B71-staff-time" }
+  ]
+}

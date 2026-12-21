@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-12-14T22:42:09.228Z",
+  "scope": "read-only inventory of existing staging; new revision not deployed",
+  "vercel": {
+    "project": "cybergents-staging",
+    "projectId": "prj_wtRlB7v3EWRLMU8cOazlZuaaBh1X",
+    "existingPreviewCommit": "982a764a6d427ddb2a1dff1908a60f601ae733d1",
+    "existingPreviewHealth": {
+      "httpStatus": 200,
+      "ok": true,
+      "mode": "live",
+      "gatewayApi": false
+    },
+    "configuredVariableNames": [
+      "NEXT_PUBLIC_SITE_URL",
+      "NEXT_PUBLIC_SUPABASE_URL",
+      "NEXT_PUBLIC_SUPABASE_ANON_KEY"
+    ],
+    "missingRequiredServerConfiguration": [
+      "SUPABASE_SERVICE_ROLE_KEY",
+      "CG_HASH_PEPPER",
+      "CG_PASSPORT_SIGNING_KEYS",
+      "CG_RELIABILITY_SECRET"
+    ]
+  },
+  "supabase": {
+    "historicalProject": "fnihmhirznwmvdvbmkbe",
+    "discoveredInConnectedAccounts": false,
+    "accountsChecked": 4,
+    "migrationsForCurrentRevision": "not applied or verified hosted"
+  },
+  "hostedEndToEndPassed": 0,
+  "commercialProviderValidationPassed": 0,
+  "production": "NO-GO",
+  "limitations": [
+    "Read-only checks of an older preview are not full hosted verification of the new revision.",
+    "No secrets decrypted, no production deployment, no hosted schema write, no paid service activated."
+  ]
+}

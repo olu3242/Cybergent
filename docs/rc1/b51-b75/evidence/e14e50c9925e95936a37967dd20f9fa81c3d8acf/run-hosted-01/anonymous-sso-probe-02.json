@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-12-16T03:11:00.792Z",
+  "observedAt": "2026-12-16T03:11:01.144Z",
+  "source": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+  "deploymentId": "dpl_BQM7PGkZnUG4N7Gyyw8TD3E694Db",
+  "status": 302,
+  "redirectOrigin": "https://vercel.com",
+  "redirectPath": "/sso-api",
+  "queryKeys": [
+    "url",
+    "nonce"
+  ],
+  "targetOrigin": "https://cybergents-staging-9el6lkwtl-eduradiusllc.vercel.app",
+  "queryValuesArchived": false
+}

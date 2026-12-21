@@ -1,0 +1,29 @@
+{
+  "recordedAt": "2026-12-14T23:56:56.513Z",
+  "repository": "olu3242/Cybergent",
+  "pullRequest": 2,
+  "sourceHead": "51c6a8c2514431284f235e6b4bf635e88706f3aa",
+  "testedPullRequestMerge": "9552c2fc4e3d0bf0ef1cbf0b85b4f23566f26e9b",
+  "base": "a6ca14f7730633bbfa665bd15ae6e5d19c6eea2c",
+  "run": 49423789218,
+  "job": 152130736001,
+  "result": "success",
+  "url": "https://github.com/olu3242/Cybergent/actions/runs/49423789218/job/152130736001",
+  "iway": { "commit": "9ed3a76bc3ee2226bd87c07657a22734f08cba00", "passed": 789, "failed": 0, "skipped": 0, "durationSeconds": 41.837373262 },
+  "default": { "passed": 213, "failed": 0, "skipped": 5, "files": 34, "durationSeconds": 42.25 },
+  "postgresql": { "passed": 218, "failed": 0, "skipped": 0, "files": 34, "durationSeconds": 12.96 },
+  "uniqueMigrations": 34,
+  "migrationsAppliedPerBackend": 34,
+  "namedDatabaseChecksPerBackend": 42,
+  "lint": "passed",
+  "typecheck": "passed",
+  "sdkAndOriginalBaselineChecks": "passed",
+  "productionBuild": "passed; not a deployment",
+  "artifact": { "id": 16824299245, "contents": "summary only; original uploader excluded hidden .verification reporters" },
+  "limitations": [
+    "This receipt identifies the exact successfully tested source/workflow and PR merge. Later evidence-only changes do not establish hosted protection.",
+    "The subsequent uploader setting explicitly includes hidden files within the selected JSON reporter paths. Consult the current PR checks for that follow-up run.",
+    "Backend results overlap. Original T/BV/GS acceptance, hosted enforcement, live providers/AI, external independent review and customer UAT/WTP are not established by CI.",
+    "Production and live enforcement remain NO-GO."
+  ]
+}

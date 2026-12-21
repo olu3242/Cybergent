@@ -1,0 +1,17 @@
+
+> cybergents@0.2.0 test:physical-recovery
+> node scripts/verify-physical-recovery.mjs
+
+{"startedAt":"2026-12-18T23:00:09.933Z","completedAt":"2026-12-18T23:04:38.793Z","environment":"two isolated synthetic loopback PostgreSQL clusters","postgres":"pg_basebackup (PostgreSQL) 18.3","migrations":62,"manifestSha256":"257a21e3d52d5e96a53cd9ff8c176e3e370434f5c54a3213179594de45425271","files":1929,"backupMs":48689,"verifiedRestoreToReviewMs":171837,"archiveVerified":true,"restoredCopyVerified":true,"sameSystemIdentifier":true,"distinctDataDirectory":true,"quarantined":true,"ticketId":"3e53b112-943d-437d-8bd1-d1e5c83029f3","workspaceId":"cdfe5716-b22c-4f1f-b1b2-dc9a2dfe69dd","preBackupCaseRecovered":true,"postBackupCaseAbsent":true,"ownerRead":true,"outsiderRead":false,"workflow":{"runId":"ddc45bff-254d-4663-9b87-b503f2a4cf09","stepId":"30e75bce-ed42-47db-8ed6-534fdf45df34","stepStatus":"cancelled","runStatus":"cancelled"},"workerStarted":false}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+[Error: EBUSY: resource busy or locked, unlink 'C:\Cdev\Cybergents TBD\cybergents\.verification\physical-eQoGqz\source.log'] {
+  errno: -4082,
+  code: 'EBUSY',
+  syscall: 'unlink',
+  path: 'C:\\Cdev\\Cybergents TBD\\cybergents\\.verification\\physical-eQoGqz\\source.log'
+}
+
+Node.js v24.16.0

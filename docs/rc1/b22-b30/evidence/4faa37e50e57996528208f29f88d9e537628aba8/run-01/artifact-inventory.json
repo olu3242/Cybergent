@@ -1,0 +1,413 @@
+{
+  "source": "4faa37e50e57996528208f29f88d9e537628aba8",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "recordedAt": "2026-12-18T04:06:05.197Z",
+  "baseDirectory": "docs/rc1/b22-b30/evidence/4faa37e50e57996528208f29f88d9e537628aba8/run-01",
+  "classification": "SOURCE_QUALIFIED_LOCAL_CI_RESTORE_AND_PROTECTED_PREVIEW_OBSERVATIONS",
+  "selfExcluded": true,
+  "fileCount": 78,
+  "totalBytes": 6438788,
+  "hashEncoding": "SHA256 of exact raw bytes; no text or newline normalization",
+  "historicalIntegrity": {
+    "historicalCommit": "43ac8edd4e22ccf6b557bc64f37c9aba25ea2bb8",
+    "checkedAt": "2026-12-18T04:06:05.072Z",
+    "canonicalInventories": 22,
+    "rawEntries": 810,
+    "rawBytes": 152950407,
+    "gitBlobsComparedIncludingInventories": 832,
+    "zeroMismatch": true
+  },
+  "artifacts": [
+    {
+      "file": "ci/.verification/performance-pglite.json",
+      "bytes": 1575,
+      "sha256": "084dc15eed1630fb52ce8c5475abc160dc89f04fa067b5bc6df693e0d7b9b88f"
+    },
+    {
+      "file": "ci/.verification/performance-postgresql.json",
+      "bytes": 1587,
+      "sha256": "1d7d13a8d47e717976a34c4f8de1bbe13921d932152cad33847654ebfb210cea"
+    },
+    {
+      "file": "ci/.verification/regression-default.json",
+      "bytes": 288929,
+      "sha256": "d75083d48e6c903cefcd13bd7dbcb11214226fc6aacf0e0b6a3432b1785e4b85"
+    },
+    {
+      "file": "ci/.verification/regression-postgresql.json",
+      "bytes": 289008,
+      "sha256": "1cf7fa0a8ac935dbc207a1b02532a4218b4231b3c8f6416cfbba7e45469c2eda"
+    },
+    {
+      "file": "ci/browser-50217683288-failure.log",
+      "bytes": 11576,
+      "sha256": "8e6bdb1ed1162cbb38bab679445ee3e58c70479b12f07f6b2d83a5efd621de8e"
+    },
+    {
+      "file": "ci/browser-50218355352-state.json",
+      "bytes": 3555,
+      "sha256": "377f720ceaddabb9bd61eca97d1b1b9f7aeddaad481c1ba96689fa0014298453"
+    },
+    {
+      "file": "ci/ci-50218355361-state.json",
+      "bytes": 3412,
+      "sha256": "ab5feb4f5498f4527fa1d9790d2644c9c981559b30d584a6ac3cf357ab479d95"
+    },
+    {
+      "file": "ci/ci-50218355361.log",
+      "bytes": 658936,
+      "sha256": "bd4f2ec59745a298a7022e3eb1da6322f887ae63665459106f21e2fd5a20a222"
+    },
+    {
+      "file": "ci/docs/evidence/verification-summary.json",
+      "bytes": 2064,
+      "sha256": "68ab02a1a2a64c73cc15b3447177638127f184b0613935cb4a7e859be3382f1a"
+    },
+    {
+      "file": "development/baseline-781bc3.execution.json",
+      "bytes": 209,
+      "sha256": "257c8642c71cf64b0acbc6a1cd7f8aaa18f3325e93e1cf2459903cc4ca611753"
+    },
+    {
+      "file": "development/baseline-781bc3.regression-default.json",
+      "bytes": 259014,
+      "sha256": "9386f989b075c49b8219a763884da460c1922cc8e7e1174f780cd41e088353d7"
+    },
+    {
+      "file": "development/baseline-781bc3.verify.log",
+      "bytes": 36275,
+      "sha256": "47369345683da9a3d01b2ab1bd596532379b52129a0ec4eca6cb0ff593273735"
+    },
+    {
+      "file": "development/browser-build-provenance-unit.json",
+      "bytes": 2435,
+      "sha256": "bc8d1cbbffeac4444b084fa1ff5abfcacdb332932855a4f480aee68c694d0a9c"
+    },
+    {
+      "file": "development/coverage-ledger.json",
+      "bytes": 96183,
+      "sha256": "4e4624d37e160ef81038873bcf3f12112c0618bb1e071271909ec098be536e25"
+    },
+    {
+      "file": "development/current-local-advisors.execution.json",
+      "bytes": 536,
+      "sha256": "bf4884f2d5daa9f913a060d88ea5b939c13779618afdefacf1c93511cbbc02a7"
+    },
+    {
+      "file": "development/current-local-advisors.log",
+      "bytes": 274,
+      "sha256": "666e27d975005461c37e3292acf500c20e94a44bc8afc31c6d5ab2d466a12ad9"
+    },
+    {
+      "file": "development/emergency-worker-native-02.json",
+      "bytes": 2437,
+      "sha256": "fd7f8372a21c538f773449e7d2cb720ba3f81a0442c9702259357e594dbf17ef"
+    },
+    {
+      "file": "development/emergency-worker-native-03.json",
+      "bytes": 1659,
+      "sha256": "365804b6a4690a7b3d1b7f50ce66200749406ce65e4594c8d08f80fd52aac265"
+    },
+    {
+      "file": "development/ending-operating-assurance.json",
+      "bytes": 11393,
+      "sha256": "24befcc6098a656bd43dc65a231b48894c72ab6aabe35a192188dc3be11c3112"
+    },
+    {
+      "file": "development/history-integrity.json",
+      "bytes": 9325,
+      "sha256": "a5454ff879fc414fe9e1a542cda301c95eb3e06882fb11123205a3f8f7d75740"
+    },
+    {
+      "file": "development/hosted-observations.json",
+      "bytes": 3890,
+      "sha256": "9ab3d097d9ce1d49bad3a4a6e956320589338e4ea36998c8d9b6daa23359380f"
+    },
+    {
+      "file": "development/hosted-preview-verification-02.log",
+      "bytes": 612,
+      "sha256": "2a30896384baede7ee2f3cee8213078f712858db93094fff4d90a5d357a2e57b"
+    },
+    {
+      "file": "development/hosted-preview-verification-03.log",
+      "bytes": 472,
+      "sha256": "75635eee9733837c526e8035f7df4ef3bbd9d3a123065f59c4fe8f68f61c04fe"
+    },
+    {
+      "file": "development/hosted-preview-verification.log",
+      "bytes": 568,
+      "sha256": "4c8d4d189a94ee9be85f6d9f8542a3f0a21902107299d22863c3bf2c08fd9fb6"
+    },
+    {
+      "file": "development/implementation-diff-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "development/implementation-lint.log",
+      "bytes": 41,
+      "sha256": "d1223270d23621c0ccb9868a1b33d30044dce08a922829aa0142b3816008c957"
+    },
+    {
+      "file": "development/implementation-postgresql.execution.json",
+      "bytes": 314,
+      "sha256": "04ea2201d97fdbf6db516f7822d08a1902031ba97932d40f3f45ca6ba7c65ad3"
+    },
+    {
+      "file": "development/implementation-postgresql.json",
+      "bytes": 283004,
+      "sha256": "792f96fbdd280ecaaaeca3c5f316442312730c4353b5b9c9bc6d93cc7c181bd3"
+    },
+    {
+      "file": "development/implementation-postgresql.log",
+      "bytes": 44134,
+      "sha256": "54e6f997ca0f99e617d53bd2d677ea27aed7d1abb69ccbabd7e935544cf16343"
+    },
+    {
+      "file": "development/implementation-types.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "development/iway-9e5b44d.execution.json",
+      "bytes": 217,
+      "sha256": "e5bf5f605a3f85823c4ffcb6e4db28d769eec6df8cb06edbca5fda6ab485c99e"
+    },
+    {
+      "file": "development/iway-9e5b44d.verify.log",
+      "bytes": 68330,
+      "sha256": "1e4aa85652704cedd764cbe966461cab3cb762c0767cc2073114bd66a0bb78a6"
+    },
+    {
+      "file": "development/native-executed-source-scope.json",
+      "bytes": 65266,
+      "sha256": "c01bbc6fb9b127ecc84a1e7fb8e42b33164f0e2e9f3974317b3d8bca8ffa65cb"
+    },
+    {
+      "file": "development/owned-postgresql-stop.json",
+      "bytes": 408,
+      "sha256": "e663991db779e387c380c09a3afe2a77e94e160524c99873e80f9c0ef25123be"
+    },
+    {
+      "file": "development/persona-authorization-focused.json",
+      "bytes": 4355,
+      "sha256": "d483359ca20af0f3661f470e8b661970d7b8c65e1a1d6754d54e739de67749a7"
+    },
+    {
+      "file": "development/persona-authorization-focused.log",
+      "bytes": 545,
+      "sha256": "bbe5024dba37e04d62024fe9f762ef5441ba71023520d921788f7eb031ee87ce"
+    },
+    {
+      "file": "development/process-recovery-focused.json",
+      "bytes": 1133,
+      "sha256": "4c9e24c78f8fd4a22a185a037bb48b31ce8e1d583725b6c16ea39be29fbd603d"
+    },
+    {
+      "file": "development/process-recovery-focused.log",
+      "bytes": 546,
+      "sha256": "de20bbf37f59070a73d5d95997c82de9a5937d7cd0a0535abcec48364e16b8cd"
+    },
+    {
+      "file": "development/receipt-advisor-target.json",
+      "bytes": 260,
+      "sha256": "042d19c4dddaadce264a79d1276f373f4c658bb83595262e695c0da4fbed4fcd"
+    },
+    {
+      "file": "development/receipt-native-advisors-02.log",
+      "bytes": 318,
+      "sha256": "fd7294960ec82d953af60f89184f4772f0f2b9f0929fef7539e408555d3b343a"
+    },
+    {
+      "file": "development/receipt-native-advisors.log",
+      "bytes": 301,
+      "sha256": "c332d517e936cb9cda5921ed7c16a066a6ae84a08e638026a4c1f72f31dcf322"
+    },
+    {
+      "file": "development/root-final-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "development/root-typecheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "development/runtime-receipts-native-01.json",
+      "bytes": 7832,
+      "sha256": "4c32db8af4c2a1b2d7fa0469138d86851e2695034e85c15e111bf87bcd2dc7b0"
+    },
+    {
+      "file": "development/runtime-worker-focused.json",
+      "bytes": 4845,
+      "sha256": "756cc005d1e1e433e0d5709d067d0bc0c2ef079d9a71dc1fd083178767221a5c"
+    },
+    {
+      "file": "development/starting-observations.json",
+      "bytes": 3148,
+      "sha256": "61250cd135b3dd2f26b77e2f3653fb15b77bedf2b5657806a4894060481e7faa"
+    },
+    {
+      "file": "development/vercel-build-events.json",
+      "bytes": 28532,
+      "sha256": "dc00e54fb09c6a5b4627ec82c8e4d1e8be39cd39c89121b2c8c7617497ca1141"
+    },
+    {
+      "file": "development/verification-facts.json",
+      "bytes": 25086,
+      "sha256": "f51388be003007e9907946d6044e0ae1388bc6cc7a296c6afda140890bef5b13"
+    },
+    {
+      "file": "development/workforce-connector-after.json",
+      "bytes": 30273,
+      "sha256": "47674901db9d92248bf923d42a49db38af6dc61833e67e006db8ba2a451b79fe"
+    },
+    {
+      "file": "development/workforce-connector-before.json",
+      "bytes": 11687,
+      "sha256": "a6ab2d684a7576155efbbd210b90f463a02c786ad1e466675e6fa0e8aa0d0dba"
+    },
+    {
+      "file": "development/workforce-connector-control-review.md",
+      "bytes": 8522,
+      "sha256": "6c4528bd6c32f70d5e07430b26af0a6c496369a95b2e61c2c5d10da3889387b2"
+    },
+    {
+      "file": "development/workforce-connector-execution-context.json",
+      "bytes": 3296,
+      "sha256": "3aa98c112ab645a0f46303065f026d6cd722dda5c658a102e67a6e48a7869972"
+    },
+    {
+      "file": "development/workforce-connector-final-unit.json",
+      "bytes": 30712,
+      "sha256": "e87ff63df973a84d98b357c26f9694f5f9ae2ec2b472a8e43881ae74f62869eb"
+    },
+    {
+      "file": "development/workforce-connector-postgresql.json",
+      "bytes": 9650,
+      "sha256": "872ba70725330d5a3054d8b8886b188d4cf0e94071bf40c9c19a71c1ccf637d4"
+    },
+    {
+      "file": "development/workforce-connector-postgresql.log",
+      "bytes": 1882,
+      "sha256": "3754c38bee052c56187c168894191cab11822c18fbcc3fd85b2b4201842ff9a9"
+    },
+    {
+      "file": "development/workforce-method-this-before.json",
+      "bytes": 6274,
+      "sha256": "651a95ed0debea7f2cb1c898b8549fa447afe6db5c4d380733caaf2d2f10538b"
+    },
+    {
+      "file": "development/workforce-method-this-final.json",
+      "bytes": 20761,
+      "sha256": "62a32e375842f62b5c3fccbec7092e49a89e87cad0a257155e03ab3532ec872f"
+    },
+    {
+      "file": "development/workforce-method-this-postgresql.json",
+      "bytes": 7070,
+      "sha256": "7ecb18b65facca3551e6ec980d76234068a3655a6f2ebd28d97c01a0198f2cba"
+    },
+    {
+      "file": "development/workforce-method-this-postgresql.log",
+      "bytes": 1383,
+      "sha256": "82c729d313001ea639cf042dc605f914ab0bb56f6e75bd4a41f044dc01bd4fef"
+    },
+    {
+      "file": "local-default-and-prior-restore/backup-recovery-report.json",
+      "bytes": 6515,
+      "sha256": "c642863ed00fb3b5158c989fba7fcf13bf658d23a5d08ce2af520726ca187ffd"
+    },
+    {
+      "file": "local-default-and-prior-restore/regression-default.json",
+      "bytes": 287514,
+      "sha256": "f70ef2b2184e1679d89b181edbbbcc7e2b6ad59a7eed73ac14d334107b92fafe"
+    },
+    {
+      "file": "local-default-and-prior-restore/synthetic-recovery.dump",
+      "bytes": 1570546,
+      "sha256": "b47293641788b25d6689e92b64621a5716212dc728739c0a5189dfe60f9d71a0"
+    },
+    {
+      "file": "local-default-and-prior-restore/test-recovery.execution.json",
+      "bytes": 433,
+      "sha256": "6482b54d050f381836b4959939bd96775766d64e24c9000303705230b13b4421"
+    },
+    {
+      "file": "local-default-and-prior-restore/test-recovery.log",
+      "bytes": 6734,
+      "sha256": "882e669594e1e5578438d1c39af62dd8c1c7749fe8270fb9b082fcdaff1ed84c"
+    },
+    {
+      "file": "local-default-and-prior-restore/verify.execution.json",
+      "bytes": 404,
+      "sha256": "c6d48d6c6855560eca125cdffe27e27dc6fae43cdc32b3dde7609c34f35ddf50"
+    },
+    {
+      "file": "local-default-and-prior-restore/verify.log",
+      "bytes": 36129,
+      "sha256": "c3038fcbdf0964cd8e3c6567b1594233a7e1e4090d7e91991b8ea2bad5233cc1"
+    },
+    {
+      "file": "local-native-and-current-restore/backup-recovery-report.json",
+      "bytes": 6517,
+      "sha256": "46cb6bb5240e8d70462e0d7751613881d1d817410820bd184af7ef53e3e18368"
+    },
+    {
+      "file": "local-native-and-current-restore/regression-postgresql.json",
+      "bytes": 287721,
+      "sha256": "c88cddc81bcb07cc1d8cea12258838799a25f1c162dc0e6ee3e1089189650b4e"
+    },
+    {
+      "file": "local-native-and-current-restore/synthetic-recovery.dump",
+      "bytes": 1570508,
+      "sha256": "f39b6f8f9ad1725fac1a198e8d98fe6e560cd2c4dffe1d7b72447ceb963d44ed"
+    },
+    {
+      "file": "local-native-and-current-restore/test-pg.execution.json",
+      "bytes": 427,
+      "sha256": "8c36eb7bba6bc0bc67b50091a18a043f87da85f7014a2ff0b6c9a24c89401f45"
+    },
+    {
+      "file": "local-native-and-current-restore/test-pg.log",
+      "bytes": 42663,
+      "sha256": "6b43c17707dfdf37c98e3e39fed08de6eef1ded455f28e74da20a2a8abd33254"
+    },
+    {
+      "file": "local-native-and-current-restore/test-recovery.execution.json",
+      "bytes": 433,
+      "sha256": "1d72b0de072feacc5281712c6d58b37d331f1bb22251f9d7cd15cf4ccbbefd35"
+    },
+    {
+      "file": "local-native-and-current-restore/test-recovery.log",
+      "bytes": 6736,
+      "sha256": "b5ce5260caee0c02e381ccc60d611e17a13ddd30c42febfbacf0e7dfa2998d34"
+    },
+    {
+      "file": "secret-scan-preseal.json",
+      "bytes": 417,
+      "sha256": "7824ada59a175c9570ed56ee4a7d6e3148be356dc2a1065ec0e8257f2e1b98e6"
+    },
+    {
+      "file": "semantic-coverage-ledger.json",
+      "bytes": 137361,
+      "sha256": "8cb8dec1fca64afc25bc3782bd1eadc92bd2f4445900d128291539419d89b12a"
+    },
+    {
+      "file": "source-hashes.json",
+      "bytes": 116545,
+      "sha256": "e1673449ba9a54deeb7ee15b0616623314831579bb480875dd23026b77d42887"
+    },
+    {
+      "file": "verification-input-transport.mjs",
+      "bytes": 1756,
+      "sha256": "80e294d79e0988eb82517306ddbc0d07649c14a4b359f1b7be963f4982b3d550"
+    },
+    {
+      "file": "verification-scope.json",
+      "bytes": 3380,
+      "sha256": "d1d7b725f0430146e75798c4c800af2f34cfe7c88d4ac51b085dba103b90dc91"
+    }
+  ],
+  "limits": "Sealing proves recorded bytes and stated historical integrity only; source pins do not independently establish test execution, downstream outcome, hosted, human or security acceptance"
+}

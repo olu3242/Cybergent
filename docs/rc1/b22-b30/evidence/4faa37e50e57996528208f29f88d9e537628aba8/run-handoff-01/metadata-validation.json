@@ -1,0 +1,57 @@
+{
+  "recordedAt": "2026-12-18T04:16:56.519Z",
+  "type": "Internal ending source/evidence packaging verification; not independent certification",
+  "applicationSource": "4faa37e50e57996528208f29f88d9e537628aba8",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "sourceTextEntries": 465,
+  "binaryAssets": 6,
+  "migrations": 56,
+  "sourceMatch": true,
+  "nonDocumentationChanges": [],
+  "newRelatedCollections": [
+    {
+      "root": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1",
+      "entries": 93,
+      "inventorySha256": "c28116840b140bfda05b03afbeb37a26d08635b093cdc79ab6ea31ba33d316dd"
+    },
+    {
+      "root": "docs/rc1/b51-b75/evidence/4faa37e50e57996528208f29f88d9e537628aba8/run-50218355352-1",
+      "entries": 93,
+      "inventorySha256": "3353f5a3bdd69e57c257586b219a6bcc1a8afc69f37fa9871b3056184b2c88de"
+    },
+    {
+      "root": "docs/rc1/b22-b30/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-direction-c-50217683288-1",
+      "entries": 14,
+      "inventorySha256": "d034f8ce1e7e20c0f8ab3659d9f5ea8c157bb2e813bc6de2a75c854ddc3838a1"
+    },
+    {
+      "root": "docs/rc1/b22-b30/evidence/4faa37e50e57996528208f29f88d9e537628aba8/run-direction-c-50218355352-1",
+      "entries": 14,
+      "inventorySha256": "48f79297b5145a119d72d58f1c5cc02921234ade6f910b91b9418c8874e58ffa"
+    },
+    {
+      "root": "docs/rc1/b51-b75/evidence/4faa37e50e57996528208f29f88d9e537628aba8/run-sb22-hosted-01",
+      "entries": 16,
+      "inventorySha256": "9dcabd5172e733e44e48543b7b45c222331f20e960e65017f04d1cd0f6991759"
+    },
+    {
+      "root": "docs/rc1/b22-b30/evidence/4faa37e50e57996528208f29f88d9e537628aba8/run-01",
+      "entries": 78,
+      "inventorySha256": "a97572b11121061c0e8a2c4789dbeba99f993267a2d9229ee7e788fe483e2c90"
+    }
+  ],
+  "newRawEntriesBeforeHandoff": 308,
+  "historicalRawEntries": 810,
+  "canonicalInventoriesBeforeHandoff": 28,
+  "canonicalRawEntriesBeforeHandoff": 1118,
+  "zeroMismatch": true,
+  "localMarkdownTargetsChecked": 115,
+  "t28": {
+    "status": "BLOCKED",
+    "actualHuman": "NOT RUN",
+    "exitCode": 2
+  },
+  "production": "NO-GO",
+  "ownedPostgresqlStopped": true,
+  "rawReceiptNormalization": false
+}

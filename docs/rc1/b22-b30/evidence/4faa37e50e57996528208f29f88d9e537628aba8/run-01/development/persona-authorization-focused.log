@@ -1,0 +1,13 @@
+
+ RUN  v5.1.2 C:/Cdev/Cybergents TBD/cybergents
+
+ ✓ tests/persona-authorization.e2e.test.ts (8 tests) 6232ms
+   ✓ eight persona identities retain actual server role and tenant boundaries (8)
+     ✓ owner: connection administration obeys membership and never crosses tenants 311ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  21:07:30
+   Duration  6.75s (tests 97%, transform 2%, import 1%)
+
+JSON report written to C:/Cdev/Cybergents TBD/cybergents/.verification/b22-b30/persona-authorization-focused.json

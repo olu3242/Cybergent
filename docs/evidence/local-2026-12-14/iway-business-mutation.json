@@ -1,0 +1,155 @@
+{
+  "generatedAt": "2026-12-14T23:44:31.577Z",
+  "database": "PostgreSQL18",
+  "scope": "Actual local synthetic I-WAY SQLite mutation; Supabase transport and human Auth/MFA claims are fixtures",
+  "before": {
+    "reference": "ILL-b79726",
+    "customer": "Illustrative Customer",
+    "customerId": null,
+    "dispatcherId": "466fdd45-9548-46d4-a1c4-452a8573aad1",
+    "commodity": "Illustrative packaged goods",
+    "weightLb": 1000,
+    "stops": [
+      {
+        "id": "stop-0",
+        "type": "pickup",
+        "location": "Illustrative Chicago pickup",
+        "at": "2026-11-02T14:00:00.000Z",
+        "completedAt": null
+      },
+      {
+        "id": "stop-1",
+        "type": "delivery",
+        "location": "Illustrative Madison delivery",
+        "at": "2026-11-03T16:00:00.000Z",
+        "completedAt": null
+      }
+    ],
+    "rateCents": 250000,
+    "charges": [
+      {
+        "label": "Illustrative fuel charge",
+        "amountCents": 25000
+      }
+    ],
+    "factored": false,
+    "factorName": null,
+    "status": "validated",
+    "driverId": null,
+    "vehicleId": null,
+    "fleetId": null,
+    "createdAt": "2026-12-14T23:44:27.801Z",
+    "lifecycleState": "validated",
+    "kind": "load",
+    "id": "e4f514d7-16ab-42e1-884b-d649287057e1",
+    "tenantId": "071236d5-9b0c-4a47-8d56-b36286bde5a1",
+    "version": 2
+  },
+  "after": {
+    "reference": "ILL-b79726",
+    "customer": "Illustrative Customer",
+    "customerId": null,
+    "dispatcherId": "466fdd45-9548-46d4-a1c4-452a8573aad1",
+    "commodity": "Illustrative packaged goods",
+    "weightLb": 1000,
+    "stops": [
+      {
+        "id": "stop-0",
+        "type": "pickup",
+        "location": "Illustrative Chicago pickup",
+        "at": "2026-11-02T14:00:00.000Z",
+        "completedAt": null
+      },
+      {
+        "id": "stop-1",
+        "type": "delivery",
+        "location": "Illustrative Madison delivery",
+        "at": "2026-11-03T16:00:00.000Z",
+        "completedAt": null
+      }
+    ],
+    "rateCents": 250000,
+    "charges": [
+      {
+        "label": "Illustrative fuel charge",
+        "amountCents": 25000
+      }
+    ],
+    "factored": false,
+    "factorName": null,
+    "status": "assigned",
+    "driverId": "4fe228d4-eaf0-4edf-9685-1e4932d57a9d",
+    "vehicleId": "6ab6e524-387c-456d-bb24-23fe9ab24124",
+    "fleetId": null,
+    "createdAt": "2026-12-14T23:44:27.801Z",
+    "lifecycleState": "assigned",
+    "kind": "load",
+    "id": "e4f514d7-16ab-42e1-884b-d649287057e1",
+    "tenantId": "071236d5-9b0c-4a47-8d56-b36286bde5a1",
+    "version": 3
+  },
+  "receipt": {
+    "receipt_id": "4d4678b2-b207-445f-9ebd-8ea4152de4bb",
+    "attempt_id": "8603cf19-93ca-4f48-9e64-d7f46585a9bf",
+    "load_id": "e4f514d7-16ab-42e1-884b-d649287057e1",
+    "driver_id": "4fe228d4-eaf0-4edf-9685-1e4932d57a9d",
+    "vehicle_id": "6ab6e524-387c-456d-bb24-23fe9ab24124",
+    "version": 3,
+    "status": "assigned",
+    "audit_sequence": 14
+  },
+  "unauthorizedAttemptStatus": 403,
+  "unchangedAfterDenial": {
+    "reference": "ILL-b79726",
+    "customer": "Illustrative Customer",
+    "customerId": null,
+    "dispatcherId": "466fdd45-9548-46d4-a1c4-452a8573aad1",
+    "commodity": "Illustrative packaged goods",
+    "weightLb": 1000,
+    "stops": [
+      {
+        "id": "stop-0",
+        "type": "pickup",
+        "location": "Illustrative Chicago pickup",
+        "at": "2026-11-02T14:00:00.000Z",
+        "completedAt": null
+      },
+      {
+        "id": "stop-1",
+        "type": "delivery",
+        "location": "Illustrative Madison delivery",
+        "at": "2026-11-03T16:00:00.000Z",
+        "completedAt": null
+      }
+    ],
+    "rateCents": 250000,
+    "charges": [
+      {
+        "label": "Illustrative fuel charge",
+        "amountCents": 25000
+      }
+    ],
+    "factored": false,
+    "factorName": null,
+    "status": "assigned",
+    "driverId": "4fe228d4-eaf0-4edf-9685-1e4932d57a9d",
+    "vehicleId": "6ab6e524-387c-456d-bb24-23fe9ab24124",
+    "fleetId": null,
+    "createdAt": "2026-12-14T23:44:27.801Z",
+    "lifecycleState": "assigned",
+    "kind": "load",
+    "id": "e4f514d7-16ab-42e1-884b-d649287057e1",
+    "tenantId": "071236d5-9b0c-4a47-8d56-b36286bde5a1",
+    "version": 3
+  },
+  "assignmentCount": 1,
+  "notifications": {
+    "queued": 7,
+    "delivered": "not verified"
+  },
+  "audit": {
+    "file": "integrated-audit.json",
+    "issuer": "https://local-verification.cybergents.invalid",
+    "independentVerifier": "node scripts/verify-audit.mjs docs/evidence/local-2026-12-14/integrated-audit.json docs/evidence/local-2026-12-14/trusted-public-jwks.json https://local-verification.cybergents.invalid"
+  }
+}

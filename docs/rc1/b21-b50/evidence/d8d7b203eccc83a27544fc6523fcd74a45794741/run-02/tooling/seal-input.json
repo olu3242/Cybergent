@@ -1,0 +1,163 @@
+{
+  "cybergentsSha": "d8d7b203eccc83a27544fc6523fcd74a45794741",
+  "localSuiteSource": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+  "runtimeFreeze": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+  "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "priorManifestRef": "ae83d0145a012f1e9c03dc5dd1576e2165212e70",
+  "iwayRoot": "../iway-integration",
+  "run": "run-02",
+  "reports": {
+    "default": ".verification/b21-b50/ce0514cd685142fd5b4d085c3f8f6109bf07db25-run-01/regression-default.json",
+    "postgresql": ".verification/b21-b50/ce0514cd685142fd5b4d085c3f8f6109bf07db25-run-01/regression-postgresql.json",
+    "iwayLog": ".verification/b21-b50/ce0514cd685142fd5b4d085c3f8f6109bf07db25-run-01/iway-verify.log",
+    "verifyLog": ".verification/b21-b50/ce0514cd685142fd5b4d085c3f8f6109bf07db25-run-01/verify-default.log",
+    "postgresqlLog": ".verification/b21-b50/ce0514cd685142fd5b4d085c3f8f6109bf07db25-run-01/verify-postgresql.log",
+    "lintLog": ".verification/b21-b50/ce0514cd685142fd5b4d085c3f8f6109bf07db25-run-01/lint.log",
+    "restore": ".verification/b21-b50/ce0514cd685142fd5b4d085c3f8f6109bf07db25-run-01/backup-recovery-report.json",
+    "recoveryLog": ".verification/b21-b50/ce0514cd685142fd5b4d085c3f8f6109bf07db25-run-01/backup-restore.log",
+    "archive": ".verification/b21-b50/ce0514cd685142fd5b4d085c3f8f6109bf07db25-run-01/synthetic-recovery.dump",
+    "ci": ".verification/b21-b50/d8d7b20-ci-receipt.json",
+    "ciLog": ".verification/b21-b50/d8d7b20-ci-job.log"
+  },
+  "executions": [
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "cybergentsSha": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+      "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+      "startedAt": "2026-12-15T22:02:56.7403793Z",
+      "finishedAt": "2026-12-15T22:04:08.7043440Z",
+      "exitCode": 0,
+      "log": ".verification/b21-b50/ce0514cd685142fd5b4d085c3f8f6109bf07db25-run-01/lint.log",
+      "backend": "not applicable"
+    },
+    {
+      "name": "verify",
+      "command": "npm run verify",
+      "cybergentsSha": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+      "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+      "startedAt": "2026-12-15T21:46:45.1262779Z",
+      "finishedAt": "2026-12-15T21:55:49.2868786Z",
+      "exitCode": 0,
+      "log": ".verification/b21-b50/ce0514cd685142fd5b4d085c3f8f6109bf07db25-run-01/verify-default.log",
+      "backend": "PGlite"
+    },
+    {
+      "name": "test:pg",
+      "command": "npm run test:pg",
+      "cybergentsSha": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+      "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+      "startedAt": "2026-12-15T21:56:08.2322370Z",
+      "finishedAt": "2026-12-15T22:02:26.3898625Z",
+      "exitCode": 0,
+      "log": ".verification/b21-b50/ce0514cd685142fd5b4d085c3f8f6109bf07db25-run-01/verify-postgresql.log",
+      "backend": "PostgreSQL"
+    },
+    {
+      "name": "iway:verify",
+      "command": "npm run verify (I-WAY)",
+      "cybergentsSha": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+      "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+      "startedAt": "2026-12-15T22:04:12.3445072Z",
+      "finishedAt": "2026-12-15T22:10:17.4110216Z",
+      "exitCode": 0,
+      "log": ".verification/b21-b50/ce0514cd685142fd5b4d085c3f8f6109bf07db25-run-01/iway-verify.log",
+      "backend": "not applicable"
+    },
+    {
+      "name": "test:recovery",
+      "command": "npm run test:recovery",
+      "cybergentsSha": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+      "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+      "startedAt": "2026-12-15T22:10:53.7611675Z",
+      "finishedAt": "2026-12-15T22:12:19.3706875Z",
+      "exitCode": 0,
+      "log": ".verification/b21-b50/ce0514cd685142fd5b4d085c3f8f6109bf07db25-run-01/backup-restore.log",
+      "backend": "PostgreSQL"
+    }
+  ],
+  "executionVersions": {
+    "node": "v24.16.0",
+    "npm": "11.13.0",
+    "postgresql": "18.3",
+    "chrome": "158.0.8127.108",
+    "platform": "Windows; PowerShell"
+  },
+  "browserBlocked": {
+    "reason": "Two optional capture attempts exceeded120/300-second overall test deadlines. Windows free physical memory was observed at79368KiB and23760KiB of16453048KiB. No completed new browser or per-phase golden package exists; owner resource question pending. Full non-capture local and current CI B50 assertions passed separately.",
+    "failedCaptureInventories": [
+      "docs/rc1/b21-b50/evidence/ce0514cd685142fd5b4d085c3f8f6109bf07db25/run-01/artifact-inventory.json",
+      "docs/rc1/b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-01/artifact-inventory.json"
+    ]
+  },
+  "extraArtifacts": [
+    {
+      "source": ".verification/b21-b50/d8d7b20-ci-response.json",
+      "target": "raw/ci-service-response.json"
+    },
+    {
+      "source": ".verification/b21-b50/d8d7b20-pr-states.json",
+      "target": "raw/source-pr-states.json"
+    },
+    {
+      "source": ".verification/b21-b50/ce0514c-ci-response.json",
+      "target": "diagnostics/local-source-ci-service-response.json"
+    },
+    {
+      "source": ".verification/b21-b50/ce0514c-ci-receipt.json",
+      "target": "diagnostics/local-source-ci-receipt.json"
+    },
+    {
+      "source": ".verification/b21-b50/ce0514c-ci-job.log",
+      "target": "diagnostics/local-source-ci-decoded-lf.log"
+    },
+    {
+      "source": ".verification/b21-b50/ending-verification-summary.json",
+      "target": "raw/verification-summary.json"
+    },
+    {
+      "source": ".verification/b21-b50/final-verify.log",
+      "target": "diagnostics/predecessor-fd7-verify-failed.log"
+    },
+    {
+      "source": ".verification/b21-b50/execution-verify.json",
+      "target": "diagnostics/predecessor-fd7-execution.json"
+    },
+    {
+      "source": ".verification/b21-b50/predecessor-fd7-default.json",
+      "target": "diagnostics/predecessor-fd7-default-failed.json"
+    },
+    {
+      "source": ".verification/b21-b50/predecessor-06f-ci.json",
+      "target": "diagnostics/predecessor-06f-ci-failed.json"
+    },
+    {
+      "source": ".verification/b21-b50/working-tree-notes.md",
+      "target": "diagnostics/working-tree-notes.md"
+    },
+    {
+      "source": ".verification/b21-b50/internal-onboarding-connector-review.md",
+      "target": "diagnostics/internal-onboarding-connector-review.md"
+    },
+    {
+      "source": ".verification/B26_B46_IMPLEMENTATION_REVIEW.md",
+      "target": "diagnostics/internal-workforce-commercial-review.md"
+    },
+    {
+      "source": ".verification/b21-b50/verification-runbook.md",
+      "target": "diagnostics/prepared-verification-runbook.md"
+    },
+    {
+      "source": ".verification/b21-b50/run-ending-check.ps1",
+      "target": "diagnostics/command-receipt-runner.ps1"
+    },
+    {
+      "source": ".verification/b21-b50/browser-resource-blocker.json",
+      "target": "diagnostics/browser-resource-blocker.json"
+    },
+    {
+      "source": ".verification/b21-b50/local-pg-stop.log",
+      "target": "diagnostics/owned-postgresql-stop.log"
+    }
+  ]
+}

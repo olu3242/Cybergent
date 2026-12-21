@@ -1,0 +1,48 @@
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	﻿2026-12-16T02:05:47.4328265Z ##[group]Run npx vitest run tests/b21-b50-service.e2e.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile=.verification/b51-browser-vitest.json
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:05:47.4329135Z ^[[36;1mnpx vitest run tests/b21-b50-service.e2e.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile=.verification/b51-browser-vitest.json^[[0m
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:05:47.4358116Z shell: /usr/bin/bash -e {0}
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:05:47.4358327Z env:
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:05:47.4358992Z   CG_TEST_DATABASE_URL: ***127.0.0.1:5432/postgres
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:05:47.4359249Z   CG_CAPTURE_B21_B50: 1
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:05:47.4359444Z   CG_BROWSER_CHANNEL: bundled
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:05:47.4359706Z   CG_EXPECTED_SOURCE: 9dc9725057d4a7dc31eea53bdf999efde12c3dfb
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:05:47.4359978Z   CG_REQUIRE_CLEAN_SOURCE: 1
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:05:47.4360186Z ##[endgroup]
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:05:47.8527727Z 
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:05:47.8533746Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.2 ^[[39m^[[90m/home/runner/work/Cybergent/Cybergent/cybergents^[[39m
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:05:47.8538083Z 
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1193257Z  ^[[31m❯^[[39m tests/b21-b50-service.e2e.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m | ^[[22m^[[31m1 failed^[[39m^[[2m)^[[22m^[[33m 11529^[[2mms^[[22m^[[39m
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1194400Z    ^[[31m❯^[[39m B50 synthetic SMB onboarding and two-application governed service ^[[2m(4)^[[22m
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1195689Z      ^[[33m^[[2m✓^[[22m^[[39m runs scoped onboarding, signed initial audit, business mutations and acknowledged containment through actual HTTP scheduler ticks^[[33m 2874^[[2mms^[[22m^[[39m
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1196719Z      ^[[33m^[[2m✓^[[22m^[[39m renders sixteen actual scoped workspace surfaces and a saved monitoring/error checkpoint after governed recovery^[[33m 331^[[2mms^[[22m^[[39m
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1197872Z ^[[31m     ^[[31m×^[[31m captures current scoped desktop/mobile workspace surfaces with bounded isolated browser contexts^[[39m^[[33m 6622^[[2mms^[[22m^[[39m
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1198763Z      ^[[32m✓^[[39m cancels an owned browser launch, retains its failed diagnostic and confirms process/server cleanup^[[32m 69^[[2mms^[[22m^[[39m
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1243709Z 
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1244497Z ^[[31m⎯⎯⎯⎯⎯⎯⎯^[[39m^[[1m^[[41m Failed Tests 1 ^[[49m^[[22m^[[31m⎯⎯⎯⎯⎯⎯⎯^[[39m
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1245129Z 
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1249188Z ^[[41m^[[1m FAIL ^[[22m^[[49m tests/b21-b50-service.e2e.test.ts^[[2m > ^[[22mB50 synthetic SMB onboarding and two-application governed service^[[2m > ^[[22mcaptures current scoped desktop/mobile workspace surfaces with bounded isolated browser contexts
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1253277Z ^[[31m^[[1mError^[[22m: Operational accessibility violations: scrollable-region-focusable^[[39m
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1254279Z ^[[36m ^[[2m❯^[[22m Module.captureActualBrowser tests/rc1-browser.ts:^[[2m89:36^[[22m^[[39m
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1293705Z 
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1294540Z ^[[90m ^[[2m❯^[[22m tests/b21-b50-service.e2e.test.ts:^[[2m307:46^[[22m^[[39m
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1295442Z 
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1297649Z ^[[31m^[[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯^[[22m^[[39m
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1297954Z 
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1307404Z 
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1308113Z ^[[2m Test Files ^[[22m ^[[1m^[[31m1 failed^[[39m^[[22m^[[90m (1)^[[39m
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1309235Z ^[[2m      Tests ^[[22m ^[[1m^[[31m1 failed^[[39m^[[22m^[[2m | ^[[22m^[[1m^[[32m3 passed^[[39m^[[22m^[[90m (4)^[[39m
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1310278Z ^[[2m   Start at ^[[22m 02:05:47
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1311236Z ^[[2m   Duration ^[[22m 13.26s^[[2m (tests 88%, import 6%, transform 6%)^[[22m
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1316520Z 
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1324038Z JSON report written to /home/runner/work/Cybergent/Cybergent/cybergents/.verification/b51-browser-vitest.json
+browser	Actual synthetic business lifecycle and scoped SSR Chromium proof	2026-12-16T02:06:01.1928321Z ##[error]Process completed with exit code 1.
+browser	Actual hydrated public preview UI and backend-unavailable states	﻿2026-12-16T02:06:01.1972424Z ##[group]Run node scripts/verify-b51-public-browser.mjs
+browser	Actual hydrated public preview UI and backend-unavailable states	2026-12-16T02:06:01.1972783Z ^[[36;1mnode scripts/verify-b51-public-browser.mjs^[[0m
+browser	Actual hydrated public preview UI and backend-unavailable states	2026-12-16T02:06:01.2001751Z shell: /usr/bin/bash -e {0}
+browser	Actual hydrated public preview UI and backend-unavailable states	2026-12-16T02:06:01.2001984Z env:
+browser	Actual hydrated public preview UI and backend-unavailable states	2026-12-16T02:06:01.2002156Z   CG_BROWSER_CHANNEL: bundled
+browser	Actual hydrated public preview UI and backend-unavailable states	2026-12-16T02:06:01.2002412Z   CG_EXPECTED_SOURCE: 9dc9725057d4a7dc31eea53bdf999efde12c3dfb
+browser	Actual hydrated public preview UI and backend-unavailable states	2026-12-16T02:06:01.2002690Z   CG_REQUIRE_CLEAN_SOURCE: 1
+browser	Actual hydrated public preview UI and backend-unavailable states	2026-12-16T02:06:01.2002893Z ##[endgroup]
+browser	Actual hydrated public preview UI and backend-unavailable states	2026-12-16T02:06:04.7793009Z {"sourceRevision":"9dc9725057d4a7dc31eea53bdf999efde12c3dfb","complete":false,"views":0,"failure":"[{\"id\":\"color-contrast\",\"nodes\":[[\"#status > .container > div:nth-child(1) > .eyebrow.mb-3.gap-2\"],[\"#faq > .container > div:nth-child(1) > .eyebrow.mb-3.gap-2\"],[\".gap-10 > div:nth-child(1) > .eyebrow.mb-3.gap-2\"]]},{\"id\":\"list\",\"nodes\":[[\"#lifecycle > .container > .mt-10 > ol\"],[\"#containment > .container > .mt-10 > ol\"]]},{\"id\":\"listitem\",\"nodes\":[[\"#lifecycle > .container > .mt-10 > ol > div:nth-child(1) > .pl-16\"],[\"#lifecycle > .container > .mt-10 > ol > div:nth-child(2) > .pl-16\"],[\"div:nth-child(3) > .border-ok\\\\/50.shadow-\\\\[0_0_0_1px_rgba\\\\(92\\\\,214\\\\,155\\\\,0\\\\.2\\\\)\\\\].pl-16\"],[\"#lifecycle > .container > .mt-10 > ol > div:nth-child(4) > .pl-16\"],[\"div:nth-child(5) > .pl-16\"],[\"div:nth-child(6) > .border-ok\\\\/50.shadow-\\\\[0_0_0_1px_rgba\\\\(92\\\\,214\\\\,155\\\\,0\\\\.2\\\\)\\\\].pl-16\"],[\"div:nth-child(7) > .pl-16\"],[\"div:nth-child(8) > .pl-16\"],[\"#containment > .container > .mt-10 > ol > div:nth-child(1) > .pl-16\"],[\"#containment > .container > .mt-10 > ol > div:nth-child(2) > .pl-16\"],[\"#containment > .container > .mt-10 > ol > div:nth-child(3) > .pl-16\"],[\"#containment > .container > .mt-10 > ol > div:nth-child(4) > .pl-16\"]]}]\n\n3 !== 0\n"}
+browser	Actual hydrated public preview UI and backend-unavailable states	2026-12-16T02:06:04.8080630Z ##[error]Process completed with exit code 1.

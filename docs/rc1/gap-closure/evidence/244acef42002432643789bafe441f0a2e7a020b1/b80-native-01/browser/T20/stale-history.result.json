@@ -1,0 +1,17 @@
+{
+  "name": "stale-history",
+  "urlPath": "/stale-history",
+  "startedAt": "2026-12-21T21:06:34.166Z",
+  "completedAt": "2026-12-21T21:06:36.046Z",
+  "durationMs": 1880.7983000000004,
+  "html": "docs/rc1/gap-closure/evidence/244acef42002432643789bafe441f0a2e7a020b1/b80-native-01/browser/T20/stale-history.html",
+  "screenshot": "docs/rc1/gap-closure/evidence/244acef42002432643789bafe441f0a2e7a020b1/b80-native-01/browser/T20/stale-history.png",
+  "sha256": "fcc3ddd806d01c78fbeb9fbbc7ce979aeff9499027980e9d0b4c8f5b33c7c556",
+  "assertedText": [
+    "OBS-1d3a34d2-3ba9-4a31-aa60-92ad0007b9c0",
+    "Latest activity",
+    "Business run: waiting",
+    "authenticated observation stale"
+  ],
+  "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+}

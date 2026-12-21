@@ -1,0 +1,17 @@
+{
+  "name": "recovered-history",
+  "urlPath": "/recovered-history",
+  "startedAt": "2026-12-21T21:06:37.053Z",
+  "completedAt": "2026-12-21T21:06:39.529Z",
+  "durationMs": 2475.5865000000013,
+  "html": "docs/rc1/gap-closure/evidence/244acef42002432643789bafe441f0a2e7a020b1/b80-native-01/browser/T20/recovered-history.html",
+  "screenshot": "docs/rc1/gap-closure/evidence/244acef42002432643789bafe441f0a2e7a020b1/b80-native-01/browser/T20/recovered-history.png",
+  "sha256": "92f221d7a7ca08ce8322cff1856371b78c31f1c820d4cc6e9f3168368149987e",
+  "assertedText": [
+    "OBS-1d3a34d2-3ba9-4a31-aa60-92ad0007b9c0",
+    "Latest activity",
+    "Business run: waiting",
+    "Last authenticated source observation"
+  ],
+  "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+}

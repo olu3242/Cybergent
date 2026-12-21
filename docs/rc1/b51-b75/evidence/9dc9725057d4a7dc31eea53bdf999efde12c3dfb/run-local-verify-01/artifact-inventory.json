@@ -1,0 +1,27 @@
+{
+  "source": "9dc9725057d4a7dc31eea53bdf999efde12c3dfb",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "recordedAt": "2026-12-16T03:33:28.223Z",
+  "baseDirectory": "docs/rc1/b51-b75/evidence/9dc9725057d4a7dc31eea53bdf999efde12c3dfb/run-local-verify-01",
+  "classification": "PASSED historical Windows npmrunverify at9dc542+6;54migrations42checks SDK/types/build; not relabeled as ending e14 or later tooling execution",
+  "fileCount": 3,
+  "selfExcluded": true,
+  "hashEncoding": "Exact raw bytes; no normalization",
+  "artifacts": [
+    {
+      "file": "regression-default.json",
+      "bytes": 251108,
+      "sha256": "84b884f590c176c18407bfac35c345cbf0f50a6b9d772ea3402cb125cad63ef1"
+    },
+    {
+      "file": "verify.execution.json",
+      "bytes": 433,
+      "sha256": "0e390054b2048c8b319f34054df725396e8835456ac7d336a3802a6225f479f1"
+    },
+    {
+      "file": "verify.log",
+      "bytes": 32927,
+      "sha256": "61ee51624c7f8d34032fa0ca254df87669d924d02e1dedba21928c47baf52761"
+    }
+  ]
+}

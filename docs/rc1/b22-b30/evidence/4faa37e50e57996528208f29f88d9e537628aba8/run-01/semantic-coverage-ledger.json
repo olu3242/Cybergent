@@ -1,0 +1,2641 @@
+{
+  "type": "cybergents-controlled-local-semantic-workflow-coverage",
+  "version": 2,
+  "recordedAt": "2026-12-18T04:04:20.881Z",
+  "auditMethod": "Internal read-only inspection of actual trigger/run/claim/handler paths, domain assertions and meaningful negative paths, correlated to passed assertion titles. Passing files alone were not counted.",
+  "execution": {
+    "source": "4faa37e50e57996528208f29f88d9e537628aba8",
+    "report": {
+      "file": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "bytes": 287721,
+      "sha256": "c88cddc81bcb07cc1d8cea12258838799a25f1c162dc0e6ee3e1089189650b4e"
+    },
+    "execution": {
+      "file": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/test-pg.execution.json",
+      "bytes": 427,
+      "sha256": "8c36eb7bba6bc0bc67b50091a18a043f87da85f7014a2ff0b6c9a24c89401f45"
+    },
+    "actualSourceStatus": "Clean committed application; user-owned unrelated untracked files excluded from source scopes",
+    "startedAt": "2026-12-18T03:36:39.3379901Z",
+    "finishedAt": "2026-12-18T03:40:12.0223530Z",
+    "backend": "PostgreSQL18.3 loopback55439",
+    "passed": 625,
+    "failed": 0,
+    "skipped": 0
+  },
+  "sourceQualification": {
+    "expectedSource": "4faa37e50e57996528208f29f88d9e537628aba8",
+    "observedHead": "4faa37e50e57996528208f29f88d9e537628aba8",
+    "trackedChangesAfterSource": [
+      "docs/B01-B20_IMPLEMENTATION_REGISTER.md",
+      "docs/REQUIREMENTS_TRACEABILITY.csv",
+      "docs/rc1/EXTERNAL_BLOCKERS.md",
+      "docs/rc1/RC01_FINDINGS_REGISTER.csv",
+      "docs/rc1/RC10_EVIDENCE_INDEX.md"
+    ],
+    "nonDocumentationTrackedChanges": [],
+    "checkedFiles": 27,
+    "sourceChecks": [
+      {
+        "file": "lib/workflows/agent-recovery.ts",
+        "gitBlob": "34e545238ca0906f82d8fd50b72295a2e8388394",
+        "gitBytes": 2806,
+        "gitSha256": "60a4f4b6f7c2020cc6373b5e50e09680f91e21c620fd8815e61cb7426b4da0d6",
+        "filesystemBytes": 2806,
+        "filesystemSha256": "60a4f4b6f7c2020cc6373b5e50e09680f91e21c620fd8815e61cb7426b4da0d6",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "lib/workflows/index.ts",
+        "gitBlob": "15d33e19da68af22241b69f2d68ca732c13eb4a9",
+        "gitBytes": 1385,
+        "gitSha256": "9ca080c639eece26ba26da612269c2b6ef21c7b0a42a0849b11a08b1398a5fea",
+        "filesystemBytes": 1405,
+        "filesystemSha256": "98443d31886d6f77505597ba9ee14c70c732db8e2949fd6540ea829e077b8e9d",
+        "exactRawBytesMatch": false,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "lib/workflows/runtime.ts",
+        "gitBlob": "e70c4b55156658b80372ea0897cb3cfbb73e238a",
+        "gitBytes": 8809,
+        "gitSha256": "eab3fdf435b91efce43fb1fef284977124e4204d9c76ec21d76ad336ef7f871c",
+        "filesystemBytes": 8948,
+        "filesystemSha256": "cc5bd86517453f89d1d29ba9938ea2d85920dd03feaa63ee25a4bd345208400c",
+        "exactRawBytesMatch": false,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "lib/workforce/provider.ts",
+        "gitBlob": "4f907a2be56e31d92dde6e206beb903ef53342fc",
+        "gitBytes": 9036,
+        "gitSha256": "4549211129ad4803026a3a201471bd7ccf745195354a26596d784a34fc51f3ad",
+        "filesystemBytes": 9036,
+        "filesystemSha256": "4549211129ad4803026a3a201471bd7ccf745195354a26596d784a34fc51f3ad",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "lib/workforce/workflow.ts",
+        "gitBlob": "8c2615b75765ab8b6b40a614023d884169725f33",
+        "gitBytes": 1832,
+        "gitSha256": "c87b696d8602d65ce59f2f1d4cbee0c113827830c12c24adbcc87e6b962fdc91",
+        "filesystemBytes": 1832,
+        "filesystemSha256": "c87b696d8602d65ce59f2f1d4cbee0c113827830c12c24adbcc87e6b962fdc91",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/agent-remediation-validation.e2e.test.ts",
+        "gitBlob": "c3672456151d9e6b95d902b60217d1ce357ed80c",
+        "gitBytes": 13735,
+        "gitSha256": "0889bbea3eeaec7a4e4a119f25a0071cea010a6e97f424b0f7b401614d9a2fbc",
+        "filesystemBytes": 13735,
+        "filesystemSha256": "0889bbea3eeaec7a4e4a119f25a0071cea010a6e97f424b0f7b401614d9a2fbc",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/b21-b50-conformance-phase.ts",
+        "gitBlob": "1a4ccd02c67b25e47d709ecd4ca486eeada4f075",
+        "gitBytes": 25740,
+        "gitSha256": "2bf409ee4d5fb460b30cff137e4f6a6d5824fedb2c02ea1c618a24ea2f18df41",
+        "filesystemBytes": 25740,
+        "filesystemSha256": "2bf409ee4d5fb460b30cff137e4f6a6d5824fedb2c02ea1c618a24ea2f18df41",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/b21-b50-recovery-phase.ts",
+        "gitBlob": "b6c4ff96039fe33f8398c3772ae5dff496626211",
+        "gitBytes": 7960,
+        "gitSha256": "b02ea610517d65f021c0f997088de43c20c374ae741d443e8920843d4169c33c",
+        "filesystemBytes": 7960,
+        "filesystemSha256": "b02ea610517d65f021c0f997088de43c20c374ae741d443e8920843d4169c33c",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/b21-b50-service.e2e.test.ts",
+        "gitBlob": "0cd1ae593584dffd2e68e24007bea40b9af2c34d",
+        "gitBytes": 65201,
+        "gitSha256": "d9dda1498097795153c44d955e6239c37a2215ab7c96934d2f21f7b029574151",
+        "filesystemBytes": 65201,
+        "filesystemSha256": "d9dda1498097795153c44d955e6239c37a2215ab7c96934d2f21f7b029574151",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/commercial-operations.e2e.test.ts",
+        "gitBlob": "8e1c1fd1710ef8f228e3c6fa9208063089af401a",
+        "gitBytes": 12857,
+        "gitSha256": "b319db47a2321528e4481b8a16d9515ea55f81c190015f6216e87317a19c2e57",
+        "filesystemBytes": 12857,
+        "filesystemSha256": "b319db47a2321528e4481b8a16d9515ea55f81c190015f6216e87317a19c2e57",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/connector-conformance.e2e.test.ts",
+        "gitBlob": "d9b8ea996a443deecbef476a1732473ec66c3f57",
+        "gitBytes": 9677,
+        "gitSha256": "8b5fcaa72b76262f8ecac4b27168c2ce8267d439066f2beaef60dbb88305a450",
+        "filesystemBytes": 9677,
+        "filesystemSha256": "8b5fcaa72b76262f8ecac4b27168c2ce8267d439066f2beaef60dbb88305a450",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/connectors.e2e.test.ts",
+        "gitBlob": "9cdbbd91796caef1bb5cb2ad81283fd0ef146430",
+        "gitBytes": 14753,
+        "gitSha256": "45ae7c59c421723e689b22be16b0d7cf6a49795552bd02c93c5aad0925c8b463",
+        "filesystemBytes": 14753,
+        "filesystemSha256": "45ae7c59c421723e689b22be16b0d7cf6a49795552bd02c93c5aad0925c8b463",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/emergency-review-worker.e2e.test.ts",
+        "gitBlob": "3028dba39adba2623d66dd5667e95119a998febd",
+        "gitBytes": 7515,
+        "gitSha256": "7c9ffd0b82a03c3e05b6164f3b997e39a518014e416590358de52032c67c824e",
+        "filesystemBytes": 7515,
+        "filesystemSha256": "7c9ffd0b82a03c3e05b6164f3b997e39a518014e416590358de52032c67c824e",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/escalation.e2e.test.ts",
+        "gitBlob": "8d0980de1e8fcb92c766704c20bbde8140e13ec7",
+        "gitBytes": 22189,
+        "gitSha256": "3ba94a8eca14569b5904d144e49c5f8a0a99282e01396e248f9f0ee899a8058f",
+        "filesystemBytes": 22467,
+        "filesystemSha256": "33a16cd34bae8da5015dba2d2fae6885a3d656058d18e61f82e205e442dc9e89",
+        "exactRawBytesMatch": false,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/external-lifecycle.e2e.test.ts",
+        "gitBlob": "50a737017f46df1b05a6cb3059a2a3805f8d6b78",
+        "gitBytes": 20772,
+        "gitSha256": "3e3f7a5a9690b17e06487ccd3e9a98c6ce88706c9efb975d5a8a2d67bf1f4901",
+        "filesystemBytes": 20772,
+        "filesystemSha256": "3e3f7a5a9690b17e06487ccd3e9a98c6ce88706c9efb975d5a8a2d67bf1f4901",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/observation-freshness.e2e.test.ts",
+        "gitBlob": "79a2937b9e39ac1ec91172782b19cfc352fa4991",
+        "gitBytes": 27088,
+        "gitSha256": "d9de6feaea275493817c9dc8d17dad3c6857a1409c768bc7341e2a26fbe85ca2",
+        "filesystemBytes": 27317,
+        "filesystemSha256": "0eeca9d0ef3470a9e355b062067c8c7fa3112e6de4ff7b6fa504866890ac6dce",
+        "exactRawBytesMatch": false,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/onboarding.e2e.test.ts",
+        "gitBlob": "d64023f557e955fb1ded4dea81effd8a524ebae6",
+        "gitBytes": 18277,
+        "gitSha256": "ca823369ee28d5cf75af7bfd42660a7671ab539d16c449f9a5e0e955fd066d6a",
+        "filesystemBytes": 18277,
+        "filesystemSha256": "ca823369ee28d5cf75af7bfd42660a7671ab539d16c449f9a5e0e955fd066d6a",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/persona-authorization.e2e.test.ts",
+        "gitBlob": "5c38b9c35a2430f95680b1061b52e631255474d2",
+        "gitBytes": 3018,
+        "gitSha256": "288379f22b91bd59a998780e0071d76ddf50940c9ef59a7d03b1bfee1284ebc3",
+        "filesystemBytes": 3018,
+        "filesystemSha256": "288379f22b91bd59a998780e0071d76ddf50940c9ef59a7d03b1bfee1284ebc3",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/provider-revocation.e2e.test.ts",
+        "gitBlob": "11fb9e0cd456bb1859c041c06df30e57bf3a3e18",
+        "gitBytes": 14939,
+        "gitSha256": "1ba474de59b43c02835c38e8caba73b322733857ffac661b3a5f6a56159d8007",
+        "filesystemBytes": 14939,
+        "filesystemSha256": "1ba474de59b43c02835c38e8caba73b322733857ffac661b3a5f6a56159d8007",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/reliability.test.ts",
+        "gitBlob": "7b69f81124ec16d71b9746e738e8cfc715f451a7",
+        "gitBytes": 14429,
+        "gitSha256": "120a49091fd9b7eeeb692b4d00eb43c9f13fbcc16a79e3c9ab5faf753dd0c5a2",
+        "filesystemBytes": 14641,
+        "filesystemSha256": "292ad69081d9cb820fe8d03459b507522b3d6a471632e25420fd55dcfccfab86",
+        "exactRawBytesMatch": false,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/restore-quarantine.e2e.test.ts",
+        "gitBlob": "6afa78d42afc1ce60da42c480b5cc93ce0f7ef90",
+        "gitBytes": 12399,
+        "gitSha256": "4b9a5142d0a79408fea2b868f8a654b4163c7e26da0166c9e9468027b84c3cbf",
+        "filesystemBytes": 12399,
+        "filesystemSha256": "4b9a5142d0a79408fea2b868f8a654b4163c7e26da0166c9e9468027b84c3cbf",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/reviewed-recovery.e2e.test.ts",
+        "gitBlob": "0d008f2870a67c73e5b07dbe22f54fa9c22e14d5",
+        "gitBytes": 23368,
+        "gitSha256": "3b61654ce9e5204aea7f29a166dcf056f1e07e901c385774e93e9f8605b90a2a",
+        "filesystemBytes": 23368,
+        "filesystemSha256": "3b61654ce9e5204aea7f29a166dcf056f1e07e901c385774e93e9f8605b90a2a",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/security-operations.e2e.test.ts",
+        "gitBlob": "2e14db6fcadc6dea0b4b20ac99bf453584c0226a",
+        "gitBytes": 10212,
+        "gitSha256": "95e20d73b0734ace12430875418ffe9c949772899d4a3b99889bc6c3ba6141d8",
+        "filesystemBytes": 10212,
+        "filesystemSha256": "95e20d73b0734ace12430875418ffe9c949772899d4a3b99889bc6c3ba6141d8",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/security-orchestration.e2e.test.ts",
+        "gitBlob": "f8442f1641cec7333844bd9057d9999fabca14ab",
+        "gitBytes": 8805,
+        "gitSha256": "c8fec553451894462c317e965335d9f87655ae451307bc8b55aa1bc21dad7e36",
+        "filesystemBytes": 8805,
+        "filesystemSha256": "c8fec553451894462c317e965335d9f87655ae451307bc8b55aa1bc21dad7e36",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/workforce-connector-boundaries.test.ts",
+        "gitBlob": "78f9b20ad0e31d78d8f324ae0be6c5c508e38572",
+        "gitBytes": 8782,
+        "gitSha256": "b414179c451fffc61037a7eec40e8f58ff09a1ac72f3daacb6b0ed66b26e9e4e",
+        "filesystemBytes": 8782,
+        "filesystemSha256": "b414179c451fffc61037a7eec40e8f58ff09a1ac72f3daacb6b0ed66b26e9e4e",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/workforce-program.e2e.test.ts",
+        "gitBlob": "14eb648355a44bebb15a683f4d984a59a4bad336",
+        "gitBytes": 18235,
+        "gitSha256": "0a7e44d4499bea7a76dfa54848557b10ff895003e0681491fe64b47e7d45399b",
+        "filesystemBytes": 18235,
+        "filesystemSha256": "0a7e44d4499bea7a76dfa54848557b10ff895003e0681491fe64b47e7d45399b",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      },
+      {
+        "file": "tests/workforce.e2e.test.ts",
+        "gitBlob": "a5e344d60252cc1f432dca3b7fa22afa8b516493",
+        "gitBytes": 5599,
+        "gitSha256": "acba2193358736c3d55987b09f3f2ce378a2602652e68ad412eb208095d29178",
+        "filesystemBytes": 5599,
+        "filesystemSha256": "acba2193358736c3d55987b09f3f2ce378a2602652e68ad412eb208095d29178",
+        "exactRawBytesMatch": true,
+        "normalizedLfContentMatches": true
+      }
+    ],
+    "qualification": "EXACT_FROZEN_4FA_SOURCE_LOCAL625_AND_CI625",
+    "rawTextQualification": "Source checks retain both exact filesystem/Git byte hashes. Where checkout line endings differ, normalized LF code content matches; raw receipt hashing is never normalized.",
+    "endingFrozenSource": "4faa37e50e57996528208f29f88d9e537628aba8"
+  },
+  "counts": {
+    "catalogueDefinitions": 17,
+    "executableDefinitions": 16,
+    "executableBindings": 19,
+    "catalogueDocumentation": {
+      "numerator": 17,
+      "denominator": 17,
+      "percent": 100,
+      "meaning": "Inventory documentation only"
+    },
+    "catalogueImplementation": {
+      "numerator": 16,
+      "denominator": 17,
+      "percent": 94.11764705882352,
+      "meaning": "Registered handler presence only"
+    },
+    "executedSnapshotSemanticWorkflows": {
+      "numerator": 16,
+      "denominator": 16,
+      "percent": 100,
+      "meaning": "Strict enumerated controlled-local semantic predicates for16implemented workflows at4fa; excludes planned sweep and external acceptance"
+    },
+    "executedSnapshotSemanticBindings": {
+      "numerator": 19,
+      "denominator": 19,
+      "percent": 100,
+      "meaning": "Same enumerated local predicate scope, all19implemented handler bindings"
+    },
+    "currentOrEndingSourceSemanticCoverage": {
+      "source": "4faa37e50e57996528208f29f88d9e537628aba8",
+      "workflows": {
+        "numerator": 16,
+        "denominator": 16,
+        "percent": 100
+      },
+      "bindings": {
+        "numerator": 19,
+        "denominator": 19,
+        "percent": 100
+      }
+    },
+    "mandatoryHostedFamilies": {
+      "numerator": 0,
+      "denominator": 20,
+      "percent": 0,
+      "meaning": "No configured hosted backend/scheduler/native enforcement certification"
+    },
+    "productCompletionPercent": null
+  },
+  "definition": "A workflow counts only if every required binding has actual domain trigger→durable run/current claim→registered handler or explicitly disclosed identical injected external factory→persisted positive domain result and meaningful negative/replay assertion. A strict matrix negative predicate not proved for a specific completion boundary prevents full qualification. This100% numerator is limited to the explicitly enumerated local workflow predicates; it is not exhaustive branch/condition coverage, full customer/persona/provider coverage, product completion or hosted/human/independent acceptance.",
+  "workflows": [
+    {
+      "key": "approval_escalation",
+      "implemented": true,
+      "steps": [
+        "remind",
+        "escalate",
+        "settle"
+      ],
+      "qualification": true,
+      "predicates": [
+        {
+          "id": "trigger",
+          "expected": "Held rule creates exact durable schedule",
+          "qualification": true,
+          "evidence": [
+            "P001"
+          ]
+        },
+        {
+          "id": "remind",
+          "expected": "Eligible named reviewers reminded once; stale/resolved work cannot send",
+          "qualification": true,
+          "evidence": [
+            "P002",
+            "P006",
+            "P007",
+            "P009"
+          ]
+        },
+        {
+          "id": "escalate",
+          "expected": "Escalation notice/evidence does not add voting authority",
+          "qualification": true,
+          "evidence": [
+            "P003",
+            "P004"
+          ]
+        },
+        {
+          "id": "settle",
+          "expected": "Original deadline expires once; tenant/runtime privilege stays bounded",
+          "qualification": true,
+          "evidence": [
+            "P005",
+            "P006",
+            "P008"
+          ]
+        }
+      ],
+      "dispatch": "runWorkflowSteps(db,WORKFLOWS) in tests/escalation.e2e.test.ts",
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Due dates accelerated; role-removal delivery is shared recipient integration support, not its own reminder-origin journey.",
+      "hostedQualification": "BLOCKED / NOT RUN"
+    },
+    {
+      "key": "security_assessment",
+      "implemented": true,
+      "steps": [
+        "assess"
+      ],
+      "qualification": true,
+      "predicates": [
+        {
+          "id": "allowed-and-restricted",
+          "expected": "Material evidence produces current assessment and consequential allow/restrict decision",
+          "qualification": true,
+          "evidence": [
+            "P010",
+            "P011"
+          ]
+        },
+        {
+          "id": "causation-idempotency-and-late-lease",
+          "expected": "Assessment routes bounded advisory children once and rolls back late SQL completion",
+          "qualification": true,
+          "evidence": [
+            "P014",
+            "P013",
+            "P015"
+          ]
+        }
+      ],
+      "dispatch": "Actual registry dispatcher through native SQL",
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance.",
+      "hostedQualification": "BLOCKED / NOT RUN"
+    },
+    {
+      "key": "incident_containment",
+      "implemented": true,
+      "steps": [
+        "contain"
+      ],
+      "qualification": true,
+      "predicates": [
+        {
+          "id": "acknowledged-native-hold",
+          "expected": "Scoped authenticated downstream fence ACK corresponds to persisted hold and actual protected-mutation denial",
+          "qualification": true,
+          "evidence": [
+            "P027"
+          ],
+          "details": {
+            "source": "tests/b21-b50-service.e2e.test.ts",
+            "lines": [
+              188,
+              265,
+              266,
+              267
+            ],
+            "assertions": "Incident acknowledged; affected request403 and native load unchanged; unrelated ledger operation succeeds"
+          }
+        },
+        {
+          "id": "missing-ack",
+          "expected": "No ACK means pending, no false success or reopened admission",
+          "qualification": true,
+          "evidence": [
+            "P012"
+          ]
+        }
+      ],
+      "dispatch": "Actual reliability HTTP route→WORKFLOWS→native Operations HTTP/MAC/SQLite",
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Actual loopback stores; no hosted enforcement or T32 acceptance.",
+      "hostedQualification": "BLOCKED / NOT RUN"
+    },
+    {
+      "key": "emergency_review",
+      "implemented": true,
+      "steps": [
+        "postreview"
+      ],
+      "qualification": true,
+      "predicates": [
+        {
+          "id": "overdue-review",
+          "expected": "Due worker records one checkpoint/notice while votes and business attempts remain absent",
+          "qualification": true,
+          "evidence": [
+            "P016"
+          ]
+        },
+        {
+          "id": "independent-review",
+          "expected": "Self-review rejected; distinct eligible review checkpoints evidence without approval",
+          "qualification": true,
+          "evidence": [
+            "P017"
+          ]
+        }
+      ],
+      "dispatch": "Actual registered worker via runWorkflowSteps",
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Deadline accelerated; review evidence synthetic.",
+      "hostedQualification": "BLOCKED / NOT RUN"
+    },
+    {
+      "key": "specialist_analysis",
+      "implemented": true,
+      "steps": [
+        "analyze"
+      ],
+      "qualification": true,
+      "predicates": [
+        {
+          "id": "attributed-analysis",
+          "expected": "Authorized durable task reaches actual specialist and immutable attributed output once",
+          "qualification": true,
+          "evidence": [
+            "P034",
+            "P035",
+            "P036"
+          ]
+        },
+        {
+          "id": "bounded-collaboration",
+          "expected": "Current controls govern handoff; child/evidence scope cannot expand or publish policy",
+          "qualification": true,
+          "evidence": [
+            "P036",
+            "P037"
+          ]
+        },
+        {
+          "id": "provider-provenance",
+          "expected": "Controlled provider reports reserved usage without security authority",
+          "qualification": true,
+          "evidence": [
+            "P038",
+            "P070"
+          ]
+        }
+      ],
+      "dispatch": "Actual WORKFLOWS dispatcher; controlled paid-provider factory where explicitly marked",
+      "fixtureLimits": "Controlled synthetic identities/Auth/MFA, actual migrated PostgreSQL/registered dispatcher, deterministic fallback and controlled provider fixtures only. Current provider implementation is covered by exact-source local625 and CI625, including no invocation after method-this/model configuration drift; live model/provider behavior remains UNVERIFIED.",
+      "hostedQualification": "BLOCKED / NOT RUN"
+    },
+    {
+      "key": "external_lifecycle_projection",
+      "implemented": true,
+      "steps": [
+        "project"
+      ],
+      "qualification": true,
+      "predicates": [
+        {
+          "id": "terminal-projection",
+          "expected": "Authenticated events project once with occurrence/receipt clocks",
+          "qualification": true,
+          "evidence": [
+            "P018"
+          ]
+        },
+        {
+          "id": "source-and-stale-worker",
+          "expected": "Forged source, old worker and conflicting terminal event cannot expand/reopen",
+          "qualification": true,
+          "evidence": [
+            "P019",
+            "P020"
+          ]
+        }
+      ],
+      "dispatch": "Actual authenticated lifecycle HTTP ingress→registered projection worker→SQL",
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. External outcomes remain source-reported, not independently verified business effects.",
+      "hostedQualification": "BLOCKED / NOT RUN"
+    },
+    {
+      "key": "observation_freshness",
+      "implemented": true,
+      "steps": [
+        "evaluate"
+      ],
+      "qualification": true,
+      "predicates": [
+        {
+          "id": "stale-and-recovery",
+          "expected": "Heartbeat→durable worker→restriction→fresh recovery preserves waiting/approval state",
+          "qualification": true,
+          "evidence": [
+            "P021",
+            "P025"
+          ]
+        },
+        {
+          "id": "admission-replay-and-late-worker",
+          "expected": "Forged/replayed source, stale current admission and late worker cannot bypass/commit",
+          "qualification": true,
+          "evidence": [
+            "P022",
+            "P023",
+            "P024",
+            "P026"
+          ]
+        }
+      ],
+      "dispatch": "Actual dispatcher and identical imported freshness registry",
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Private isolated observation clock/timer delivery; not a real31-minute wait or liveness SLA.",
+      "hostedQualification": "BLOCKED / NOT RUN"
+    },
+    {
+      "key": "organization_onboarding",
+      "implemented": true,
+      "steps": [
+        "sync",
+        "evaluate"
+      ],
+      "qualification": true,
+      "predicates": [
+        {
+          "id": "sync",
+          "expected": "Confirmed registration/source changes reach actual source synchronization",
+          "qualification": true,
+          "evidence": [
+            "P029",
+            "P027"
+          ]
+        },
+        {
+          "id": "evaluate",
+          "expected": "Current independently reviewed setup/activation persists monitoring/protection checkpoint",
+          "qualification": true,
+          "evidence": [
+            "P031",
+            "P027"
+          ]
+        },
+        {
+          "id": "scope-drift",
+          "expected": "Foreign tenant, wildcard/direct write and material profile drift cannot activate",
+          "qualification": true,
+          "evidence": [
+            "P028",
+            "P033"
+          ]
+        }
+      ],
+      "dispatch": "onboarding drain uses actual WORKFLOWS plus same onboarding registry; full loopback scheduler journey",
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Synthetic organization/TXT/trust, not legal assurance or acceptable actual customer effort.",
+      "hostedQualification": "BLOCKED / NOT RUN"
+    },
+    {
+      "key": "domain_control_check",
+      "implemented": true,
+      "steps": [
+        "verify"
+      ],
+      "qualification": true,
+      "predicates": [
+        {
+          "id": "current-domain-proof",
+          "expected": "Fresh approved exact challenge reaches actual factory handler and persists verified checkpoint",
+          "qualification": true,
+          "evidence": [
+            "P030",
+            "P027"
+          ]
+        },
+        {
+          "id": "wrong-stale-and-revoked",
+          "expected": "Wrong digest, stale lease and revoked challenge fail",
+          "qualification": true,
+          "evidence": [
+            "P030",
+            "P033"
+          ]
+        }
+      ],
+      "dispatch": "Actual claimed factory handler with controlled DNS; same registry in scheduler",
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Controlled TXT resolver; no public DNS/legal organization proof.",
+      "hostedQualification": "BLOCKED / NOT RUN"
+    },
+    {
+      "key": "onboarding_audit",
+      "implemented": true,
+      "steps": [
+        "generate"
+      ],
+      "qualification": true,
+      "predicates": [
+        {
+          "id": "signed-audit",
+          "expected": "Actual queue handler generates one stored redacted audit whose signature/hash are verified",
+          "qualification": true,
+          "evidence": [
+            "P027"
+          ],
+          "details": {
+            "source": "tests/b21-b50-service.e2e.test.ts",
+            "lines": [
+              252,
+              253,
+              255
+            ],
+            "assertions": "Automatic stored initial audit; verifyAudit on actual handler-generated payload/hash/signature; exact activation proposal and no raw workspace"
+          }
+        },
+        {
+          "id": "missing-signing-stale-replay",
+          "expected": "Missing signing stays pending; exact authorized report storage reconciles lost response and rejects stale/conflicting/replayed completion",
+          "qualification": true,
+          "evidence": [
+            "P031",
+            "P032"
+          ]
+        }
+      ],
+      "dispatch": "Actual onboardingAudit wrapper delegates original registered handler; reliability HTTP dispatch",
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Test-generated signing trust; companion SQL negative signature is expressly fixture-only.",
+      "hostedQualification": "BLOCKED / NOT RUN"
+    },
+    {
+      "key": "connector_sync",
+      "implemented": true,
+      "steps": [
+        "sync"
+      ],
+      "qualification": true,
+      "predicates": [
+        {
+          "id": "actual-read-receipt",
+          "expected": "Approved installation dispatches controlled bounded GETs and persists monitor-only candidates/receipt",
+          "qualification": true,
+          "evidence": [
+            "P039"
+          ]
+        },
+        {
+          "id": "current-stop-and-outage",
+          "expected": "Paused/revoked/dependency-failed work cannot publish trusted result and uses persisted retry/exhaustion",
+          "qualification": true,
+          "evidence": [
+            "P040",
+            "P041"
+          ]
+        }
+      ],
+      "dispatch": "runWorkflowSteps with identical actual handler factory, injecting controlled vault/provider transport",
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Google fixture coverage; QBO/Salesforce remain connectivity-only, no real provider account or agent identity creation.",
+      "hostedQualification": "BLOCKED / NOT RUN"
+    },
+    {
+      "key": "connector_conformance",
+      "implemented": true,
+      "steps": [
+        "verify"
+      ],
+      "qualification": true,
+      "predicates": [
+        {
+          "id": "native-predicate-receipt",
+          "expected": "Fresh owner request dispatches actual allow/deny/tenant/replay/fence/restore native probes and persists bound qualification receipt",
+          "qualification": true,
+          "evidence": [
+            "P027"
+          ],
+          "details": {
+            "source": "tests/b21-b50-conformance-phase.ts",
+            "lines": [
+              46,
+              120,
+              140,
+              143
+            ],
+            "assertions": "Actual native observations transformed to scoped MAC proof; real request_connector_conformance reaches actual scheduler; qualified current receipts and local onboarding protection checkpoint"
+          }
+        },
+        {
+          "id": "unavailable-forged-stale-proof",
+          "expected": "Unavailable verifier, removed requester, expired authorization, forged nonce or failed predicates cannot qualify",
+          "qualification": true,
+          "evidence": [
+            "P042",
+            "P043",
+            "P044",
+            "P045"
+          ]
+        }
+      ],
+      "dispatch": "Actual registered handler through scheduler→test-only authenticated observer with actual native store observations",
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Controlled-local observer, not a third-party certifier or T32 acceptance.",
+      "hostedQualification": "BLOCKED / NOT RUN"
+    },
+    {
+      "key": "agent_remediation_validation",
+      "implemented": true,
+      "steps": [
+        "validate"
+      ],
+      "qualification": true,
+      "predicates": [
+        {
+          "id": "actual-held-readiness",
+          "expected": "Authorized real request reaches native held readback and inserts exact-material readiness evidence",
+          "qualification": true,
+          "evidence": [
+            "P027",
+            "P066"
+          ],
+          "details": {
+            "source": "tests/b21-b50-recovery-phase.ts",
+            "lines": [
+              28,
+              29,
+              30,
+              31,
+              32
+            ],
+            "assertions": "Current held rotated credential request; evidence has exactagent/credential/recovery_test_passed; actual readback bindings held=true and stringgeneration"
+          }
+        },
+        {
+          "id": "archived-lease-and-service-only",
+          "expected": "Old archived lease/context fenced and direct nonservice context/completion denied",
+          "qualification": true,
+          "evidence": [
+            "P051",
+            "P008"
+          ]
+        },
+        {
+          "id": "wrong-unheld-current-authority-completion",
+          "expected": "Wrong scoped ACK, unheld binding, expired authorization or removed requester cannot create readiness evidence at completion",
+          "qualification": true,
+          "evidence": [
+            "P067",
+            "P068",
+            "P069"
+          ],
+          "details": {
+            "actualProof": "Four genuine current-context trusted-service ACK tests pass both native local625 and exact-source CI625. Each negative asserts no readiness evidence/evidence_id, current suspension/hold/epoch and no recovery proposal, assignment run, request, execution attempt or recovery guard.",
+            "source": "tests/agent-remediation-validation.e2e.test.ts",
+            "positiveControl": true,
+            "negativeTransport": "SQL trusted-service ACK fixtures, not independently authenticated native delivery; positive native delivery remains proven by original actual scheduler journey"
+          }
+        }
+      ],
+      "dispatch": "Actual scheduler→registered validate handler→native authenticated held inspect",
+      "fixtureLimits": "Controlled synthetic Auth/MFA/identity and trusted-service ACK fixtures for completion negatives; actual native scheduler/readback positive remains separately referenced. No new native transport, hosted outcome, human acceptance, or independent business-mutation certification is inferred.",
+      "hostedQualification": "BLOCKED / NOT RUN"
+    },
+    {
+      "key": "agent_recovery",
+      "implemented": true,
+      "steps": [
+        "recover"
+      ],
+      "qualification": true,
+      "predicates": [
+        {
+          "id": "reviewed-native-release",
+          "expected": "Two exact independent current reviews cause held inspection, higher epoch reservation, authenticated native release and reassessment",
+          "qualification": true,
+          "evidence": [
+            "P027"
+          ],
+          "details": {
+            "source": "tests/b21-b50-recovery-phase.ts",
+            "lines": [
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              56,
+              57,
+              58
+            ],
+            "assertions": "Hold remains after firstreview; state reinstated only after second; ACK bindings epochmatches/released; current reassessment; separate new governed action requires approvals and replays once"
+          }
+        },
+        {
+          "id": "wrong-stale-or-revoked",
+          "expected": "Wrong/old ACK/scope/epoch/material/receiver/requester/lease cannot clear holds; regrant does not resurrect",
+          "qualification": true,
+          "evidence": [
+            "P046",
+            "P047",
+            "P048",
+            "P049",
+            "P050"
+          ]
+        }
+      ],
+      "dispatch": "Actual registered agentRecovery handler through loopback reliability route; SQL negative ACK fixtures explicitly separate",
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Actual loopbackIWAY release, fixture human identity/reviews; no hosted recovery acceptance.",
+      "hostedQualification": "BLOCKED / NOT RUN"
+    },
+    {
+      "key": "customer_success",
+      "implemented": true,
+      "steps": [
+        "check"
+      ],
+      "qualification": true,
+      "predicates": [
+        {
+          "id": "monitoring-and-dedup",
+          "expected": "Finite current-role monitoring tick persists in-app diagnostics/education/support observations once and reschedules",
+          "qualification": true,
+          "evidence": [
+            "P052"
+          ]
+        },
+        {
+          "id": "disable-and-offboard",
+          "expected": "Disable/offboard stops old grants while mandatory security/export survive",
+          "qualification": true,
+          "evidence": [
+            "P052",
+            "P053"
+          ]
+        }
+      ],
+      "dispatch": "Actual runWorkflowSteps with WORKFLOWS plus identical customerSuccess registry",
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. In-app only; no customer communication, billing charge, SLA delivery or real payment/customer validation.",
+      "hostedQualification": "BLOCKED / NOT RUN"
+    },
+    {
+      "key": "provider_revocation",
+      "implemented": true,
+      "steps": [
+        "revoke"
+      ],
+      "qualification": true,
+      "predicates": [
+        {
+          "id": "one-write-and-readback",
+          "expected": "Two exact reviews create actual run/claim and handler commits one durable DELETE intent/readback receipt",
+          "qualification": true,
+          "evidence": [
+            "P054"
+          ]
+        },
+        {
+          "id": "uncertainty-and-current-authorization",
+          "expected": "Loss/replay/regrant/expired lease does not repeat write and current authority remains required",
+          "qualification": true,
+          "evidence": [
+            "P055",
+            "P056",
+            "P057"
+          ]
+        }
+      ],
+      "dispatch": "Actual registered factory handler called with real claimed run/step/lease; fetch/credential dependencies controlled, not generic scheduler positive",
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Initial provider candidate/observation explicitly SQL-seeded; provider GET/DELETE/readback are fixtures, no real Google revocation. The row does not certify full discovery→actualprovider lifecycle.",
+      "hostedQualification": "BLOCKED / NOT RUN"
+    },
+    {
+      "key": "credential_hygiene",
+      "implemented": false,
+      "steps": [],
+      "qualification": "unknown",
+      "predicates": [
+        {
+          "id": "planned-sweep",
+          "expected": "Scheduled scan/notify/revoke has no actual enabled handler or semantic execution proof",
+          "qualification": "unknown",
+          "evidence": []
+        }
+      ],
+      "dispatch": "No registered handler/activation",
+      "fixtureLimits": "Catalogue/planned only; explicit expiry/revocation controls elsewhere do not implement this planned sweep.",
+      "hostedQualification": "BLOCKED / NOT RUN"
+    }
+  ],
+  "bindings": [
+    {
+      "id": "approval_escalation.remind",
+      "workflow": "approval_escalation",
+      "step": "remind",
+      "qualification": true,
+      "predicateRefs": [
+        "approval_escalation.trigger",
+        "approval_escalation.remind"
+      ],
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Due dates accelerated; role-removal delivery is shared recipient integration support, not its own reminder-origin journey."
+    },
+    {
+      "id": "approval_escalation.escalate",
+      "workflow": "approval_escalation",
+      "step": "escalate",
+      "qualification": true,
+      "predicateRefs": [
+        "approval_escalation.trigger",
+        "approval_escalation.escalate"
+      ],
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Due dates accelerated; role-removal delivery is shared recipient integration support, not its own reminder-origin journey."
+    },
+    {
+      "id": "approval_escalation.settle",
+      "workflow": "approval_escalation",
+      "step": "settle",
+      "qualification": true,
+      "predicateRefs": [
+        "approval_escalation.trigger",
+        "approval_escalation.settle"
+      ],
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Due dates accelerated; role-removal delivery is shared recipient integration support, not its own reminder-origin journey."
+    },
+    {
+      "id": "security_assessment.assess",
+      "workflow": "security_assessment",
+      "step": "assess",
+      "qualification": true,
+      "predicateRefs": [
+        "security_assessment.allowed-and-restricted",
+        "security_assessment.causation-idempotency-and-late-lease"
+      ],
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance."
+    },
+    {
+      "id": "incident_containment.contain",
+      "workflow": "incident_containment",
+      "step": "contain",
+      "qualification": true,
+      "predicateRefs": [
+        "incident_containment.acknowledged-native-hold",
+        "incident_containment.missing-ack"
+      ],
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Actual loopback stores; no hosted enforcement or T32 acceptance."
+    },
+    {
+      "id": "emergency_review.postreview",
+      "workflow": "emergency_review",
+      "step": "postreview",
+      "qualification": true,
+      "predicateRefs": [
+        "emergency_review.overdue-review",
+        "emergency_review.independent-review"
+      ],
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Deadline accelerated; review evidence synthetic."
+    },
+    {
+      "id": "specialist_analysis.analyze",
+      "workflow": "specialist_analysis",
+      "step": "analyze",
+      "qualification": true,
+      "predicateRefs": [
+        "specialist_analysis.attributed-analysis",
+        "specialist_analysis.bounded-collaboration",
+        "specialist_analysis.provider-provenance"
+      ],
+      "fixtureLimits": "Controlled synthetic identities/Auth/MFA, actual migrated PostgreSQL/registered dispatcher, deterministic fallback and controlled provider fixtures only. Current provider implementation is covered by exact-source local625 and CI625, including no invocation after method-this/model configuration drift; live model/provider behavior remains UNVERIFIED."
+    },
+    {
+      "id": "external_lifecycle_projection.project",
+      "workflow": "external_lifecycle_projection",
+      "step": "project",
+      "qualification": true,
+      "predicateRefs": [
+        "external_lifecycle_projection.terminal-projection",
+        "external_lifecycle_projection.source-and-stale-worker"
+      ],
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. External outcomes remain source-reported, not independently verified business effects."
+    },
+    {
+      "id": "observation_freshness.evaluate",
+      "workflow": "observation_freshness",
+      "step": "evaluate",
+      "qualification": true,
+      "predicateRefs": [
+        "observation_freshness.stale-and-recovery",
+        "observation_freshness.admission-replay-and-late-worker"
+      ],
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Private isolated observation clock/timer delivery; not a real31-minute wait or liveness SLA."
+    },
+    {
+      "id": "organization_onboarding.sync",
+      "workflow": "organization_onboarding",
+      "step": "sync",
+      "qualification": true,
+      "predicateRefs": [
+        "organization_onboarding.sync",
+        "organization_onboarding.evaluate",
+        "organization_onboarding.scope-drift"
+      ],
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Synthetic organization/TXT/trust, not legal assurance or acceptable actual customer effort."
+    },
+    {
+      "id": "organization_onboarding.evaluate",
+      "workflow": "organization_onboarding",
+      "step": "evaluate",
+      "qualification": true,
+      "predicateRefs": [
+        "organization_onboarding.sync",
+        "organization_onboarding.evaluate",
+        "organization_onboarding.scope-drift"
+      ],
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Synthetic organization/TXT/trust, not legal assurance or acceptable actual customer effort."
+    },
+    {
+      "id": "domain_control_check.verify",
+      "workflow": "domain_control_check",
+      "step": "verify",
+      "qualification": true,
+      "predicateRefs": [
+        "domain_control_check.current-domain-proof",
+        "domain_control_check.wrong-stale-and-revoked"
+      ],
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Controlled TXT resolver; no public DNS/legal organization proof."
+    },
+    {
+      "id": "onboarding_audit.generate",
+      "workflow": "onboarding_audit",
+      "step": "generate",
+      "qualification": true,
+      "predicateRefs": [
+        "onboarding_audit.signed-audit",
+        "onboarding_audit.missing-signing-stale-replay"
+      ],
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Test-generated signing trust; companion SQL negative signature is expressly fixture-only."
+    },
+    {
+      "id": "connector_sync.sync",
+      "workflow": "connector_sync",
+      "step": "sync",
+      "qualification": true,
+      "predicateRefs": [
+        "connector_sync.actual-read-receipt",
+        "connector_sync.current-stop-and-outage"
+      ],
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Google fixture coverage; QBO/Salesforce remain connectivity-only, no real provider account or agent identity creation."
+    },
+    {
+      "id": "connector_conformance.verify",
+      "workflow": "connector_conformance",
+      "step": "verify",
+      "qualification": true,
+      "predicateRefs": [
+        "connector_conformance.native-predicate-receipt",
+        "connector_conformance.unavailable-forged-stale-proof"
+      ],
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Controlled-local observer, not a third-party certifier or T32 acceptance."
+    },
+    {
+      "id": "agent_remediation_validation.validate",
+      "workflow": "agent_remediation_validation",
+      "step": "validate",
+      "qualification": true,
+      "predicateRefs": [
+        "agent_remediation_validation.actual-held-readiness",
+        "agent_remediation_validation.archived-lease-and-service-only",
+        "agent_remediation_validation.wrong-unheld-current-authority-completion"
+      ],
+      "fixtureLimits": "Controlled synthetic Auth/MFA/identity and trusted-service ACK fixtures for completion negatives; actual native scheduler/readback positive remains separately referenced. No new native transport, hosted outcome, human acceptance, or independent business-mutation certification is inferred."
+    },
+    {
+      "id": "agent_recovery.recover",
+      "workflow": "agent_recovery",
+      "step": "recover",
+      "qualification": true,
+      "predicateRefs": [
+        "agent_recovery.reviewed-native-release",
+        "agent_recovery.wrong-stale-or-revoked"
+      ],
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Actual loopbackIWAY release, fixture human identity/reviews; no hosted recovery acceptance."
+    },
+    {
+      "id": "customer_success.check",
+      "workflow": "customer_success",
+      "step": "check",
+      "qualification": true,
+      "predicateRefs": [
+        "customer_success.monitoring-and-dedup",
+        "customer_success.disable-and-offboard"
+      ],
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. In-app only; no customer communication, billing charge, SLA delivery or real payment/customer validation."
+    },
+    {
+      "id": "provider_revocation.revoke",
+      "workflow": "provider_revocation",
+      "step": "revoke",
+      "qualification": true,
+      "predicateRefs": [
+        "provider_revocation.one-write-and-readback",
+        "provider_revocation.uncertainty-and-current-authorization"
+      ],
+      "fixtureLimits": "Controlled synthetic identities and fixture Auth/MFA; actual migrated PostgreSQL does not establish human, hosted or independent acceptance. Initial provider candidate/observation explicitly SQL-seeded; provider GET/DELETE/readback are fixtures, no real Google revocation. The row does not certify full discovery→actualprovider lifecycle."
+    }
+  ],
+  "proofs": [
+    {
+      "id": "P001",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/27/assertionResults/2",
+      "assertionTitle": "starts one run per held request with remind, escalate and settle scheduled from the original deadline",
+      "fullName": "approval escalation run starts one run per held request with remind, escalate and settle scheduled from the original deadline",
+      "status": "passed",
+      "source": {
+        "file": "tests/escalation.e2e.test.ts",
+        "line": 120,
+        "bytes": 22467,
+        "sha256": "33a16cd34bae8da5015dba2d2fae6885a3d656058d18e61f82e205e442dc9e89"
+      },
+      "meaning": "Held policy request creates durable remind/escalate/settle run and exact deadline scheduling",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/27/assertionResults/2",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P002",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/27/assertionResults/4",
+      "assertionTitle": "reminds each pending reviewer once, per user, even if the step runs again",
+      "fullName": "approval escalation run reminds each pending reviewer once, per user, even if the step runs again",
+      "status": "passed",
+      "source": {
+        "file": "tests/escalation.e2e.test.ts",
+        "line": 141,
+        "bytes": 22467,
+        "sha256": "33a16cd34bae8da5015dba2d2fae6885a3d656058d18e61f82e205e442dc9e89"
+      },
+      "meaning": "Actual WORKFLOWS dispatch persists eligible reviewer reminders and done output; replay adds no notices/event",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/27/assertionResults/4",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P003",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/27/assertionResults/5",
+      "assertionTitle": "escalates to backup holders who have not voted, without granting a vote",
+      "fullName": "approval escalation run escalates to backup holders who have not voted, without granting a vote",
+      "status": "passed",
+      "source": {
+        "file": "tests/escalation.e2e.test.ts",
+        "line": 155,
+        "bytes": 22467,
+        "sha256": "33a16cd34bae8da5015dba2d2fae6885a3d656058d18e61f82e205e442dc9e89"
+      },
+      "meaning": "Actual escalation persists owner notice/evidence; backup owner still cannot vote in unauthorized slot",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/27/assertionResults/5",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P004",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/27/assertionResults/6",
+      "assertionTitle": "delivers reminders only to their named user and skips anyone who has since voted",
+      "fullName": "approval escalation run delivers reminders only to their named user and skips anyone who has since voted",
+      "status": "passed",
+      "source": {
+        "file": "tests/escalation.e2e.test.ts",
+        "line": 169,
+        "bytes": 22467,
+        "sha256": "33a16cd34bae8da5015dba2d2fae6885a3d656058d18e61f82e205e442dc9e89"
+      },
+      "meaning": "Already-voted reviewer excluded from later reminders/escalations",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/27/assertionResults/6",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P005",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/27/assertionResults/7",
+      "assertionTitle": "expires the hold at its original deadline and records the expiry once",
+      "fullName": "approval escalation run expires the hold at its original deadline and records the expiry once",
+      "status": "passed",
+      "source": {
+        "file": "tests/escalation.e2e.test.ts",
+        "line": 178,
+        "bytes": 22467,
+        "sha256": "33a16cd34bae8da5015dba2d2fae6885a3d656058d18e61f82e205e442dc9e89"
+      },
+      "meaning": "Registered settle handler expires original hold and persists one expiry event/completed workflow",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/27/assertionResults/7",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P006",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/27/assertionResults/8",
+      "assertionTitle": "stops early when the hold resolves: no reminders after two approvals",
+      "fullName": "approval escalation run stops early when the hold resolves: no reminders after two approvals",
+      "status": "passed",
+      "source": {
+        "file": "tests/escalation.e2e.test.ts",
+        "line": 188,
+        "bytes": 22467,
+        "sha256": "33a16cd34bae8da5015dba2d2fae6885a3d656058d18e61f82e205e442dc9e89"
+      },
+      "meaning": "Resolved hold cancels obsolete scheduled steps and prevents later reminder work",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/27/assertionResults/8",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P007",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/27/assertionResults/10",
+      "assertionTitle": "fences a stale lease and retries with backoff until the step fails, while the run keeps its deadline",
+      "fullName": "engine guarantees fences a stale lease and retries with backoff until the step fails, while the run keeps its deadline",
+      "status": "passed",
+      "source": {
+        "file": "tests/escalation.e2e.test.ts",
+        "line": 211,
+        "bytes": 22467,
+        "sha256": "33a16cd34bae8da5015dba2d2fae6885a3d656058d18e61f82e205e442dc9e89"
+      },
+      "meaning": "Expired approval worker lease cannot publish completion",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/27/assertionResults/10",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P008",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/27/assertionResults/12",
+      "assertionTitle": "keeps runs inside the workspace and the runtime functions away from users",
+      "fullName": "engine guarantees keeps runs inside the workspace and the runtime functions away from users",
+      "status": "passed",
+      "source": {
+        "file": "tests/escalation.e2e.test.ts",
+        "line": 238,
+        "bytes": 22467,
+        "sha256": "33a16cd34bae8da5015dba2d2fae6885a3d656058d18e61f82e205e442dc9e89"
+      },
+      "meaning": "Cross-tenant workflow isolation and explicit service-only runtime/context/completion RPC denials, including remediation validation",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/27/assertionResults/12",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P009",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/67/assertionResults/2",
+      "assertionTitle": "does not reissue work to a removed member or retry a fifth failed attempt",
+      "fullName": "notification delivery does not reissue work to a removed member or retry a fifth failed attempt",
+      "status": "passed",
+      "source": {
+        "file": "tests/reliability.test.ts",
+        "line": 91,
+        "bytes": 14641,
+        "sha256": "292ad69081d9cb820fe8d03459b507522b3d6a471632e25420fd55dcfccfab86"
+      },
+      "meaning": "Shared actual notification recipient current-role recheck; component support rather than dedicated reminder-origin journey",
+      "kind": "shared-component-integration",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/67/assertionResults/2",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P010",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/76/assertionResults/0",
+      "assertionTitle": "blocks protected operations before current assessment and preserves four separate classifications",
+      "fullName": "W03/W05 integrated security operations on PostgreSQL migrations blocks protected operations before current assessment and preserves four separate classifications",
+      "status": "passed",
+      "source": {
+        "file": "tests/security-operations.e2e.test.ts",
+        "line": 54,
+        "bytes": 10212,
+        "sha256": "95e20d73b0734ace12430875418ffe9c949772899d4a3b99889bc6c3ba6141d8"
+      },
+      "meaning": "Actual WORKFLOWS assessment changes protected decision from blocked to allowed and persists current classification/evidence",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/76/assertionResults/0",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P011",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/76/assertionResults/1",
+      "assertionTitle": "invalidates immediately on a material permission finding, automatically creates an incident, and escalates without response authority",
+      "fullName": "W03/W05 integrated security operations on PostgreSQL migrations invalidates immediately on a material permission finding, automatically creates an incident, and escalates without response authority",
+      "status": "passed",
+      "source": {
+        "file": "tests/security-operations.e2e.test.ts",
+        "line": 65,
+        "bytes": 10212,
+        "sha256": "95e20d73b0734ace12430875418ffe9c949772899d4a3b99889bc6c3ba6141d8"
+      },
+      "meaning": "Authenticated material finding immediately restricts agent and creates incident",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/76/assertionResults/1",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P012",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/76/assertionResults/3",
+      "assertionTitle": "authorized local containment stays pending without downstream acknowledgment and deduplicates recovery ticks",
+      "fullName": "W03/W05 integrated security operations on PostgreSQL migrations authorized local containment stays pending without downstream acknowledgment and deduplicates recovery ticks",
+      "status": "passed",
+      "source": {
+        "file": "tests/security-operations.e2e.test.ts",
+        "line": 84,
+        "bytes": 10212,
+        "sha256": "95e20d73b0734ace12430875418ffe9c949772899d4a3b99889bc6c3ba6141d8"
+      },
+      "meaning": "Unavailable downstream ACK retains pending containment, deduplicates request and records no false success",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/76/assertionResults/3",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P013",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/76/assertionResults/6",
+      "assertionTitle": "recovers interrupted assessment leases without duplicating assessment history",
+      "fullName": "W03/W05 integrated security operations on PostgreSQL migrations recovers interrupted assessment leases without duplicating assessment history",
+      "status": "passed",
+      "source": {
+        "file": "tests/security-operations.e2e.test.ts",
+        "line": 112,
+        "bytes": 10212,
+        "sha256": "95e20d73b0734ace12430875418ffe9c949772899d4a3b99889bc6c3ba6141d8"
+      },
+      "meaning": "Stale assessment worker is replaced and records one assessment",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/76/assertionResults/6",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P014",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/77/assertionResults/1",
+      "assertionTitle": "routes one material finding through assessment to all six governed advisory identities without manual analysis dispatch",
+      "fullName": "OS01/02/04/06/07 existing-queue security orchestration routes one material finding through assessment to all six governed advisory identities without manual analysis dispatch",
+      "status": "passed",
+      "source": {
+        "file": "tests/security-orchestration.e2e.test.ts",
+        "line": 31,
+        "bytes": 8805,
+        "sha256": "c8fec553451894462c317e965335d9f87655ae451307bc8b55aa1bc21dad7e36"
+      },
+      "meaning": "Actual assessment causes six advisory children with durable causation and duplicate-trigger deduplication",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/77/assertionResults/1",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P015",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/77/assertionResults/3",
+      "assertionTitle": "rolls back deterministic assessment effects when the lease expires before atomic completion",
+      "fullName": "OS01/02/04/06/07 existing-queue security orchestration rolls back deterministic assessment effects when the lease expires before atomic completion",
+      "status": "passed",
+      "source": {
+        "file": "tests/security-orchestration.e2e.test.ts",
+        "line": 60,
+        "bytes": 8805,
+        "sha256": "c8fec553451894462c317e965335d9f87655ae451307bc8b55aa1bc21dad7e36"
+      },
+      "meaning": "Late lease failure rolls back assessment SQL effects",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/77/assertionResults/3",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P016",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/25/assertionResults/0",
+      "assertionTitle": "records an overdue missing review once without approving or executing the sensitive request",
+      "fullName": "emergency_review.postreview executes through the existing registered worker records an overdue missing review once without approving or executing the sensitive request",
+      "status": "passed",
+      "source": {
+        "file": "tests/emergency-review-worker.e2e.test.ts",
+        "line": 38,
+        "bytes": 7515,
+        "sha256": "7c9ffd0b82a03c3e05b6164f3b997e39a518014e416590358de52032c67c824e"
+      },
+      "meaning": "Registered due worker records one overdue reminder/evidence; replay/stale completion denied and no votes/execution attempts created",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/25/assertionResults/0",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P017",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/25/assertionResults/1",
+      "assertionTitle": "checkpoints an independently reviewed outcome without converting postreview into action approval",
+      "fullName": "emergency_review.postreview executes through the existing registered worker checkpoints an independently reviewed outcome without converting postreview into action approval",
+      "status": "passed",
+      "source": {
+        "file": "tests/emergency-review-worker.e2e.test.ts",
+        "line": 51,
+        "bytes": 7515,
+        "sha256": "7c9ffd0b82a03c3e05b6164f3b997e39a518014e416590358de52032c67c824e"
+      },
+      "meaning": "Self-review rejected; distinct security reviewer creates reviewed checkpoint without approving the held action",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/25/assertionResults/1",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P018",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/29/assertionResults/0",
+      "assertionTitle": "delivers closure before an earlier step and replay, projects with the real worker, and reconstructs both clocks",
+      "fullName": "T04 authenticated external lifecycle projection delivers closure before an earlier step and replay, projects with the real worker, and reconstructs both clocks",
+      "status": "passed",
+      "source": {
+        "file": "tests/external-lifecycle.e2e.test.ts",
+        "line": 92,
+        "bytes": 20772,
+        "sha256": "3e3f7a5a9690b17e06487ccd3e9a98c6ce88706c9efb975d5a8a2d67bf1f4901"
+      },
+      "meaning": "Authenticated HTTP events reach actual projection worker; out-of-order closure, dual clocks and replay project terminal state once",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/29/assertionResults/0",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P019",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/29/assertionResults/1",
+      "assertionTitle": "rejects source identity conflicts, unauthorized connections, unknown authority fields and immutable-log mutation",
+      "fullName": "T04 authenticated external lifecycle projection rejects source identity conflicts, unauthorized connections, unknown authority fields and immutable-log mutation",
+      "status": "passed",
+      "source": {
+        "file": "tests/external-lifecycle.e2e.test.ts",
+        "line": 157,
+        "bytes": 20772,
+        "sha256": "3e3f7a5a9690b17e06487ccd3e9a98c6ce88706c9efb975d5a8a2d67bf1f4901"
+      },
+      "meaning": "Forged source, authorization, tenant and authority-bearing lifecycle fields rejected",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/29/assertionResults/1",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P020",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/29/assertionResults/2",
+      "assertionTitle": "preserves terminal state against new events, distinguishes unknown clocks and recovers an interrupted worker without duplicate projection",
+      "fullName": "T04 authenticated external lifecycle projection preserves terminal state against new events, distinguishes unknown clocks and recovers an interrupted worker without duplicate projection",
+      "status": "passed",
+      "source": {
+        "file": "tests/external-lifecycle.e2e.test.ts",
+        "line": 181,
+        "bytes": 20772,
+        "sha256": "3e3f7a5a9690b17e06487ccd3e9a98c6ce88706c9efb975d5a8a2d67bf1f4901"
+      },
+      "meaning": "Expired projection worker fenced; replacement persists terminal state that conflicting later events cannot reopen",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/29/assertionResults/2",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P021",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/44/assertionResults/0",
+      "assertionTitle": "keeps a real governed run waiting as authenticated heartbeat becomes stale and recovers",
+      "fullName": "RC1 independent authenticated observation freshness keeps a real governed run waiting as authenticated heartbeat becomes stale and recovers",
+      "status": "passed",
+      "source": {
+        "file": "tests/observation-freshness.e2e.test.ts",
+        "line": 98,
+        "bytes": 27317,
+        "sha256": "0eeca9d0ef3470a9e355b062067c8c7fa3112e6de4ff7b6fa504866890ac6dce"
+      },
+      "meaning": "Actual freshness registry evaluates heartbeat, stale restriction and authenticated recovery while preserving waiting/approval business state",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/44/assertionResults/0",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P022",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/44/assertionResults/1",
+      "assertionTitle": "rejects unauthenticated and wrong-connection heartbeats and ignores old/replayed activity",
+      "fullName": "RC1 independent authenticated observation freshness rejects unauthenticated and wrong-connection heartbeats and ignores old/replayed activity",
+      "status": "passed",
+      "source": {
+        "file": "tests/observation-freshness.e2e.test.ts",
+        "line": 136,
+        "bytes": 27317,
+        "sha256": "0eeca9d0ef3470a9e355b062067c8c7fa3112e6de4ff7b6fa504866890ac6dce"
+      },
+      "meaning": "Wrong source, forged and replayed activity cannot refresh evidence",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/44/assertionResults/1",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P023",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/44/assertionResults/2",
+      "assertionTitle": "restricts new claims and an outstanding final admission when mandatory freshness expires",
+      "fullName": "RC1 independent authenticated observation freshness restricts new claims and an outstanding final admission when mandatory freshness expires",
+      "status": "passed",
+      "source": {
+        "file": "tests/observation-freshness.e2e.test.ts",
+        "line": 152,
+        "bytes": 27317,
+        "sha256": "0eeca9d0ef3470a9e355b062067c8c7fa3112e6de4ff7b6fa504866890ac6dce"
+      },
+      "meaning": "Stale freshness denies new execution claim and previously issued final admission",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/44/assertionResults/2",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P024",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/44/assertionResults/4",
+      "assertionTitle": "fences stale worker leases and keeps connector failure separate from business state",
+      "fullName": "RC1 independent authenticated observation freshness fences stale worker leases and keeps connector failure separate from business state",
+      "status": "passed",
+      "source": {
+        "file": "tests/observation-freshness.e2e.test.ts",
+        "line": 185,
+        "bytes": 27317,
+        "sha256": "0eeca9d0ef3470a9e355b062067c8c7fa3112e6de4ff7b6fa504866890ac6dce"
+      },
+      "meaning": "Old freshness worker lease cannot update current state",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/44/assertionResults/4",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P025",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/44/assertionResults/5",
+      "assertionTitle": "durably activates a first tolerated future heartbeat before scheduling its stale transition",
+      "fullName": "RC1 independent authenticated observation freshness durably activates a first tolerated future heartbeat before scheduling its stale transition",
+      "status": "passed",
+      "source": {
+        "file": "tests/observation-freshness.e2e.test.ts",
+        "line": 199,
+        "bytes": 27317,
+        "sha256": "0eeca9d0ef3470a9e355b062067c8c7fa3112e6de4ff7b6fa504866890ac6dce"
+      },
+      "meaning": "Waiting future heartbeat activates only when actually due",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/44/assertionResults/5",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P026",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/44/assertionResults/6",
+      "assertionTitle": "rolls back observation state and history if the worker lease expires during evaluation",
+      "fullName": "RC1 independent authenticated observation freshness rolls back observation state and history if the worker lease expires during evaluation",
+      "status": "passed",
+      "source": {
+        "file": "tests/observation-freshness.e2e.test.ts",
+        "line": 214,
+        "bytes": 27317,
+        "sha256": "0eeca9d0ef3470a9e355b062067c8c7fa3112e6de4ff7b6fa504866890ac6dce"
+      },
+      "meaning": "Late lease failure rolls back freshness SQL effects",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/44/assertionResults/6",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P027",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/11/assertionResults/0",
+      "assertionTitle": "runs scoped onboarding, signed initial audit, business mutations and acknowledged containment through actual HTTP scheduler ticks",
+      "fullName": "B50 synthetic SMB onboarding and two-application governed service runs scoped onboarding, signed initial audit, business mutations and acknowledged containment through actual HTTP scheduler ticks",
+      "status": "passed",
+      "source": {
+        "file": "tests/b21-b50-service.e2e.test.ts",
+        "line": 245,
+        "bytes": 65201,
+        "sha256": "d9dda1498097795153c44d955e6239c37a2215ab7c96934d2f21f7b029574151"
+      },
+      "meaning": "Actual loopback reliability HTTP route dispatches WORKFLOWS against migrated PostgreSQL and native I-WAY/reference-ledger SQLite; Auth/MFA, DNS/signing trust and mail are explicit fixtures",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/11/assertionResults/0",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P028",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/45/assertionResults/2",
+      "assertionTitle": "refuses tenant crossing, direct writes, stale revisions and wildcard scope",
+      "fullName": "B21–B25 attributable onboarding (synthetic fixture; no external certification) refuses tenant crossing, direct writes, stale revisions and wildcard scope",
+      "status": "passed",
+      "source": {
+        "file": "tests/onboarding.e2e.test.ts",
+        "line": 50,
+        "bytes": 18277,
+        "sha256": "ca823369ee28d5cf75af7bfd42660a7671ab539d16c449f9a5e0e955fd066d6a"
+      },
+      "meaning": "Tenant crossing, direct state writes, stale profile revisions and wildcard scope rejected",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/45/assertionResults/2",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P029",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/45/assertionResults/3",
+      "assertionTitle": "does not promote reachable connections or declarations into domain and protection proof",
+      "fullName": "B21–B25 attributable onboarding (synthetic fixture; no external certification) does not promote reachable connections or declarations into domain and protection proof",
+      "status": "passed",
+      "source": {
+        "file": "tests/onboarding.e2e.test.ts",
+        "line": 59,
+        "bytes": 18277,
+        "sha256": "ca823369ee28d5cf75af7bfd42660a7671ab539d16c449f9a5e0e955fd066d6a"
+      },
+      "meaning": "Actual WORKFLOWS drain runs onboarding sync/evaluate; reachable connection does not become domain/protection proof",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/45/assertionResults/3",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P030",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/45/assertionResults/4",
+      "assertionTitle": "pins DNS proof and rejects incorrect and stale-lease checkpoints",
+      "fullName": "B21–B25 attributable onboarding (synthetic fixture; no external certification) pins DNS proof and rejects incorrect and stale-lease checkpoints",
+      "status": "passed",
+      "source": {
+        "file": "tests/onboarding.e2e.test.ts",
+        "line": 64,
+        "bytes": 18277,
+        "sha256": "ca823369ee28d5cf75af7bfd42660a7671ab539d16c449f9a5e0e955fd066d6a"
+      },
+      "meaning": "Domain factory handler uses real claimed lease and controlled TXT proof, persists verified checkpoint; wrong digest and stale lease fail",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/45/assertionResults/4",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P031",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/45/assertionResults/5",
+      "assertionTitle": "binds independent current MFA reviewers and automatically records monitoring only",
+      "fullName": "B21–B25 attributable onboarding (synthetic fixture; no external certification) binds independent current MFA reviewers and automatically records monitoring only",
+      "status": "passed",
+      "source": {
+        "file": "tests/onboarding.e2e.test.ts",
+        "line": 77,
+        "bytes": 18277,
+        "sha256": "ca823369ee28d5cf75af7bfd42660a7671ab539d16c449f9a5e0e955fd066d6a"
+      },
+      "meaning": "Actual queue evaluates independently reviewed activation and records monitoring-only state; missing signing remains pending",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/45/assertionResults/5",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P032",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/45/assertionResults/6",
+      "assertionTitle": "leaves absent signing pending and reconciles successful storage after a lost response",
+      "fullName": "B21–B25 attributable onboarding (synthetic fixture; no external certification) leaves absent signing pending and reconciles successful storage after a lost response",
+      "status": "passed",
+      "source": {
+        "file": "tests/onboarding.e2e.test.ts",
+        "line": 89,
+        "bytes": 18277,
+        "sha256": "ca823369ee28d5cf75af7bfd42660a7671ab539d16c449f9a5e0e955fd066d6a"
+      },
+      "meaning": "Actual audit SQL collector/storage/completion rejects wrong activation, revoked MFA and expired lease, reconciles stored report ID and rejects conflicting signature/replay; SQL signature is explicitly a fixture",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/45/assertionResults/6",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P033",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/45/assertionResults/7",
+      "assertionTitle": "invalidates exact reviews after profile drift and never restores removed invitation authority",
+      "fullName": "B21–B25 attributable onboarding (synthetic fixture; no external certification) invalidates exact reviews after profile drift and never restores removed invitation authority",
+      "status": "passed",
+      "source": {
+        "file": "tests/onboarding.e2e.test.ts",
+        "line": 116,
+        "bytes": 18277,
+        "sha256": "ca823369ee28d5cf75af7bfd42660a7671ab539d16c449f9a5e0e955fd066d6a"
+      },
+      "meaning": "Material profile drift invalidates exact reviews; revoked invitation/domain grants never restore authority",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/45/assertionResults/7",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P034",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/91/assertionResults/2",
+      "assertionTitle": "executes a durable evidence-attributed fallback and preserves the original forensic evidence",
+      "fullName": "W07 governed specialist database workflow (deterministic fallback) executes a durable evidence-attributed fallback and preserves the original forensic evidence",
+      "status": "passed",
+      "source": {
+        "file": "tests/workforce.e2e.test.ts",
+        "line": 49,
+        "bytes": 5599,
+        "sha256": "acba2193358736c3d55987b09f3f2ce378a2602652e68ad412eb208095d29178"
+      },
+      "meaning": "Actual WORKFLOWS dispatch stores attributed deterministic analysis, preserves forensic evidence and prevents duplicate analyses on a later tick",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/91/assertionResults/2",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P035",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/91/assertionResults/3",
+      "assertionTitle": "revoked specialist lifecycle fences queued work and prevents authority restoration under retired identities",
+      "fullName": "W07 governed specialist database workflow (deterministic fallback) revoked specialist lifecycle fences queued work and prevents authority restoration under retired identities",
+      "status": "passed",
+      "source": {
+        "file": "tests/workforce.e2e.test.ts",
+        "line": 61,
+        "bytes": 5599,
+        "sha256": "acba2193358736c3d55987b09f3f2ce378a2602652e68ad412eb208095d29178"
+      },
+      "meaning": "Paused identity prevents further analysis; retired identity cannot reactivate or receive new tasks",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/91/assertionResults/3",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P036",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/89/assertionResults/1",
+      "assertionTitle": "creates idempotent durable tasks on the existing queue and rejects evidence/scope expansion",
+      "fullName": "B26–B30/B35 governed workforce program; controlled providers only creates idempotent durable tasks on the existing queue and rejects evidence/scope expansion",
+      "status": "passed",
+      "source": {
+        "file": "tests/workforce-program.e2e.test.ts",
+        "line": 44,
+        "bytes": 18235,
+        "sha256": "0a7e44d4499bea7a76dfa54848557b10ff895003e0681491fe64b47e7d45399b"
+      },
+      "meaning": "Actual dispatcher completes durable task and bounded child handoff; foreign evidence, scope expansion and premature handoff rejected",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/89/assertionResults/1",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P037",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/89/assertionResults/2",
+      "assertionTitle": "automatically hands policy analysis to assurance under current expiring controls and creates review-only proposals",
+      "fullName": "B26–B30/B35 governed workforce program; controlled providers only automatically hands policy analysis to assurance under current expiring controls and creates review-only proposals",
+      "status": "passed",
+      "source": {
+        "file": "tests/workforce-program.e2e.test.ts",
+        "line": 57,
+        "bytes": 18235,
+        "sha256": "0a7e44d4499bea7a76dfa54848557b10ff895003e0681491fe64b47e7d45399b"
+      },
+      "meaning": "Expiring control routes POLICY to completed ASSURANCE child; policy proposal remains review-only and does not publish policy",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/89/assertionResults/2",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P038",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/89/assertionResults/3",
+      "assertionTitle": "reserves bounded provider cost/tokens, persists exact usage provenance and denies duplicate dispatch",
+      "fullName": "B26–B30/B35 governed workforce program; controlled providers only reserves bounded provider cost/tokens, persists exact usage provenance and denies duplicate dispatch",
+      "status": "passed",
+      "source": {
+        "file": "tests/workforce-program.e2e.test.ts",
+        "line": 68,
+        "bytes": 18235,
+        "sha256": "0a7e44d4499bea7a76dfa54848557b10ff895003e0681491fe64b47e7d45399b"
+      },
+      "meaning": "Controlled provider reservation/analysis persists exact provider-reported usage and no security authority",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/89/assertionResults/3",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P039",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/21/assertionResults/2",
+      "assertionTitle": "runs actual bounded adapter reads through a current durable queue lease without manufacturing identities",
+      "fullName": "connector source lifecycle, scoped queue and operational evidence runs actual bounded adapter reads through a current durable queue lease without manufacturing identities",
+      "status": "passed",
+      "source": {
+        "file": "tests/connectors.e2e.test.ts",
+        "line": 61,
+        "bytes": 14753,
+        "sha256": "45ae7c59c421723e689b22be16b0d7cf6a49795552bd02c93c5aad0925c8b463"
+      },
+      "meaning": "Actual dispatcher plus identical connector handler with controlled GET transport persists monitor-only candidate and immutable sync receipt, without creating agent identities",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/21/assertionResults/2",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P040",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/21/assertionResults/5",
+      "assertionTitle": "fences in-flight observation after safe pause and retains mandatory enforcement",
+      "fullName": "connector source lifecycle, scoped queue and operational evidence fences in-flight observation after safe pause and retains mandatory enforcement",
+      "status": "passed",
+      "source": {
+        "file": "tests/connectors.e2e.test.ts",
+        "line": 88,
+        "bytes": 14753,
+        "sha256": "45ae7c59c421723e689b22be16b0d7cf6a49795552bd02c93c5aad0925c8b463"
+      },
+      "meaning": "Claimed in-flight handler checks paused grant and publishes no new receipt while mandatory enforcement remains",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/21/assertionResults/5",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P041",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/21/assertionResults/7",
+      "assertionTitle": "returns actual authenticated scheduler HTTP 503 with atomic persisted dependency failures, retries and exhaustion",
+      "fullName": "connector source lifecycle, scoped queue and operational evidence returns actual authenticated scheduler HTTP 503 with atomic persisted dependency failures, retries and exhaustion",
+      "status": "passed",
+      "source": {
+        "file": "tests/connectors.e2e.test.ts",
+        "line": 112,
+        "bytes": 14753,
+        "sha256": "45ae7c59c421723e689b22be16b0d7cf6a49795552bd02c93c5aad0925c8b463"
+      },
+      "meaning": "Actual authenticated route/registered handler records unavailable credential, retry, exhaustion and durable degraded journal",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/21/assertionResults/7",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P042",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/17/assertionResults/1",
+      "assertionTitle": "queues one bounded authorization and persists unavailable verifier as retry without qualification",
+      "fullName": "conformance requests remain bounded current authority on the existing queue queues one bounded authorization and persists unavailable verifier as retry without qualification",
+      "status": "passed",
+      "source": {
+        "file": "tests/connector-conformance.e2e.test.ts",
+        "line": 40,
+        "bytes": 9677,
+        "sha256": "8b5fcaa72b76262f8ecac4b27168c2ce8267d439066f2beaef60dbb88305a450"
+      },
+      "meaning": "Real request/claim plus actual conformance handler returns verifier unavailable/retry and creates no qualification receipt",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/17/assertionResults/1",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P043",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/17/assertionResults/2",
+      "assertionTitle": "rechecks requester membership before dispatch and never contacts a revoked owner's configured verifier",
+      "fullName": "conformance requests remain bounded current authority on the existing queue rechecks requester membership before dispatch and never contacts a revoked owner's configured verifier",
+      "status": "passed",
+      "source": {
+        "file": "tests/connector-conformance.e2e.test.ts",
+        "line": 46,
+        "bytes": 9677,
+        "sha256": "8b5fcaa72b76262f8ecac4b27168c2ce8267d439066f2beaef60dbb88305a450"
+      },
+      "meaning": "Removed requester role prevents actual handler from contacting verifier",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/17/assertionResults/2",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P044",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/17/assertionResults/3",
+      "assertionTitle": "rechecks current binding and authority expiration again at completion",
+      "fullName": "conformance requests remain bounded current authority on the existing queue rechecks current binding and authority expiration again at completion",
+      "status": "passed",
+      "source": {
+        "file": "tests/connector-conformance.e2e.test.ts",
+        "line": 50,
+        "bytes": 9677,
+        "sha256": "8b5fcaa72b76262f8ecac4b27168c2ce8267d439066f2beaef60dbb88305a450"
+      },
+      "meaning": "Completion rechecks finite authorization and refuses qualification after expiry",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/17/assertionResults/3",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P045",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/17/assertionResults/4",
+      "assertionTitle": "refuses forged nonce and failed business predicates even at the trusted SQL boundary",
+      "fullName": "conformance requests remain bounded current authority on the existing queue refuses forged nonce and failed business predicates even at the trusted SQL boundary",
+      "status": "passed",
+      "source": {
+        "file": "tests/connector-conformance.e2e.test.ts",
+        "line": 55,
+        "bytes": 9677,
+        "sha256": "8b5fcaa72b76262f8ecac4b27168c2ce8267d439066f2beaef60dbb88305a450"
+      },
+      "meaning": "Forged nonce and failed native predicates rejected by completion boundary; no receipt inserted",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/17/assertionResults/4",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P046",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/70/assertionResults/1",
+      "assertionTitle": "retains the hold through epoch reservation, rejects wrong/stale proof, then queues fresh assessment",
+      "fullName": "B34 reviewed recovery SQL authority and monotonicity (fixture ACKs) retains the hold through epoch reservation, rejects wrong/stale proof, then queues fresh assessment",
+      "status": "passed",
+      "source": {
+        "file": "tests/reviewed-recovery.e2e.test.ts",
+        "line": 96,
+        "bytes": 23368,
+        "sha256": "3b61654ce9e5204aea7f29a166dcf056f1e07e901c385774e93e9f8605b90a2a"
+      },
+      "meaning": "Recovery SQL exact epoch reservation remains held until current correct release; wrong proof and stale lease fail, current completion queues reassessment (ACK fixture)",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/70/assertionResults/1",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P047",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/70/assertionResults/2",
+      "assertionTitle": "new containment or removed reviewer authority invalidates pending recovery",
+      "fullName": "B34 reviewed recovery SQL authority and monotonicity (fixture ACKs) new containment or removed reviewer authority invalidates pending recovery",
+      "status": "passed",
+      "source": {
+        "file": "tests/reviewed-recovery.e2e.test.ts",
+        "line": 120,
+        "bytes": 23368,
+        "sha256": "3b61654ce9e5204aea7f29a166dcf056f1e07e901c385774e93e9f8605b90a2a"
+      },
+      "meaning": "Removed reviewer authority/new containment invalidates recovery",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/70/assertionResults/2",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P048",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/70/assertionResults/4",
+      "assertionTitle": "requires explicit fresh well-formed ACK timestamps at both inspection and release boundaries",
+      "fullName": "B34 reviewed recovery SQL authority and monotonicity (fixture ACKs) requires explicit fresh well-formed ACK timestamps at both inspection and release boundaries",
+      "status": "passed",
+      "source": {
+        "file": "tests/reviewed-recovery.e2e.test.ts",
+        "line": 140,
+        "bytes": 23368,
+        "sha256": "3b61654ce9e5204aea7f29a166dcf056f1e07e901c385774e93e9f8605b90a2a"
+      },
+      "meaning": "Inspection/release reject absent/malformed/stale ACK timestamps and retain holds",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/70/assertionResults/4",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P049",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/70/assertionResults/5",
+      "assertionTitle": "requires exactly the inspected downstream identities and receiver generations before any hold can clear",
+      "fullName": "B34 reviewed recovery SQL authority and monotonicity (fixture ACKs) requires exactly the inspected downstream identities and receiver generations before any hold can clear",
+      "status": "passed",
+      "source": {
+        "file": "tests/reviewed-recovery.e2e.test.ts",
+        "line": 156,
+        "bytes": 23368,
+        "sha256": "3b61654ce9e5204aea7f29a166dcf056f1e07e901c385774e93e9f8605b90a2a"
+      },
+      "meaning": "Uninspected, duplicate, missing and changed-generation receiver bindings cannot clear hold",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/70/assertionResults/5",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P050",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/70/assertionResults/8",
+      "assertionTitle": "retains holds for superseded epochs, revoked then restored reviewer authority and expired worker leases independently",
+      "fullName": "B34 reviewed recovery SQL authority and monotonicity (fixture ACKs) retains holds for superseded epochs, revoked then restored reviewer authority and expired worker leases independently",
+      "status": "passed",
+      "source": {
+        "file": "tests/reviewed-recovery.e2e.test.ts",
+        "line": 196,
+        "bytes": 23368,
+        "sha256": "3b61654ce9e5204aea7f29a166dcf056f1e07e901c385774e93e9f8605b90a2a"
+      },
+      "meaning": "Epoch, reviewer, MFA, account and lease revocation remain restrictive, including regrant",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/70/assertionResults/8",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P051",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/69/assertionResults/2",
+      "assertionTitle": "rejects old invitation and every archived live workflow lease without dispatching old work",
+      "fullName": "owner-only atomic restored-database quarantine; diagnostic scoped-grant fixtures rejects old invitation and every archived live workflow lease without dispatching old work",
+      "status": "passed",
+      "source": {
+        "file": "tests/restore-quarantine.e2e.test.ts",
+        "line": 63,
+        "bytes": 12399,
+        "sha256": "4b9a5142d0a79408fea2b868f8a654b4163c7e26da0166c9e9468027b84c3cbf"
+      },
+      "meaning": "Archived remediation-validation and other old workflow contexts return fenced with no old work dispatch; fixture-scoped grants",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/69/assertionResults/2",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P052",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/14/assertionResults/4",
+      "assertionTitle": "executes expiring current-role in-app monitoring on the existing queue with deduplicated response-target observations",
+      "fullName": "B46–48 local commercial service operations; no charges or outbound delivery executes expiring current-role in-app monitoring on the existing queue with deduplicated response-target observations",
+      "status": "passed",
+      "source": {
+        "file": "tests/commercial-operations.e2e.test.ts",
+        "line": 72,
+        "bytes": 12857,
+        "sha256": "b319db47a2321528e4481b8a16d9515ea55f81c190015f6216e87317a19c2e57"
+      },
+      "meaning": "Actual dispatcher executes finite monitoring, persists in-app education/support observations, deduplicates repeated tick and observes disablement",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/14/assertionResults/4",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P053",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/14/assertionResults/5",
+      "assertionTitle": "preserves containment and export on payment failure and terminates monitoring after safe offboard",
+      "fullName": "B46–48 local commercial service operations; no charges or outbound delivery preserves containment and export on payment failure and terminates monitoring after safe offboard",
+      "status": "passed",
+      "source": {
+        "file": "tests/commercial-operations.e2e.test.ts",
+        "line": 81,
+        "bytes": 12857,
+        "sha256": "b319db47a2321528e4481b8a16d9515ea55f81c190015f6216e87317a19c2e57"
+      },
+      "meaning": "Offboarding terminates old monitoring while retaining mandatory protection/export; reenable refused",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/14/assertionResults/5",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P054",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/55/assertionResults/1",
+      "assertionTitle": "commits one write intent and independently readbacked receipt without changing local containment",
+      "fullName": "B56 durable reviewed provider action on existing workflow queue; fixture provider only commits one write intent and independently readbacked receipt without changing local containment",
+      "status": "passed",
+      "source": {
+        "file": "tests/provider-revocation.e2e.test.ts",
+        "line": 30,
+        "bytes": 14939,
+        "sha256": "1ba474de59b43c02835c38e8caba73b322733857ffac661b3a5f6a56159d8007"
+      },
+      "meaning": "Two exact independent reviews create run; claimed actual provider factory handler issues one controlled DELETE intent and authenticated-style provider readback receipt; same handler replay fenced",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/55/assertionResults/1",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P055",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/55/assertionResults/2",
+      "assertionTitle": "keeps ambiguous dispatches inspect-only during automatic retry and fresh reconciliation",
+      "fullName": "B56 durable reviewed provider action on existing workflow queue; fixture provider only keeps ambiguous dispatches inspect-only during automatic retry and fresh reconciliation",
+      "status": "passed",
+      "source": {
+        "file": "tests/provider-revocation.e2e.test.ts",
+        "line": 31,
+        "bytes": 14939,
+        "sha256": "1ba474de59b43c02835c38e8caba73b322733857ffac661b3a5f6a56159d8007"
+      },
+      "meaning": "Lost provider/readback response causes inspect-only subsequent claims/reconciliation, never second DELETE",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/55/assertionResults/2",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P056",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/55/assertionResults/3",
+      "assertionTitle": "permanently expires pending reviews after role removal/regrant and configuration changes",
+      "fullName": "B56 durable reviewed provider action on existing workflow queue; fixture provider only permanently expires pending reviews after role removal/regrant and configuration changes",
+      "status": "passed",
+      "source": {
+        "file": "tests/provider-revocation.e2e.test.ts",
+        "line": 34,
+        "bytes": 14939,
+        "sha256": "1ba474de59b43c02835c38e8caba73b322733857ffac661b3a5f6a56159d8007"
+      },
+      "meaning": "Role removal/regrant and installation revision change skip previously reviewed provider write",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/55/assertionResults/3",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P057",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/55/assertionResults/7",
+      "assertionTitle": "denies direct worker RPCs, nullable proof fields, expired leases and revoked MFA",
+      "fullName": "B56 durable reviewed provider action on existing workflow queue; fixture provider only denies direct worker RPCs, nullable proof fields, expired leases and revoked MFA",
+      "status": "passed",
+      "source": {
+        "file": "tests/provider-revocation.e2e.test.ts",
+        "line": 38,
+        "bytes": 14939,
+        "sha256": "1ba474de59b43c02835c38e8caba73b322733857ffac661b3a5f6a56159d8007"
+      },
+      "meaning": "Expired lease, direct worker callers, null/malformed proof and revoked MFA cannot cause new DELETE/receipt",
+      "kind": "semantic-domain-assertion",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/55/assertionResults/7",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P058",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/50/assertionResults/0",
+      "assertionTitle": "platform-admin: connection administration obeys membership and never crosses tenants",
+      "fullName": "eight persona identities retain actual server role and tenant boundaries platform-admin: connection administration obeys membership and never crosses tenants",
+      "status": "passed",
+      "source": {
+        "file": "tests/persona-authorization.e2e.test.ts",
+        "line": 24,
+        "bytes": 3018,
+        "sha256": "288379f22b91bd59a998780e0071d76ddf50940c9ef59a7d03b1bfee1284ebc3"
+      },
+      "meaning": "Only connection-administration membership allow/deny plus refusal to change unrelated tenant connection",
+      "kind": "scoped-eight-persona-integration",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/50/assertionResults/0",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P059",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/50/assertionResults/1",
+      "assertionTitle": "owner: connection administration obeys membership and never crosses tenants",
+      "fullName": "eight persona identities retain actual server role and tenant boundaries owner: connection administration obeys membership and never crosses tenants",
+      "status": "passed",
+      "source": {
+        "file": "tests/persona-authorization.e2e.test.ts",
+        "line": 24,
+        "bytes": 3018,
+        "sha256": "288379f22b91bd59a998780e0071d76ddf50940c9ef59a7d03b1bfee1284ebc3"
+      },
+      "meaning": "Only connection-administration membership allow/deny plus refusal to change unrelated tenant connection",
+      "kind": "scoped-eight-persona-integration",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/50/assertionResults/1",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P060",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/50/assertionResults/2",
+      "assertionTitle": "security-admin: connection administration obeys membership and never crosses tenants",
+      "fullName": "eight persona identities retain actual server role and tenant boundaries security-admin: connection administration obeys membership and never crosses tenants",
+      "status": "passed",
+      "source": {
+        "file": "tests/persona-authorization.e2e.test.ts",
+        "line": 24,
+        "bytes": 3018,
+        "sha256": "288379f22b91bd59a998780e0071d76ddf50940c9ef59a7d03b1bfee1284ebc3"
+      },
+      "meaning": "Only connection-administration membership allow/deny plus refusal to change unrelated tenant connection",
+      "kind": "scoped-eight-persona-integration",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/50/assertionResults/2",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P061",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/50/assertionResults/3",
+      "assertionTitle": "analyst: connection administration obeys membership and never crosses tenants",
+      "fullName": "eight persona identities retain actual server role and tenant boundaries analyst: connection administration obeys membership and never crosses tenants",
+      "status": "passed",
+      "source": {
+        "file": "tests/persona-authorization.e2e.test.ts",
+        "line": 24,
+        "bytes": 3018,
+        "sha256": "288379f22b91bd59a998780e0071d76ddf50940c9ef59a7d03b1bfee1284ebc3"
+      },
+      "meaning": "Only connection-administration membership allow/deny plus refusal to change unrelated tenant connection",
+      "kind": "scoped-eight-persona-integration",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/50/assertionResults/3",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P062",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/50/assertionResults/4",
+      "assertionTitle": "approver: connection administration obeys membership and never crosses tenants",
+      "fullName": "eight persona identities retain actual server role and tenant boundaries approver: connection administration obeys membership and never crosses tenants",
+      "status": "passed",
+      "source": {
+        "file": "tests/persona-authorization.e2e.test.ts",
+        "line": 24,
+        "bytes": 3018,
+        "sha256": "288379f22b91bd59a998780e0071d76ddf50940c9ef59a7d03b1bfee1284ebc3"
+      },
+      "meaning": "Only connection-administration membership allow/deny plus refusal to change unrelated tenant connection",
+      "kind": "scoped-eight-persona-integration",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/50/assertionResults/4",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P063",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/50/assertionResults/5",
+      "assertionTitle": "integration-admin: connection administration obeys membership and never crosses tenants",
+      "fullName": "eight persona identities retain actual server role and tenant boundaries integration-admin: connection administration obeys membership and never crosses tenants",
+      "status": "passed",
+      "source": {
+        "file": "tests/persona-authorization.e2e.test.ts",
+        "line": 24,
+        "bytes": 3018,
+        "sha256": "288379f22b91bd59a998780e0071d76ddf50940c9ef59a7d03b1bfee1284ebc3"
+      },
+      "meaning": "Only connection-administration membership allow/deny plus refusal to change unrelated tenant connection",
+      "kind": "scoped-eight-persona-integration",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/50/assertionResults/5",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P064",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/50/assertionResults/6",
+      "assertionTitle": "auditor: connection administration obeys membership and never crosses tenants",
+      "fullName": "eight persona identities retain actual server role and tenant boundaries auditor: connection administration obeys membership and never crosses tenants",
+      "status": "passed",
+      "source": {
+        "file": "tests/persona-authorization.e2e.test.ts",
+        "line": 24,
+        "bytes": 3018,
+        "sha256": "288379f22b91bd59a998780e0071d76ddf50940c9ef59a7d03b1bfee1284ebc3"
+      },
+      "meaning": "Only connection-administration membership allow/deny plus refusal to change unrelated tenant connection",
+      "kind": "scoped-eight-persona-integration",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/50/assertionResults/6",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P065",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/50/assertionResults/7",
+      "assertionTitle": "external-owner: connection administration obeys membership and never crosses tenants",
+      "fullName": "eight persona identities retain actual server role and tenant boundaries external-owner: connection administration obeys membership and never crosses tenants",
+      "status": "passed",
+      "source": {
+        "file": "tests/persona-authorization.e2e.test.ts",
+        "line": 24,
+        "bytes": 3018,
+        "sha256": "288379f22b91bd59a998780e0071d76ddf50940c9ef59a7d03b1bfee1284ebc3"
+      },
+      "meaning": "Only connection-administration membership allow/deny plus refusal to change unrelated tenant connection",
+      "kind": "scoped-eight-persona-integration",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/50/assertionResults/7",
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    {
+      "id": "P066",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/2/assertionResults/0",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/2/assertionResults/0",
+      "assertionTitle": "records exactly one current held-readiness evidence item for a valid ACK without releasing execution",
+      "fullName": "held remediation validation completion; current context and trusted-service ACK fixtures records exactly one current held-readiness evidence item for a valid ACK without releasing execution",
+      "status": "passed",
+      "source": {
+        "file": "tests/agent-remediation-validation.e2e.test.ts",
+        "bytes": 13735,
+        "sha256": "0889bbea3eeaec7a4e4a119f25a0071cea010a6e97f424b0f7b401614d9a2fbc",
+        "line": 91
+      },
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8",
+      "meaning": "Actual valid scoped request and live lease/context accepts one exact held ACK, inserts one exact-material readiness evidence item, completes once, fences replay and retains suspension/hold/epoch with no recovery/business authority",
+      "kind": "semantic-domain-assertion"
+    },
+    {
+      "id": "P067",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/2/assertionResults/1",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/2/assertionResults/1",
+      "assertionTitle": "rejects otherwise valid scope, nonce and agent ACK substitutions after a successful current-context lookup",
+      "fullName": "held remediation validation completion; current context and trusted-service ACK fixtures rejects otherwise valid scope, nonce and agent ACK substitutions after a successful current-context lookup",
+      "status": "passed",
+      "source": {
+        "file": "tests/agent-remediation-validation.e2e.test.ts",
+        "bytes": 13735,
+        "sha256": "0889bbea3eeaec7a4e4a119f25a0071cea010a6e97f424b0f7b401614d9a2fbc",
+        "line": 104
+      },
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8",
+      "meaning": "After successful valid-context lookup, requestId/nonce/workspaceId/connectionId/agentId/proposalHash substitutions each reject exact scoped ACK; no evidence_id or readiness evidence, no hold clear/proposal/run/action/attempt/guard",
+      "kind": "semantic-domain-assertion"
+    },
+    {
+      "id": "P068",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/2/assertionResults/2",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/2/assertionResults/2",
+      "assertionTitle": "rejects an exact fresh ACK whose receiver reports held=false without recording readiness or recovery",
+      "fullName": "held remediation validation completion; current context and trusted-service ACK fixtures rejects an exact fresh ACK whose receiver reports held=false without recording readiness or recovery",
+      "status": "passed",
+      "source": {
+        "file": "tests/agent-remediation-validation.e2e.test.ts",
+        "bytes": 13735,
+        "sha256": "0889bbea3eeaec7a4e4a119f25a0071cea010a6e97f424b0f7b401614d9a2fbc",
+        "line": 114
+      },
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8",
+      "meaning": "Exact current ACK with held=false rejects; no evidence or authority is added, current suspension/hold/epoch retained",
+      "kind": "semantic-domain-assertion"
+    },
+    {
+      "id": "P069",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/2/assertionResults/3",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/2/assertionResults/3",
+      "assertionTitle": "rechecks current authorizer role and finite authority after context lookup, even if membership is restored",
+      "fullName": "held remediation validation completion; current context and trusted-service ACK fixtures rechecks current authorizer role and finite authority after context lookup, even if membership is restored",
+      "status": "passed",
+      "source": {
+        "file": "tests/agent-remediation-validation.e2e.test.ts",
+        "bytes": 13735,
+        "sha256": "0889bbea3eeaec7a4e4a119f25a0071cea010a6e97f424b0f7b401614d9a2fbc",
+        "line": 121
+      },
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8",
+      "meaning": "Requesting security role removal and finite authority expiry between context and completion reject; restoring membership does not resurrect; no readiness/release/business-authority result",
+      "kind": "semantic-domain-assertion"
+    },
+    {
+      "id": "P070",
+      "reportFile": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/regression-postgresql.json",
+      "reportPointer": "/testResults/87/assertionResults/4",
+      "ciReportFile": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "ciReportPointer": "/testResults/87/assertionResults/4",
+      "assertionTitle": "does not invoke a method that could read a changed model from its original this object",
+      "fullName": "B25 immutable workforce attribution and provider export boundary; fixtures only does not invoke a method that could read a changed model from its original this object",
+      "status": "passed",
+      "source": {
+        "file": "tests/workforce-connector-boundaries.test.ts",
+        "bytes": 8782,
+        "sha256": "b414179c451fffc61037a7eec40e8f58ff09a1ac72f3daacb6b0ed66b26e9e4e",
+        "line": 25
+      },
+      "sourceVersion": "4faa37e50e57996528208f29f88d9e537628aba8",
+      "meaning": "Actual current governedProviderAnalysis awaits reservation while original adapter modelId changes; method-this adapter is never invoked and fallback retains original approved model provenance",
+      "kind": "provider-component-boundary-negative"
+    }
+  ],
+  "eightPersonaScope": {
+    "cases": 8,
+    "evidence": [
+      "P058",
+      "P059",
+      "P060",
+      "P061",
+      "P062",
+      "P063",
+      "P064",
+      "P065"
+    ],
+    "source": "tests/persona-authorization.e2e.test.ts:24",
+    "predicate": "owner/integration_admin can change own connection; other personas cannot; every persona refused on unrelated tenant",
+    "limits": "Only this connection-administration/cross-tenant server boundary is covered. Not eight full persona journeys, actual human login/MFA, browser permission coverage or all product actions."
+  },
+  "release": {
+    "T28": "NOT RUN",
+    "T32": "PARTIAL/UNACCEPTED",
+    "hostedBackend": "BLOCKED",
+    "liveModel": "UNVERIFIED",
+    "pilot": "NO-GO",
+    "liveEnforcement": "NO-GO",
+    "production": "NO-GO",
+    "independentSecurityCertification": "NOT INFERRED"
+  },
+  "previousQualification": {
+    "file": ".verification/b22-b30/coverage-ledger.json",
+    "bytes": 96183,
+    "sha256": "4e4624d37e160ef81038873bcf3f12112c0618bb1e071271909ec098be536e25",
+    "actualPassedTests": 616,
+    "semanticWorkflows": {
+      "numerator": 15,
+      "denominator": 16
+    },
+    "semanticBindings": {
+      "numerator": 18,
+      "denominator": 19
+    },
+    "preservedUnchanged": true,
+    "interpretation": "Earlier15/16 ledger remains historical; new actual4fa completion proof and exact625 runs qualify this separate generation"
+  },
+  "ci": {
+    "workflowRunId": 50218355361,
+    "url": "https://github.com/olu3242/Cybergent/actions/runs/50218355361",
+    "source": "4faa37e50e57996528208f29f88d9e537628aba8",
+    "sourceAndSuccessObservedBy": "Executing root; this internal audit independently correlates uploaded625 report assertions",
+    "nativeReport": {
+      "file": ".verification/b22-b30/ci-50218355361/local-verification-results/.verification/regression-postgresql.json",
+      "bytes": 289008,
+      "sha256": "1cf7fa0a8ac935dbc207a1b02532a4218b4231b3c8f6416cfbba7e45469c2eda"
+    },
+    "summary": {
+      "file": ".verification/b22-b30/ci-50218355361/local-verification-results/docs/evidence/verification-summary.json",
+      "bytes": 2064,
+      "sha256": "68ab02a1a2a64c73cc15b3447177638127f184b0613935cb4a7e859be3382f1a"
+    },
+    "native": {
+      "passed": 625,
+      "failed": 0,
+      "skipped": 0
+    },
+    "default": {
+      "backend": "PGlite",
+      "reporter": ".verification/regression-default.json",
+      "success": true,
+      "passed": 617,
+      "failed": 0,
+      "skipped": 8,
+      "groups": {
+        "databaseAndWorkflowIntegration": {
+          "passed": 337,
+          "failed": 0,
+          "skipped": 8
+        },
+        "unit": {
+          "passed": 230,
+          "failed": 0,
+          "skipped": 0
+        },
+        "crossApplication": {
+          "passed": 18,
+          "failed": 0,
+          "skipped": 0
+        },
+        "performance": {
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "controlledAiEvaluation": {
+          "passed": 29,
+          "failed": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "browserRunId": 50218355352,
+    "browserScope": "Separate browser evidence owned by root; not a source of workflow semantic numerator"
+  }
+}

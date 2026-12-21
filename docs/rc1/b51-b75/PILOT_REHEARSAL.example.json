@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "classification": "synthetic",
+  "charter": {
+    "pilot": "sim:observer-drill",
+    "workspace": "sim:warehouse",
+    "source": "sim:inventory",
+    "recipient": "sim:audit-reviewer",
+    "cybergents": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "iway": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "termsRevision": "sim:observer-v1",
+    "mode": "monitor_only",
+    "data": "synthetic_inventory",
+    "scope": "discovery:write",
+    "startsAt": "2026-12-01T00:00:00Z",
+    "endsAt": "2026-12-11T00:00:00Z",
+    "retentionDays": 14,
+    "targets": {
+      "maxCustomerMinutes": 90,
+      "maxSupportMinutes": 45,
+      "maxServiceCostMicros": 50000000,
+      "minCoverageBps": 9000,
+      "manualAuditMinutes": 60,
+      "minAuditMinutesSaved": 15
+    },
+    "offer": {
+      "revision": "sim:observer-offer-v1",
+      "currency": "USD",
+      "unit": "workspace_month",
+      "minimumMicros": 25000000,
+      "minimumSignal": "priced_commitment"
+    }
+  },
+  "observationConsent": {
+    "charterSha256": "585dbb93b9876f5693a8f573ecc2342dd568eb334d753b55cd4fdcb571c9c748",
+    "recordedAt": "2026-11-28T00:00:00Z",
+    "expiresAt": "2026-12-12T00:00:00Z",
+    "state": "granted"
+  },
+  "ownerReview": {
+    "charterSha256": "585dbb93b9876f5693a8f573ecc2342dd568eb334d753b55cd4fdcb571c9c748",
+    "recordedAt": "2026-11-28T00:00:00Z",
+    "expiresAt": "2026-12-12T00:00:00Z",
+    "state": "approved"
+  },
+  "serviceTerms": {
+    "charterSha256": "585dbb93b9876f5693a8f573ecc2342dd568eb334d753b55cd4fdcb571c9c748",
+    "recordedAt": "2026-11-28T00:00:00Z",
+    "expiresAt": "2026-12-12T00:00:00Z",
+    "accepted": [
+      "scopeAndPrice",
+      "usageLimits",
+      "protectionExclusions",
+      "support",
+      "dataAndRetention",
+      "incidentResponse",
+      "cancellationAndExit"
+    ]
+  },
+  "observations": {
+    "charterSha256": "585dbb93b9876f5693a8f573ecc2342dd568eb334d753b55cd4fdcb571c9c748",
+    "businessWrites": 0,
+    "disclosures": 0,
+    "unresolvedEffects": 0,
+    "installed": true,
+    "auditChecked": true,
+    "observerRevoked": true,
+    "exitReviewed": true,
+    "customerMinutes": 85,
+    "supportMinutes": 35,
+    "serviceCostMicros": 40000000,
+    "inventoryAgents": 10,
+    "matchedAgents": 9,
+    "labeledCases": 6,
+    "adjudicatedCases": 6,
+    "auditMinutes": 40
+  },
+  "researchConsent": {
+    "charterSha256": "585dbb93b9876f5693a8f573ecc2342dd568eb334d753b55cd4fdcb571c9c748",
+    "recordedAt": "2026-11-28T00:00:00Z",
+    "expiresAt": "2026-12-12T00:00:00Z",
+    "state": "granted"
+  },
+  "buyerResponse": {
+    "charterSha256": "585dbb93b9876f5693a8f573ecc2342dd568eb334d753b55cd4fdcb571c9c748",
+    "signal": "declined"
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-16T03:25:19.589Z",
+  "analysisTool": {
+    "workingHead": "23a27e9901580d629ee40ab1354feaee58429a4a",
+    "file": "scripts/operating-assurance.mjs",
+    "sha256": "3b4a4582a805fdae83eda1c4452c2eec16cfeecc4d6037898a47338ecb11dbc1",
+    "committedAtHead": true
+  },
+  "inputs": [
+    {
+      "kind": "golden",
+      "file": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-49704392627-1/synthetic-smb-service.json",
+      "bytes": 224199,
+      "sha256": "b10aafdec285e53cb364b557466e3b6faf53da05f375c50f7eef3a9710112c56"
+    },
+    {
+      "kind": "restore",
+      "file": ".verification/b51-b75/e14e50c9925e95936a37967dd20f9fa81c3d8acf-run-01/backup-recovery-report.json",
+      "bytes": 6525,
+      "sha256": "0dfef42ea3b0cdf203c927f273feabc36ed0ef97cfee3b0ef553d79454706145"
+    },
+    {
+      "kind": "assumptions",
+      "file": "docs/rc1/b51-b75/OPERATING_ASSUMPTIONS.example.json",
+      "bytes": 1790,
+      "sha256": "a28d78115173b9c0303ba3df9fcb2b78502180314329281055510d8e8f4a0f6e"
+    }
+  ],
+  "observations": {
+    "sourceRevision": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+    "iwayRevision": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+    "backend": "PostgreSQL",
+    "recordedAt": "2026-12-16T02:48:35.519Z",
+    "metrics": {
+      "scheduler": {
+        "httpRequests": 35,
+        "authenticatedReceipts": 34,
+        "statusCounts": {
+          "200": 33,
+          "401": 1,
+          "503": 1
+        },
+        "httpLatencyMs": {
+          "recorded": true,
+          "inputRecorded": true,
+          "inputRows": 34,
+          "eligible": 34,
+          "excludedMissing": 0,
+          "excludedRescheduled": 0,
+          "exclusionReasons": {},
+          "n": 34,
+          "min": 12.23422599999958,
+          "median": 39.323274500000025,
+          "p95": 98.28886899999998,
+          "max": 114.8594149999999,
+          "mean": 44.95588311764712
+        },
+        "knownCompletionReceipts": 34,
+        "acknowledgedRuntimeCompletions": 93,
+        "observationWindowMs": 2835.466262,
+        "observedRuntimeCompletionsPerSecond": 32.798838500163406,
+        "meaning": "Existing runtime acknowledgments, including rescheduling semantics; not business transactions or capacity. Denominator is the explicitly recorded monotonic journey duration, including fixture-human waits/faults."
+      },
+      "decisionHttpMs": {
+        "recorded": true,
+        "inputRecorded": true,
+        "inputRows": 14,
+        "eligible": 14,
+        "excludedMissing": 0,
+        "excludedRescheduled": 0,
+        "exclusionReasons": {},
+        "n": 14,
+        "min": 5.76360300000033,
+        "median": 10.089917000000241,
+        "p95": 44.261147000000165,
+        "max": 44.261147000000165,
+        "mean": 13.494598642857195
+      },
+      "excludedDeliberateDecisionBarriers": 0,
+      "queueLagMs": {
+        "recorded": true,
+        "inputRecorded": true,
+        "inputRows": 94,
+        "eligible": 92,
+        "excludedMissing": 0,
+        "excludedRescheduled": 2,
+        "exclusionReasons": {
+          "rescheduled_current_due_after_prior_claim": 2
+        },
+        "n": 92,
+        "min": 5.466,
+        "median": 124.57499999999999,
+        "p95": 770.145,
+        "max": 951.722,
+        "mean": 216.85589130434792
+      },
+      "claimExecutionMs": {
+        "recorded": true,
+        "inputRecorded": true,
+        "inputRows": 94,
+        "eligible": 92,
+        "excludedMissing": 2,
+        "excludedRescheduled": 0,
+        "exclusionReasons": {
+          "missing_value_and_timestamp": 2
+        },
+        "n": 92,
+        "min": 1.138,
+        "median": 18.8975,
+        "p95": 62.67,
+        "max": 68.915,
+        "mean": 22.989315217391308
+      },
+      "containmentAckMs": {
+        "recorded": true,
+        "inputRecorded": true,
+        "inputRows": 2,
+        "eligible": 1,
+        "excludedMissing": 1,
+        "excludedRescheduled": 0,
+        "exclusionReasons": {
+          "missing_value_and_timestamp": 1
+        },
+        "n": 1,
+        "min": 15.015,
+        "median": 15.015,
+        "p95": 15.015,
+        "max": 15.015,
+        "mean": 15.015
+      },
+      "notificationQueueToFixtureAcceptanceMs": {
+        "recorded": true,
+        "inputRecorded": true,
+        "inputRows": 6,
+        "eligible": 6,
+        "excludedMissing": 0,
+        "excludedRescheduled": 0,
+        "exclusionReasons": {},
+        "n": 6,
+        "min": 22,
+        "median": 42.5,
+        "p95": 82,
+        "max": 82,
+        "mean": 45.833333333333336
+      },
+      "lifecycleElapsedMs": {
+        "recordedJourney": 2836,
+        "onboardingToMonitoring": 1210,
+        "onboardingToReviewedProtection": 3086,
+        "onboardingToSignedAudit": 3055
+      },
+      "finalQueue": {
+        "queue_depth": 7,
+        "due": 0,
+        "scheduled": 7,
+        "leased": 0,
+        "expired_leases": 0,
+        "retries": 0,
+        "dead_letters": 0,
+        "approval_waiting": 0
+      },
+      "scheduledHarnessDelayMs": null,
+      "tenantFootprint": {
+        "observedAt": "2026-12-16T02:48:35.519Z",
+        "tables": [
+          {
+            "table": "agents",
+            "rows": 10,
+            "logicalJsonBytes": 12538
+          },
+          {
+            "table": "events",
+            "rows": 337,
+            "logicalJsonBytes": 250700
+          },
+          {
+            "table": "evidence",
+            "rows": 98,
+            "logicalJsonBytes": 145191
+          },
+          {
+            "table": "workflow_runs",
+            "rows": 95,
+            "logicalJsonBytes": 65840
+          },
+          {
+            "table": "workflow_steps",
+            "rows": 111,
+            "logicalJsonBytes": 62689
+          }
+        ],
+        "completeTables": true,
+        "totalLogicalJsonBytes": 536958,
+        "scope": "Actual supplied workspace-filtered logical JSON representation for five named tables; excludes indexes, shared pages, TOAST allocation, Auth and cloud-billed storage. No monthly growth or cost is inferred."
+      },
+      "providerChargedCost": null,
+      "customerEffortMinutes": null
+    },
+    "restore": {
+      "sourceRevision": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+      "environment": "reported isolated loopback receipt",
+      "measuredAt": "2026-12-16T02:59:11.114Z",
+      "archiveBytes": 1550431,
+      "archiveSha256": "883c00ae22ab487c58ffae3067bb8f773f3570351a9776649a3139fc29afa400",
+      "backupMs": 1963.0191999999997,
+      "restoreToFencedReviewMs": 8223.887599999998,
+      "evidenceRowsRecovered": 68,
+      "scope": "Single synthetic local archive/restore and quarantine observation; no production RTO/RPO or hosted failover claim"
+    },
+    "productionCapacity": "UNVERIFIED; no multiplication or extrapolation from local observations",
+    "commercialCosts": "UNMEASURED; no provider bill, infrastructure invoice or customer support-time evidence supplied",
+    "assurance": "Derived from supplied records; this tool does not independently authenticate HTTP, signatures or business effects. Source-qualified test and receipt verification remain separate."
+  },
+  "economics": {
+    "version": 1,
+    "currency": "USD",
+    "classification": "calculation over declared inputs; actual commercial validation unverified",
+    "completeInputs": false,
+    "missingInputs": [
+      "revenuePerTenantMicros",
+      "activeTenants",
+      "fixedMonthlyCosts[0]",
+      "variableCosts.infrastructure.monthlyQuantity",
+      "variableCosts.infrastructure.unitCostMicros",
+      "variableCosts.storage.monthlyQuantity",
+      "variableCosts.storage.unitCostMicros",
+      "variableCosts.ai.monthlyQuantity",
+      "variableCosts.ai.unitCostMicros",
+      "variableCosts.scheduling.monthlyQuantity",
+      "variableCosts.scheduling.unitCostMicros",
+      "variableCosts.connector.monthlyQuantity",
+      "variableCosts.connector.unitCostMicros",
+      "variableCosts.notification.monthlyQuantity",
+      "variableCosts.notification.unitCostMicros",
+      "variableCosts.support.monthlyQuantity",
+      "variableCosts.support.unitCostMicros"
+    ],
+    "sourceBasis": "Basis labels and opaque references are supplied by the operator; invoices/contracts are not independently authenticated by this tool.",
+    "fixedCosts": [
+      {
+        "basis": "unavailable",
+        "sourceRef": "assumption:platform-overhead-not-supplied",
+        "valueMicros": null
+      }
+    ],
+    "variableCosts": [
+      {
+        "category": "infrastructure",
+        "unit": "tenant_month",
+        "monthlyQuantity": null,
+        "unitCostMicros": null,
+        "basis": "unavailable",
+        "sourceRef": "assumption:infrastructure-invoice-not-supplied",
+        "monthlyCostMicros": null
+      },
+      {
+        "category": "storage",
+        "unit": "GiB_month",
+        "monthlyQuantity": null,
+        "unitCostMicros": null,
+        "basis": "unavailable",
+        "sourceRef": "assumption:storage-usage-and-rate-not-supplied",
+        "monthlyCostMicros": null
+      },
+      {
+        "category": "ai",
+        "unit": "approved_token_unit",
+        "monthlyQuantity": null,
+        "unitCostMicros": null,
+        "basis": "unavailable",
+        "sourceRef": "assumption:live-provider-usage-and-rate-not-supplied",
+        "monthlyCostMicros": null
+      },
+      {
+        "category": "scheduling",
+        "unit": "invocation",
+        "monthlyQuantity": null,
+        "unitCostMicros": null,
+        "basis": "unavailable",
+        "sourceRef": "assumption:hosted-invocation-meter-not-supplied",
+        "monthlyCostMicros": null
+      },
+      {
+        "category": "connector",
+        "unit": "provider_request",
+        "monthlyQuantity": null,
+        "unitCostMicros": null,
+        "basis": "unavailable",
+        "sourceRef": "assumption:connector-bill-not-supplied",
+        "monthlyCostMicros": null
+      },
+      {
+        "category": "notification",
+        "unit": "accepted_notice",
+        "monthlyQuantity": null,
+        "unitCostMicros": null,
+        "basis": "unavailable",
+        "sourceRef": "assumption:notification-bill-not-supplied",
+        "monthlyCostMicros": null
+      },
+      {
+        "category": "support",
+        "unit": "staff_minute",
+        "monthlyQuantity": null,
+        "unitCostMicros": null,
+        "basis": "unavailable",
+        "sourceRef": "assumption:support-time-and-rate-not-supplied",
+        "monthlyCostMicros": null
+      }
+    ],
+    "monthlyRevenuePerTenantMicros": null,
+    "activeTenants": null,
+    "fixedMonthlyCostMicros": null,
+    "variableMonthlyCostPerTenantMicros": null,
+    "contributionPerTenantMicros": null,
+    "contributionMarginPercent": null,
+    "allocatedMonthlyCostPerTenantMicros": null,
+    "breakEvenTenants": null,
+    "breakEvenUnavailableReason": "required cost/revenue inputs unavailable",
+    "monthlyOperatingProfitMicros": null,
+    "rounding": "Each variable line and fixed-cost allocation rounds upward to whole currency micros. Percentages are approximate to six decimal places.",
+    "effects": "None: no price publication, entitlement, invoice, payment, consent, execution or release authority is created."
+  },
+  "acceptance": {
+    "hosted": "NOT INFERRED",
+    "human": "NOT INFERRED",
+    "independentSecurity": "NOT INFERRED",
+    "pilot": "NO-GO",
+    "liveEnforcement": "NO-GO",
+    "production": "NO-GO"
+  }
+}

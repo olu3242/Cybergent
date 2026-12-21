@@ -1,0 +1,79 @@
+{
+  "recordedAt": "2026-12-16T03:35:11.067Z",
+  "source": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "executions": [
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "cybergentsSha": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+      "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+      "startedAt": "2026-12-16T02:48:37.5669879Z",
+      "finishedAt": "2026-12-16T02:48:55.9932357Z",
+      "exitCode": 0,
+      "maxWorkers": 1,
+      "log": ".verification/b51-b75/e14e50c9925e95936a37967dd20f9fa81c3d8acf-run-01/lint.log",
+      "backend": "not applicable"
+    },
+    {
+      "name": "test:pg",
+      "command": "npm run test:pg",
+      "cybergentsSha": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+      "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+      "startedAt": "2026-12-16T02:50:09.2488977Z",
+      "finishedAt": "2026-12-16T02:57:12.4290140Z",
+      "exitCode": 0,
+      "maxWorkers": 1,
+      "log": ".verification/b51-b75/e14e50c9925e95936a37967dd20f9fa81c3d8acf-run-01/postgres.log",
+      "backend": "PostgreSQL18 loopback55439"
+    },
+    {
+      "name": "test:recovery",
+      "command": "npm run test:recovery",
+      "cybergentsSha": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+      "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+      "startedAt": "2026-12-16T02:58:49.0721215Z",
+      "finishedAt": "2026-12-16T03:00:36.9435055Z",
+      "exitCode": 0,
+      "maxWorkers": 1,
+      "log": ".verification/b51-b75/e14e50c9925e95936a37967dd20f9fa81c3d8acf-run-01/recovery.log",
+      "backend": "PostgreSQL18 loopback55439"
+    },
+    {
+      "name": "iway:verify",
+      "command": "npm run verify (I-WAY)",
+      "cybergentsSha": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+      "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+      "startedAt": "2026-12-16T02:46:54.1855929Z",
+      "finishedAt": "2026-12-16T02:48:23.1591265Z",
+      "exitCode": 0,
+      "maxWorkers": 1,
+      "log": ".verification/b51-b75/e14e50c9925e95936a37967dd20f9fa81c3d8acf-run-01/iway.log",
+      "backend": "not applicable"
+    }
+  ],
+  "results": {
+    "default": {
+      "source": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+      "executionLocation": "GitHub Actions controlled Linux/PGlite",
+      "workflowRun": 49704392572,
+      "passed": 549,
+      "skipped": 6
+    },
+    "postgresql": {
+      "source": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+      "executionLocation": "Controlled Windows native loopback PostgreSQL18",
+      "passed": 555,
+      "skipped": 0
+    },
+    "migrations": 54,
+    "namedDatabaseChecks": 42
+  },
+  "limits": [
+    "Overlapping backend and CI runs are not added as unique tests.",
+    "The earlier Windows npm run verify execution at9dc9725 is separate history; current default/backend/build verification is source-pinned CI, not a relabeled local invocation.",
+    "Synthetic Auth/MFA and provider transport are not actual people, live providers or independent acceptance.",
+    "Hosted application availability is separate from a configured/verified backend or I-WAY enforcement.",
+    "T32 PARTIAL/UNACCEPTED; T28 NOT RUN; T24/T30 approved deferrals NOT RUN; pilot/live/production NO-GO."
+  ]
+}

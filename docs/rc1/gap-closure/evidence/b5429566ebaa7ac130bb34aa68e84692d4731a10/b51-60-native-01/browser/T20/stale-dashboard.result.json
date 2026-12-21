@@ -1,0 +1,17 @@
+{
+  "name": "stale-dashboard",
+  "urlPath": "/stale-dashboard",
+  "startedAt": "2026-12-18T23:36:03.206Z",
+  "completedAt": "2026-12-18T23:36:04.485Z",
+  "durationMs": 1279.2607000000025,
+  "html": "docs/rc1/gap-closure/evidence/b5429566ebaa7ac130bb34aa68e84692d4731a10/b51-60-native-01/browser/T20/stale-dashboard.html",
+  "screenshot": "docs/rc1/gap-closure/evidence/b5429566ebaa7ac130bb34aa68e84692d4731a10/b51-60-native-01/browser/T20/stale-dashboard.png",
+  "sha256": "4befd115ccaf1a15046fe98430adc3b4c85548d90b8646e6cb736f16351d71f3",
+  "assertedText": [
+    "OBS-7792a6d6-6c1f-4cc3-94cc-ff4b62b95ac7",
+    "Business run: waiting",
+    "Human approval: pending",
+    "Stale reporting"
+  ],
+  "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+}

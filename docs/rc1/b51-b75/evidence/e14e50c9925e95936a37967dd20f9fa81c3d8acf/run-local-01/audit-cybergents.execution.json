@@ -1,0 +1,9 @@
+{
+  "repository": "cybergents",
+  "source": "596b768f3caf296e8b988fb988fcec2bc581560f",
+  "startedAt": "2026-12-16T02:37:59.1425032Z",
+  "finishedAt": "2026-12-16T02:38:02.0648982Z",
+  "exitCode": 0,
+  "command": "npm audit --json",
+  "lockRawSha256": "4f19f08118ab6d6c5ae20abedecfd66f550ea5fdc4d4b883df8a12a0210b34d7"
+}

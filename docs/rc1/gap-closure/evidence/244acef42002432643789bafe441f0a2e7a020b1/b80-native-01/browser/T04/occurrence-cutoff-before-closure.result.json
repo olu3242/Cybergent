@@ -1,0 +1,16 @@
+{
+  "name": "occurrence-cutoff-before-closure",
+  "urlPath": "/occurrence-cutoff-before-closure",
+  "startedAt": "2026-12-21T21:07:12.317Z",
+  "completedAt": "2026-12-21T21:07:13.988Z",
+  "durationMs": 1671.0622000000003,
+  "html": "docs/rc1/gap-closure/evidence/244acef42002432643789bafe441f0a2e7a020b1/b80-native-01/browser/T04/occurrence-cutoff-before-closure.html",
+  "screenshot": "docs/rc1/gap-closure/evidence/244acef42002432643789bafe441f0a2e7a020b1/b80-native-01/browser/T04/occurrence-cutoff-before-closure.png",
+  "sha256": "a2ab923dabe453f40f2ce2ddf174ab7d25f9d06ab1b024e81d1f183d17a7bf7d",
+  "assertedText": [
+    "T04-62186652-4b43-4e6e-b9aa-5b12fe07d952: running",
+    "1 distinct source events",
+    "t04-source-earlier-step"
+  ],
+  "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+}

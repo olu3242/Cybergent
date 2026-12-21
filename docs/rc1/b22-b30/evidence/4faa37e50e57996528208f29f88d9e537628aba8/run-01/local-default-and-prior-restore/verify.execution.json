@@ -1,0 +1,10 @@
+{
+  "source": "b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "command": "npm run verify",
+  "startedAt": "2026-12-18T03:30:48.9444376Z",
+  "finishedAt": "2026-12-18T03:34:51.0411745Z",
+  "exitCode": 0,
+  "backend": "PGlite",
+  "sourceStatus": "Clean committed application; user-owned unrelated untracked files excluded from source scopes"
+}

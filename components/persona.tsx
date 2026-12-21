@@ -37,11 +37,12 @@ export function PersonaSelect({ className, id = "persona-select" }: { className?
     <label htmlFor={id} className={"flex items-center gap-2 text-sm font-medium text-ink-muted " + (className ?? "")}>
       <span className="relative flex h-2.5 w-2.5" aria-hidden="true"><span className="absolute inline-flex h-full w-full rounded-full bg-accent" /></span>
       View as
-      <select id={id} value={persona?.key ?? ""} onChange={(e) => setPersona(e.target.value || null)} aria-describedby="persona-note"
+      <select id={id} value={persona?.key ?? ""} onChange={(e) => setPersona(e.target.value || null)} aria-describedby={`${id}-note`}
         className="min-h-9 rounded-lg border border-line bg-surface px-2 text-sm text-ink focus:border-accent">
         <option value="">Cybergents default</option>
         {PERSONAS.map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}
       </select>
+      <span id={`${id}-note`} className="sr-only">Changes colors and emphasis. Your account roles control access.</span>
     </label>
   );
 }

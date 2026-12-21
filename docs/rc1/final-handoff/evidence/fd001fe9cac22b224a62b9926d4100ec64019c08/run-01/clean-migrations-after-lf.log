@@ -1,0 +1,93 @@
+applied 20261204000659_core.sql
+applied 20261204001255_hardening.sql
+applied 20261204010307_admin_console.sql
+applied 20261204010413_admin_fk_indexes.sql
+applied 20261204013434_operational_reliability.sql
+applied 20261204013443_rate_bucket_pruning.sql
+applied 20261204030103_workflow_os.sql
+applied 20261204111848_gateway_resume.sql
+applied 20261214150000_discovery_lifecycle.sql
+applied 20261214152000_security_passport.sql
+applied 20261214153000_vertical1_passports.sql
+applied 20261214154000_external_handshake.sql
+applied 20261214160000_w01_passport_discovery.sql
+applied 20261214161000_handshake_hardening.sql
+applied 20261214162000_continuous_posture.sql
+applied 20261214163000_execution_grants.sql
+applied 20261214163100_mfa_future_rejection.sql
+applied 20261214163200_ingestion_rate_limits.sql
+applied 20261214165000_accountability_audits.sql
+applied 20261214165100_governed_workforce.sql
+applied 20261214165200_installation_commercial.sql
+applied 20261214165300_layered_authorization.sql
+applied 20261214165400_supply_chain_intelligence.sql
+applied 20261214170000_transaction_aggregation.sql
+applied 20261214171000_reported_receipts.sql
+applied 20261214172000_workflow_queue_fairness.sql
+applied 20261214173000_scoped_consent.sql
+applied 20261214174000_connection_bound_keys.sql
+applied 20261214175000_authenticated_telemetry_freshness.sql
+applied 20261214224341_originating_authority_binding.sql
+applied 20261214225536_provider_dependency_reassessment.sql
+applied 20261214225620_governed_assignments.sql
+applied 20261214230130_temporal_activity_views.sql
+applied 20261214232218_independent_finality_attestations.sql
+applied 20261215002332_rc1_organization_review_invalidation.sql
+applied 20261215004015_rc1_audit_report_provenance.sql
+applied 20261215011629_rc1_incident_source_availability.sql
+applied 20261215013319_rc1_coordinated_execution_fencing.sql
+applied 20261215014729_rc1_activity_coverage_boundaries.sql
+applied 20261215015927_rc1_conflicting_outcome_evidence.sql
+applied 20261215031506_rc1_external_lifecycle_projection.sql
+applied 20261215031551_rc1_independent_observation_freshness.sql
+tenancy
+  ✓ member sees only own workspace
+  ✓ other tenant cannot read policies
+  ✓ anon has no table access
+  ✓ anon cannot read leads
+  ✓ slug 'demo' is reserved
+  ✓ anon cannot create workspaces
+  ✓ anon cannot read member security
+  ✓ direct table writes are refused, even for owners (admin functions only)
+  ✓ starter policy v1 active with 4 rules
+  ✓ active policy rules are immutable, even to the table owner
+discovery ingestion
+  ✓ authenticated discovery creates agent and security findings
+  ✓ duplicate discovery ingestion is replayed
+  ✓ discovery events are deduplicated
+  ✓ unmanaged and excessive-permission findings are recorded
+security passport
+  ✓ unreviewed organization remains OV-0
+  ✓ submitted organization evidence cannot assert verification
+  ✓ organization evidence cannot be self-approved
+  ✓ a distinct authorized reviewer can verify organizational evidence
+external handshake
+  ✓ replayed external credential and proof rejected atomically
+  ✓ verified external identity can carry explicit delegation
+  ✓ replay creates no duplicate identity or authority records
+decision → approval → outcome
+  ✓ users cannot record decisions directly
+  ✓ review_required is put on hold
+  ✓ idempotency key replays the same request
+  ✓ one notification per approver role
+  ✓ vote without fresh MFA is refused
+  ✓ AAL2 with a stale TOTP check is refused
+  ✓ vote for a different binding is refused
+  ✓ other tenant cannot vote
+  ✓ first approval keeps the hold (1 of 2)
+  ✓ same person cannot fill a second slot, even holding both roles
+  ✓ second independent approval approves
+  ✓ executing a different payload voids the request
+  ✓ unconfirmed outcome is recorded as unknown, never success
+  ✓ blocked protected request opens incident; local block ≠ provider revocation
+  ✓ a confirmed outcome is recorded after two approvals
+  ✓ request evidence links the decision, two distinct approvals, and outcome receipt
+evidence integrity
+  ✓ evidence rows form a hash chain
+  ✓ evidence is append-only
+  ✓ events are append-only
+  ✓ other tenant cannot read evidence
+  ✓ member security lists MFA readiness
+
+All database checks passed.
+{"namedDatabaseChecks":42,"backend":"PGlite"}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "currency": "USD",
+  "revenuePerTenantMicros": { "value": null, "basis": "unavailable", "sourceRef": "assumption:owner-price-not-supplied" },
+  "activeTenants": { "value": null, "basis": "unavailable", "sourceRef": "assumption:customer-count-not-supplied" },
+  "fixedMonthlyCosts": [
+    { "value": null, "basis": "unavailable", "sourceRef": "assumption:platform-overhead-not-supplied" }
+  ],
+  "variableCosts": [
+    { "category": "infrastructure", "unit": "tenant_month", "monthlyQuantity": null, "unitCostMicros": null, "basis": "unavailable", "sourceRef": "assumption:infrastructure-invoice-not-supplied" },
+    { "category": "storage", "unit": "GiB_month", "monthlyQuantity": null, "unitCostMicros": null, "basis": "unavailable", "sourceRef": "assumption:storage-usage-and-rate-not-supplied" },
+    { "category": "ai", "unit": "approved_token_unit", "monthlyQuantity": null, "unitCostMicros": null, "basis": "unavailable", "sourceRef": "assumption:live-provider-usage-and-rate-not-supplied" },
+    { "category": "scheduling", "unit": "invocation", "monthlyQuantity": null, "unitCostMicros": null, "basis": "unavailable", "sourceRef": "assumption:hosted-invocation-meter-not-supplied" },
+    { "category": "connector", "unit": "provider_request", "monthlyQuantity": null, "unitCostMicros": null, "basis": "unavailable", "sourceRef": "assumption:connector-bill-not-supplied" },
+    { "category": "notification", "unit": "accepted_notice", "monthlyQuantity": null, "unitCostMicros": null, "basis": "unavailable", "sourceRef": "assumption:notification-bill-not-supplied" },
+    { "category": "support", "unit": "staff_minute", "monthlyQuantity": null, "unitCostMicros": null, "basis": "unavailable", "sourceRef": "assumption:support-time-and-rate-not-supplied" }
+  ]
+}

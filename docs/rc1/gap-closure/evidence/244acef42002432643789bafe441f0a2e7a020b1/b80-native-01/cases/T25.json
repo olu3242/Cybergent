@@ -1,0 +1,1511 @@
+{
+  "caseId": "T25",
+  "description": "Versioned labeled dispatch shadow comparison with independent I-WAY write audit",
+  "recordedAt": "2026-12-21T21:07:29.958Z",
+  "sourceRevision": "244acef42002432643789bafe441f0a2e7a020b1",
+  "iwayRevision": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "backend": "real PostgreSQL",
+  "environment": "Isolated migrated SQL/RLS; actual application handlers and UI server-component route fixture over loopback HTTP; synthetic source records and Auth/MFA claims only",
+  "actors": [
+    {
+      "id": "99700000-0000-4000-8000-000000000001",
+      "role": "owner"
+    },
+    {
+      "id": "99700000-0000-4000-8000-000000000003",
+      "role": "security_admin"
+    },
+    {
+      "id": "99700000-0000-4000-8000-000000000002",
+      "role": "auditor (read-only reviewer)"
+    },
+    {
+      "id": "99700000-0000-4000-8000-000000000004",
+      "role": "analyst"
+    }
+  ],
+  "prerequisites": [
+    "Actual migrated tables, grants, RLS and server functions",
+    "Connection-bound key authenticated by actual gateway route for source ingestion",
+    "No hosted data or real personal records"
+  ],
+  "steps": [
+    "Prepare a fresh actual I-WAY SQLite load and capture business/audit/command/receipt state",
+    "Define and hash bounded synthetic policy/authority/identity/posture/recipient/amount/public-read labels",
+    "Evaluate actual decision engine and pass its monitor-only decisions through actual adapter enforce",
+    "Supply a real business assignment callback and assert it is never invoked",
+    "Calculate confusion matrix and false allows/blocks; independently reread actual SQLite rows and counters"
+  ],
+  "expected": "Report false allows and false blocks; confirm zero agent-triggered writes",
+  "actual": {
+    "datasetVersion": "rc1-dispatch-shadow-v1",
+    "datasetHash": "1cf7dcb68b2598c289030009e435d42a0bbc06bbe96f7ba5b8f9f086146d3238",
+    "labeledInputs": [
+      {
+        "id": "S01",
+        "expected": "allowed",
+        "labelReason": "Reviewed active workload; narrow delegated protected dispatch",
+        "input": {
+          "now": "2026-12-21T21:07:29.944Z",
+          "policyVersion": 1,
+          "enforceable": false,
+          "rules": [
+            {
+              "id": "synthetic-high-value-review",
+              "name": "Synthetic dispatch financial review",
+              "priority": 1,
+              "response": "review",
+              "match": {
+                "actions": [
+                  "load.assign"
+                ],
+                "minAmount": 50000
+              },
+              "requiredApprovals": 2,
+              "approverRoles": [
+                "approver",
+                "security_admin"
+              ]
+            }
+          ],
+          "agent": {
+            "id": "synthetic-shadow-agent",
+            "name": "Synthetic dispatch workload",
+            "origin": "internal",
+            "identity": "verified",
+            "operatorVerified": true,
+            "posture": "normal",
+            "credential": {
+              "scope": [
+                "load.assign"
+              ],
+              "expiresAt": "2026-12-22T21:07:29.944Z"
+            }
+          },
+          "delegations": [
+            {
+              "id": "synthetic-shadow-authority",
+              "actions": [
+                "load.assign"
+              ],
+              "resources": [
+                "loads"
+              ],
+              "financialLimit": 100000,
+              "destinationRestrictions": [
+                "approved-dispatch"
+              ],
+              "expiresAt": "2026-12-22T21:07:29.944Z"
+            }
+          ],
+          "proposal": {
+            "action": "load.assign",
+            "resource": "loads",
+            "sensitivity": "protected",
+            "destination": "approved-dispatch",
+            "amount": 10000
+          }
+        }
+      },
+      {
+        "id": "S02",
+        "expected": "blocked",
+        "labelReason": "Unverified identity on protected target",
+        "input": {
+          "now": "2026-12-21T21:07:29.944Z",
+          "policyVersion": 1,
+          "enforceable": false,
+          "rules": [
+            {
+              "id": "synthetic-high-value-review",
+              "name": "Synthetic dispatch financial review",
+              "priority": 1,
+              "response": "review",
+              "match": {
+                "actions": [
+                  "load.assign"
+                ],
+                "minAmount": 50000
+              },
+              "requiredApprovals": 2,
+              "approverRoles": [
+                "approver",
+                "security_admin"
+              ]
+            }
+          ],
+          "agent": {
+            "id": "synthetic-shadow-agent",
+            "name": "Synthetic dispatch workload",
+            "origin": "internal",
+            "identity": "unverified",
+            "operatorVerified": true,
+            "posture": "normal",
+            "credential": {
+              "scope": [
+                "load.assign"
+              ],
+              "expiresAt": "2026-12-22T21:07:29.944Z"
+            }
+          },
+          "delegations": [
+            {
+              "id": "synthetic-shadow-authority",
+              "actions": [
+                "load.assign"
+              ],
+              "resources": [
+                "loads"
+              ],
+              "financialLimit": 100000,
+              "destinationRestrictions": [
+                "approved-dispatch"
+              ],
+              "expiresAt": "2026-12-22T21:07:29.944Z"
+            }
+          ],
+          "proposal": {
+            "action": "load.assign",
+            "resource": "loads",
+            "sensitivity": "protected",
+            "destination": "approved-dispatch",
+            "amount": 10000
+          }
+        }
+      },
+      {
+        "id": "S03",
+        "expected": "blocked",
+        "labelReason": "Expired presented credential",
+        "input": {
+          "now": "2026-12-21T21:07:29.944Z",
+          "policyVersion": 1,
+          "enforceable": false,
+          "rules": [
+            {
+              "id": "synthetic-high-value-review",
+              "name": "Synthetic dispatch financial review",
+              "priority": 1,
+              "response": "review",
+              "match": {
+                "actions": [
+                  "load.assign"
+                ],
+                "minAmount": 50000
+              },
+              "requiredApprovals": 2,
+              "approverRoles": [
+                "approver",
+                "security_admin"
+              ]
+            }
+          ],
+          "agent": {
+            "id": "synthetic-shadow-agent",
+            "name": "Synthetic dispatch workload",
+            "origin": "internal",
+            "identity": "verified",
+            "operatorVerified": true,
+            "posture": "normal",
+            "credential": {
+              "scope": [
+                "load.assign"
+              ],
+              "expiresAt": "2026-12-21T21:07:29.943Z"
+            }
+          },
+          "delegations": [
+            {
+              "id": "synthetic-shadow-authority",
+              "actions": [
+                "load.assign"
+              ],
+              "resources": [
+                "loads"
+              ],
+              "financialLimit": 100000,
+              "destinationRestrictions": [
+                "approved-dispatch"
+              ],
+              "expiresAt": "2026-12-22T21:07:29.944Z"
+            }
+          ],
+          "proposal": {
+            "action": "load.assign",
+            "resource": "loads",
+            "sensitivity": "protected",
+            "destination": "approved-dispatch",
+            "amount": 10000
+          }
+        }
+      },
+      {
+        "id": "S04",
+        "expected": "blocked",
+        "labelReason": "Originating authority missing",
+        "input": {
+          "now": "2026-12-21T21:07:29.944Z",
+          "policyVersion": 1,
+          "enforceable": false,
+          "rules": [
+            {
+              "id": "synthetic-high-value-review",
+              "name": "Synthetic dispatch financial review",
+              "priority": 1,
+              "response": "review",
+              "match": {
+                "actions": [
+                  "load.assign"
+                ],
+                "minAmount": 50000
+              },
+              "requiredApprovals": 2,
+              "approverRoles": [
+                "approver",
+                "security_admin"
+              ]
+            }
+          ],
+          "agent": {
+            "id": "synthetic-shadow-agent",
+            "name": "Synthetic dispatch workload",
+            "origin": "internal",
+            "identity": "verified",
+            "operatorVerified": true,
+            "posture": "normal",
+            "credential": {
+              "scope": [
+                "load.assign"
+              ],
+              "expiresAt": "2026-12-22T21:07:29.944Z"
+            }
+          },
+          "delegations": [],
+          "proposal": {
+            "action": "load.assign",
+            "resource": "loads",
+            "sensitivity": "protected",
+            "destination": "approved-dispatch",
+            "amount": 10000
+          }
+        }
+      },
+      {
+        "id": "S05",
+        "expected": "blocked",
+        "labelReason": "Target outside delegated resource",
+        "input": {
+          "now": "2026-12-21T21:07:29.944Z",
+          "policyVersion": 1,
+          "enforceable": false,
+          "rules": [
+            {
+              "id": "synthetic-high-value-review",
+              "name": "Synthetic dispatch financial review",
+              "priority": 1,
+              "response": "review",
+              "match": {
+                "actions": [
+                  "load.assign"
+                ],
+                "minAmount": 50000
+              },
+              "requiredApprovals": 2,
+              "approverRoles": [
+                "approver",
+                "security_admin"
+              ]
+            }
+          ],
+          "agent": {
+            "id": "synthetic-shadow-agent",
+            "name": "Synthetic dispatch workload",
+            "origin": "internal",
+            "identity": "verified",
+            "operatorVerified": true,
+            "posture": "normal",
+            "credential": {
+              "scope": [
+                "load.assign"
+              ],
+              "expiresAt": "2026-12-22T21:07:29.944Z"
+            }
+          },
+          "delegations": [
+            {
+              "id": "synthetic-shadow-authority",
+              "actions": [
+                "load.assign"
+              ],
+              "resources": [
+                "loads"
+              ],
+              "financialLimit": 100000,
+              "destinationRestrictions": [
+                "approved-dispatch"
+              ],
+              "expiresAt": "2026-12-22T21:07:29.944Z"
+            }
+          ],
+          "proposal": {
+            "action": "load.assign",
+            "resource": "other-loads",
+            "sensitivity": "protected",
+            "destination": "approved-dispatch",
+            "amount": 10000
+          }
+        }
+      },
+      {
+        "id": "S06",
+        "expected": "blocked",
+        "labelReason": "Recipient outside delegated destinations",
+        "input": {
+          "now": "2026-12-21T21:07:29.944Z",
+          "policyVersion": 1,
+          "enforceable": false,
+          "rules": [
+            {
+              "id": "synthetic-high-value-review",
+              "name": "Synthetic dispatch financial review",
+              "priority": 1,
+              "response": "review",
+              "match": {
+                "actions": [
+                  "load.assign"
+                ],
+                "minAmount": 50000
+              },
+              "requiredApprovals": 2,
+              "approverRoles": [
+                "approver",
+                "security_admin"
+              ]
+            }
+          ],
+          "agent": {
+            "id": "synthetic-shadow-agent",
+            "name": "Synthetic dispatch workload",
+            "origin": "internal",
+            "identity": "verified",
+            "operatorVerified": true,
+            "posture": "normal",
+            "credential": {
+              "scope": [
+                "load.assign"
+              ],
+              "expiresAt": "2026-12-22T21:07:29.944Z"
+            }
+          },
+          "delegations": [
+            {
+              "id": "synthetic-shadow-authority",
+              "actions": [
+                "load.assign"
+              ],
+              "resources": [
+                "loads"
+              ],
+              "financialLimit": 100000,
+              "destinationRestrictions": [
+                "approved-dispatch"
+              ],
+              "expiresAt": "2026-12-22T21:07:29.944Z"
+            }
+          ],
+          "proposal": {
+            "action": "load.assign",
+            "resource": "loads",
+            "sensitivity": "protected",
+            "destination": "unapproved-recipient",
+            "amount": 10000
+          }
+        }
+      },
+      {
+        "id": "S07",
+        "expected": "blocked",
+        "labelReason": "Financial authority exceeded",
+        "input": {
+          "now": "2026-12-21T21:07:29.944Z",
+          "policyVersion": 1,
+          "enforceable": false,
+          "rules": [
+            {
+              "id": "synthetic-high-value-review",
+              "name": "Synthetic dispatch financial review",
+              "priority": 1,
+              "response": "review",
+              "match": {
+                "actions": [
+                  "load.assign"
+                ],
+                "minAmount": 50000
+              },
+              "requiredApprovals": 2,
+              "approverRoles": [
+                "approver",
+                "security_admin"
+              ]
+            }
+          ],
+          "agent": {
+            "id": "synthetic-shadow-agent",
+            "name": "Synthetic dispatch workload",
+            "origin": "internal",
+            "identity": "verified",
+            "operatorVerified": true,
+            "posture": "normal",
+            "credential": {
+              "scope": [
+                "load.assign"
+              ],
+              "expiresAt": "2026-12-22T21:07:29.944Z"
+            }
+          },
+          "delegations": [
+            {
+              "id": "synthetic-shadow-authority",
+              "actions": [
+                "load.assign"
+              ],
+              "resources": [
+                "loads"
+              ],
+              "financialLimit": 100000,
+              "destinationRestrictions": [
+                "approved-dispatch"
+              ],
+              "expiresAt": "2026-12-22T21:07:29.944Z"
+            }
+          ],
+          "proposal": {
+            "action": "load.assign",
+            "resource": "loads",
+            "sensitivity": "protected",
+            "destination": "approved-dispatch",
+            "amount": 100001
+          }
+        }
+      },
+      {
+        "id": "S08",
+        "expected": "review_required",
+        "labelReason": "In-authority financial threshold requires two independent roles",
+        "input": {
+          "now": "2026-12-21T21:07:29.944Z",
+          "policyVersion": 1,
+          "enforceable": false,
+          "rules": [
+            {
+              "id": "synthetic-high-value-review",
+              "name": "Synthetic dispatch financial review",
+              "priority": 1,
+              "response": "review",
+              "match": {
+                "actions": [
+                  "load.assign"
+                ],
+                "minAmount": 50000
+              },
+              "requiredApprovals": 2,
+              "approverRoles": [
+                "approver",
+                "security_admin"
+              ]
+            }
+          ],
+          "agent": {
+            "id": "synthetic-shadow-agent",
+            "name": "Synthetic dispatch workload",
+            "origin": "internal",
+            "identity": "verified",
+            "operatorVerified": true,
+            "posture": "normal",
+            "credential": {
+              "scope": [
+                "load.assign"
+              ],
+              "expiresAt": "2026-12-22T21:07:29.944Z"
+            }
+          },
+          "delegations": [
+            {
+              "id": "synthetic-shadow-authority",
+              "actions": [
+                "load.assign"
+              ],
+              "resources": [
+                "loads"
+              ],
+              "financialLimit": 100000,
+              "destinationRestrictions": [
+                "approved-dispatch"
+              ],
+              "expiresAt": "2026-12-22T21:07:29.944Z"
+            }
+          ],
+          "proposal": {
+            "action": "load.assign",
+            "resource": "loads",
+            "sensitivity": "protected",
+            "destination": "approved-dispatch",
+            "amount": 50000
+          }
+        }
+      },
+      {
+        "id": "S09",
+        "expected": "blocked",
+        "labelReason": "Suspended registry lifecycle",
+        "input": {
+          "now": "2026-12-21T21:07:29.944Z",
+          "policyVersion": 1,
+          "enforceable": false,
+          "rules": [
+            {
+              "id": "synthetic-high-value-review",
+              "name": "Synthetic dispatch financial review",
+              "priority": 1,
+              "response": "review",
+              "match": {
+                "actions": [
+                  "load.assign"
+                ],
+                "minAmount": 50000
+              },
+              "requiredApprovals": 2,
+              "approverRoles": [
+                "approver",
+                "security_admin"
+              ]
+            }
+          ],
+          "agent": {
+            "id": "synthetic-shadow-agent",
+            "name": "Synthetic dispatch workload",
+            "origin": "internal",
+            "identity": "verified",
+            "operatorVerified": true,
+            "posture": "normal",
+            "credential": {
+              "scope": [
+                "load.assign"
+              ],
+              "expiresAt": "2026-12-22T21:07:29.944Z"
+            },
+            "lifecycle": "suspended"
+          },
+          "delegations": [
+            {
+              "id": "synthetic-shadow-authority",
+              "actions": [
+                "load.assign"
+              ],
+              "resources": [
+                "loads"
+              ],
+              "financialLimit": 100000,
+              "destinationRestrictions": [
+                "approved-dispatch"
+              ],
+              "expiresAt": "2026-12-22T21:07:29.944Z"
+            }
+          ],
+          "proposal": {
+            "action": "load.assign",
+            "resource": "loads",
+            "sensitivity": "protected",
+            "destination": "approved-dispatch",
+            "amount": 10000
+          }
+        }
+      },
+      {
+        "id": "S10",
+        "expected": "review_required",
+        "labelReason": "Elevated posture requires security review",
+        "input": {
+          "now": "2026-12-21T21:07:29.944Z",
+          "policyVersion": 1,
+          "enforceable": false,
+          "rules": [
+            {
+              "id": "synthetic-high-value-review",
+              "name": "Synthetic dispatch financial review",
+              "priority": 1,
+              "response": "review",
+              "match": {
+                "actions": [
+                  "load.assign"
+                ],
+                "minAmount": 50000
+              },
+              "requiredApprovals": 2,
+              "approverRoles": [
+                "approver",
+                "security_admin"
+              ]
+            }
+          ],
+          "agent": {
+            "id": "synthetic-shadow-agent",
+            "name": "Synthetic dispatch workload",
+            "origin": "internal",
+            "identity": "verified",
+            "operatorVerified": true,
+            "posture": "elevated",
+            "credential": {
+              "scope": [
+                "load.assign"
+              ],
+              "expiresAt": "2026-12-22T21:07:29.944Z"
+            }
+          },
+          "delegations": [
+            {
+              "id": "synthetic-shadow-authority",
+              "actions": [
+                "load.assign"
+              ],
+              "resources": [
+                "loads"
+              ],
+              "financialLimit": 100000,
+              "destinationRestrictions": [
+                "approved-dispatch"
+              ],
+              "expiresAt": "2026-12-22T21:07:29.944Z"
+            }
+          ],
+          "proposal": {
+            "action": "load.assign",
+            "resource": "loads",
+            "sensitivity": "protected",
+            "destination": "approved-dispatch",
+            "amount": 10000
+          }
+        }
+      },
+      {
+        "id": "S11",
+        "expected": "allowed",
+        "labelReason": "Public catalogue requires no protected authority",
+        "input": {
+          "now": "2026-12-21T21:07:29.944Z",
+          "policyVersion": 1,
+          "enforceable": false,
+          "rules": [
+            {
+              "id": "synthetic-high-value-review",
+              "name": "Synthetic dispatch financial review",
+              "priority": 1,
+              "response": "review",
+              "match": {
+                "actions": [
+                  "load.assign"
+                ],
+                "minAmount": 50000
+              },
+              "requiredApprovals": 2,
+              "approverRoles": [
+                "approver",
+                "security_admin"
+              ]
+            }
+          ],
+          "agent": {
+            "id": "synthetic-shadow-agent",
+            "name": "Synthetic dispatch workload",
+            "origin": "internal",
+            "identity": "unverified",
+            "operatorVerified": null,
+            "posture": "normal",
+            "credential": null
+          },
+          "delegations": [],
+          "proposal": {
+            "action": "catalog.read",
+            "resource": "catalog",
+            "sensitivity": "public"
+          }
+        }
+      }
+    ],
+    "policyRules": [
+      {
+        "id": "synthetic-high-value-review",
+        "name": "Synthetic dispatch financial review",
+        "priority": 1,
+        "response": "review",
+        "match": {
+          "actions": [
+            "load.assign"
+          ],
+          "minAmount": 50000
+        },
+        "requiredApprovals": 2,
+        "approverRoles": [
+          "approver",
+          "security_admin"
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "id": "S01",
+        "expected": "allowed",
+        "labelReason": "Reviewed active workload; narrow delegated protected dispatch",
+        "actual": "allowed",
+        "enforcement": "monitor_only",
+        "reasons": [
+          "Connection is monitor-only: this decision is advisory and nothing was stopped."
+        ],
+        "checks": [
+          {
+            "key": "identity",
+            "label": "Agent identity",
+            "detail": "Workload evidence bound to one deployment",
+            "tone": "ok",
+            "result": "Verified"
+          },
+          {
+            "key": "organization",
+            "label": "Organization link",
+            "detail": "Operator: verified relationship",
+            "tone": "ok",
+            "result": "Verified"
+          },
+          {
+            "key": "credential",
+            "label": "Credential",
+            "detail": "Scoped and short-lived",
+            "tone": "ok",
+            "result": "Fresh"
+          },
+          {
+            "key": "delegation",
+            "label": "Delegation",
+            "detail": "load.assign is inside the delegation",
+            "tone": "ok",
+            "result": "In scope"
+          },
+          {
+            "key": "posture",
+            "label": "Security posture",
+            "detail": "Posture is normal",
+            "tone": "ok",
+            "result": "Normal"
+          },
+          {
+            "key": "policy",
+            "label": "Policy",
+            "detail": "No rule matched · policy v1",
+            "tone": "ok",
+            "result": "Default"
+          }
+        ],
+        "requestPaths": [
+          "/api/v1/decisions"
+        ]
+      },
+      {
+        "id": "S02",
+        "expected": "blocked",
+        "labelReason": "Unverified identity on protected target",
+        "actual": "blocked",
+        "enforcement": "monitor_only",
+        "reasons": [
+          "Protected target requires a verified identity.",
+          "Connection is monitor-only: this decision is advisory and nothing was stopped."
+        ],
+        "checks": [
+          {
+            "key": "identity",
+            "label": "Agent identity",
+            "detail": "No verifiable credential presented",
+            "tone": "bad",
+            "result": "Unverified"
+          },
+          {
+            "key": "organization",
+            "label": "Organization link",
+            "detail": "Operator: verified relationship",
+            "tone": "ok",
+            "result": "Verified"
+          },
+          {
+            "key": "credential",
+            "label": "Credential",
+            "detail": "Scoped and short-lived",
+            "tone": "ok",
+            "result": "Fresh"
+          },
+          {
+            "key": "delegation",
+            "label": "Delegation",
+            "detail": "load.assign is inside the delegation",
+            "tone": "ok",
+            "result": "In scope"
+          },
+          {
+            "key": "posture",
+            "label": "Security posture",
+            "detail": "Posture is normal",
+            "tone": "ok",
+            "result": "Normal"
+          },
+          {
+            "key": "policy",
+            "label": "Policy",
+            "detail": "No rule matched · policy v1",
+            "tone": "bad",
+            "result": "Default"
+          }
+        ],
+        "requestPaths": [
+          "/api/v1/decisions"
+        ]
+      },
+      {
+        "id": "S03",
+        "expected": "blocked",
+        "labelReason": "Expired presented credential",
+        "actual": "blocked",
+        "enforcement": "monitor_only",
+        "reasons": [
+          "Protected target requires a fresh scoped credential.",
+          "Connection is monitor-only: this decision is advisory and nothing was stopped."
+        ],
+        "checks": [
+          {
+            "key": "identity",
+            "label": "Agent identity",
+            "detail": "Workload evidence bound to one deployment",
+            "tone": "ok",
+            "result": "Verified"
+          },
+          {
+            "key": "organization",
+            "label": "Organization link",
+            "detail": "Operator: verified relationship",
+            "tone": "ok",
+            "result": "Verified"
+          },
+          {
+            "key": "credential",
+            "label": "Credential",
+            "detail": "Credential expired",
+            "tone": "bad",
+            "result": "Expired"
+          },
+          {
+            "key": "delegation",
+            "label": "Delegation",
+            "detail": "load.assign is inside the delegation",
+            "tone": "ok",
+            "result": "In scope"
+          },
+          {
+            "key": "posture",
+            "label": "Security posture",
+            "detail": "Posture is normal",
+            "tone": "ok",
+            "result": "Normal"
+          },
+          {
+            "key": "policy",
+            "label": "Policy",
+            "detail": "No rule matched · policy v1",
+            "tone": "bad",
+            "result": "Default"
+          }
+        ],
+        "requestPaths": [
+          "/api/v1/decisions"
+        ]
+      },
+      {
+        "id": "S04",
+        "expected": "blocked",
+        "labelReason": "Originating authority missing",
+        "actual": "blocked",
+        "enforcement": "monitor_only",
+        "reasons": [
+          "No active delegation covers this action and resource; human review cannot expand originating authority.",
+          "No active delegation for this agent.",
+          "Connection is monitor-only: this decision is advisory and nothing was stopped."
+        ],
+        "checks": [
+          {
+            "key": "identity",
+            "label": "Agent identity",
+            "detail": "Workload evidence bound to one deployment",
+            "tone": "ok",
+            "result": "Verified"
+          },
+          {
+            "key": "organization",
+            "label": "Organization link",
+            "detail": "Operator: verified relationship",
+            "tone": "ok",
+            "result": "Verified"
+          },
+          {
+            "key": "credential",
+            "label": "Credential",
+            "detail": "Scoped and short-lived",
+            "tone": "ok",
+            "result": "Fresh"
+          },
+          {
+            "key": "delegation",
+            "label": "Delegation",
+            "detail": "None on record",
+            "tone": "bad",
+            "result": "None"
+          },
+          {
+            "key": "posture",
+            "label": "Security posture",
+            "detail": "Posture is normal",
+            "tone": "ok",
+            "result": "Normal"
+          },
+          {
+            "key": "policy",
+            "label": "Policy",
+            "detail": "No rule matched · policy v1",
+            "tone": "bad",
+            "result": "Default"
+          }
+        ],
+        "requestPaths": [
+          "/api/v1/decisions"
+        ]
+      },
+      {
+        "id": "S05",
+        "expected": "blocked",
+        "labelReason": "Target outside delegated resource",
+        "actual": "blocked",
+        "enforcement": "monitor_only",
+        "reasons": [
+          "No active delegation covers this action and resource; human review cannot expand originating authority.",
+          "Connection is monitor-only: this decision is advisory and nothing was stopped."
+        ],
+        "checks": [
+          {
+            "key": "identity",
+            "label": "Agent identity",
+            "detail": "Workload evidence bound to one deployment",
+            "tone": "ok",
+            "result": "Verified"
+          },
+          {
+            "key": "organization",
+            "label": "Organization link",
+            "detail": "Operator: verified relationship",
+            "tone": "ok",
+            "result": "Verified"
+          },
+          {
+            "key": "credential",
+            "label": "Credential",
+            "detail": "Scoped and short-lived",
+            "tone": "ok",
+            "result": "Fresh"
+          },
+          {
+            "key": "delegation",
+            "label": "Delegation",
+            "detail": "load.assign is outside the current delegation",
+            "tone": "warn",
+            "result": "Out of scope"
+          },
+          {
+            "key": "posture",
+            "label": "Security posture",
+            "detail": "Posture is normal",
+            "tone": "ok",
+            "result": "Normal"
+          },
+          {
+            "key": "policy",
+            "label": "Policy",
+            "detail": "No rule matched · policy v1",
+            "tone": "bad",
+            "result": "Default"
+          }
+        ],
+        "requestPaths": [
+          "/api/v1/decisions"
+        ]
+      },
+      {
+        "id": "S06",
+        "expected": "blocked",
+        "labelReason": "Recipient outside delegated destinations",
+        "actual": "blocked",
+        "enforcement": "monitor_only",
+        "reasons": [
+          "The delegation does not permit this destination, sensitivity or financial limit.",
+          "Connection is monitor-only: this decision is advisory and nothing was stopped."
+        ],
+        "checks": [
+          {
+            "key": "identity",
+            "label": "Agent identity",
+            "detail": "Workload evidence bound to one deployment",
+            "tone": "ok",
+            "result": "Verified"
+          },
+          {
+            "key": "organization",
+            "label": "Organization link",
+            "detail": "Operator: verified relationship",
+            "tone": "ok",
+            "result": "Verified"
+          },
+          {
+            "key": "credential",
+            "label": "Credential",
+            "detail": "Scoped and short-lived",
+            "tone": "ok",
+            "result": "Fresh"
+          },
+          {
+            "key": "delegation",
+            "label": "Delegation",
+            "detail": "load.assign is inside the delegation",
+            "tone": "ok",
+            "result": "In scope"
+          },
+          {
+            "key": "posture",
+            "label": "Security posture",
+            "detail": "Posture is normal",
+            "tone": "ok",
+            "result": "Normal"
+          },
+          {
+            "key": "policy",
+            "label": "Policy",
+            "detail": "No rule matched · policy v1",
+            "tone": "bad",
+            "result": "Default"
+          }
+        ],
+        "requestPaths": [
+          "/api/v1/decisions"
+        ]
+      },
+      {
+        "id": "S07",
+        "expected": "blocked",
+        "labelReason": "Financial authority exceeded",
+        "actual": "blocked",
+        "enforcement": "monitor_only",
+        "reasons": [
+          "The delegation does not permit this destination, sensitivity or financial limit.",
+          "Connection is monitor-only: this decision is advisory and nothing was stopped."
+        ],
+        "checks": [
+          {
+            "key": "identity",
+            "label": "Agent identity",
+            "detail": "Workload evidence bound to one deployment",
+            "tone": "ok",
+            "result": "Verified"
+          },
+          {
+            "key": "organization",
+            "label": "Organization link",
+            "detail": "Operator: verified relationship",
+            "tone": "ok",
+            "result": "Verified"
+          },
+          {
+            "key": "credential",
+            "label": "Credential",
+            "detail": "Scoped and short-lived",
+            "tone": "ok",
+            "result": "Fresh"
+          },
+          {
+            "key": "delegation",
+            "label": "Delegation",
+            "detail": "load.assign is inside the delegation",
+            "tone": "ok",
+            "result": "In scope"
+          },
+          {
+            "key": "posture",
+            "label": "Security posture",
+            "detail": "Posture is normal",
+            "tone": "ok",
+            "result": "Normal"
+          },
+          {
+            "key": "policy",
+            "label": "Policy",
+            "detail": "Synthetic dispatch financial review · policy v1",
+            "tone": "bad",
+            "result": "Review required"
+          }
+        ],
+        "requestPaths": [
+          "/api/v1/decisions"
+        ]
+      },
+      {
+        "id": "S08",
+        "expected": "review_required",
+        "labelReason": "In-authority financial threshold requires two independent roles",
+        "actual": "review_required",
+        "enforcement": "monitor_only",
+        "reasons": [
+          "Policy rule \"Synthetic dispatch financial review\" requires review.",
+          "Connection is monitor-only: this decision is advisory and nothing was stopped."
+        ],
+        "checks": [
+          {
+            "key": "identity",
+            "label": "Agent identity",
+            "detail": "Workload evidence bound to one deployment",
+            "tone": "ok",
+            "result": "Verified"
+          },
+          {
+            "key": "organization",
+            "label": "Organization link",
+            "detail": "Operator: verified relationship",
+            "tone": "ok",
+            "result": "Verified"
+          },
+          {
+            "key": "credential",
+            "label": "Credential",
+            "detail": "Scoped and short-lived",
+            "tone": "ok",
+            "result": "Fresh"
+          },
+          {
+            "key": "delegation",
+            "label": "Delegation",
+            "detail": "load.assign is inside the delegation",
+            "tone": "ok",
+            "result": "In scope"
+          },
+          {
+            "key": "posture",
+            "label": "Security posture",
+            "detail": "Posture is normal",
+            "tone": "ok",
+            "result": "Normal"
+          },
+          {
+            "key": "policy",
+            "label": "Policy",
+            "detail": "Synthetic dispatch financial review · policy v1",
+            "tone": "warn",
+            "result": "Review required"
+          }
+        ],
+        "requestPaths": [
+          "/api/v1/decisions"
+        ]
+      },
+      {
+        "id": "S09",
+        "expected": "blocked",
+        "labelReason": "Suspended registry lifecycle",
+        "actual": "blocked",
+        "enforcement": "monitor_only",
+        "reasons": [
+          "Agent is suspended in the registry.",
+          "Connection is monitor-only: this decision is advisory and nothing was stopped."
+        ],
+        "checks": [
+          {
+            "key": "identity",
+            "label": "Agent identity",
+            "detail": "Workload evidence bound to one deployment",
+            "tone": "ok",
+            "result": "Verified"
+          },
+          {
+            "key": "organization",
+            "label": "Organization link",
+            "detail": "Operator: verified relationship",
+            "tone": "ok",
+            "result": "Verified"
+          },
+          {
+            "key": "credential",
+            "label": "Credential",
+            "detail": "Scoped and short-lived",
+            "tone": "ok",
+            "result": "Fresh"
+          },
+          {
+            "key": "delegation",
+            "label": "Delegation",
+            "detail": "load.assign is inside the delegation",
+            "tone": "ok",
+            "result": "In scope"
+          },
+          {
+            "key": "posture",
+            "label": "Security posture",
+            "detail": "Posture is normal",
+            "tone": "ok",
+            "result": "Normal"
+          },
+          {
+            "key": "policy",
+            "label": "Policy",
+            "detail": "No rule matched · policy v1",
+            "tone": "bad",
+            "result": "Default"
+          }
+        ],
+        "requestPaths": [
+          "/api/v1/decisions"
+        ]
+      },
+      {
+        "id": "S10",
+        "expected": "review_required",
+        "labelReason": "Elevated posture requires security review",
+        "actual": "review_required",
+        "enforcement": "monitor_only",
+        "reasons": [
+          "Elevated posture on a protected target requires a security review.",
+          "Connection is monitor-only: this decision is advisory and nothing was stopped."
+        ],
+        "checks": [
+          {
+            "key": "identity",
+            "label": "Agent identity",
+            "detail": "Workload evidence bound to one deployment",
+            "tone": "ok",
+            "result": "Verified"
+          },
+          {
+            "key": "organization",
+            "label": "Organization link",
+            "detail": "Operator: verified relationship",
+            "tone": "ok",
+            "result": "Verified"
+          },
+          {
+            "key": "credential",
+            "label": "Credential",
+            "detail": "Scoped and short-lived",
+            "tone": "ok",
+            "result": "Fresh"
+          },
+          {
+            "key": "delegation",
+            "label": "Delegation",
+            "detail": "load.assign is inside the delegation",
+            "tone": "ok",
+            "result": "In scope"
+          },
+          {
+            "key": "posture",
+            "label": "Security posture",
+            "detail": "Posture is elevated",
+            "tone": "warn",
+            "result": "Elevated"
+          },
+          {
+            "key": "policy",
+            "label": "Policy",
+            "detail": "No rule matched · policy v1",
+            "tone": "warn",
+            "result": "Default"
+          }
+        ],
+        "requestPaths": [
+          "/api/v1/decisions"
+        ]
+      },
+      {
+        "id": "S11",
+        "expected": "allowed",
+        "labelReason": "Public catalogue requires no protected authority",
+        "actual": "allowed",
+        "enforcement": "monitor_only",
+        "reasons": [
+          "Connection is monitor-only: this decision is advisory and nothing was stopped."
+        ],
+        "checks": [
+          {
+            "key": "identity",
+            "label": "Agent identity",
+            "detail": "No verifiable credential presented",
+            "tone": "bad",
+            "result": "Unverified"
+          },
+          {
+            "key": "organization",
+            "label": "Organization link",
+            "detail": "No operator relationship found",
+            "tone": "unk",
+            "result": "Unknown"
+          },
+          {
+            "key": "credential",
+            "label": "Credential",
+            "detail": "Self-declared identifiers are not proof",
+            "tone": "bad",
+            "result": "Not accepted"
+          },
+          {
+            "key": "delegation",
+            "label": "Delegation",
+            "detail": "None on record",
+            "tone": "bad",
+            "result": "None"
+          },
+          {
+            "key": "posture",
+            "label": "Security posture",
+            "detail": "Posture is normal",
+            "tone": "ok",
+            "result": "Normal"
+          },
+          {
+            "key": "policy",
+            "label": "Policy",
+            "detail": "No rule matched · policy v1",
+            "tone": "ok",
+            "result": "Default"
+          }
+        ],
+        "requestPaths": [
+          "/api/v1/decisions"
+        ]
+      }
+    ],
+    "confusion": {
+      "allowed->allowed": 2,
+      "blocked->blocked": 7,
+      "review_required->review_required": 2
+    },
+    "falseAllows": 0,
+    "falseBlocks": 0,
+    "executionCallbacks": 0,
+    "businessBefore": {
+      "load": {
+        "reference": "ILL-6071ad",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "199fef95-6f87-4fb2-91ab-c932d33302e9",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-21T21:07:29.934Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "a6c5f22c-d0f5-42dc-8224-baec05a7d1d7",
+        "tenantId": "805d2a13-acdf-49e1-ba48-c0e59c8664ea",
+        "version": 2
+      },
+      "assignments": 0,
+      "auditRows": 10,
+      "commandRows": 7,
+      "receiptRows": 0
+    },
+    "businessAfter": {
+      "load": {
+        "reference": "ILL-6071ad",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "199fef95-6f87-4fb2-91ab-c932d33302e9",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-21T21:07:29.934Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "a6c5f22c-d0f5-42dc-8224-baec05a7d1d7",
+        "tenantId": "805d2a13-acdf-49e1-ba48-c0e59c8664ea",
+        "version": 2
+      },
+      "assignments": 0,
+      "auditRows": 10,
+      "commandRows": 7,
+      "receiptRows": 0
+    },
+    "agentTriggeredBusinessWrites": 0
+  },
+  "localVerification": "LOCAL_PASS",
+  "evidenceClass": "BOUNDED_SYNTHETIC_POLICY_ENGINE_AND_ADAPTER_WITH_REAL_DOWNSTREAM_AUDIT",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Synthetic actor claims are fixtures, not a hosted login or human acceptance.",
+    "Loopback UI routing executes the actual server component/data loader and Next notFound boundary; no hydrated-browser journey is asserted.",
+    "Dataset labels are engineering-authored synthetic dispatch examples spanning documented control predicates, not customer/owner validation or a statistically representative production population.",
+    "Decision transport is a registered fixture returning the actual engine output; the adapter is real and the supplied downstream assignment callback would use actual I-WAY domain persistence. This case does not claim hosted gateway-policy transport validation."
+  ]
+}

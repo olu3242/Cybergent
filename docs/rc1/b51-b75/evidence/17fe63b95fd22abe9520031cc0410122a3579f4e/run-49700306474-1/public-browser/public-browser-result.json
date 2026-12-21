@@ -1,0 +1,31 @@
+{
+  "sourceRevision": "17fe63b95fd22abe9520031cc0410122a3579f4e",
+  "sourceDirty": false,
+  "startedAt": "2026-12-16T02:20:23.275Z",
+  "mode": "protected_preview",
+  "transport": "actual hydrated loopback Next production server; backend disabled; no actual Auth/MFA",
+  "views": [],
+  "readiness": null,
+  "complete": false,
+  "limitations": [
+    "Public pages and labeled client-side demonstration interaction only.",
+    "No sign-in submission, actual human/provider identity, workspace access or hosted enforcement is established.",
+    "Readiness is reported separately from application HTTP availability."
+  ],
+  "accessibilityFailure": {
+    "artifact": "landing-390-accessibility-failure.json",
+    "view": "landing",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "failure": "[{\"id\":\"scrollable-region-focusable\",\"nodes\":[[\".overflow-x-auto\"]]}]\n\n1 !== 0\n",
+  "cleanup": {
+    "browserPid": 4509,
+    "browserExitObserved": true,
+    "nextPid": 4493,
+    "nextExitObserved": true
+  },
+  "completedAt": "2026-12-16T02:20:29.285Z"
+}

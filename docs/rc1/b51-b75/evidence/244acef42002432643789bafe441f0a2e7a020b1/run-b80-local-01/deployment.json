@@ -1,0 +1,67 @@
+{
+  "source": "244acef42002432643789bafe441f0a2e7a020b1",
+  "branch": "b01-consolidated",
+  "repository": "olu3242/Cybergent",
+  "deployment": {
+    "teamId": "team_zNHlJbJHa4YZFwN4p9lcHzEH",
+    "projectId": "prj_wtRlB7v3EWRLMU8cOazlZuaaBh1X",
+    "name": "cybergents-staging",
+    "id": "dpl_BtKbboZSVatvH7TVpMnjqYWrUmT8",
+    "state": "READY",
+    "origin": "https://cybergents-staging-18i7nts5e-eduradiusllc.vercel.app",
+    "target": null,
+    "environment": "Preview",
+    "aliases": [
+      "cybergents-staging-git-b01-consolidated-eduradiusllc.vercel.app"
+    ],
+    "protection": {
+      "enabled": true,
+      "deploymentType": "all_except_custom_domains"
+    },
+    "createdAt": "2026-12-21T21:10:54.500Z",
+    "buildingAt": "2026-12-21T21:12:00.336Z",
+    "ready": "2026-12-21T21:13:25.194Z",
+    "buildMs": 84858,
+    "eventsExamined": 101,
+    "buildErrors": 0,
+    "buildMilestones": [
+      "✓ Compiled successfully in 17.1s",
+      "✓ Generating static pages (19/19)",
+      "Build Completed in /vercel/output [1m]",
+      "Deployment completed"
+    ]
+  },
+  "health": {
+    "status": 200,
+    "requestId": "iad1::iad1::b8bcb-1797887649811-33859982d1e0",
+    "body": {
+      "ok": true,
+      "application": "available",
+      "mode": "backend-configured",
+      "gatewayApi": true,
+      "backend": {
+        "status": "configured_unverified",
+        "verified": false
+      },
+      "hostedCertification": "UNVERIFIED",
+      "releaseDecision": "NO-GO",
+      "sourceRevision": "244acef42002432643789bafe441f0a2e7a020b1",
+      "time": "2026-12-21T21:14:10.458Z"
+    }
+  },
+  "access": "Authorized deployment-protection health read through Vercel. No application user session.",
+  "runtimeErrorScan": {
+    "scope": "Vercel project",
+    "since": "2026-12-21T21:13:26Z",
+    "until": "2026-12-21T21:33:30Z",
+    "noRuntimeErrorsReported": true
+  },
+  "browser": {
+    "status": "BLOCKED",
+    "detail": "Automatic review rejected a request for a temporary shareable access link. The native browser connection expired. No protected browser session was verified on this source."
+  },
+  "limits": [
+    "No new database or provider operation was performed. No production promotion.",
+    "Health confirms application availability only. Authenticated workspace, hosted worker and human acceptance remain open."
+  ]
+}

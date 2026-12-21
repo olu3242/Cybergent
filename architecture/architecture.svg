@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif" font-size="14">
+  <title id="t">Cybergents architecture</title>
+  <desc id="d">Operator console, identity and approval workflow feed a control plane. The agent runtime calls a tool adapter, which checks the control plane at action entry and then calls the dispatch system. Events flow to an evidence store and projections.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#14323B"/></marker>
+  </defs>
+  <rect width="900" height="520" fill="#EDF1EC"/>
+  <g fill="#FAFBF8" stroke="#14323B" stroke-width="1.5">
+    <rect x="40" y="40" width="200" height="56" rx="6"/>
+    <rect x="40" y="130" width="200" height="56" rx="6"/>
+    <rect x="350" y="85" width="220" height="90" rx="6" stroke="#1F6F78" stroke-width="3"/>
+    <rect x="40" y="300" width="200" height="56" rx="6"/>
+    <rect x="350" y="300" width="220" height="56" rx="6" stroke="#B7791F" stroke-width="3"/>
+    <rect x="660" y="300" width="200" height="56" rx="6"/>
+    <rect x="350" y="430" width="220" height="56" rx="6"/>
+    <rect x="660" y="430" width="200" height="56" rx="6"/>
+    <rect x="660" y="85" width="200" height="56" rx="6"/>
+  </g>
+  <g fill="#14323B" text-anchor="middle">
+    <text x="140" y="73">Operator console</text>
+    <text x="140" y="163">Identity and approval workflow</text>
+    <text x="460" y="122" font-weight="700">Control plane</text>
+    <text x="460" y="146" font-size="12">assignments, consent, approvals,</text>
+    <text x="460" y="162" font-size="12">policy, grants</text>
+    <text x="140" y="333">Agent runtime (GUARDIAN)</text>
+    <text x="460" y="326" font-weight="700">Tool adapter</text>
+    <text x="460" y="345" font-size="12">enforcement point</text>
+    <text x="760" y="333">Dispatch system</text>
+    <text x="460" y="463">Activity and evidence store</text>
+    <text x="760" y="463">Projections: live, timeline</text>
+    <text x="760" y="118">Notifications</text>
+  </g>
+  <g stroke="#14323B" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M240 68 L350 105"/>
+    <path d="M240 158 L350 150"/>
+    <path d="M240 328 L350 328"/>
+    <path d="M460 300 L460 175"/>
+    <path d="M570 328 L660 328"/>
+    <path d="M570 120 L660 113"/>
+    <path d="M760 356 L520 430"/>
+    <path d="M140 356 L360 440"/>
+    <path d="M460 175 C 600 260 620 380 540 430" />
+    <path d="M570 458 L660 458"/>
+  </g>
+  <g font-size="12" fill="#14323B">
+    <text x="262" y="296" >propose</text>
+    <text x="470" y="250">atomic check at action entry</text>
+    <text x="582" y="318">write (idempotent)</text>
+    <text x="600" y="400">independent evidence</text>
+    <text x="180" y="410">reported events</text>
+  </g>
+  <line x1="300" y1="260" x2="620" y2="260" stroke="#A8323E" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="300" y="250" font-size="12" fill="#A8323E">authorization boundary</text>
+</svg>

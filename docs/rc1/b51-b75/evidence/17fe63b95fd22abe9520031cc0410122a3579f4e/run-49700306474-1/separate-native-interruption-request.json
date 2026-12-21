@@ -1,0 +1,6 @@
+{
+  "pid": 12752,
+  "parent": 6408,
+  "command": "\"C:\\Users\\FinClarity\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.PowerShell_8wekyb3d8bbwe\\pwsh.exe\" -NoProfile -File .verification\\b51-b75\\run-check.ps1 -Name postgres -Check test:pg",
+  "reason": "Interrupt frozen17fe native run before remediating observed browser and permit defects"
+}

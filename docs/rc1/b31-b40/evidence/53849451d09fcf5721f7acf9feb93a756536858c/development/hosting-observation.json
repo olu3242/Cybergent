@@ -1,0 +1,66 @@
+{
+  "checkedAt": "2026-12-18T23:13:46.579Z",
+  "scope": "Existing protected deployment and project inventory. Candidate deployment deferred pending approved isolated database configuration.",
+  "project": {
+    "id": "prj_wtRlB7v3EWRLMU8cOazlZuaaBh1X",
+    "name": "cybergents-staging",
+    "ssoProtection": {
+      "enabled": true,
+      "deploymentType": "all_except_custom_domains"
+    }
+  },
+  "currentDeployment": {
+    "url": "cybergents-staging-6ev314x1q-eduradiusllc.vercel.app",
+    "id": "dpl_H9shXe6y1Nd9KFCAAB8ushTGnPze",
+    "target": null,
+    "state": "READY",
+    "sha": "4faa37e50e57996528208f29f88d9e537628aba8"
+  },
+  "health": {
+    "status": 200,
+    "body": {
+      "ok": true,
+      "application": "available",
+      "mode": "protected_preview",
+      "gatewayApi": false,
+      "backend": {
+        "status": "disabled",
+        "verified": false
+      },
+      "hostedCertification": "UNVERIFIED",
+      "releaseDecision": "NO-GO",
+      "sourceRevision": "4faa37e50e57996528208f29f88d9e537628aba8",
+      "time": "2026-12-18T23:13:46.579Z"
+    },
+    "origin": "https://cybergents-staging-6ev314x1q-eduradiusllc.vercel.app"
+  },
+  "environmentNames": [
+    "CG_DEPLOYMENT_MODE",
+    "NEXT_PUBLIC_CG_DEPLOYMENT_MODE",
+    "NEXT_PUBLIC_SITE_URL",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+    "NEXT_PUBLIC_SUPABASE_URL"
+  ],
+  "isolatedSupabase": {
+    "userSuppliedReference": "fnihmhirznwmvdvbmkbe",
+    "inventoryCounts": {
+      "Supabase": 2,
+      "OLU": 2,
+      "RelayGrid": 2,
+      "AssuraPay": 1
+    },
+    "identifiedInInventories": false,
+    "cliVisible": 5,
+    "cliMatched": 0,
+    "directOLUProjectRead": "permission denied",
+    "replacementApproved": false,
+    "actualProjectQuote": null
+  },
+  "effects": {
+    "projectCreated": false,
+    "dbMutation": false,
+    "vercelConfigurationChanged": false,
+    "newDeployment": false,
+    "modelCalls": 0
+  }
+}

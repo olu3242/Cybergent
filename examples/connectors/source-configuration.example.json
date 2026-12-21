@@ -1,0 +1,12 @@
+{
+  "classification": "Configuration shape only; placeholder IDs are not an installed source",
+  "operation": "configure",
+  "connectionId": "00000000-0000-4000-8000-000000000001",
+  "manifestId": "microsoft365",
+  "credentialRef": "DIRECTORY_READER",
+  "expectedTenant": "replace-with-approved-tenant-id",
+  "approvedScopes": ["Application.Read.All", "Organization.Read.All"],
+  "approvedUserIds": [],
+  "enabledUntil": "REPLACE_WITH_EXPLICIT_FUTURE_ISO_TIME_AT_MOST_30_DAYS",
+  "pollSeconds": 300
+}

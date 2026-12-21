@@ -1,0 +1,559 @@
+{
+  "candidate": "399a0bd9b65d0a51b2eee53d62bd188cf726fa86",
+  "previous_candidate": "b5429566ebaa7ac130bb34aa68e84692d4731a10",
+  "starting_register": "8d7df1c87bb2fd83016cfed0831687df8ef1af5e",
+  "target_recovery_evidence_commit": "38e0d1e9a465e7796461d6d81f7f233aee6087d1",
+  "compatible_iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "local_and_ci": {
+    "default": {
+      "passed": 814,
+      "failed": 0,
+      "skipped": 10
+    },
+    "native_postgres": {
+      "passed": 822,
+      "failed": 0,
+      "skipped": 2
+    },
+    "pinned_iway": {
+      "passed": 807,
+      "failed": 0,
+      "skipped": 0,
+      "environment": "independent CI checkout"
+    },
+    "checks": "Local lint, SDK, typecheck, build and database checks passed. Both CI jobs passed.",
+    "ci": [
+      {
+        "workflow": "ci",
+        "url": "https://github.com/olu3242/Cybergent/actions/runs/50425155855"
+      },
+      {
+        "workflow": "bounded browser assurance",
+        "url": "https://github.com/olu3242/Cybergent/actions/runs/50425156833"
+      }
+    ],
+    "atomic_rehearsal": {
+      "applied": 58,
+      "seconds": 7.293,
+      "starting_versions": 7,
+      "final_versions": 65,
+      "matching_sequential_app_catalog_sections": 1955,
+      "failed_first_attempt_rolled_back_to": 7,
+      "synthetic_checks_passed": 10,
+      "synthetic_checks_failed": 0
+    }
+  },
+  "staging_database": {
+    "approved_project": "fnihmhirznwmvdvbmkbe",
+    "approved_organization": "ckegzjkxjjmomzzcvvgo",
+    "pre_release": {
+      "source_checks": 11,
+      "differences": [],
+      "manifest_sha256": "a7b7bee981c04e0c4cba9338aae8a429d791a22b1a8e037d6e1a695ecbe5156a",
+      "observed_utc": "2026-12-19T01:37:29.5954362+00:00"
+    },
+    "cli_dry_run": {
+      "candidate": "399a0bd9b65d0a51b2eee53d62bd188cf726fa86",
+      "source_versions": 7,
+      "planned": 58,
+      "first": "20261204111848_gateway_resume.sql",
+      "last": "20261219014001_sequence_and_trigger_privileges.sql",
+      "writes": 0,
+      "checked_utc": "2026-12-19T01:30:07.5470758+00:00"
+    },
+    "release": {
+      "observedAt": "2026-12-19T01:40:57.4341454+00:00",
+      "project": "fnihmhirznwmvdvbmkbe",
+      "organization": "ckegzjkxjjmomzzcvvgo",
+      "candidate": "399a0bd9b65d0a51b2eee53d62bd188cf726fa86",
+      "payload": "616c1824a0f82f8fd8a5489432ebb246a00865aabfe84a01714797efcb6a107c",
+      "transportExit": 0,
+      "errorCategory": "none",
+      "observedLedger": "candidate_65",
+      "observedCount": 65,
+      "seconds": 14.065
+    },
+    "independent_readback": {
+      "stored_versions_and_names_matched": 65,
+      "stored_bodies_byte_exact": 61,
+      "historical_single_trailing_lf_differences": 4,
+      "historical_records_preserved": 7,
+      "invalid_app_constraints": 0,
+      "invalid_app_indexes": 0,
+      "denied_structural_privilege_checks": 1000,
+      "denied_counter_privilege_checks": 30,
+      "denied_callback_execute_checks": 12,
+      "service_usage_preserved": 5,
+      "installed_callbacks_preserved": 6,
+      "unresolved_creator_defaults": 0,
+      "low_privilege_app_tables_accessible_with_rls_off": 0,
+      "workflow_catalogue": 17,
+      "active_definitions": 16,
+      "matching_handler_bindings": 19,
+      "inactive_planned_workflow": "credential_hygiene",
+      "catalog_execution_proof": false,
+      "original_populated_managed_table_subsets_preserved": 6,
+      "source_sequence_states_unchanged": 4,
+      "sequence_advances_attributed_to_synthetic_fixture": 2,
+      "source_data_continuity": {
+        "originally_populated_tables_reconciled": 8,
+        "original_managed_data_table_subsets_preserved": 6,
+        "original_workflow_definition_rows": 3,
+        "original_workflow_definition_rows_unchanged": 2,
+        "original_workflow_definition_rows_with_rehearsed_migration_update": 1,
+        "synthetic_events_at_first_readback": 40,
+        "unexplained_differences": 0
+      }
+    },
+    "connection_sample": {
+      "observed_utc": "2026-12-19 02:02:49.277617+00",
+      "database_name": "postgres",
+      "server_version_num": 170012,
+      "database_size_bytes": 41637555,
+      "database_max_connections": 60,
+      "observed_database_backends": 8,
+      "explicitly_named_supavisor_sessions": 0,
+      "sampled_database_connections": 8,
+      "migration_versions": 65
+    },
+    "linked_pooler_configuration": {
+      "observed_utc": "2026-12-19T02:06:03.5248936+00:00",
+      "target_identity_confirmed": true,
+      "managed_pooler_host_validated": true,
+      "scoped_user_verified": true,
+      "session_mode_port": 5432,
+      "cli_linked_list_exit": 0,
+      "unique_expected_versions_listed": 65
+    }
+  },
+  "hosted_auth_postgrest": {
+    "started_utc": "2026-12-18T19:43:49.803279-06:00",
+    "finished_utc": "2026-12-18T19:44:03.363499-06:00",
+    "checks": {
+      "authenticated_project_and_release": true,
+      "issuer_confirmed_persona_a": true,
+      "issuer_confirmed_persona_b": true,
+      "persisted_workspace_a": true,
+      "owner_membership_a": true,
+      "idempotent_case_a": true,
+      "persisted_case_a": true,
+      "persisted_workspace_b": true,
+      "owner_membership_b": true,
+      "idempotent_case_b": true,
+      "persisted_case_b": true,
+      "rls_cross_tenant_denial_a": true,
+      "rls_cross_tenant_denial_b": true
+    },
+    "fixtures": {
+      "a": {
+        "id": "3ef2c9db-7fac-465b-b82f-a8e8431ef5fa",
+        "workspace": "64e63443-4e88-486d-85c1-a468b5c2384a",
+        "case": "e4ad527b-f5e1-46b9-9702-320b352b346a"
+      },
+      "b": {
+        "id": "cff7f934-59f5-4e1b-b00a-128d6543f28d",
+        "workspace": "2ff0f9f2-dc92-4853-acee-f316497a7082",
+        "case": "3f7f9270-44af-4fd1-af9c-ac774cd0556e"
+      }
+    },
+    "requests": [
+      {
+        "step": "synthetic_fixture_setup_a",
+        "status": 200,
+        "at_utc": "2026-12-18T19:43:56.865377-06:00",
+        "request_id": "01a28bf8-502c-7e82-9600-9eba2dde24bc"
+      },
+      {
+        "step": "password_signin_a",
+        "status": 200,
+        "at_utc": "2026-12-18T19:43:57.269313-06:00",
+        "request_id": "01a28bf8-5442-779b-8699-cf8dbd100207"
+      },
+      {
+        "step": "password_signin_a",
+        "status": 200,
+        "at_utc": "2026-12-18T19:43:57.407851-06:00",
+        "request_id": "01a28bf8-55d7-7804-ad19-fadd7cde8d9d"
+      },
+      {
+        "step": "synthetic_fixture_setup_b",
+        "status": 200,
+        "at_utc": "2026-12-18T19:43:57.774699-06:00",
+        "request_id": "01a28bf8-567d-7da7-a751-baf537a0caa3"
+      },
+      {
+        "step": "password_signin_b",
+        "status": 200,
+        "at_utc": "2026-12-18T19:43:58.165487-06:00",
+        "request_id": "01a28bf8-5810-795d-a4e5-269949e7d7ac"
+      },
+      {
+        "step": "password_signin_b",
+        "status": 200,
+        "at_utc": "2026-12-18T19:43:58.285864-06:00",
+        "request_id": "01a28bf8-5952-772f-8b4c-5c5990f493ad"
+      },
+      {
+        "step": "tenant_provision_a",
+        "status": 200,
+        "at_utc": "2026-12-18T19:43:58.868428-06:00",
+        "request_id": "01a28bf8-5a11-7584-b576-383865d7e320"
+      },
+      {
+        "step": "tenant_provision_a",
+        "status": 200,
+        "at_utc": "2026-12-18T19:43:59.140464-06:00",
+        "request_id": "01a28bf8-5c25-7c21-9b92-a283d2158528"
+      },
+      {
+        "step": "tenant_provision_a",
+        "status": 200,
+        "at_utc": "2026-12-18T19:43:59.43777-06:00",
+        "request_id": "01a28bf8-5d34-7e55-bd36-573e7cbbdf96"
+      },
+      {
+        "step": "tenant_provision_a",
+        "status": 200,
+        "at_utc": "2026-12-18T19:43:59.751845-06:00",
+        "request_id": "01a28bf8-5e60-72e8-8cbe-9a9a5e1f9aba"
+      },
+      {
+        "step": "support_idempotency_a",
+        "status": 200,
+        "at_utc": "2026-12-18T19:44:00.092985-06:00",
+        "request_id": "01a28bf8-5f8a-7d97-9699-0dd7a712ed30"
+      },
+      {
+        "step": "support_idempotency_a",
+        "status": 200,
+        "at_utc": "2026-12-18T19:44:00.443326-06:00",
+        "request_id": "01a28bf8-60e2-78a8-9ee5-a8a093848866"
+      },
+      {
+        "step": "support_idempotency_a",
+        "status": 200,
+        "at_utc": "2026-12-18T19:44:00.774404-06:00",
+        "request_id": "01a28bf8-6247-7c67-b1d7-fe19e8c0bcbc"
+      },
+      {
+        "step": "tenant_provision_b",
+        "status": 200,
+        "at_utc": "2026-12-18T19:44:01.033231-06:00",
+        "request_id": "01a28bf8-6382-7b86-8a76-79bad71788a2"
+      },
+      {
+        "step": "tenant_provision_b",
+        "status": 200,
+        "at_utc": "2026-12-18T19:44:01.201078-06:00",
+        "request_id": "01a28bf8-6486-7b08-a0f0-47142e66f481"
+      },
+      {
+        "step": "tenant_provision_b",
+        "status": 200,
+        "at_utc": "2026-12-18T19:44:01.479025-06:00",
+        "request_id": "01a28bf8-6538-74ba-b34d-1a15210967eb"
+      },
+      {
+        "step": "tenant_provision_b",
+        "status": 200,
+        "at_utc": "2026-12-18T19:44:01.753035-06:00",
+        "request_id": "01a28bf8-664a-77b8-89c2-ab23049a32f3"
+      },
+      {
+        "step": "support_idempotency_b",
+        "status": 200,
+        "at_utc": "2026-12-18T19:44:01.935884-06:00",
+        "request_id": "01a28bf8-6770-764b-895a-55d51f212d82"
+      },
+      {
+        "step": "support_idempotency_b",
+        "status": 200,
+        "at_utc": "2026-12-18T19:44:02.123919-06:00",
+        "request_id": "01a28bf8-6832-7cd8-addf-abf029f373b2"
+      },
+      {
+        "step": "support_idempotency_b",
+        "status": 200,
+        "at_utc": "2026-12-18T19:44:02.421312-06:00",
+        "request_id": "01a28bf8-68d7-7aae-b4e8-ec322a22272f"
+      },
+      {
+        "step": "cross_tenant_read_a",
+        "status": 200,
+        "at_utc": "2026-12-18T19:44:02.687323-06:00",
+        "request_id": "01a28bf8-69f1-7cca-b600-8a76b9a045e7"
+      },
+      {
+        "step": "cross_tenant_read_a",
+        "status": 200,
+        "at_utc": "2026-12-18T19:44:02.984346-06:00",
+        "request_id": "01a28bf8-6b0e-7661-91c5-7f05e3942a7d"
+      },
+      {
+        "step": "cross_tenant_read_b",
+        "status": 200,
+        "at_utc": "2026-12-18T19:44:03.203944-06:00",
+        "request_id": "01a28bf8-6c25-7664-9732-e6833c5a4646"
+      },
+      {
+        "step": "cross_tenant_read_b",
+        "status": 200,
+        "at_utc": "2026-12-18T19:44:03.362129-06:00",
+        "request_id": "01a28bf8-6d00-7893-b193-b7d2a2863c01"
+      }
+    ],
+    "private_receipt_sha256": "07ddd383d7a9c4757525d17eb28f47202c2c72a0ee6fca6d73886cc520bdf226"
+  },
+  "protection": {
+    "supplied_project_alias": {
+      "environment": "production",
+      "deployment": "dpl_DVePC4q6LrmaBSH2EEmAuxAbWft7",
+      "targeted_with_staging_changes": false
+    },
+    "supplied_older_preview": {
+      "deployment": "dpl_E4KiGJYXjNMEH7b2hSPmheqKXMdc",
+      "sha": "781bc3b56ff55f0999f27625c6b7d77be62db3a4",
+      "anonymous_health_status": 302
+    },
+    "application_branch": "b01-consolidated"
+  },
+  "hosted_scheduler": {
+    "old_bearer_preserved": true,
+    "rotation_performed": false,
+    "authenticated_tick_verified": false,
+    "unmet_dependency": "Approved ordinary machine ingress through deployment protection with a named method for authentication",
+    "workflow_execution": {
+      "verified_os_layers": 0,
+      "verified_scheduled_workflows": 0,
+      "verified_scheduled_bindings": 0,
+      "required_os_layers": 3,
+      "active_workflows": 16,
+      "configured_bindings": 19
+    },
+    "pg_cron_last_hour": [
+      {
+        "observed_utc": "2026-12-19 02:03:30.181377+00",
+        "pg_cron_job_id": 1,
+        "schedule_enabled": true,
+        "run_records_last_hour": 60,
+        "database_succeeded": 60,
+        "database_failed": 0,
+        "other_state": 0,
+        "latest_pg_start_utc": "2026-12-19 02:03:00.102181+00",
+        "latest_pg_end_utc": "2026-12-19 02:03:00.123608+00"
+      },
+      {
+        "observed_utc": "2026-12-19 02:03:30.181401+00",
+        "pg_cron_job_id": 2,
+        "schedule_enabled": true,
+        "run_records_last_hour": 60,
+        "database_succeeded": 60,
+        "database_failed": 0,
+        "other_state": 0,
+        "latest_pg_start_utc": "2026-12-19 02:03:00.09956+00",
+        "latest_pg_end_utc": "2026-12-19 02:03:00.113491+00"
+      }
+    ],
+    "pg_job_scope": "Database job status only; no verified application invocation or downstream delivery."
+  },
+  "native_iway_pilot": "No isolated Operations receiver or synthetic I-WAY tenant verified.",
+  "model_provider_calls": 0,
+  "purchased_resources": 0,
+  "provider_invoice_delta": "Unmeasured",
+  "t28": "Requires designated human execution",
+  "t32": "UNACCEPTED",
+  "vercel": {
+    "id": "dpl_ANmu8uaPL52wTy7qjVqm5ByLChsi",
+    "url": "cybergents-staging-q0t803mwz-eduradiusllc.vercel.app",
+    "ready_state": "READY",
+    "target": "preview",
+    "branch": "b01-consolidated",
+    "sha": "399a0bd9b65d0a51b2eee53d62bd188cf726fa86",
+    "branch_alias": "cybergents-staging-git-b01-consolidated-eduradiusllc.vercel.app",
+    "project_id": "prj_wtRlB7v3EWRLMU8cOazlZuaaBh1X",
+    "region": [
+      "iad1"
+    ],
+    "ready_at": "2026-12-19T01:50:46.252Z",
+    "build_ms": 71005,
+    "team_id": "team_zNHlJbJHa4YZFwN4p9lcHzEH",
+    "existing_team_plan": "hobby",
+    "environment": {
+      "scope": "preview",
+      "git_branch": "b01-consolidated",
+      "metadata_verified_count": 8,
+      "names": [
+        "NEXT_PUBLIC_SITE_URL",
+        "NEXT_PUBLIC_SUPABASE_URL",
+        "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+        "SUPABASE_SERVICE_ROLE_KEY",
+        "CG_HASH_PEPPER",
+        "CG_PASSPORT_SIGNING_KEYS",
+        "CG_DEPLOYMENT_MODE",
+        "NEXT_PUBLIC_CG_DEPLOYMENT_MODE"
+      ],
+      "rollback_values_in_private_custody": true
+    },
+    "anonymous_health": [
+      {
+        "host": "cybergents-staging-q0t803mwz-eduradiusllc.vercel.app",
+        "utc": "2026-12-19T01:54:21.277Z",
+        "status": 302,
+        "redirect_to": "vercel.com/sso-api",
+        "request_id": "cle1::x2l7p-1797645261449-892d06995d05"
+      },
+      {
+        "host": "cybergents-staging-git-b01-consolidated-eduradiusllc.vercel.app",
+        "utc": "2026-12-19T01:54:21.956Z",
+        "status": 302,
+        "redirect_to": "vercel.com/sso-api",
+        "request_id": "cle1::m4shj-1797645262132-56b1cff2898b"
+      }
+    ],
+    "authenticated_app_health_verified": false,
+    "auth_redirects": {
+      "artifact": "staging-auth-redirect-mfa-readback.json",
+      "previous_count": 0,
+      "verified_count": 4,
+      "allowed_hosts": [
+        "cybergents-staging-q0t803mwz-eduradiusllc.vercel.app",
+        "cybergents-staging-git-b01-consolidated-eduradiusllc.vercel.app"
+      ],
+      "purpose": "Exact callback and default workspace-login return; no wildcard target",
+      "only_changed_field": "auth.additional_redirect_urls"
+    }
+  },
+  "module_entry_probe": {
+    "artifact": "hosted-module-read-evidence.json",
+    "scope": "Authenticated, tenant-scoped direct Supabase backend",
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "mapped_domains": 9,
+    "fully_certified_modules": 0,
+    "fully_certified_domains": 0
+  },
+  "resource_observations": {
+    "protected_archive_ciphertext_bytes": 2028274,
+    "offline_restore_elapsed_seconds": 28.914,
+    "local_restore_memory_sample_mib": 127.5,
+    "deployment_build_seconds": 71.005,
+    "hosted_migration_seconds": 14.065,
+    "supabase_region": "us-east-1",
+    "provider_cost_delta_measured": false,
+    "rehearsal_container_final_state": "stopped with exit code 0; retained, network none, auto-remove disabled"
+  },
+  "hosted_mfa": {
+    "artifact": "hosted-synthetic-totp.json",
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "actual": "AAL1, real TOTP, provider-verified AAL2, factor removed, fresh AAL1, sessions signed out",
+    "designated_human_acceptance": false
+  },
+  "hosted_support": {
+    "artifact": "hosted-support-case-lifecycle.json",
+    "transitions_with_independent_readback": 5,
+    "requests": 15,
+    "final_revision": 6,
+    "installation_case": "resolved"
+  },
+  "hosted_personas": {
+    "artifact": "hosted-persona-operations.json",
+    "assertions_passed": 47,
+    "assertions_failed": 0,
+    "api_responses": 65,
+    "authorized_tenant_roles_exercised": [
+      "owner",
+      "auditor"
+    ],
+    "bounded_invites_revoked_before_acceptance": [
+      "security_admin",
+      "integration_admin",
+      "approver"
+    ],
+    "analyst_trial_grant": "denied",
+    "platform_admin_and_external_contact": "outside tenant owner provisioning",
+    "pending_invitations_at_postflight": 0,
+    "recipient_memberships_at_postflight": 0
+  },
+  "hosted_concurrent_tenant_reads": {
+    "artifact": "hosted-concurrent-tenant-reads.json",
+    "duration_seconds": 60.065,
+    "peak_concurrency": 2,
+    "own_case_reads": 12,
+    "cross_tenant_empty_reads": 12,
+    "errors": 0,
+    "isolation_failures": 0,
+    "latency_p50_ms": 179.67,
+    "latency_p95_ms": 327.77,
+    "remote_capacity_measured": false
+  },
+  "evidence_digests": {
+    "hosted-concurrent-tenant-reads.json": {
+      "git_sha256": "77bda90cefdad7c85d657097f8a689cd1441fffd03af9c127f24ea82ff0fef93",
+      "operational_copy_sha256": "77bda90cefdad7c85d657097f8a689cd1441fffd03af9c127f24ea82ff0fef93"
+    },
+    "hosted-module-read-evidence.json": {
+      "git_sha256": "99a7272cf75d9fc40a0a5c7c420bf3c7ba1cc5ad46591f305d1d4cb5c546b5bf",
+      "operational_copy_sha256": "99a7272cf75d9fc40a0a5c7c420bf3c7ba1cc5ad46591f305d1d4cb5c546b5bf"
+    },
+    "hosted-persona-operations.json": {
+      "git_sha256": "a91c8f57e76e6142c03ba4c13fca872401d699c656a119c0ab0e17427e51404f",
+      "operational_copy_sha256": "a91c8f57e76e6142c03ba4c13fca872401d699c656a119c0ab0e17427e51404f"
+    },
+    "hosted-support-case-lifecycle.json": {
+      "git_sha256": "770e65df0d428d73eba8797e628c50b0b2860781c5d10bc382eb26e50161e72b",
+      "operational_copy_sha256": "770e65df0d428d73eba8797e628c50b0b2860781c5d10bc382eb26e50161e72b"
+    },
+    "hosted-synthetic-totp.json": {
+      "git_sha256": "01e0cfad8dff269e82d685e1484586eb44335d3050f7aeba0c033f5d0995f11d",
+      "operational_copy_sha256": "01e0cfad8dff269e82d685e1484586eb44335d3050f7aeba0c033f5d0995f11d"
+    },
+    "staging-auth-redirect-mfa-readback.json": {
+      "git_sha256": "9bf6a932e739b33f872b85703235dce87dfc3d3d52589fd346fe4db368d5a2ef",
+      "operational_copy_sha256": "9bf6a932e739b33f872b85703235dce87dfc3d3d52589fd346fe4db368d5a2ef"
+    }
+  },
+  "acceptance": {
+    "complete_hosted": {
+      "b22": {
+        "pass": 0,
+        "whole_family_fail": 0,
+        "blocked": 22
+      },
+      "b40": {
+        "pass": 0,
+        "whole_family_fail": 0,
+        "blocked": 20
+      },
+      "b60": {
+        "pass": 0,
+        "whole_family_fail": 0,
+        "blocked": 20
+      },
+      "configuration_lifecycle": {
+        "pass": 0,
+        "whole_family_fail": 0,
+        "blocked": 11
+      }
+    },
+    "modules": {
+      "hosted_backend_entry_reads": 20,
+      "whole_module_local_e2e": 0,
+      "whole_module_hosted_e2e": 0,
+      "whole_module_human_accepted": 0,
+      "required": 20
+    },
+    "engine_domains": {
+      "mapped": 9,
+      "fully_certified": 0
+    },
+    "decisions": {
+      "isolated_staging": "GO for verified scope",
+      "full_hosted_certification": "NO-GO",
+      "controlled_pilot": "NO-GO",
+      "production": "NO-GO"
+    }
+  }
+}

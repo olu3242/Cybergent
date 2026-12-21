@@ -1,0 +1,57 @@
+{
+  "scope": "Hydrated scheduler observation on loopback with a synthetic snapshot and Playwright clock.",
+  "view": "desktop",
+  "width": 1440,
+  "height": 1000,
+  "snapshot": {
+    "observed_at": "2026-12-15T12:00:00Z",
+    "scheduler": {
+      "status": "healthy",
+      "stale_after_seconds": 180,
+      "last_started_at": "2026-12-15T11:59:00Z",
+      "last_finished_at": "2026-12-15T11:59:01Z",
+      "last_success_at": "2026-12-15T11:59:01Z",
+      "last_tick_status": "succeeded",
+      "notification_mode": "configured",
+      "limitations": []
+    },
+    "runtime": {
+      "queue_depth": 2,
+      "scheduled": 2,
+      "due": 2,
+      "leased": 0,
+      "expired_leases": 0,
+      "retries": 0,
+      "dead_letters": 0,
+      "oldest_due_at": "2026-12-15T11:59:55Z",
+      "oldest_lag_ms": 5000,
+      "approval_waiting": 0,
+      "oldest_waiting_at": null,
+      "last_run_duration_ms": 1000
+    },
+    "definitions": []
+  },
+  "scans": [
+    {
+      "state": "scheduler-recent",
+      "overflow": false,
+      "violations": [],
+      "incomplete": [],
+      "text": "Recent successful worker invocation"
+    },
+    {
+      "state": "scheduler-stale",
+      "overflow": false,
+      "violations": [],
+      "incomplete": [],
+      "text": "Worker evidence is stale\n\nCheck the last successful invocation and the scheduler before attempting recovery.\n2 due steps need review in this workspace. Check the queued workflows and their dependencies below."
+    },
+    {
+      "state": "scheduler-expired",
+      "overflow": false,
+      "violations": [],
+      "incomplete": [],
+      "text": "Snapshot expired\n\nRefresh this page to check current worker and queue state."
+    }
+  ]
+}

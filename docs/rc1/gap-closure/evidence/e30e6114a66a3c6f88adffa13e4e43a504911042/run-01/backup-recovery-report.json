@@ -1,0 +1,47 @@
+{
+  "measuredAt": "2026-12-15T03:43:20.536Z",
+  "environment": "isolated loopback PostgreSQL 18; synthetic data only",
+  "sourceDatabase": "cg_test_ac0b99d9ccec4d25a24af57225be5356",
+  "restoredDatabase": "cg_restore_f2ee2db515e04d889a7c2370b36391d2",
+  "backup": {
+    "format": "pg_dump custom, exported repeatable-read snapshot",
+    "bytes": 939837,
+    "durationMs": 626.6179999999995,
+    "snapshotObservedAt": "2026-12-15T03:43:17.722Z",
+    "archiveSha256": "041898e5796f532bc08420cc7bd8a04a32f739fb523d9e338654968614ed0746"
+  },
+  "recovery": {
+    "measuredRecoveryToFencedReviewMs": 1804.8988000000008,
+    "evidenceRowsRecovered": 50,
+    "hashChainAndRecomputedHashes": "passed",
+    "crossTenantRead": "denied",
+    "crossTenantEvidenceAccessLog": "denied",
+    "immutableEvidence": "passed",
+    "restoredAuthority": "fenced",
+    "assignmentStatus": "suspended",
+    "assignmentRunStatus": "reconciling",
+    "deploymentStatus": "revoked",
+    "assignmentAuthorizationGeneration": "3",
+    "oldCanonicalAssignmentIntentDeniedIndependentlyOfAgentHold": true,
+    "oldGatewayKeyDenied": true,
+    "originalArchivePreserved": true
+  },
+  "recoveryPoint": {
+    "probeCommitObservedAt": "2026-12-15T03:43:18.361Z",
+    "probeAbsentAfterRestore": true,
+    "observedSnapshotToProbeGapMs": 639,
+    "explanation": "Measured loss window for one deliberately post-snapshot commit. This is not a production RPO objective or a maximum loss guarantee."
+  },
+  "restoredFencing": {
+    "hold": true,
+    "archivedEpochAdvancedTo": "2",
+    "currentExternalEpoch": "not inferred from archive",
+    "automaticUnhold": false
+  },
+  "limitations": [
+    "Single local run and tiny synthetic database; network, geographic failover and hosted key restoration not exercised.",
+    "External business systems and in-flight mutations require independent reconciliation and current authenticated downstream hold readback before activation.",
+    "Restoration stays fenced; owner review and fresh identities, credentials, delegation, posture and connector verification are required.",
+    "No production service objectives are established by this rehearsal."
+  ]
+}

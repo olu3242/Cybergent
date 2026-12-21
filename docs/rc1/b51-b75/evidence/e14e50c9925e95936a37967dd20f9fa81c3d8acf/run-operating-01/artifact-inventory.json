@@ -1,0 +1,17 @@
+{
+  "source": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "recordedAt": "2026-12-16T03:28:10.946Z",
+  "baseDirectory": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-operating-01",
+  "classification": "FAILED historical offline analyzer on legitimate rescheduled/missing samples; no successful output",
+  "fileCount": 1,
+  "selfExcluded": true,
+  "hashEncoding": "Exact raw bytes; no normalization",
+  "artifacts": [
+    {
+      "file": "failed-analysis.json",
+      "bytes": 685,
+      "sha256": "3a519838c0d01bcd1c8fc7bf91b7a181ae33514157756db2225b68cb79e947e4"
+    }
+  ]
+}

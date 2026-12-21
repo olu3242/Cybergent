@@ -1,0 +1,12 @@
+{
+  "name": "test:recovery",
+  "command": "npm run test:recovery",
+  "cybergentsSha": "4fa9ca4788fd1df1629185fb8fa0a846e47f015d",
+  "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "startedAt": "2026-12-16T02:29:05.1814554Z",
+  "finishedAt": "2026-12-16T02:29:31.1782876Z",
+  "exitCode": 0,
+  "maxWorkers": 1,
+  "log": ".verification/b51-b75/4fa9ca4788fd1df1629185fb8fa0a846e47f015d-run-01/recovery.log",
+  "backend": "PostgreSQL18 loopback55439"
+}

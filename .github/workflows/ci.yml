@@ -6,10 +6,64 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cybergents
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: cybergents_test
+          POSTGRES_PASSWORD: synthetic_ci_only
+          POSTGRES_DB: postgres
+        ports: [5432:5432]
+        options: --health-cmd "pg_isready -U cybergents_test" --health-interval 5s --health-timeout 5s --health-retries 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: cybergents
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      # The upstream tree contains historical gitlinks without .gitmodules entries.
+      # Fetch the exact public commit without credentials or recursive submodule cleanup.
+      - name: Fetch pinned I-WAY integration
+        working-directory: ${{ github.workspace }}
+        run: |
+          git init iway-integration
+          git -C iway-integration fetch --depth=1 https://github.com/olu3242/I-WAY.git 9e5b44d4773c8cc8d347018cb82ff783a5ba12a1
+          git -C iway-integration checkout --detach FETCH_HEAD
+          test "$(git -C iway-integration rev-parse HEAD)" = "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1"
       - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            cybergents/package-lock.json
+            iway-integration/package-lock.json
       - run: npm ci
+        working-directory: iway-integration
+      - run: npm run verify
+        working-directory: iway-integration
+      - run: npm ci
+      - run: node -e "require('node:fs').accessSync('../iway-integration/server/operations-cybergents.mjs')"
       - run: npm run lint
       - run: npm run verify   # typecheck, unit tests, DB migration tests (PGlite), production build
+      - run: npm run test:pg
+        env:
+          CG_TEST_DATABASE_URL: postgresql://cybergents_test:synthetic_ci_only@127.0.0.1:5432/postgres
+      - name: Install Chromium for the hydrated operator check
+        run: npx playwright install --with-deps chromium
+      - name: Hydrated desktop and mobile workspace settings
+        run: npx vitest run tests/workspace-settings-browser.e2e.test.ts --maxWorkers=1
+        env:
+          CG_SETTINGS_BROWSER: "1"
+          CG_TEST_DATABASE_URL: postgresql://cybergents_test:synthetic_ci_only@127.0.0.1:5432/postgres
+      - run: npm run verify:report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: local-verification-results
+          include-hidden-files: true
+          path: |
+            cybergents/.verification/*.json
+            cybergents/.verification/settings-browser/**
+            cybergents/docs/evidence/verification-summary.json

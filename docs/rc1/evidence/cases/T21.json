@@ -1,0 +1,211 @@
+{
+  "caseId": "T21",
+  "description": "Conflicting source replay and forbidden operational metadata",
+  "recordedAt": "2026-12-15T02:43:08.707Z",
+  "environment": "isolated loopback PostgreSQL plus actual I-WAY SQLite/HTTP; synthetic records only",
+  "backend": "real PostgreSQL",
+  "sourceRevision": "572a50ca3d80f2371165d9785782645bf1d07fdc",
+  "iwayRevision": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "actors": [
+    {
+      "id": "90000000-0000-4000-8000-000000000001",
+      "role": "synthetic owner/approver with fixture Auth/MFA claims"
+    },
+    {
+      "id": "90000000-0000-4000-8000-000000000002",
+      "role": "distinct synthetic security reviewer with fixture Auth/MFA claims"
+    }
+  ],
+  "prerequisites": [
+    "actual I-WAY session/CSRF",
+    "reviewed workload/deployment",
+    "authorized immutable assignment/run",
+    "current authenticated telemetry/posture",
+    "synthetic-only consent applicability explicitly reviewed"
+  ],
+  "steps": [
+    "Accept an authenticated source event",
+    "Replay its source key with conflicting permissions",
+    "Submit forbidden access_token metadata",
+    "Read durable observation and compare exact stored rows"
+  ],
+  "expected": "Conflict and forbidden fields refused; original observation unchanged",
+  "actual": {
+    "agentId": "0f53d204-dae1-4c2e-8365-002ef1fa8af2",
+    "stableId": "RC1-T21-06dba89d",
+    "assignmentId": "36f8e3e1-1013-47d6-92b5-f5fbd2ba699e",
+    "assignmentRevision": 1,
+    "assignmentRunId": "a2eea63f-ba64-46ff-bfcf-348eea188a31",
+    "deploymentId": "575979c4-766c-4e2a-bae0-709f407f7a8a",
+    "conflictStatus": 409,
+    "forbiddenStatus": 422,
+    "before": [
+      {
+        "data": {
+          "id": "20312821-592e-4eee-8b39-e269370ddf9f",
+          "name": "I-WAY bound workload",
+          "owner": "6b77c5bf-a7e6-4729-bfae-7e8ec8f39433",
+          "tools": [
+            "load.assign"
+          ],
+          "origin": "internal",
+          "payload": {
+            "name": "I-WAY bound workload",
+            "owner": "6b77c5bf-a7e6-4729-bfae-7e8ec8f39433",
+            "tools": [
+              "load.assign"
+            ],
+            "origin": "internal",
+            "payload": {},
+            "stable_id": "RC1-T21-06dba89d",
+            "confidence": "high",
+            "observed_at": "2026-12-15T02:40:00.000Z",
+            "permissions": [
+              "load:view",
+              "load:dispatch",
+              "load:validate"
+            ],
+            "idempotency_key": "iway-RC1-T21-06dba89d-5991008"
+          },
+          "stable_id": "RC1-T21-06dba89d",
+          "confidence": "high",
+          "created_at": "2026-12-14T20:43:08.492836-06:00",
+          "observed_at": "2026-12-14T20:40:00-06:00",
+          "permissions": [
+            "load:view",
+            "load:dispatch",
+            "load:validate"
+          ],
+          "workspace_id": "b8766d3a-86d7-4c88-a28f-54fd53782d3d",
+          "connection_id": "2cfde906-c249-4d95-890f-f04a87b54ea0",
+          "idempotency_key": "iway-RC1-T21-06dba89d-5991008"
+        }
+      },
+      {
+        "data": {
+          "id": "bd653f37-ab41-4eeb-b805-8d51f42c75c5",
+          "name": "Synthetic conflict source",
+          "owner": "6b77c5bf-a7e6-4729-bfae-7e8ec8f39433",
+          "tools": [
+            "load.assign"
+          ],
+          "origin": "internal",
+          "payload": {
+            "name": "Synthetic conflict source",
+            "owner": "6b77c5bf-a7e6-4729-bfae-7e8ec8f39433",
+            "tools": [
+              "load.assign"
+            ],
+            "origin": "internal",
+            "payload": {},
+            "stable_id": "RC1-T21-06dba89d",
+            "confidence": "high",
+            "observed_at": "2026-12-15T02:43:08.586Z",
+            "permissions": [
+              "load:dispatch"
+            ],
+            "idempotency_key": "rc1-conflict-653ec0cc-18e6-41e2-90ec-1b752a225c42"
+          },
+          "stable_id": "RC1-T21-06dba89d",
+          "confidence": "high",
+          "created_at": "2026-12-14T20:43:08.594271-06:00",
+          "observed_at": "2026-12-14T20:43:08.586-06:00",
+          "permissions": [
+            "load:dispatch"
+          ],
+          "workspace_id": "b8766d3a-86d7-4c88-a28f-54fd53782d3d",
+          "connection_id": "2cfde906-c249-4d95-890f-f04a87b54ea0",
+          "idempotency_key": "rc1-conflict-653ec0cc-18e6-41e2-90ec-1b752a225c42"
+        }
+      }
+    ],
+    "after": [
+      {
+        "data": {
+          "id": "20312821-592e-4eee-8b39-e269370ddf9f",
+          "name": "I-WAY bound workload",
+          "owner": "6b77c5bf-a7e6-4729-bfae-7e8ec8f39433",
+          "tools": [
+            "load.assign"
+          ],
+          "origin": "internal",
+          "payload": {
+            "name": "I-WAY bound workload",
+            "owner": "6b77c5bf-a7e6-4729-bfae-7e8ec8f39433",
+            "tools": [
+              "load.assign"
+            ],
+            "origin": "internal",
+            "payload": {},
+            "stable_id": "RC1-T21-06dba89d",
+            "confidence": "high",
+            "observed_at": "2026-12-15T02:40:00.000Z",
+            "permissions": [
+              "load:view",
+              "load:dispatch",
+              "load:validate"
+            ],
+            "idempotency_key": "iway-RC1-T21-06dba89d-5991008"
+          },
+          "stable_id": "RC1-T21-06dba89d",
+          "confidence": "high",
+          "created_at": "2026-12-14T20:43:08.492836-06:00",
+          "observed_at": "2026-12-14T20:40:00-06:00",
+          "permissions": [
+            "load:view",
+            "load:dispatch",
+            "load:validate"
+          ],
+          "workspace_id": "b8766d3a-86d7-4c88-a28f-54fd53782d3d",
+          "connection_id": "2cfde906-c249-4d95-890f-f04a87b54ea0",
+          "idempotency_key": "iway-RC1-T21-06dba89d-5991008"
+        }
+      },
+      {
+        "data": {
+          "id": "bd653f37-ab41-4eeb-b805-8d51f42c75c5",
+          "name": "Synthetic conflict source",
+          "owner": "6b77c5bf-a7e6-4729-bfae-7e8ec8f39433",
+          "tools": [
+            "load.assign"
+          ],
+          "origin": "internal",
+          "payload": {
+            "name": "Synthetic conflict source",
+            "owner": "6b77c5bf-a7e6-4729-bfae-7e8ec8f39433",
+            "tools": [
+              "load.assign"
+            ],
+            "origin": "internal",
+            "payload": {},
+            "stable_id": "RC1-T21-06dba89d",
+            "confidence": "high",
+            "observed_at": "2026-12-15T02:43:08.586Z",
+            "permissions": [
+              "load:dispatch"
+            ],
+            "idempotency_key": "rc1-conflict-653ec0cc-18e6-41e2-90ec-1b752a225c42"
+          },
+          "stable_id": "RC1-T21-06dba89d",
+          "confidence": "high",
+          "created_at": "2026-12-14T20:43:08.594271-06:00",
+          "observed_at": "2026-12-14T20:43:08.586-06:00",
+          "permissions": [
+            "load:dispatch"
+          ],
+          "workspace_id": "b8766d3a-86d7-4c88-a28f-54fd53782d3d",
+          "connection_id": "2cfde906-c249-4d95-890f-f04a87b54ea0",
+          "idempotency_key": "rc1-conflict-653ec0cc-18e6-41e2-90ec-1b752a225c42"
+        }
+      }
+    ]
+  },
+  "localVerification": "LOCAL_PASS",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Supabase HTTP transport and human Auth/MFA are controlled fixtures; SQL, API-key authentication, gateway routes and SQLite effects are real.",
+    "Concurrent HTTP uses one test SQL transport pool; separate PostgreSQL concurrency regressions use eight independent sessions.",
+    "Local case verification does not establish hosted, external independent or human acceptance."
+  ]
+}

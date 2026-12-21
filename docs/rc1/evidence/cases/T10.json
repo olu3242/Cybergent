@@ -1,0 +1,394 @@
+{
+  "caseId": "T10",
+  "description": "Use an expired delegate or one who violates separation of duties",
+  "recordedAt": "2026-12-15T02:43:22.199Z",
+  "environment": "isolated migrated SQL with actual PostgreSQL roles/functions and synthetic records; no I-WAY mutation invoked by this case",
+  "backend": "real PostgreSQL",
+  "sourceRevision": "572a50ca3d80f2371165d9785782645bf1d07fdc",
+  "iwayRevision": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "actors": [
+    {
+      "id": "99000000-0000-4000-8000-000000000001",
+      "role": "synthetic workspace/accountable owner"
+    },
+    {
+      "id": "99000000-0000-4000-8000-000000000002",
+      "role": "synthetic originating approver/security role"
+    },
+    {
+      "id": "99000000-0000-4000-8000-000000000003",
+      "role": "distinct synthetic security approver"
+    },
+    {
+      "id": "99000000-0000-4000-8000-000000000004",
+      "role": "synthetic analyst delegated for exact review"
+    },
+    {
+      "id": "99000000-0000-4000-8000-000000000005",
+      "role": "synthetic consenting subject"
+    }
+  ],
+  "prerequisites": [
+    "Fresh fixture Auth/MFA claims for authorized user RPCs",
+    "Actual connection-bound key, registered business-agent credential/delegation and authenticated telemetry",
+    "Immutable reviewed deployment/assignment/run through existing public RPCs",
+    "Current assessment through existing Workflow OS",
+    "Original conditions and refusal traces asserted before capture"
+  ],
+  "steps": [
+    "Create exact-action delegated reviewer authority using actual eligible user RPCs",
+    "Shift isolated delegation expiry before voting and record denial",
+    "Record a valid delegated vote then reject its originating principal in another slot",
+    "Expire a separately approved delegation before final admission and verify no attempt"
+  ],
+  "expected": "Approval does not count; delegation reason recorded",
+  "actual": {
+    "workspace": "63d09267-ec8d-466a-8789-0a7f39b0622c",
+    "controlledClock": "Only isolated delegation expires_at fields shifted; actual SQL now/eligibility functions executed",
+    "authorities": [
+      {
+        "id": "3fb855a0-8b62-455a-a170-f71633ee2a3d",
+        "principal_id": "99000000-0000-4000-8000-000000000002",
+        "delegate_id": "99000000-0000-4000-8000-000000000004",
+        "slot_role": "approver",
+        "action": "load.assign",
+        "request_id": "eb84c86d-e5ff-47c5-bcc4-6dfcd856e8f5",
+        "expires_at": "2026-12-15T02:43:20.115Z",
+        "revoked_at": null
+      },
+      {
+        "id": "41b34dd2-2e07-4f05-abb3-42737b1dc844",
+        "principal_id": "99000000-0000-4000-8000-000000000002",
+        "delegate_id": "99000000-0000-4000-8000-000000000004",
+        "slot_role": "approver",
+        "action": "load.assign",
+        "request_id": "ac50cbf1-21b1-4aff-8866-93e8b07888eb",
+        "expires_at": "2026-12-15T02:53:21.415Z",
+        "revoked_at": null
+      },
+      {
+        "id": "7584b72b-2b99-41a4-ae9e-76e19e5e2ed8",
+        "principal_id": "99000000-0000-4000-8000-000000000002",
+        "delegate_id": "99000000-0000-4000-8000-000000000004",
+        "slot_role": "approver",
+        "action": "load.assign",
+        "request_id": "dd276c46-5313-4e7b-8bb2-3e14d4d61cd5",
+        "expires_at": "2026-12-15T02:43:20.904Z",
+        "revoked_at": null
+      }
+    ],
+    "delegationEvents": [
+      {
+        "id": "86",
+        "type": "admin.delegation.granted",
+        "subject_id": "b73f406b-0c8c-4631-8b43-2fa25c41e24e",
+        "summary": "Delegation granted · RC1-T10-BUSINESS · load.assign"
+      },
+      {
+        "id": "111",
+        "type": "approval.authority.delegated",
+        "subject_id": "3fb855a0-8b62-455a-a170-f71633ee2a3d",
+        "summary": "Scoped approval authority delegated"
+      },
+      {
+        "id": "113",
+        "type": "approval.authority.delegated",
+        "subject_id": "41b34dd2-2e07-4f05-abb3-42737b1dc844",
+        "summary": "Scoped approval authority delegated"
+      },
+      {
+        "id": "116",
+        "type": "approval.authority.delegated",
+        "subject_id": "7584b72b-2b99-41a4-ae9e-76e19e5e2ed8",
+        "summary": "Scoped approval authority delegated"
+      }
+    ],
+    "refusalTrace": [
+      {
+        "label": "expired delegate cannot vote",
+        "code": "42501",
+        "message": "you do not hold the approver role here"
+      },
+      {
+        "label": "originating authority cannot count twice",
+        "code": "23505",
+        "message": "duplicate key value violates unique constraint \"approval_independent_authority\""
+      },
+      {
+        "label": "delegation expires before final admission",
+        "code": "P0001",
+        "message": "approvals no longer current"
+      }
+    ],
+    "expiredReview": {
+      "request": {
+        "id": "eb84c86d-e5ff-47c5-bcc4-6dfcd856e8f5",
+        "ref": "REQ-101",
+        "status": "on_hold",
+        "outcome": "review_required",
+        "binding_hash": "51037fb0f0d9fb38ea90e8a125d53894ee91fc34d9b5ab0d1d62c923001e411e",
+        "required_approvals": 2,
+        "expires_at": "2026-12-15T03:13:21.086Z",
+        "consent_receipt_ids": [],
+        "reasons": []
+      },
+      "votes": [],
+      "events": [
+        {
+          "id": "110",
+          "type": "decision.made",
+          "actor_id": "4ced7c78-a060-4abe-a434-255a6a110458",
+          "subject_id": "eb84c86d-e5ff-47c5-bcc4-6dfcd856e8f5",
+          "summary": "RC1-T10-BUSINESS requested load.assign",
+          "occurred_at": "2026-12-15T02:43:21.086Z"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "27",
+          "source": "Protected route decision",
+          "assurance": "verified",
+          "payload": {
+            "checks": [
+              {
+                "key": "assignment",
+                "tone": "ok",
+                "label": "Governed assignment scope",
+                "detail": "Exact authorized assignment revision and deployment scope checked",
+                "result": "Scoped"
+              },
+              {
+                "key": "consent",
+                "tone": "ok",
+                "label": "Consent applicability and scope",
+                "detail": "inapplicable",
+                "result": "Covered by reviewed basis"
+              }
+            ],
+            "binding_hash": "51037fb0f0d9fb38ea90e8a125d53894ee91fc34d9b5ab0d1d62c923001e411e",
+            "policy_version": 1
+          },
+          "recorded_at": "2026-12-15T02:43:21.086Z"
+        }
+      ]
+    },
+    "separationReview": {
+      "request": {
+        "id": "ac50cbf1-21b1-4aff-8866-93e8b07888eb",
+        "ref": "REQ-102",
+        "status": "on_hold",
+        "outcome": "review_required",
+        "binding_hash": "51037fb0f0d9fb38ea90e8a125d53894ee91fc34d9b5ab0d1d62c923001e411e",
+        "required_approvals": 2,
+        "expires_at": "2026-12-15T03:13:21.309Z",
+        "consent_receipt_ids": [],
+        "reasons": []
+      },
+      "votes": [
+        {
+          "id": "5e37566c-bdda-433c-beb4-cb37b0804976",
+          "approver_id": "99000000-0000-4000-8000-000000000004",
+          "slot_role": "approver",
+          "decision": "approve",
+          "authority_principal_id": "99000000-0000-4000-8000-000000000002",
+          "authority_delegation_id": "41b34dd2-2e07-4f05-abb3-42737b1dc844",
+          "mfa_verified_at": "2026-12-15T02:42:51.000Z"
+        }
+      ],
+      "events": [
+        {
+          "id": "112",
+          "type": "decision.made",
+          "actor_id": "4ced7c78-a060-4abe-a434-255a6a110458",
+          "subject_id": "ac50cbf1-21b1-4aff-8866-93e8b07888eb",
+          "summary": "RC1-T10-BUSINESS requested load.assign",
+          "occurred_at": "2026-12-15T02:43:21.309Z"
+        },
+        {
+          "id": "114",
+          "type": "approval.cast",
+          "actor_id": "99000000-0000-4000-8000-000000000004",
+          "subject_id": "ac50cbf1-21b1-4aff-8866-93e8b07888eb",
+          "summary": "REQ-102 · approver approved",
+          "occurred_at": "2026-12-15T02:43:21.434Z"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "28",
+          "source": "Protected route decision",
+          "assurance": "verified",
+          "payload": {
+            "checks": [
+              {
+                "key": "assignment",
+                "tone": "ok",
+                "label": "Governed assignment scope",
+                "detail": "Exact authorized assignment revision and deployment scope checked",
+                "result": "Scoped"
+              },
+              {
+                "key": "consent",
+                "tone": "ok",
+                "label": "Consent applicability and scope",
+                "detail": "inapplicable",
+                "result": "Covered by reviewed basis"
+              }
+            ],
+            "binding_hash": "51037fb0f0d9fb38ea90e8a125d53894ee91fc34d9b5ab0d1d62c923001e411e",
+            "policy_version": 1
+          },
+          "recorded_at": "2026-12-15T02:43:21.309Z"
+        },
+        {
+          "id": "29",
+          "source": "Approval record",
+          "assurance": "verified",
+          "payload": {
+            "slot": "approver",
+            "status": "on_hold",
+            "decision": "approve",
+            "required": 2,
+            "approvals": 1,
+            "emergency": null,
+            "mfa_verified_at": "2026-12-14T20:42:51-06:00",
+            "authority_principal": "99000000-0000-4000-8000-000000000002",
+            "authority_delegation": "41b34dd2-2e07-4f05-abb3-42737b1dc844"
+          },
+          "recorded_at": "2026-12-15T02:43:21.434Z"
+        }
+      ]
+    },
+    "approvedThenExpired": {
+      "request": {
+        "id": "dd276c46-5313-4e7b-8bb2-3e14d4d61cd5",
+        "ref": "REQ-103",
+        "status": "approved",
+        "outcome": "review_required",
+        "binding_hash": "51037fb0f0d9fb38ea90e8a125d53894ee91fc34d9b5ab0d1d62c923001e411e",
+        "required_approvals": 2,
+        "expires_at": "2026-12-15T03:13:21.729Z",
+        "consent_receipt_ids": [],
+        "reasons": []
+      },
+      "votes": [
+        {
+          "id": "0e236670-b893-410f-bcee-b402b923ea77",
+          "approver_id": "99000000-0000-4000-8000-000000000004",
+          "slot_role": "approver",
+          "decision": "approve",
+          "authority_principal_id": "99000000-0000-4000-8000-000000000002",
+          "authority_delegation_id": "7584b72b-2b99-41a4-ae9e-76e19e5e2ed8",
+          "mfa_verified_at": "2026-12-15T02:42:51.000Z"
+        },
+        {
+          "id": "fd5b676c-854e-4e15-ae1e-22964ee7154b",
+          "approver_id": "99000000-0000-4000-8000-000000000003",
+          "slot_role": "security_admin",
+          "decision": "approve",
+          "authority_principal_id": "99000000-0000-4000-8000-000000000003",
+          "authority_delegation_id": null,
+          "mfa_verified_at": "2026-12-15T02:42:51.000Z"
+        }
+      ],
+      "events": [
+        {
+          "id": "115",
+          "type": "decision.made",
+          "actor_id": "4ced7c78-a060-4abe-a434-255a6a110458",
+          "subject_id": "dd276c46-5313-4e7b-8bb2-3e14d4d61cd5",
+          "summary": "RC1-T10-BUSINESS requested load.assign",
+          "occurred_at": "2026-12-15T02:43:21.729Z"
+        },
+        {
+          "id": "117",
+          "type": "approval.cast",
+          "actor_id": "99000000-0000-4000-8000-000000000004",
+          "subject_id": "dd276c46-5313-4e7b-8bb2-3e14d4d61cd5",
+          "summary": "REQ-103 · approver approved",
+          "occurred_at": "2026-12-15T02:43:21.866Z"
+        },
+        {
+          "id": "118",
+          "type": "request.approved",
+          "actor_id": "99000000-0000-4000-8000-000000000003",
+          "subject_id": "dd276c46-5313-4e7b-8bb2-3e14d4d61cd5",
+          "summary": "REQ-103 · security_admin approved",
+          "occurred_at": "2026-12-15T02:43:21.887Z"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "30",
+          "source": "Protected route decision",
+          "assurance": "verified",
+          "payload": {
+            "checks": [
+              {
+                "key": "assignment",
+                "tone": "ok",
+                "label": "Governed assignment scope",
+                "detail": "Exact authorized assignment revision and deployment scope checked",
+                "result": "Scoped"
+              },
+              {
+                "key": "consent",
+                "tone": "ok",
+                "label": "Consent applicability and scope",
+                "detail": "inapplicable",
+                "result": "Covered by reviewed basis"
+              }
+            ],
+            "binding_hash": "51037fb0f0d9fb38ea90e8a125d53894ee91fc34d9b5ab0d1d62c923001e411e",
+            "policy_version": 1
+          },
+          "recorded_at": "2026-12-15T02:43:21.729Z"
+        },
+        {
+          "id": "31",
+          "source": "Approval record",
+          "assurance": "verified",
+          "payload": {
+            "slot": "approver",
+            "status": "on_hold",
+            "decision": "approve",
+            "required": 2,
+            "approvals": 1,
+            "emergency": null,
+            "mfa_verified_at": "2026-12-14T20:42:51-06:00",
+            "authority_principal": "99000000-0000-4000-8000-000000000002",
+            "authority_delegation": "7584b72b-2b99-41a4-ae9e-76e19e5e2ed8"
+          },
+          "recorded_at": "2026-12-15T02:43:21.866Z"
+        },
+        {
+          "id": "32",
+          "source": "Approval record",
+          "assurance": "verified",
+          "payload": {
+            "slot": "security_admin",
+            "status": "approved",
+            "decision": "approve",
+            "required": 2,
+            "approvals": 2,
+            "emergency": null,
+            "mfa_verified_at": "2026-12-14T20:42:51-06:00",
+            "authority_principal": "99000000-0000-4000-8000-000000000003",
+            "authority_delegation": null
+          },
+          "recorded_at": "2026-12-15T02:43:21.887Z"
+        }
+      ]
+    },
+    "attempts": 0
+  },
+  "localVerification": "LOCAL_PASS",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Auth/MFA identities are fixtures, not real human acceptance.",
+    "This case checks actual SQL authorization and persisted state; it does not claim an independently observed I-WAY business effect.",
+    "Expiration branches explicitly shift only isolated fixture deadlines and invoke the actual expiry checks; elapsed waiting time is not measured.",
+    "Capture is emitted only after all case predicates pass; original Evidence_Log review and release dispositions remain separate."
+  ]
+}

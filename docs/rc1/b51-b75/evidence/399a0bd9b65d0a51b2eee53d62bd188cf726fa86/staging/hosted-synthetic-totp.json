@@ -1,0 +1,100 @@
+{
+  "environment": "protected staging",
+  "candidate": "399a0bd9b65d0a51b2eee53d62bd188cf726fa86",
+  "project": "fnihmhirznwmvdvbmkbe",
+  "organization": "ckegzjkxjjmomzzcvvgo",
+  "scope": "Disposable tenant-A owner synthetic TOTP lifecycle",
+  "started_utc": "2026-12-19T01:59:13.815Z",
+  "completed_utc": "2026-12-19T02:02:29.354Z",
+  "status": "PASSED",
+  "passed": 9,
+  "failed": 0,
+  "skipped": 0,
+  "checks": {
+    "issuer_confirmed_fixture_a_aal1": true,
+    "fixture_factor_set_initially_empty": true,
+    "factor_enrollment_identified": true,
+    "issuer_challenge_received": true,
+    "issuer_confirmed_fixture_a_aal2": true,
+    "only_new_verified_totp_factor": true,
+    "prior_factor_set_fully_restored": true,
+    "clean_fresh_session_aal1": true,
+    "temporary_sessions_signed_out": true
+  },
+  "requests": [
+    {
+      "step": "sign_in_fixture_a",
+      "http_status": 200,
+      "observed_utc": "2026-12-19T01:59:25.387Z",
+      "provider_request_id": "01a28c06-7d2d-7232-b0fc-76cceb103f31"
+    },
+    {
+      "step": "confirm_aal1_fixture",
+      "http_status": 200,
+      "observed_utc": "2026-12-19T01:59:25.509Z",
+      "provider_request_id": "01a28c06-7f0d-7b0b-bdde-3bc95ec0a4c9"
+    },
+    {
+      "step": "enroll_disposable_totp",
+      "http_status": 200,
+      "observed_utc": "2026-12-19T01:59:25.932Z",
+      "provider_request_id": "01a28c06-7f86-743a-b3bc-1be5d0764148"
+    },
+    {
+      "step": "request_totp_challenge",
+      "http_status": 200,
+      "observed_utc": "2026-12-19T01:59:26.098Z",
+      "provider_request_id": "01a28c06-8147-7b8d-9e96-bb90a074494b"
+    },
+    {
+      "step": "verify_totp_challenge",
+      "http_status": 200,
+      "observed_utc": "2026-12-19T01:59:30.423Z",
+      "provider_request_id": "01a28c06-9224-7c40-b397-305f7cd27fad"
+    },
+    {
+      "step": "verify_upgraded_session_with_issuer",
+      "http_status": 200,
+      "observed_utc": "2026-12-19T01:59:30.562Z",
+      "provider_request_id": "01a28c06-92ba-7f55-b127-379891552ba6"
+    },
+    {
+      "step": "remove_only_enrolled_fixture_factor",
+      "http_status": 200,
+      "observed_utc": "2026-12-19T02:02:28.579Z",
+      "provider_request_id": "01a28c09-49ca-73e3-82ef-bee66a79adad"
+    },
+    {
+      "step": "prove_factor_removed",
+      "http_status": 200,
+      "observed_utc": "2026-12-19T02:02:28.721Z",
+      "provider_request_id": "01a28c09-4a9e-7516-8eba-d0d3b0406818"
+    },
+    {
+      "step": "fresh_sign_in_after_cleanup",
+      "http_status": 200,
+      "observed_utc": "2026-12-19T02:02:28.963Z",
+      "provider_request_id": "01a28c09-4b42-79cb-a610-17e004a85f2d"
+    },
+    {
+      "step": "confirm_clean_aal1_with_issuer",
+      "http_status": 200,
+      "observed_utc": "2026-12-19T02:02:29.084Z",
+      "provider_request_id": "01a28c09-4c17-75cf-8a92-58508b675846"
+    },
+    {
+      "step": "sign_out_created_session_only",
+      "http_status": 204,
+      "observed_utc": "2026-12-19T02:02:29.219Z",
+      "provider_request_id": "01a28c09-4c91-7ef9-8ffb-ecdd0958523f"
+    },
+    {
+      "step": "sign_out_created_session_only",
+      "http_status": 204,
+      "observed_utc": "2026-12-19T02:02:29.352Z",
+      "provider_request_id": "01a28c09-4d26-789e-836e-fb943c186562"
+    }
+  ],
+  "role_check_release_received": true,
+  "human_acceptance": "T28 remains separate."
+}

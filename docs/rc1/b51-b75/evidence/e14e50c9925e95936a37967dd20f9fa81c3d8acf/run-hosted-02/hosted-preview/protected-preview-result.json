@@ -1,0 +1,374 @@
+{
+  "type": "authorized-protected-preview-browser-verification",
+  "expectedSource": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+  "deploymentId": "dpl_BQM7PGkZnUG4N7Gyyw8TD3E694Db",
+  "origin": "https://cybergents-staging-9el6lkwtl-eduradiusllc.vercel.app",
+  "startedAt": "2026-12-16T03:15:29.486Z",
+  "complete": true,
+  "status": "PASSED",
+  "views": [
+    {
+      "name": "landing",
+      "path": "/",
+      "status": 200,
+      "text": "Cybergents",
+      "observedStatus": 200,
+      "url": "https://cybergents-staging-9el6lkwtl-eduradiusllc.vercel.app/",
+      "fonts": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "observations": [
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 1050
+          },
+          "reveals": {
+            "observed": 54,
+            "settled": 54
+          },
+          "horizontalOverflow": false,
+          "axeViolations": 0,
+          "axePasses": 29,
+          "axeIncomplete": 1,
+          "screenshot": "landing.png",
+          "sha256": "a9095199fff4f9b1526fb5f1eb1c71c2f1c507f60123e63eec03bb52a53d30c8"
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "reveals": {
+            "observed": 54,
+            "settled": 54
+          },
+          "horizontalOverflow": false,
+          "axeViolations": 0,
+          "axePasses": 28,
+          "axeIncomplete": 1,
+          "screenshot": "landing-mobile.png",
+          "sha256": "67cfc061091ad671651cf8fb249b7f29c2cedae224dd07b8e214a58ffc1ee0ad"
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "sign-in",
+      "path": "/login",
+      "status": 200,
+      "text": "Sign in to your workspace",
+      "observedStatus": 200,
+      "url": "https://cybergents-staging-9el6lkwtl-eduradiusllc.vercel.app/login",
+      "fonts": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "observations": [
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 1050
+          },
+          "reveals": {
+            "observed": 0,
+            "settled": 0
+          },
+          "horizontalOverflow": false,
+          "axeViolations": 0,
+          "axePasses": 17,
+          "axeIncomplete": 1,
+          "screenshot": "sign-in.png",
+          "sha256": "9ee0dbbdb301a347574c8985c51d2aac7c83e820d7c14d3815a53b854e7396c3"
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "reveals": {
+            "observed": 0,
+            "settled": 0
+          },
+          "horizontalOverflow": false,
+          "axeViolations": 0,
+          "axePasses": 17,
+          "axeIncomplete": 1,
+          "screenshot": "sign-in-mobile.png",
+          "sha256": "8b6916d3969a4d5cf07ac3e5fadc88ed83350a25d5fc25c4b02647222b946aea"
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "onboarding-unavailable",
+      "path": "/onboarding",
+      "status": 200,
+      "text": "protected preview",
+      "observedStatus": 200,
+      "url": "https://cybergents-staging-9el6lkwtl-eduradiusllc.vercel.app/onboarding",
+      "fonts": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "observations": [
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 1050
+          },
+          "reveals": {
+            "observed": 0,
+            "settled": 0
+          },
+          "horizontalOverflow": false,
+          "axeViolations": 0,
+          "axePasses": 17,
+          "axeIncomplete": 1,
+          "screenshot": "onboarding-unavailable.png",
+          "sha256": "9d1e24b07b974970c15d784144f2e250fb9344adb265868491b4fc497cab35c5"
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "reveals": {
+            "observed": 0,
+            "settled": 0
+          },
+          "horizontalOverflow": false,
+          "axeViolations": 0,
+          "axePasses": 17,
+          "axeIncomplete": 1,
+          "screenshot": "onboarding-unavailable-mobile.png",
+          "sha256": "f6591a6eaf9ba4dabf54ec637ecb6c2f4de0378e8c6388c2bddc50f40511d42e"
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "demo-overview",
+      "path": "/w/demo/overview",
+      "status": 200,
+      "text": "Sample data",
+      "observedStatus": 200,
+      "url": "https://cybergents-staging-9el6lkwtl-eduradiusllc.vercel.app/w/demo/overview",
+      "fonts": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "observations": [
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 1050
+          },
+          "reveals": {
+            "observed": 0,
+            "settled": 0
+          },
+          "horizontalOverflow": false,
+          "axeViolations": 0,
+          "axePasses": 29,
+          "axeIncomplete": 2,
+          "screenshot": "demo-overview.png",
+          "sha256": "c5871ca293ae61b209c752baa3754c8e4c0186874fe8d9647d2cbde945f48975"
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "reveals": {
+            "observed": 0,
+            "settled": 0
+          },
+          "horizontalOverflow": false,
+          "axeViolations": 0,
+          "axePasses": 28,
+          "axeIncomplete": 1,
+          "screenshot": "demo-overview-mobile.png",
+          "sha256": "c86788df5225af2feffb9ab6937343604584a998febf901430509c65a05f9ec1"
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "not-found",
+      "path": "/b51-intentionally-missing",
+      "status": 404,
+      "text": "Nothing here, or nothing you can see.",
+      "observedStatus": 404,
+      "url": "https://cybergents-staging-9el6lkwtl-eduradiusllc.vercel.app/b51-intentionally-missing",
+      "fonts": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "observations": [
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 1050
+          },
+          "reveals": {
+            "observed": 0,
+            "settled": 0
+          },
+          "horizontalOverflow": false,
+          "axeViolations": 0,
+          "axePasses": 17,
+          "axeIncomplete": 0,
+          "screenshot": "not-found.png",
+          "sha256": "2778b59f8fe223c7eed8d42fff8f154eecfd292865afc2c6b4260b9e087ba83b"
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "reveals": {
+            "observed": 0,
+            "settled": 0
+          },
+          "horizontalOverflow": false,
+          "axeViolations": 0,
+          "axePasses": 17,
+          "axeIncomplete": 0,
+          "screenshot": "not-found-mobile.png",
+          "sha256": "e007463d7c7fc7b8c74264abafa162271fca0551635fc8867290ff38388d690c"
+        }
+      ],
+      "pageErrors": []
+    }
+  ],
+  "readiness": {
+    "status": 200,
+    "application": "available",
+    "mode": "protected_preview",
+    "backend": {
+      "status": "disabled",
+      "verified": false
+    },
+    "gatewayApi": false,
+    "releaseDecision": "NO-GO",
+    "sourceRevision": "e14e50c9925e95936a37967dd20f9fa81c3d8acf"
+  },
+  "networkIsolation": {
+    "enforced": true,
+    "blockedOrigins": [
+      "https://vercel.live/"
+    ],
+    "blockedRequestCount": 7
+  },
+  "limitations": [
+    "Temporary deployment-protection sharing is not application authentication or human MFA.",
+    "Protected preview backend is disabled; demonstration records are samples.",
+    "No email, payment, actual customer submission, hosted enforcement or T28/T32 acceptance is established."
+  ],
+  "expectedDeploymentSource": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+  "actualVerifierSource": "67d4a3aee93eb64b4b96a7b1930cfe52a08b70cb",
+  "applicationRuntimeByteIdentical": true,
+  "reviewedHarnessDelta": [
+    {
+      "path": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-hosted-01/anonymous-sso-probe-02.json",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-hosted-01/anonymous-sso-probe.json",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-hosted-01/artifact-inventory.json",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-hosted-01/hosted-preview/protected-preview-failure.json",
+      "kind": "documentation"
+    },
+    {
+      "path": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-hosted-01/hosted-preview/protected-preview-result.json",
+      "kind": "documentation"
+    },
+    {
+      "path": "scripts/summarize-verification.mjs",
+      "kind": "verifier_harness"
+    },
+    {
+      "path": "scripts/verify-protected-preview.d.mts",
+      "kind": "verifier_harness"
+    },
+    {
+      "path": "scripts/verify-protected-preview.mjs",
+      "kind": "verifier_harness"
+    },
+    {
+      "path": "tests/protected-preview-verifier.test.ts",
+      "kind": "verifier_harness"
+    }
+  ],
+  "sourceDirty": false,
+  "protection": {
+    "anonymousHttpStatus": 302,
+    "barrierObserved": true,
+    "barrierKind": "vercel_sso_redirect",
+    "redirectOrigin": "https://vercel.com",
+    "redirectPath": "/sso-api",
+    "targetOrigin": "https://cybergents-staging-9el6lkwtl-eduradiusllc.vercel.app",
+    "sharedHttpStatus": 200
+  },
+  "unauthorizedWorkspace": {
+    "requestedPath": "/w/b51-unauthorized/overview",
+    "finalPath": "/login",
+    "redirectObserved": true,
+    "applicationAuthentication": false
+  },
+  "disabledMutationRoutes": [
+    {
+      "path": "/api/internal/reliability",
+      "status": 503,
+      "code": "PREVIEW_BACKEND_DISABLED"
+    },
+    {
+      "path": "/api/v1/decisions",
+      "status": 503,
+      "code": "PREVIEW_BACKEND_DISABLED"
+    }
+  ],
+  "cleanup": {
+    "ownedBrowserPid": 29080,
+    "browserExitObserved": true
+  },
+  "completedAt": "2026-12-16T03:15:53.587Z"
+}

@@ -4,9 +4,11 @@ import { Button } from "@/components/ui/button";
 
 const field = "min-h-11 w-full rounded-xl border border-line bg-surface/80 px-3.5 py-2.5 text-ink placeholder:text-ink-faint focus:border-accent focus:outline-none";
 
-export function EarlyAccessForm({ contactEmail }: { contactEmail: string }) {
+export function EarlyAccessForm({ contactEmail, previewRestricted = false }: { contactEmail: string; previewRestricted?: boolean }) {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [msg, setMsg] = useState("");
+
+  if (previewRestricted) return <div className="glass-strong p-6 md:p-8"><p className="text-ink-muted">Early access requests are disabled on this protected preview. Explore the sample workspace to review the experience.</p></div>;
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
