@@ -1,3 +1,8 @@
+export function previewReadiness(health: unknown, expectedSource: string, expectedBackend?: "disabled"|"configured_unverified"): {
+  status: number; application: "available"; mode: "protected_preview"|"backend-configured";
+  backend: {status: "disabled"|"configured_unverified"; verified: false};
+  gatewayApi: boolean; hostedCertification: "UNVERIFIED"; releaseDecision: "NO-GO"; sourceRevision: string;
+};
 export type ProtectionObservation = {
  anonymousHttpStatus:number;
  barrierObserved:boolean;

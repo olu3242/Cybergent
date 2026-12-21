@@ -246,6 +246,39 @@ async function reassessAfterFinalAudit(){
  b21B50Fixture.phases.push({phase:"final signed audit, fresh reassessment and recorded next unattended cycle",finalAudit,before,requestedRevision:requested.revision,assessment,httpSchedulerDispatch:dispatch,currentProtection:current.current.state,retainedConformance:retainedProofs,nextScheduled,nextAssessmentEligibility:assessment.posture_valid_until,scope:"An unchanged reassessment advances the current assessment revision without widening authority or replacing current conformance proof. Future scheduled rows and normal posture expiry eligibility are recorded; future execution is not claimed. No manual drain or clock override."});
 }
 
+// This runs only inside the disposable SQL harness. A single statement keeps the
+// footprint and counters on the same snapshot and never exports row payloads.
+async function readTenantSnapshot(workspaceId:string){
+ const footprint=["agents","events","evidence","workflow_runs","workflow_steps"].map(table=>
+  `select '${table}' as name,count(*) as rows,coalesce(sum(octet_length(to_jsonb(t)::text)),0) as bytes
+   from public.${table} t where workspace_id=$1`).join(" union all ");
+ const snapshot=await one(`
+  select jsonb_build_object(
+   'workspaceId',w.id,'createdAt',w.created_at,'observedAt',statement_timestamp(),
+   'decisions',(select count(*) from public.service_usage where workspace_id=w.id and metric='decision'),
+   'protectedActions',(select count(*) from public.service_usage where workspace_id=w.id and metric='protected_action'),
+   'configuredConnections',(select count(*) from public.connections where workspace_id=w.id),
+   'connectorSyncReceipts',(select count(*) from public.connector_sync_receipts where workspace_id=w.id),
+   'stepClaims',(select count(*) from app.reliability_tick_steps where workspace_id=w.id),
+   'ticksWithClaims',(select count(distinct tick_id) from app.reliability_tick_steps where workspace_id=w.id),
+   'acceptedNotices',(select count(*) from app.notification_deliveries d join public.notifications n on n.id=d.notification_id
+      where n.workspace_id=w.id and d.status='delivered' and d.provider_id is not null),
+   'supportCases',(select count(*) from public.customer_support_cases where workspace_id=w.id)
+  ) || (select jsonb_build_object(
+   'fixtureCallRecords',count(*) filter(where transport='controlled_fixture'),
+   'providerCallRecords',count(*) filter(where transport='provider_transport'),
+   'unsettledCalls',count(*) filter(where status in ('reserved','uncertain')),
+   'heldCostMicros',coalesce(sum(max_cost_micros) filter(where status in ('reserved','uncertain')),0),
+   'reportedTokens',coalesce(sum((usage->>'input_tokens')::bigint+(usage->>'output_tokens')::bigint),0),
+   'reportedCostMicros',coalesce(sum((usage->>'cost_micros')::bigint),0)
+  ) from app.workforce_provider_calls where workspace_id=w.id) as usage,
+  (select jsonb_agg(jsonb_build_object('table',name,'rows',rows,'logicalJsonBytes',bytes) order by name) from (${footprint}) t) as tables
+  from public.workspaces w where w.id=$1`,[workspaceId]);
+ const tenantUsage=snapshot.usage;
+ return {tenantUsage,tenantFootprint:{workspaceId,observedAt:tenantUsage.observedAt,tables:snapshot.tables,
+  scope:"Five workspace tables measured as logical JSON. Shared pages, indexes, TOAST, Auth and cloud billing are excluded."}};
+}
+
 describe.skipIf(!available)("B50 synthetic SMB onboarding and two-application governed service",()=>{
  it("runs scoped onboarding, signed initial audit, business mutations and acknowledged containment through actual HTTP scheduler ticks",async()=>{
   const phases:any[]=[],startedAt=new Date().toISOString(),started=performance.now();await setupLedger();
@@ -280,6 +313,13 @@ describe.skipIf(!available)("B50 synthetic SMB onboarding and two-application go
   await reassessAfterFinalAudit();
   const protectedSetup=renderActualPage(await SetupPage({params:Promise.resolve({workspace:SLUG})}));expect(protectedSetup).toContain("Protection verified locally");pages.push({name:"locally-verified-setup",html:protectedSetup,requiredText:["Protection verified locally","T32 remains unaccepted"]});
   await until("notification acceptance",async()=>mailReceipts.size,v=>v>0);await stop();
+  const snapshot=await readTenantSnapshot(ws);
+  expect(snapshot.tenantUsage).toMatchObject({workspaceId:ws,providerCallRecords:0});
+  expect(snapshot.tenantUsage.decisions).toBeGreaterThan(0);
+  expect(snapshot.tenantUsage.stepClaims).toBeGreaterThan(0);
+  expect(snapshot.tenantUsage.configuredConnections).toBeGreaterThanOrEqual(2);
+  expect(snapshot.tenantUsage.acceptedNotices).toBeGreaterThan(0);
+  expect(snapshot.tenantFootprint.tables).toHaveLength(5);
   if(process.env.CG_CAPTURE_B21_B50==="1"){
    const root=resolve(import.meta.dirname,".."),source=execFileSync("git",["rev-parse","HEAD"],{cwd:root,encoding:"utf8"}).trim(),iwaySource=execFileSync("git",["rev-parse","HEAD"],{cwd:iwayRoot,encoding:"utf8"}).trim();
    if(process.env.CG_EXPECTED_SOURCE&&source!==process.env.CG_EXPECTED_SOURCE)throw new Error("Actual checkout differs from requested browser source");
@@ -293,8 +333,7 @@ describe.skipIf(!available)("B50 synthetic SMB onboarding and two-application go
    const containmentTimings=(await query("select id,local_block_at,connector_ack_at,case when connector_ack_at>=local_block_at then extract(epoch from(connector_ack_at-local_block_at))*1000 end ack_latency_ms from public.incidents where workspace_id=$1 order by opened_at limit 100",[ws])).rows;
    const deliveries=(await query("select d.id,n.created_at queued_at from app.notification_deliveries d join public.notifications n on n.id=d.notification_id where n.workspace_id=$1",[ws])).rows;
    const notificationTimings=[...mailReceipts.values()].map(value=>{const row=deliveries.find(row=>row.id===value.deliveryId);return{deliveryId:value.deliveryId,queuedAt:row?.queued_at??null,acceptedAt:value.receivedAt,queueToProviderAcceptanceMs:row?Date.parse(value.receivedAt)-new Date(row.queued_at).getTime():null,transport:"loopback provider fixture; external delivery unverified"};});
-   const tenantFootprint=[];for(const table of ["agents","events","evidence","workflow_runs","workflow_steps"]){const row=await one(`select count(*)::int rows,coalesce(sum(octet_length(to_jsonb(t)::text)),0)::text bytes from public.${table} t where workspace_id=$1`,[ws]);tenantFootprint.push({table,rows:row.rows,logicalJsonBytes:Number(row.bytes)});}
-   const completedAt=new Date().toISOString(),measurements={...clocks,startedAt,completedAt,durationMs:performance.now()-started,stepTimings,containmentTimings,notificationTimings,tenantFootprint:{observedAt:completedAt,tables:tenantFootprint,scope:"Logical JSON byte counts for five named tenant tables; excludes indexes, shared pages, TOAST, platform/Auth data and cloud billing. This is not allocated per-tenant infrastructure storage."},finalQueue:await userRpc("automation_runtime_state",[ws]),scope:"Actual controlled-local observations. Step execution is elapsed time from last recorded lease claim to finish. Fixture setup and reviewer delay are not customer onboarding economics or production SLOs."};
+   const completedAt=new Date().toISOString(),measurements={...clocks,startedAt,completedAt,durationMs:performance.now()-started,stepTimings,containmentTimings,notificationTimings,...snapshot,finalQueue:await userRpc("automation_runtime_state",[ws]),scope:"Actual controlled-local observations. Step execution is elapsed time from last recorded lease claim to finish. Fixture setup and reviewer delay are not customer onboarding economics or production SLOs."};
    const dto={recordedAt:completedAt,sourceRevision:source,sourceDirty,iwayRevision:iwaySource,backend:process.env.CG_TEST_DATABASE_URL?"PostgreSQL":"PGlite",businessStatus:"LOCAL_PASS",registration:{transport:"actual loopback HTTP registration route, synthetic confirmed Auth fixture",receipts:registrationReceipts},phases,ticks,gatewayReceipts,initialAudit:initial,publicJwks:trusted,measurements,browser:{status:"PENDING",complete:false},mail:{transport:"actual loopback HTTP provider fixture",receipts:[...mailReceipts.values()]},limitations:["Synthetic confirmed Auth/MFA and pinned TXT resolver fixtures; no hosted or public domain identity verification.","Actual loopback HTTP scheduler is the only worker dispatcher; no manual drain.","Genuine SDK-validated admissions pause only at test-only native execution callbacks for same-store probes; HTTP and lease limits are unchanged.","Actual local I-WAY and independent ReferenceLedger SQLite states and immutable business receipts.","Business checkpoint is persisted before optional browser capture. Browser proof requires a separate successful browser-result.json; this checkpoint alone does not establish browser success.","Actual SQL/RLS-backed SSR views use fixture Auth, without client hydration or actual human login.","No customer UAT, paid activation, live AI provider or external independent acceptance."],t32:"UNACCEPTED",hosted:"BLOCKED",production:"NO-GO"};
    const bytes=JSON.stringify(dto,(_key,value)=>typeof value==="bigint"?value.toString():value,2)+"\n";
    await writeFile(join(directory,"synthetic-smb-service.json"),bytes,{flag:"wx"});

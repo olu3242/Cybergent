@@ -16,6 +16,47 @@ const Body = z.discriminatedUnion("operation", [
   z.object({operation:z.literal("monitoring"),enabled:z.boolean(),until:z.string().datetime({offset:true})}).strict(),
   z.object({ operation: z.literal("managed_access"), userId: z.string().uuid(), roles: z.array(z.enum(["analyst", "auditor"])).min(1).max(2), revoke: z.boolean() }).strict(),
 ]);
+
+// A successful transport alone cannot confirm that the requested transition
+// happened in this workspace. An identical support retry returns only its ID.
+function confirmsChange(body: z.infer<typeof Body>, input: unknown, workspace: string, actor: string) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) return false;
+  const row = input as Record<string,unknown>;
+  if (body.operation === "publish_plan") {
+    return row.plan_id === body.plan && row.version === body.expectedVersion + 1 &&
+      row.published_by === actor && row.charge_created === false;
+  }
+  if (body.operation === "support" && row.replay === true) {
+    return z.string().uuid().safeParse(row.id).success && (row.workspace_id === undefined || row.workspace_id === workspace);
+  }
+  if (row.workspace_id !== workspace) return false;
+  switch (body.operation) {
+    case "request_plan":
+      return row.requested_plan === body.plan && row.requested_plan_version === body.version &&
+        row.owner_authorized_by === actor && row.charge_created === false;
+    case "cancel": return row.cancel_at_period_end === true && row.requested_plan === null;
+    case "suspend": return row.status === "suspended";
+    case "offboard":
+      return row.status === "cancelled" && z.object({
+        local_access:z.literal("revoked"), evidence:z.literal("retained"), downstream_containment:z.literal("UNVERIFIED"),
+      }).safeParse(row.offboarding).success;
+    case "monitoring":
+      return row.authorized_by === actor && row.enabled === body.enabled &&
+        typeof row.enabled_until === "string" && Date.parse(row.enabled_until) === Date.parse(body.until);
+    case "support":
+      return z.string().uuid().safeParse(row.id).success && row.replay === false && row.submitted_by === actor &&
+        row.category === body.category && row.status === "open";
+    case "review_support":
+      return row.id === body.caseId.toLowerCase() && row.revision === body.revision + 1 && row.status === body.status;
+    case "route_support":
+      return row.id === body.caseId.toLowerCase() && row.revision === body.revision + 1 &&
+        (body.action === "claim" ? row.assignee_id === actor : row.assigned_role === "owner" && row.assignee_id === null);
+    case "managed_access":
+      return row.user_id === body.userId.toLowerCase() && row.revoked === body.revoke &&
+        Array.isArray(row.roles) && row.roles.length === body.roles.length && row.roles.every((role,i)=>role === body.roles[i]);
+  }
+}
+
 export async function GET(req:Request,{params}:{params:Promise<{slug:string}>}) {
   const {slug}=await params;if(slug===DEMO_SLUG)return problem(403,"Sample workspace is read-only");
   const db=await supabaseServer();if(!db)return problem(503,"Service unavailable");
@@ -32,9 +73,11 @@ export async function GET(req:Request,{params}:{params:Promise<{slug:string}>}) 
     const page = await db.rpc("customer_support_history_page", { p_workspace: ws.id, p_case: caseId.data, p_before: before === null ? null : Number(before) });
     if (page.error) return fromPg(page.error);
     const parsed = SupportHistoryPage.safeParse(page.data);
-    return parsed.success ? json(parsed.data) : problem(503, "Support history unavailable");
+    return parsed.success && parsed.data.entries.every(entry => entry.case_id === caseId.data.toLowerCase())
+      ? json(parsed.data) : problem(503, "Support history unavailable");
   }
   const result=await readCommercialData(db,ws.id);
+  if(result.error?.code==="58000")return problem(503,"Service observations unavailable");
   return result.error?fromPg(result.error):result.data?json(result.data):problem(503,"Service observations unavailable");
 }
 export async function POST(req: Request, { params }: { params: Promise<{ slug: string }> }) {
@@ -63,5 +106,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
     : b.operation === "managed_access"
       ? await db.rpc("admin_managed_access", { p_workspace: ws.id, p_user: b.userId, p_roles: b.roles, p_revoke: b.revoke })
       : await db.rpc("admin_service_transition", { p_workspace: ws.id, p_operation: b.operation, p_plan: null });
-  return result.error ? fromPg(result.error) : result.data&&typeof result.data==="object"&&!Array.isArray(result.data)?json(result.data):problem(503,"Service operation was not confirmed");
+  if (result.error) return fromPg(result.error);
+  return confirmsChange(b, result.data, ws.id, user.id)
+    ? json(result.data)
+    : problem(503,"Service operation was not confirmed. Refresh the service report before retrying.");
 }

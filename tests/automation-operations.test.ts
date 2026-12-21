@@ -3,6 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AutomationOperations } from "@/components/workspace/automation-operations";
 import { readAutomationRuntime, workflowSubjectHref } from "@/lib/data/automation-state";
+import { schedulerObservation } from "@/lib/data/scheduler-observation";
 import type { AutomationsView, AutomationRuntimeState } from "@/lib/data/types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseRepo } from "@/lib/data/supabase-repo";
@@ -23,6 +24,35 @@ const view: AutomationsView = {
 };
 
 describe("Automations operational observation boundary", () => {
+  it("triages a due queue without claiming an observed scheduler or running expired work", () => {
+    const runtime = { ...observation, runtime: { ...observation.runtime, expired_leases: 1 },
+      notifications: { queued: 1, failed: 0, oldest_due_at: at } };
+    const html = renderToStaticMarkup(createElement(AutomationOperations, { view: { ...view, runtime }, slug: "synthetic" }));
+    expect(html).toContain("No worker invocation recorded");
+    expect(html).toContain("1 due step needs review");
+    expect(html).toContain("Reconcile possible downstream effects");
+    expect(html).toContain("Check delivery settings");
+    expect(html).toMatch(/Unexpired leases<\/dt><dd[^>]*>0<\/dd>/);
+    expect(renderToStaticMarkup(createElement(AutomationOperations, { view, slug: "demo", sample: true }))).not.toContain("Queue backlog");
+  });
+  it("ages successful evidence separately from the page snapshot and work awaiting recovery", () => {
+    const start = "2026-12-15T11:58:00Z", current = Date.parse(at);
+    const recent = { ...observation, scheduler: { ...observation.scheduler, last_started_at: start, last_success_at: start,
+      last_finished_at: start, last_tick_status: "succeeded", status: "healthy" as const } };
+    expect(schedulerObservation(recent).title).toContain("Recent successful");
+    expect(schedulerObservation(recent).alerts.join(" ")).toContain("failed steps");
+    expect(schedulerObservation(recent, current + 60_000).title).toContain("stale");
+    expect(schedulerObservation(recent, current + 180_000).title).toBe("Snapshot expired");
+    expect(schedulerObservation(recent, current + 180_000).alerts).toHaveLength(1);
+  });
+  it("rejects contradictory tick and queue totals before presenting operational advice", () => {
+    for (const runtime of [{ due: 3 }, { leased: 2 }, { expired_leases: 2 }, { oldest_due_at: null }, { retries: 3 }]) {
+      expect(readAutomationRuntime({ ...observation, runtime: { ...observation.runtime, ...runtime } })).toBeNull();
+    }
+    for (const scheduler of [{ status: "healthy" }, { last_tick_status: "succeeded" }, { stale_after_seconds: 0 }]) {
+      expect(readAutomationRuntime({ ...observation, scheduler: { ...observation.scheduler, ...scheduler } })).toBeNull();
+    }
+  });
   it("keeps a registered active definition separate from configuration, handler and trigger observations", () => {
     const html = renderToStaticMarkup(createElement(AutomationOperations, { view, slug: "synthetic" }));
     expect(html).toContain("Definition registered");

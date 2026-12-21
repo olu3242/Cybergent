@@ -4,6 +4,7 @@ import {mkdtemp,mkdir,writeFile,readFile,rm,access} from 'node:fs/promises';
 import {resolve,join,sep} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {evaluateEconomics,sampleStats,summarizeOperationalEvidence} from '../scripts/operating-assurance.mjs';
+import scenario from '../docs/rc1/b51-b75/B71_SYNTHETIC_SCENARIO.json';
 
 const categories=['infrastructure','storage','ai','scheduling','connector','notification','support'];
 const declared=(value:number|null)=>({value,basis:value===null?'unavailable':'assumption',sourceRef:'assumption:controlled-unit-fixture'});
@@ -17,7 +18,58 @@ function trace(){return {sourceRevision:cg,iwayRevision:iw,backend:'PostgreSQL',
  gatewayReceipts:[{path:'/api/v1/decisions',durationMs:10,status:200},{path:'/api/v1/decisions',durationMs:999,status:200,includesDeliberateClaimBarrier:true}],
  measurements:{startedAt:'2026-12-15T20:00:00Z',completedAt:'2026-12-15T20:00:02Z',durationMs:2000}};}
 
+function sample(){
+ const base=trace(),observedAt=base.recordedAt,workspaceId=randomUUID();
+ const tables=['agents','events','evidence','workflow_runs','workflow_steps'].map((table,index)=>({
+  table,rows:1,logicalJsonBytes:index===0?1_048_176:100,
+ }));
+ return {...base,sourceDirty:true,measurements:{...base.measurements,tenantFootprint:{observedAt,workspaceId,tables},
+  tenantUsage:{workspaceId,createdAt:base.measurements.startedAt,observedAt,decisions:10,protectedActions:8,
+   stepClaims:96,ticksWithClaims:2,configuredConnections:2,connectorSyncReceipts:0,acceptedNotices:7,
+   supportCases:0,fixtureCallRecords:1,providerCallRecords:1,unsettledCalls:1,heldCostMicros:350,
+   reportedTokens:40,reportedCostMicros:50}}};
+}
+
 describe('B62/B71 offline operating measurement and declared-input economics',()=>{
+ it('projects explicit monthly multipliers from one workspace and separates reported AI usage, held budgets and staff estimates',()=>{
+  const observations=summarizeOperationalEvidence(sample());
+  expect(observations.sourceDirty).toBe(true);
+  expect(observations.metrics?.tenantUsage).toMatchObject({logicalJsonBytes:1_048_576,reportedCostMicros:50,heldCostMicros:350});
+  expect(observations.metrics?.providerChargedCost).toBeNull();
+  const economics=evaluateEconomics(scenario,observations);
+  expect(economics).toMatchObject({completeInputs:true,variableMonthlyCostPerTenantMicros:441_030_000,
+   contributionPerTenantMicros:1_558_970_000,breakEvenTenants:8,monthlyOperatingProfitMicros:3_589_700_000});
+  expect(economics.variableCosts.map(item=>item.monthlyQuantity)).toEqual([
+   '10000.000000','30.000000','1000000','96000.000000','2.000000','7000.000000','90']);
+  expect(economics.variableCosts[3]?.projection).toMatchObject({counter:'stepClaims',measured:96,assumedSamplesPerMonth:1000});
+  expect(economics.variableCosts[2]?.projection).toBeNull();
+  expect(economics.variableCosts[6]?.projection).toBeNull();
+ });
+ it('keeps historical traces unmetered and rejects inconsistent attribution, missing counters and incomplete projected storage',()=>{
+  const historical=summarizeOperationalEvidence(trace());
+  expect(historical.metrics?.tenantUsage).toBeNull();
+  expect(()=>evaluateEconomics(scenario,historical)).toThrow(/snapshot/);
+  const mismatched=sample();mismatched.measurements.tenantFootprint.workspaceId=randomUUID();
+  expect(()=>summarizeOperationalEvidence(mismatched)).toThrow(/same workspace/);
+  const deferred=sample();deferred.measurements.tenantFootprint.observedAt=deferred.measurements.startedAt;
+  expect(()=>summarizeOperationalEvidence(deferred)).toThrow(/same workspace/);
+  const incomplete=sample();incomplete.measurements.tenantFootprint.tables.pop();
+  expect(()=>evaluateEconomics(scenario,summarizeOperationalEvidence(incomplete))).toThrow(/logicalJsonBytes/);
+  const unsupported=sample();Reflect.deleteProperty(unsupported.measurements.tenantUsage,'acceptedNotices');
+  expect(()=>summarizeOperationalEvidence(unsupported)).toThrow(/acceptedNotices/);
+  const inconsistent=sample();inconsistent.measurements.tenantUsage.protectedActions=11;
+  expect(()=>summarizeOperationalEvidence(inconsistent)).toThrow(/Inconsistent/);
+ });
+ it('does not let an assumed projection substitute another measurement unit or pose as an invoice',()=>{
+  const observed=summarizeOperationalEvidence(sample());
+  const change=(patch:Record<string,unknown>)=>evaluateEconomics({...scenario,
+   variableCosts:scenario.variableCosts.map(line=>line.category==='infrastructure'?{...line,...patch}:line)},observed);
+  expect(()=>change({unit:'provider_call'})).toThrow(/unit/);
+  expect(()=>change({basis:'reported_invoice'})).toThrow(/assumptions/);
+  expect(()=>change({monthlyQuantity:'15'})).toThrow(/null monthly quantity/);
+  expect(()=>change({assumedSamplesPerMonth:0})).toThrow(/Positive/);
+  expect(()=>change({assumedSamplesPerMonth:Number.MAX_SAFE_INTEGER})).toThrow(/range/);
+ });
  it('retains unknown costs and revenue as unavailable instead of zero',()=>{
   const input=model();input.revenuePerTenantMicros=declared(null);input.variableCosts[0]!.monthlyQuantity=null as unknown as string;
   const result=evaluateEconomics(input);expect(result.completeInputs).toBe(false);expect(result.missingInputs).toContain('variableCosts.infrastructure.monthlyQuantity');

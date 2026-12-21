@@ -1,4 +1,4 @@
-import { OrderedBillingEvent, billingPayloadDigest, boundedRequestText, verifyBillingSignature } from "@/lib/commercial/billing";
+import { OrderedBillingEvent, OrderedBillingReceipt, billingPayloadDigest, boundedRequestText, verifyBillingSignature } from "@/lib/commercial/billing";
 import { env } from "@/lib/env";
 import { fromPg, json, problem } from "@/lib/server/http";
 import { supabaseAdmin } from "@/lib/supabase/admin";
@@ -21,5 +21,8 @@ export async function POST(req: Request) {
     p_plan_version: b.planVersion, p_subscription: b.subscriptionRef, p_period_end: b.periodEnd, p_digest: billingPayloadDigest(text),
     p_sequence: b.sequence, p_occurred_at: b.occurredAt, p_invoice: b.invoice });
   if (error) return fromPg(error);
-  return data && typeof data === "object" && !Array.isArray(data) ? json(data) : problem(503, "Billing receipt was not confirmed");
+  const receipt = OrderedBillingReceipt.safeParse(data);
+  return receipt.success && receipt.data.sequence === b.sequence
+    ? json(receipt.data)
+    : problem(503, "Billing receipt was not confirmed");
 }

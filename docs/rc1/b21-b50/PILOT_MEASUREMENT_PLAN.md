@@ -1,6 +1,37 @@
 # Controlled pilot measurement package
 
-Prepared December 15, 2026 (America/Chicago). This is a protocol and blank result form, not customer evidence. [The canonical register](../../B01-B20_IMPLEMENTATION_REGISTER.md) owns implementation/verification status; [the external blocker register](../EXTERNAL_BLOCKERS.md) owns missing authorization and evidence. T32 remains unaccepted, hosted validation blocked and customer pilot/live enforcement/production NO-GO. No customer or reviewer has been contacted.
+**B73 preparation only. External pilot, live enforcement and production remain NO-GO.** The [B70 staging report](../../B51-B60_HOSTED_CERTIFICATION_REPORT.md) records a protected Preview and scoped synthetic operations. Full hosted qualification, human T28 execution and independent T32 acceptance remain open. The [implementation register](../../B01-B20_IMPLEMENTATION_REGISTER.md) and [owner action center](../EXTERNAL_BLOCKERS.md) track release decisions and dependencies.
+
+## B73 synthetic rehearsal
+
+Use the [synthetic worksheet](../b51-b75/PILOT_REHEARSAL.example.json) to rehearse the [monitor-only procedure](../RC09_MONITOR_ONLY_PILOT.md) before any external decision. All identifiers, revisions, dates, costs, effort, responses, terms and thresholds in this fixture are invented. None describes a participant, deployment, approved offer or service commitment. Keep records for real people outside this tool and repository.
+
+From the repository root, run the example or pass a synthetic copy through standard input.
+
+```powershell
+node scripts/pilot-rehearsal.mjs
+Get-Content -Raw docs/rc1/b51-b75/PILOT_REHEARSAL.example.json | node scripts/pilot-rehearsal.mjs --stdin
+npm exec -- vitest run tests/pilot-rehearsal.test.ts
+```
+
+The [offline command](../../../scripts/pilot-rehearsal.mjs) writes a JSON report to standard output. Exit 0 means a well-formed rehearsal, including held or failed scenarios. Exit 1 indicates invalid input. Only the default example or a synthetic worksheet of at most 32 KiB on standard input is supported. The command has no database, provider, signing, notification or billing operation.
+
+1. **Freeze the charter.** In a copy, choose opaque `sim:` references, synthetic source revisions, a UTC observation window, retention, measurable targets and a commercial criterion. Scope stays synthetic inventory, monitor-only, with `discovery:write`. For a new exercise set the six fields outside the charter for decisions, terms, observations and buyer response to `null`. Run once to obtain `charterSha256`. A changed source, recipient, target, offer or term requires fresh decisions and observations. A matching digest checks worksheet consistency only.
+2. **Rehearse intake.** Use separate simulated records for observation consent, owner review and all seven terms in the table below. Each must bind the charter, predate or coincide with the start, and remain valid through the window. Give research and retention of feedback their own consent. Try a withdrawal, a rejected review and a missing incident term. Each blocks the relevant assessment. No record authorizes execution.
+3. **Replay the outcome.** Enter only declared synthetic values. Use `null` for unknowns. Any business write, disclosure or unresolved effect produces `STOP`, even after consent withdrawal. Follow the [incident procedure](../RC09_MONITOR_ONLY_PILOT.md#support-and-escalation-procedure). Incomplete safety facts withhold scoring. The remaining checks require completed installation, an independently checked audit, observer revocation and reviewed exit.
+4. **Compare service results.** Customer and support person-minutes each have a ceiling. Service cost uses USD micros for the whole exercise. Audit minutes saved equal the frozen manual baseline less measured audit minutes. Coverage compares matched agents with the independently reconciled inventory. Each basis point is 0.01 percentage points. Labeled cases require 100% adjudication. Unknown or empty denominators stay incomplete. The sample meets the invented targets with 9 of 10 agents, 6 of 6 adjudications and 20 minutes saved.
+5. **Review the buyer signal separately.** A completed service assessment can miss its targets and still yield feedback. The example preserves a refusal. Missing consent withholds analysis, silence remains `NO_RESPONSE`, and curiosity or an undecided answer remains below criterion. A stated amount cannot satisfy a priced-commitment criterion. Both signal strength and the minimum amount in USD micros per workspace per month must match. Even `MEETS_FIXTURE_CRITERION` leaves [BV-11 and BV-12](../../requirements/BUSINESS_VALIDATION_SCENARIOS.md#bv-11) open.
+
+### Evidence required before external participation
+
+| Checkpoint | Evidence owner and release condition |
+| --- | --- |
+| Before outreach | The product owner authorizes the exact communication scope and responsible researcher. Approve the offer, demonstrated limitations, commercial criterion, evidence retention and withdrawal path before requesting feedback. |
+| Before observation | The business and data owners document representative authority, scope, recipients, retention and revocation. The integration owner verifies the isolated source, dedicated observer, preserved mandatory controls, terms, support contacts and stop procedure. Record the approved source pair and actual hosted, human T28, independent review and T32 evidence. Obtain separate pilot authorization. |
+| During observation | The operator records outages and unresolved outcomes separately. Stop on scope change, withdrawal, exposure or unexpected effect. Reconcile the affected work and obtain fresh review before resuming. |
+| At exit | The customer reviews installation effort, coverage, audit and removal receipts. The commercial owner evaluates authorized buyer evidence, including conditions, objections, timeline and decision authority, under the [BV-12 protocol](../RC09_MONITOR_ONLY_PILOT.md#bv-12-willingness-to-pay-record). Preserve negative results and open issues. |
+
+The [rehearsal tests](../../../tests/pilot-rehearsal.test.ts) check these calculations and the fixed external NO-GO decision. Actual consent, staffed support, installation effort, observer removal, buyer feedback and independent acceptance remain untested with a customer. Original T-case dispositions stay unchanged.
 
 ## Entry evidence
 

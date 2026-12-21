@@ -7,6 +7,22 @@ import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 
 const root=resolve(import.meta.dirname,'..'),limit=16384;
+/** An operator must explicitly select the backend contract. Neither mode proves connectivity. */
+export function previewReadiness(health, expectedSource, expectedBackend = 'disabled') {
+ const body = health?.body;
+ const disabled = expectedBackend === 'disabled';
+ requireFact(disabled || expectedBackend === 'configured_unverified', 'Unknown preview backend contract');
+ requireFact(/^[a-f0-9]{40}$/.test(expectedSource) && health?.status === 200 && body?.ok === true
+   && body.application === 'available' && body.sourceRevision === expectedSource
+   && body.mode === (disabled ? 'protected_preview' : 'backend-configured')
+   && body.backend?.status === expectedBackend && body.backend.verified === false
+   && (disabled ? body.gatewayApi === false : typeof body.gatewayApi === 'boolean')
+   && body.hostedCertification === 'UNVERIFIED' && body.releaseDecision === 'NO-GO',
+   'Preview health, source or backend contract mismatch');
+ return {status:health.status, application:body.application, mode:body.mode,
+   backend:{status:expectedBackend, verified:false}, gatewayApi:body.gatewayApi,
+   hostedCertification:body.hostedCertification, releaseDecision:body.releaseDecision, sourceRevision:expectedSource};
+}
 /** Only retain tokenless facts from an observed deployment-protection response. */
 export function recognizeVercelProtection(status,location,expectedOrigin){
  const rejected={anonymousHttpStatus:status,barrierObserved:false,barrierKind:'unrecognized'};
@@ -47,7 +63,10 @@ async function run(){
  delete process.env.DEBUG;delete process.env.PWDEBUG;
  console.log(JSON.stringify({state:'awaiting_preview_verification_input'}));
  let input;try{input=JSON.parse(await inputLine());}catch{throw new Error('Invalid or missing protected preview verifier input');}
- requireFact(input&&typeof input==='object'&&!Array.isArray(input)&&Object.keys(input).length===4&&['url','expectedSource','deploymentId','output'].every(key=>typeof input[key]==='string'),'Invalid protected preview verifier fields');
+ requireFact(input&&typeof input==='object'&&!Array.isArray(input)&&Object.keys(input).every(key=>['url','expectedSource','deploymentId','output','expectedBackend'].includes(key))&&['url','expectedSource','deploymentId','output'].every(key=>typeof input[key]==='string'),'Invalid protected preview verifier fields');
+ const expectedBackend=input.expectedBackend===undefined?'disabled':input.expectedBackend;
+ requireFact(['disabled','configured_unverified'].includes(expectedBackend),'Invalid protected preview backend contract');
+ const disabled=expectedBackend==='disabled';
  requireFact(/^[a-f0-9]{40}$/.test(input.expectedSource)&&/^dpl_[A-Za-z0-9]{8,80}$/.test(input.deploymentId),'Invalid protected preview source or deployment identifier');
  let target;try{target=new URL(input.url);}catch{throw new Error('Invalid protected preview address');}
  requireFact(target.protocol==='https:'&&!target.username&&!target.password&&!target.port&&!target.hash&&target.pathname==='/'&&/^cybergents-staging-[a-z0-9-]+-eduradiusllc\.vercel\.app$/.test(target.hostname),'Protected preview address is outside the approved deployment host');
@@ -60,7 +79,8 @@ async function run(){
  for(let parent=dirname(output);parent!==root;parent=dirname(parent)){try{const item=await lstat(parent);requireFact(item.isDirectory()&&!item.isSymbolicLink(),'Evidence ancestor must be a regular directory');}catch(error){if(error.code!=='ENOENT')throw error;}}
  await mkdir(dirname(output),{recursive:true});requireFact(slash(relative(await realpath(root),await realpath(dirname(output)))).startsWith(evidenceRoot),'Evidence parent resolved outside workspace');await mkdir(output);
  const report={type:'authorized-protected-preview-browser-verification',expectedSource:input.expectedSource,deploymentId:input.deploymentId,origin,startedAt:new Date().toISOString(),complete:false,status:'FAILED',views:[],readiness:null,networkIsolation:{enforced:true,blockedOrigins:[],blockedRequestCount:0},limitations:['Temporary deployment-protection sharing is not application authentication or human MFA.','Protected preview backend is disabled; demonstration records are samples.','No email, payment, actual customer submission, hosted enforcement or T28/T32 acceptance is established.']};
- Object.assign(report,{expectedDeploymentSource:input.expectedSource,actualVerifierSource:null,applicationRuntimeByteIdentical:null,reviewedHarnessDelta:null});
+ if(!disabled)report.limitations[1]='Read-only configured Preview. Backend connectivity and workspace authentication remain unverified. Demo records are samples.';
+ Object.assign(report,{expectedBackend,expectedDeploymentSource:input.expectedSource,actualVerifierSource:null,applicationRuntimeByteIdentical:null,reviewedHarnessDelta:null});
  let browserServer,context,anonymous,closing,timedOut=false,phase='source check',firstSharedNavigation=true;
  const close=()=>closing??=(async()=>{
   if(anonymous)await bounded('anonymous request cleanup',anonymous.dispose(),3000).catch(()=>undefined);
@@ -83,7 +103,7 @@ async function run(){
   const blocked=new Set();let blockedCount=0;
   await context.route('**/*',async route=>{const request=route.request();let url;try{url=new URL(request.url());}catch{await route.abort('blockedbyclient');return;}
    if(url.protocol==='about:'||url.protocol==='data:'||url.protocol==='blob:'){await route.continue();return;}
-   if(url.origin!==origin){blocked.add(url.origin);blockedCount++;await route.abort('blockedbyclient');return;}
+   if(url.origin!==origin||(!disabled&&!['GET','HEAD'].includes(request.method()))){blocked.add(url.origin);blockedCount++;await route.abort('blockedbyclient');return;}
    const containsShare=[...target.searchParams].some(([key,value])=>url.searchParams.getAll(key).includes(value));
    if(containsShare){if(!firstSharedNavigation||!request.isNavigationRequest()||url.href!==target.href){blockedCount++;await route.abort('blockedbyclient');return;}firstSharedNavigation=false;}
    const headers=request.headers();if(headers.referer)headers.referer=origin+'/';await route.continue({headers});
@@ -91,11 +111,15 @@ async function run(){
   if(typeof context.routeWebSocket==='function')await context.routeWebSocket('**/*',socket=>{blockedCount++;try{blocked.add(new URL(socket.url()).origin);}catch{}socket.close({code:1008,reason:'Read-only verifier network isolation'});});
   phase='protected share bootstrap';const bootstrap=await context.newPage(),bootstrapResponse=await bootstrap.goto(target.href,{waitUntil:'domcontentloaded',timeout:25000});report.protection.sharedHttpStatus=bootstrapResponse?.status()??null;requireFact(bootstrapResponse?.status()===200,'Temporary share bootstrap did not return200');requireFact(new URL(bootstrap.url()).origin===origin,'Protection bootstrap left the approved origin');await bootstrap.close();
   const jsonRequest=async(path,method='GET')=>{requireFact(path.startsWith('/')&&!path.startsWith('//')&&!path.includes('?'),'Fixed tokenless preview request path required');const response=await context.request.fetch(origin+path,{method,data:method==='POST'?'{}':undefined,headers:{'content-type':'application/json',referer:origin+'/'},timeout:10000,maxRedirects:0});let body;try{body=await response.json();}catch{throw new Error('Preview endpoint returned a non-JSON response');}return{status:response.status(),body};};
-  phase='backend-disabled readiness';const health=await jsonRequest('/api/health'),body=health.body;requireFact(health.status===200&&body.application==='available'&&body.mode==='protected_preview'&&body.backend?.status==='disabled'&&body.backend.verified===false&&body.gatewayApi===false&&body.releaseDecision==='NO-GO'&&body.sourceRevision===input.expectedSource,'Preview health/source/backend-disabled contract mismatch');
-  report.readiness={status:health.status,application:body.application,mode:body.mode,backend:{status:body.backend.status,verified:body.backend.verified},gatewayApi:body.gatewayApi,releaseDecision:body.releaseDecision,sourceRevision:body.sourceRevision};
+  phase='preview readiness';report.readiness=previewReadiness(await jsonRequest('/api/health'),input.expectedSource,expectedBackend);
   const views=[{name:'landing',path:'/',status:200,text:'Cybergents'},{name:'sign-in',path:'/login',status:200,text:'Sign in to your workspace'},{name:'onboarding-unavailable',path:'/onboarding',status:200,text:'protected preview'},{name:'demo-overview',path:'/w/demo/overview',status:200,text:'Sample data'},{name:'not-found',path:'/b51-intentionally-missing',status:404,text:'Nothing here, or nothing you can see.'}];
+  if(!disabled)views[2]={name:'onboarding-sign-in',path:'/onboarding',status:200,text:'Sign in to your workspace'};
   for(const item of views){phase=item.name;const page=await context.newPage(),errors=[];page.setDefaultTimeout(15000);page.setDefaultNavigationTimeout(20000);page.on('pageerror',error=>errors.push(sanitize(error.message)));
-   const response=await page.goto(origin+item.path,{waitUntil:'domcontentloaded'});requireFact(response?.status()===item.status,'Preview page HTTP status mismatch');requireFact(new URL(page.url()).origin===origin&&!new URL(page.url()).search,'Preview page did not retain its tokenless approved origin');requireFact((await page.locator('body').innerText()).toLowerCase().includes(item.text.toLowerCase()),'Required preview page text missing');
+   const response=await page.goto(origin+item.path,{waitUntil:'domcontentloaded'});requireFact(response?.status()===item.status,'Preview page HTTP status mismatch');
+   const current=new URL(page.url());
+   const expectedPath=!disabled&&item.path==='/onboarding'?'/login?next=/onboarding':item.path;
+   requireFact(current.origin===origin&&!current.hash&&current.pathname+current.search===expectedPath,'Unexpected preview destination');
+   requireFact((await page.locator('body').innerText()).toLowerCase().includes(item.text.toLowerCase()),'Required preview page text missing');
    const fonts=await bounded('preview fonts',page.evaluate(async()=>{const names=['Instrument Sans Variable','Bricolage Grotesque Variable'];for(const family of names)await document.fonts.load(`16px "${family}"`);await document.fonts.ready;return names.map(family=>({family,loaded:[...document.fonts].some(font=>font.family.replaceAll('"','')===family&&font.status==='loaded')}));}),10000);requireFact(fonts.every(font=>font.loaded),'Approved preview typography was not loaded');
    const observations=[];for(const viewport of [{width:1440,height:1050},{width:390,height:844}]){phase=item.name+'-'+viewport.width;await page.setViewportSize(viewport);await page.evaluate(async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=innerHeight*.8){scrollTo(0,y);await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));}scrollTo(0,0);});
     const reveals=await settledReveals(page);requireFact(reveals.settled===reveals.observed&&(item.name!=='landing'||reveals.observed>0),'Preview reveals did not reach their actual completed state');
@@ -106,7 +130,9 @@ async function run(){
    requireFact(errors.length===0,'Preview page emitted errors: '+errors.join(';'));const view={...item,observedStatus:response.status(),url:origin+item.path,fonts,observations,pageErrors:errors};report.views.push(view);await writeFile(join(output,item.name+'.result.json'),JSON.stringify(view,null,2)+'\n',{flag:'wx'});await page.close();
   }
   phase='unauthorized workspace redirect';const unauthorized=await context.newPage();await unauthorized.goto(origin+'/w/b51-unauthorized/overview',{waitUntil:'domcontentloaded',timeout:20000});requireFact(new URL(unauthorized.url()).origin===origin&&new URL(unauthorized.url()).pathname==='/login','Unauthorized workspace did not redirect to login');report.unauthorizedWorkspace={requestedPath:'/w/b51-unauthorized/overview',finalPath:'/login',redirectObserved:true,applicationAuthentication:false};await unauthorized.close();
-  phase='disabled mutation routes';report.disabledMutationRoutes=[];for(const path of ['/api/internal/reliability','/api/v1/decisions']){const response=await jsonRequest(path,'POST');requireFact(response.status===503&&response.body.code==='PREVIEW_BACKEND_DISABLED','Protected preview mutation endpoint did not fail closed');report.disabledMutationRoutes.push({path,status:response.status,code:response.body.code});}
+  if(disabled){
+   phase='disabled mutation routes';report.disabledMutationRoutes=[];for(const path of ['/api/internal/reliability','/api/v1/decisions']){const response=await jsonRequest(path,'POST');requireFact(response.status===503&&response.body.code==='PREVIEW_BACKEND_DISABLED','Protected preview mutation endpoint did not fail closed');report.disabledMutationRoutes.push({path,status:response.status,code:response.body.code});}
+  }else report.mutationChecks='NOT RUN — configured backend';
   report.networkIsolation.blockedOrigins=[...blocked].map(sanitize);report.networkIsolation.blockedRequestCount=blockedCount;requireFact(!timedOut,'Overall verification deadline exceeded');report.complete=true;report.status='PASSED';
  }catch(error){report.failure={phase,reason:sanitize(timedOut?'Overall verification deadline exceeded':error instanceof Error?error.message:'Unknown verifier failure')};process.exitCode=1;}
  finally{clearTimeout(overall);process.off('SIGINT',signal);process.off('SIGTERM',signal);await close();const owned=browserServer?.process();report.cleanup={ownedBrowserPid:owned?.pid??null,browserExitObserved:owned?owned.exitCode!==null||owned.signalCode!==null:null};if(report.complete&&report.cleanup.browserExitObserved!==true){report.complete=false;report.status='FAILED';report.failure={phase:'cleanup',reason:'Owned browser exit was not observed'};process.exitCode=1;}report.completedAt=new Date().toISOString();await writeFile(join(output,'protected-preview-result.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});if(!report.complete)await writeFile(join(output,'protected-preview-failure.json'),JSON.stringify({expectedSource:input.expectedSource,deploymentId:input.deploymentId,origin,...report.failure,recordedAt:report.completedAt},null,2)+'\n',{flag:'wx'});console.log(JSON.stringify({complete:report.complete,status:report.status,sourceRevision:input.expectedSource,deploymentId:input.deploymentId,views:report.views.length,output:part}));}

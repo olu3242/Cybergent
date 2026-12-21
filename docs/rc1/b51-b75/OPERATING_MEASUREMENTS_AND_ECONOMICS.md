@@ -2,7 +2,33 @@
 
 Prepared December 15, 2026 (America/Chicago) for B62/B71. The [single implementation register](../../B01-B20_IMPLEMENTATION_REGISTER.md) owns current completion/release decisions and [the owner action center](../EXTERNAL_BLOCKERS.md) owns unavailable infrastructure, providers and people. This package adds an offline analysis tool over the existing receipts. It creates no execution queue, customer charge, plan, entitlement or authority.
 
-## Current B51–B75 observations
+## B71 synthetic workspace economics
+
+The [synthetic SMB journey](../../../tests/b21-b50-service.e2e.test.ts) now reads one aggregate SQL snapshot after the scheduler stops. The snapshot covers one disposable workspace from creation through the observation time. It contains the following operational counts. The [offline calculator](../../../scripts/operating-assurance.mjs) keeps measured values in `observations.metrics.tenantUsage` and monthly assumptions in `economics.variableCosts`. A dirty application checkout and an uncommitted analysis tool have separate indicators. Historical traces without these counters remain unmetered.
+
+| Cost category | Recorded for one workspace | Assumed monthly basis in the [example scenario](B71_SYNTHETIC_SCENARIO.json) |
+| --- | --- | --- |
+| Infrastructure | Decision usage rows, including the protected subset | 1,000 samples of decision volume at $0.01 per decision. Actual compute allocation is unknown. |
+| Storage | Logical JSON bytes for agents, events, evidence, workflow runs and steps | An average retained footprint of 30 sample equivalents at $0.001 per MiB-month. Indexes, shared overhead, backups and provider allocation are excluded. |
+| AI | Fixture and provider call records, reported tokens and cost, unresolved calls and held budget | 1 million assumed tokens at $0.000010 each. A reservation is a budget hold. No provider bill is inferred. |
+| Scheduling | Step claim records, including retries, and distinct ticks with claims | 1,000 samples of claim volume at $0.001 per claim. Idle ticks are outside this proxy. |
+| Connectors | Configured connections and sync receipts | Maintain the observed connection count for a month at $15 per connection. Syncs cannot establish provider request volume. |
+| Notifications | Delivery rows with accepted status and provider ID in the loopback fixture | 1,000 samples of acceptance volume at $0.01 per acceptance. Actual customer delivery remains unverified. |
+| Support | Cases opened | 90 assumed staff minutes at $1.50 per minute. The case count does not establish elapsed staff effort. |
+
+The example uses the lower end of the [BRD price hypothesis](../../BRD.md#3-market-hypotheses-unverified) divided by 12, or $2,000 per tenant per month. Ten active tenants, $12,000 in monthly shared overhead and every variable rate and multiplier above are illustrative assumptions. None establishes commercial viability or pricing approval. The fixed overhead excludes the modeled variable costs.
+
+To reproduce the calculation, use a new `synthetic-smb-service.json` containing `measurements.tenantUsage` and choose an unused output path inside the repository.
+
+```text
+node scripts/operating-assurance.mjs --golden=<captured-journey> --assumptions=docs/rc1/b51-b75/B71_SYNTHETIC_SCENARIO.json --output=<new-analysis-file>
+```
+
+Each projected line requires `basis: "assumption"`, `monthlyQuantity: null` and a positive integer `assumedSamplesPerMonth`. The calculator requires the matching unit for each category. It checks the workspace and observation time against the footprint, requires all five tables for storage projections and rejects inconsistent counters. The storage calculation divides logical bytes by 1,048,576 and rounds the projected MiB-month quantity upward to six decimal places. The unchanged [unpriced template](OPERATING_ASSUMPTIONS.example.json) continues to preserve unavailable inputs.
+
+The [deterministic arithmetic test](../../../tests/operating-assurance.test.ts) uses an invented fixture of ten decisions, one MiB, 96 claims, two connections and seven accepted notices. Under the declared assumptions, variable cost is $441.03 per tenant, contribution is $1,558.97 and break-even is eight tenants. A captured run uses its own counters, so its output can differ. Reconcile measured compute, retained storage, AI, provider, scheduler and notification charges, staffed minutes and paid revenue against owner-approved records for the same month before any commercial decision. Live charges, customer effort and willingness to pay remain unverified.
+
+## Historical B51–B75 observations
 
 The [sealed ending report](evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-operating-02/operating-assurance.json) was generated at `2026-12-16T03:25:19.589Z` using the committed analysis tool at **`23a27e9901580d629ee40ab1354feaee58429a4a`**. Its application observations and physical restore both belong to **`e14e50c9925e95936a37967dd20f9fa81c3d8acf`**, paired with I-WAY **`9e5b44d4773c8cc8d347018cb82ff783a5ba12a1`**. This is later offline analysis of retained records, not an application rerun at the tool commit. Input paths, raw byte counts and hashes are recorded in the report; its own raw bytes are listed in the [write-once inventory](evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-operating-02/artifact-inventory.json).
 

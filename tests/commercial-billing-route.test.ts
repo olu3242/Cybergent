@@ -9,7 +9,8 @@ import {OrderedBillingEvent,billingPayloadDigest} from "@/lib/commercial/billing
 const workspaceId="98540000-0000-4000-8000-000000000001";
 const payload=()=>({version:2,eventId:"fixture-ordered-event",workspaceId,sequence:1,occurredAt:new Date().toISOString(),type:"activated",plan:"standard",planVersion:2,subscriptionRef:"fixture-subscription",periodEnd:new Date(Date.now()+86400000).toISOString(),invoice:null});
 function request(body:string,timestamp=String(Math.floor(Date.now()/1000)),signature?:string){return new Request("https://cybergents.invalid/api/v1/billing/events",{method:"POST",headers:{"content-type":"application/json","cg-billing-timestamp":timestamp,"cg-billing-signature":signature??"v1="+createHmac("sha256",fixture.secret).update(`${timestamp}.${body}`).digest("hex")},body});}
-beforeEach(()=>{fixture.secret="controlled-fixture-webhook-secret-at-least32";fixture.configured=true;fixture.rpc.mockReset();fixture.rpc.mockResolvedValue({data:{sequence:1,replay:false,charge_created:false},error:null});});
+const confirmed={sequence:1,replay:false,charge_created:false,protection_preserved:true,assurance:"authenticated_provider_assertion"};
+beforeEach(()=>{fixture.secret="controlled-fixture-webhook-secret-at-least32";fixture.configured=true;fixture.rpc.mockReset();fixture.rpc.mockResolvedValue({data:confirmed,error:null});});
 describe("ordered billing HTTP adapter; authenticated controlled fixtures only",()=>{
  it("remains unavailable without explicit webhook configuration and never selects a paid provider",async()=>{
   fixture.secret="";expect((await POST(request(JSON.stringify(payload())))).status).toBe(503);expect(fixture.rpc).not.toHaveBeenCalled();
@@ -38,5 +39,19 @@ describe("ordered billing HTTP adapter; authenticated controlled fixtures only",
  it("does not report success without an atomic persistence acknowledgement",async()=>{
   fixture.rpc.mockResolvedValue({data:null,error:null});expect((await POST(request(JSON.stringify(payload())))).status).toBe(503);
   fixture.rpc.mockResolvedValue({data:null,error:{code:"P0001",message:"billing event out of order"}});expect((await POST(request(JSON.stringify(payload())))).status).toBe(409);
+ });
+ it("rejects incomplete plan and inconsistent invoice assertions before persistence",async()=>{
+  for(const change of [{plan:null},{planVersion:null},{type:"renewed",periodEnd:null},{type:"invoice_paid"},
+    {type:"invoice_void",invoice:{ref:"synthetic-1",status:"paid",amount_minor:100,currency:"USD"}}]){
+   expect((await POST(request(JSON.stringify({...payload(),...change})))).status).toBe(422);
+  }
+  expect(fixture.rpc).not.toHaveBeenCalled();
+ });
+ it("requires a matching order and explicit protection signal on first delivery and retry",async()=>{
+  for(const data of [{},{...confirmed,sequence:2},{...confirmed,charge_created:true},{...confirmed,assurance:undefined},
+    {...confirmed,protection_preserved:false},{replay:true,sequence:1},{...confirmed,replay:true,charge_created:true}]){
+   fixture.rpc.mockResolvedValueOnce({data,error:null});
+   expect((await POST(request(JSON.stringify(payload())))).status).toBe(503);
+  }
  });
 });

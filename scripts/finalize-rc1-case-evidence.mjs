@@ -6,6 +6,7 @@ import {resolve,relative,basename,isAbsolute} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
+import {parseCsv} from './assurance-csv.mjs';
 
 const root=resolve(fileURLToPath(new URL('../',import.meta.url)));
 const paths={matrix:resolve(root,'kit/Test_Matrix.csv'),log:resolve(root,'kit/Evidence_Log.csv'),register:resolve(root,'docs/rc1/RC03_T_CASE_ACCEPTANCE.md')};
@@ -21,20 +22,6 @@ const special={
  T30:{disposition:'OWNER_APPROVED_SCOPE_DEFERRAL',reason:'Owner approved Option B: defer governed MCP from RC1; original requirement and R05/R16 preserved, NOT RUN and not N/A. SDK/REST evidence is not MCP security coverage. See gap-closure/OWNER_SCOPE_DECISIONS.json.'},
 };
 
-function parseCsv(text){
- text=text.replace(/^\uFEFF/,'');const records=[];let row=[],field='',quoted=false;
- for(let i=0;i<text.length;i++){
-  const c=text[i];
-  if(c==='"'){if(quoted&&text[i+1]==='"'){field+='"';i++;}else quoted=!quoted;}
-  else if(c===','&&!quoted){row.push(field);field='';}
-  else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);if(row.some(Boolean))records.push(row);row=[];field='';}
-  else field+=c;
- }
- assert(!quoted,'Unclosed CSV quote');if(field||row.length){row.push(field);records.push(row);}
- const header=records.shift();assert(header?.length,'CSV header required');assert(new Set(header).size===header.length,'Duplicate CSV column');
- assert(records.every(r=>r.length===header.length),'CSV row/header length mismatch');
- return {header,rows:records.map(r=>Object.fromEntries(header.map((key,i)=>[key,r[i]])))};
-}
 function csv(table){const cell=value=>'"'+String(value??'').replaceAll('"','""')+'"';return [table.header,...table.rows.map(r=>table.header.map(k=>r[k]))].map(r=>r.map(cell).join(',')).join('\r\n')+'\r\n';}
 const read=p=>readFileSync(p,'utf8');
 const originals={matrix:read(paths.matrix),log:read(paths.log),register:read(paths.register).replaceAll('\r\n','\n')};

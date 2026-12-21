@@ -19,7 +19,24 @@ export const OrderedBillingEvent = z.object({
   subscriptionRef: z.string().regex(/^[A-Za-z0-9_.:-]{1,200}$/), periodEnd: z.string().datetime({ offset: true }).nullable(),
   invoice: z.object({ ref: z.string().regex(/^[A-Za-z0-9_.:-]{1,200}$/), status: z.enum(["issued", "paid", "void"]),
     amount_minor: z.number().int().min(0).max(1_000_000_000), currency: z.string().regex(/^[A-Z]{3}$/) }).strict().nullable(),
-}).strict().refine(value => safeOperationalMetadata(value));
+}).strict().refine(value => safeOperationalMetadata(value)).refine(value => {
+  if (value.type === "activated" || value.type === "renewed") {
+    return value.plan !== null && value.planVersion !== null && value.periodEnd !== null;
+  }
+  if (value.type.startsWith("invoice_")) return value.invoice?.status === value.type.slice("invoice_".length);
+  return true;
+});
+
+// The database returns a smaller receipt on an identical retry. Both shapes
+// must confirm the submitted order and preservation of mandatory protection.
+const receipt = z.object({
+  sequence: z.number().int().positive(),
+  protection_preserved: z.literal(true),
+});
+export const OrderedBillingReceipt = z.discriminatedUnion("replay", [
+  receipt.extend({ replay: z.literal(false), charge_created: z.literal(false), assurance: z.literal("authenticated_provider_assertion") }),
+  receipt.extend({ replay: z.literal(true), charge_created: z.literal(false).optional() }),
+]);
 
 // Provider-neutral inbound adapter. No charge, purchase or subscription-creation
 // calls exist here. A customer owner's request and a signed provider event are

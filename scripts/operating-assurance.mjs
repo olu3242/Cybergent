@@ -32,8 +32,33 @@ function quantity(value,label){
 }
 const ceilDivide=(value,denominator)=>(value+denominator-1n)/denominator;
 
+// Rates and monthly repetitions are always assumptions. A local trace has no
+// invoice, staff time sheet or representative monthly observation interval.
+const sampleUnits={
+ infrastructure:['decision','decisions'],
+ storage:['logical_MiB_month','logicalJsonBytes'],
+ scheduling:['step_claim','stepClaims'],
+ connector:['connection_month','configuredConnections'],
+ notification:['fixture_acceptance','acceptedNotices'],
+};
+function sampleProjection(line,observations){
+ if(line.assumedSamplesPerMonth===undefined)return null;
+ const spec=sampleUnits[line.category];
+ assert.ok(spec&&spec[0]===line.unit,'Unsupported sample unit for '+line.category);
+ assert.ok(line.monthlyQuantity===null&&line.basis==='assumption','Sample projections require a null monthly quantity and explicit assumptions');
+ const factor=safe(line.assumedSamplesPerMonth,'assumedSamplesPerMonth');
+ assert.ok(factor>0,'Positive assumed sample count required');
+ const usage=observations?.metrics?.tenantUsage;
+ assert.ok(usage,'Workspace usage snapshot required for projections');
+ const measured=safe(usage[spec[1]],spec[1]);
+ const units=ceilDivide(BigInt(measured)*BigInt(factor)*1_000_000n,line.category==='storage'?1_048_576n:1n);
+ assert.ok(units<=max,'Projected quantity range exceeded');
+ return {counter:spec[1],measured,assumedSamplesPerMonth:factor,
+  monthlyQuantity:(units/1_000_000n).toString()+'.'+(units%1_000_000n).toString().padStart(6,'0')};
+}
+
 /** Values are calculations over declared inputs, never verified invoices or a plan publication. */
-export function evaluateEconomics(input){
+export function evaluateEconomics(input,observations){
  object(input,'economics');assert.equal(input.version,1,'Economics version1 required');
  assert.ok(typeof input.currency==='string'&&/^[A-Z]{3}$/.test(input.currency),'One explicit currency code required');
  const missing=[],revenue=amount(input.revenuePerTenantMicros,'revenuePerTenantMicros',missing),tenants=amount(input.activeTenants,'activeTenants',missing);
@@ -50,14 +75,16 @@ export function evaluateEconomics(input){
   assert.ok(categories.includes(line.category)&&!seen.has(line.category),'Unknown or duplicate cost category');seen.add(line.category);
   assert.ok(typeof line.unit==='string'&&/^[A-Za-z][A-Za-z0-9_-]{0,39}$/.test(line.unit),'Explicit unit required');
   const prefix=`variableCosts.${line.category}`;let value=null;
-  if(line.monthlyQuantity===null)missing.push(prefix+'.monthlyQuantity');
+  const projection=sampleProjection(line,observations);
+  const monthlyQuantity=projection?.monthlyQuantity??line.monthlyQuantity;
+  if(monthlyQuantity===null)missing.push(prefix+'.monthlyQuantity');
   if(line.unitCostMicros===null)missing.push(prefix+'.unitCostMicros');
-  const q=line.monthlyQuantity===null?null:quantity(line.monthlyQuantity,prefix+'.monthlyQuantity');
+  const q=monthlyQuantity===null?null:quantity(monthlyQuantity,prefix+'.monthlyQuantity');
   const rate=line.unitCostMicros===null?null:BigInt(safe(line.unitCostMicros,prefix+'.unitCostMicros'));
   if(q!==null||rate!==null)assert.notEqual(line.basis,'unavailable',prefix+': known inputs need a basis');
   if(q!==null&&rate!==null)value=ceilDivide(q*rate,1_000_000n);
   if(value===null)variable=null;else if(variable!==null)variable+=value;
-  return {category:line.category,unit:line.unit,monthlyQuantity:line.monthlyQuantity,unitCostMicros:line.unitCostMicros,basis:line.basis,sourceRef:line.sourceRef,monthlyCostMicros:value===null?null:money(value,prefix)};
+  return {category:line.category,unit:line.unit,monthlyQuantity,projection,unitCostMicros:line.unitCostMicros,basis:line.basis,sourceRef:line.sourceRef,monthlyCostMicros:value===null?null:money(value,prefix)};
  });
  const contribution=revenue===null||variable===null?null:revenue-variable;
  const allocated=fixed===null||variable===null||tenants===null?null:variable+ceilDivide(fixed,tenants);
@@ -65,6 +92,10 @@ export function evaluateEconomics(input){
  const profit=fixed===null||contribution===null||tenants===null?null:tenants*contribution-fixed;
  return {version:1,currency:input.currency,classification:'calculation over declared inputs; actual commercial validation unverified',completeInputs:missing.length===0,missingInputs:missing,
   sourceBasis:'Basis labels and opaque references are supplied by the operator; invoices/contracts are not independently authenticated by this tool.',
+  revenueSource:{basis:input.revenuePerTenantMicros.basis,sourceRef:input.revenuePerTenantMicros.sourceRef},
+  activeTenantSource:{basis:input.activeTenants.basis,sourceRef:input.activeTenants.sourceRef},
+  projectionBasis:variableCosts.some(line=>line.projection)
+   ?'Synthetic workspace sample multiplied by declared assumptions. Rates, monthly volumes, contribution and break-even remain unverified.':null,
   fixedCosts,variableCosts,
   monthlyRevenuePerTenantMicros:revenue===null?null:money(revenue,'revenue'),activeTenants:tenants===null?null:money(tenants,'tenants'),
   fixedMonthlyCostMicros:fixed===null?null:money(fixed,'fixed total'),variableMonthlyCostPerTenantMicros:variable===null?null:money(variable,'variable total'),
@@ -73,7 +104,7 @@ export function evaluateEconomics(input){
   allocatedMonthlyCostPerTenantMicros:allocated===null?null:money(allocated,'allocated cost'),breakEvenTenants:breakEven===null?null:money(breakEven,'break-even'),
   breakEvenUnavailableReason:breakEven!==null?null:contribution!==null&&contribution<=0n?'non-positive contribution':'required cost/revenue inputs unavailable',
   monthlyOperatingProfitMicros:profit===null?null:money(profit,'profit'),
-  rounding:'Each variable line and fixed-cost allocation rounds upward to whole currency micros. Percentages are approximate to six decimal places.',
+  rounding:'Projected quantities round up to six decimal places. Each variable line and fixed-cost allocation rounds upward to whole currency micros. Percentages are approximate to six decimal places.',
   effects:'None: no price publication, entitlement, invoice, payment, consent, execution or release authority is created.'};
 }
 
@@ -122,9 +153,26 @@ function tenantFootprint(value){
  const sum=tables.reduce((total,row)=>total+BigInt(row.logicalJsonBytes),0n);
  return {observedAt:recordedTime(value.observedAt,'footprint observedAt'),tables,completeTables:seen.size===allowed.length,totalLogicalJsonBytes:seen.size===allowed.length?money(sum,'logical JSON total'):null,scope:'Actual supplied workspace-filtered logical JSON representation for five named tables; excludes indexes, shared pages, TOAST allocation, Auth and cloud-billed storage. No monthly growth or cost is inferred.'};
 }
+function tenantUsage(value,footprint,footprintWorkspace){
+ if(value===undefined||value===null)return null;
+ object(value,'tenant usage');
+ const {workspaceId}=value;
+ assert.match(workspaceId??'',/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/,'Synthetic workspace UUID required');
+ const createdAt=recordedTime(value.createdAt,'workspace createdAt'),observedAt=recordedTime(value.observedAt,'usage observedAt');
+ assert.ok(createdAt&&observedAt,'Workspace observation times required');
+ duration(createdAt,observedAt,'workspace observation window');
+ assert.ok(footprintWorkspace===workspaceId&&footprint?.observedAt===observedAt,'Usage and footprint must belong to the same workspace snapshot');
+ const fields=['decisions','protectedActions','stepClaims','ticksWithClaims','configuredConnections','connectorSyncReceipts',
+  'acceptedNotices','supportCases','fixtureCallRecords','providerCallRecords','unsettledCalls','heldCostMicros','reportedTokens','reportedCostMicros'];
+ const counters=Object.fromEntries(fields.map(key=>[key,safe(value[key],key)]));
+ assert.ok(counters.protectedActions<=counters.decisions&&counters.ticksWithClaims<=counters.stepClaims&&
+  counters.unsettledCalls<=counters.fixtureCallRecords+counters.providerCallRecords,'Inconsistent workspace usage counts');
+ return {workspaceId,createdAt,observedAt,...counters,logicalJsonBytes:footprint.totalLogicalJsonBytes,
+  scope:'One synthetic workspace, cumulative counters and current configuration at capture. Step claims include retries. Accepted notices use a loopback fixture. Model usage is reported and unresolved reservations are held separately. Infrastructure allocations, paid provider usage and staff minutes remain unmeasured.'};
+}
 /** Aggregates only observed scalar fields. Missing observations remain null/recorded:false. */
 export function summarizeOperationalEvidence(golden,restore,options={}){
- const result={sourceRevision:null,iwayRevision:null,backend:null,recordedAt:null,metrics:null,restore:null,
+ const result={sourceRevision:null,sourceDirty:null,iwayRevision:null,backend:null,recordedAt:null,metrics:null,restore:null,
   productionCapacity:'UNVERIFIED; no multiplication or extrapolation from local observations',commercialCosts:'UNMEASURED; no provider bill, infrastructure invoice or customer support-time evidence supplied',assurance:'Derived from supplied records; this tool does not independently authenticate HTTP, signatures or business effects. Source-qualified test and receipt verification remain separate.'};
  if(golden!==undefined&&golden!==null){
   object(golden,'golden');assert.match(golden.sourceRevision??'',sha,'Full actual source pin required');assert.match(golden.iwayRevision??'',sha,'Full actual I-WAY pin required');assert.ok(['PostgreSQL','PGlite'].includes(golden.backend),'Explicit local backend required');
@@ -144,7 +192,9 @@ export function summarizeOperationalEvidence(golden,restore,options={}){
   // and HTTP observation clocks can differ, especially in deliberate clock tests.
   // Never infer an elapsed-capacity denominator by mixing those clocks.
   const windowMs=m.durationMs===undefined||m.durationMs===null?null:number(m.durationMs,'recorded monotonic observation window');
-  result.sourceRevision=golden.sourceRevision;result.iwayRevision=golden.iwayRevision;result.backend=golden.backend;result.recordedAt=recordedTime(golden.recordedAt,'recordedAt');
+  const footprint=tenantFootprint(m.tenantFootprint);
+  result.sourceRevision=golden.sourceRevision;result.sourceDirty=typeof golden.sourceDirty==='boolean'?golden.sourceDirty:null;
+  result.iwayRevision=golden.iwayRevision;result.backend=golden.backend;result.recordedAt=recordedTime(golden.recordedAt,'recordedAt');
   result.metrics={scheduler:{httpRequests:golden.ticks.length,authenticatedReceipts:authenticated.length,statusCounts,httpLatencyMs:observed(authenticated.map(t=>number(t.latencyMs,'tick latency'))),knownCompletionReceipts:known.length,acknowledgedRuntimeCompletions:completions,observationWindowMs:windowMs,
     terminalStepAcknowledgments:completeClassification?recordedCompletions:null,rescheduledStepAcknowledgments:completeClassification?reschedules:null,
     observedRuntimeCompletionsPerSecond:windowMs>0&&known.length===authenticated.length?completions/(windowMs/1000):null,
@@ -154,7 +204,8 @@ export function summarizeOperationalEvidence(golden,restore,options={}){
    containmentAckMs:fieldObservation(m.containmentTimings,'ack_latency_ms',['local_block_at','connector_ack_at']),notificationQueueToFixtureAcceptanceMs:fieldObservation(m.notificationTimings,'queueToProviderAcceptanceMs',['queuedAt','acceptedAt']),
    lifecycleElapsedMs:{recordedJourney:duration(m.startedAt,m.completedAt,'journey'),onboardingToMonitoring:duration(m.onboardingStartedAt,m.monitoringReadyAt,'monitoring'),onboardingToReviewedProtection:duration(m.onboardingStartedAt,m.protectionReadyAt,'protection'),onboardingToSignedAudit:duration(m.onboardingStartedAt,m.auditCompletedAt,'audit')},
    finalQueue:m.finalQueue===undefined||m.finalQueue===null?null:Object.fromEntries(['queue_depth','due','scheduled','leased','expired_leases','retries','dead_letters','approval_waiting'].map(key=>{const runtime=m.finalQueue.runtime??m.finalQueue;return [key,runtime[key]===undefined||runtime[key]===null?null:safe(runtime[key],key)];})),
-   scheduledHarnessDelayMs:m.scheduledHarnessDelayMs===undefined?null:number(m.scheduledHarnessDelayMs,'harness interval'),tenantFootprint:tenantFootprint(m.tenantFootprint),providerChargedCost:null,customerEffortMinutes:null};
+   scheduledHarnessDelayMs:m.scheduledHarnessDelayMs===undefined?null:number(m.scheduledHarnessDelayMs,'harness interval'),
+   tenantFootprint:footprint,tenantUsage:tenantUsage(m.tenantUsage,footprint,m.tenantFootprint?.workspaceId),providerChargedCost:null,customerEffortMinutes:null};
  }
  if(restore!==undefined&&restore!==null){
   object(restore,'restore');assert.match(options.restoreSource??'',sha,'Restore requires its actual execution source pin; never default to current HEAD');
@@ -175,8 +226,9 @@ async function main(){
  const golden=await read('golden'),restore=await read('restore'),assumptions=await read('assumptions');
  const toolPath=fileURLToPath(import.meta.url),toolBytes=await readFile(toolPath),head=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8',windowsHide:true}).trim();assert.ok(contained(root,toolPath),'Analysis tool must belong to the current repository');
  let committedAtHead=false;try{const committed=execFileSync('git',['show',`${head}:${relative(root,toolPath).replaceAll('\\','/')}`],{cwd:root,windowsHide:true,stdio:['ignore','pipe','pipe']});committedAtHead=committed.toString('utf8').replaceAll('\r\n','\n')===toolBytes.toString('utf8').replaceAll('\r\n','\n');}catch{/* A development invocation is explicitly marked uncommitted below. */}
+ const observations=summarizeOperationalEvidence(golden,restore,{restoreSource:args['restore-source']});
  const output={version:1,generatedAt:new Date().toISOString(),analysisTool:{workingHead:head,file:relative(root,toolPath).replaceAll('\\','/'),sha256:digest(toolBytes),committedAtHead},inputs:provenance,
-  observations:summarizeOperationalEvidence(golden,restore,{restoreSource:args['restore-source']}),economics:assumptions?evaluateEconomics(assumptions):null,
+  observations,economics:assumptions?evaluateEconomics(assumptions,observations):null,
   acceptance:{hosted:'NOT INFERRED',human:'NOT INFERRED',independentSecurity:'NOT INFERRED',pilot:'NO-GO',liveEnforcement:'NO-GO',production:'NO-GO'}};
  const bytes=JSON.stringify(output,null,2)+'\n';
  if(args.output){const destination=resolve(root,args.output);assert.ok(contained(root,destination),'Output must be inside the repository');let ancestor=dirname(destination);for(;;){try{assert.ok(contained(root,await realpath(ancestor)),'Output ancestor escaped repository');break;}catch(error){if(error.code!=='ENOENT')throw error;ancestor=dirname(ancestor);}}await mkdir(dirname(destination),{recursive:true});assert.ok(contained(root,await realpath(dirname(destination))),'Output ancestor escaped repository');await writeFile(destination,bytes,{flag:'wx'});}

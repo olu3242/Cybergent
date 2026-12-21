@@ -8,8 +8,8 @@ const runtimeSchema = z.object({
   scheduler: z.object({
     status: z.enum(["healthy", "degraded", "blocked", "unavailable", "unobserved"]),
     last_started_at: timestamp, last_finished_at: timestamp, last_success_at: timestamp,
-    last_tick_status: z.string().nullable(), notification_mode: z.enum(["disabled", "configured", "unavailable", "unobserved"]),
-    stale_after_seconds: count, limitations: z.array(z.string()),
+    last_tick_status: z.enum(["running", "succeeded", "degraded", "failed", "interrupted"]).nullable(), notification_mode: z.enum(["disabled", "configured", "unavailable", "unobserved"]),
+    stale_after_seconds: count.positive(), limitations: z.array(z.string()),
   }),
   runtime: z.object({
     queue_depth: count, due: count, scheduled: count, leased: count, expired_leases: count,
@@ -29,7 +29,16 @@ const runtimeSchema = z.object({
 /** Reject unavailable/malformed observations rather than inventing zero backlog or healthy state. */
 export function readAutomationRuntime(value: unknown): AutomationRuntimeState | null {
   const parsed = runtimeSchema.safeParse(value);
-  return parsed.success ? parsed.data as AutomationRuntimeState : null;
+  if (!parsed.success) return null;
+  const { runtime, scheduler } = parsed.data;
+  if (runtime.queue_depth !== runtime.scheduled + runtime.leased || runtime.due > runtime.scheduled
+    || runtime.retries > runtime.scheduled || runtime.expired_leases > runtime.leased
+    || (runtime.due > 0) !== (runtime.oldest_due_at !== null)) return null;
+  if ((scheduler.last_tick_status === null) !== (scheduler.last_started_at === null)
+    || (scheduler.status === "unobserved") !== (scheduler.last_tick_status === null)
+    || (scheduler.status === "healthy" && (!scheduler.last_success_at
+      || !["running", "succeeded"].includes(scheduler.last_tick_status ?? "")))) return null;
+  return parsed.data as AutomationRuntimeState;
 }
 
 /** A subject reference is a label, never an instruction to route to the approvals workspace. */

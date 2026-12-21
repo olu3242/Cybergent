@@ -1,10 +1,27 @@
 import {describe,expect,it} from "vitest";
-import {recognizeVercelProtection,reviewVerifierDelta} from "../scripts/verify-protected-preview.mjs";
+import {previewReadiness,recognizeVercelProtection,reviewVerifierDelta} from "../scripts/verify-protected-preview.mjs";
 
 const origin="https://cybergents-staging-abc123def-eduradiusllc.vercel.app";
 const sso=(target=origin+"/")=>"https://vercel.com/sso-api?url="+encodeURIComponent(target)+"&nonce=synthetic-private-nonce";
 
 describe("protected preview verifier boundaries",()=>{
+ const sourceRevision="d".repeat(40);
+ const body={ok:true,application:"available",mode:"backend-configured",gatewayApi:true,backend:{status:"configured_unverified",verified:false},hostedCertification:"UNVERIFIED",releaseDecision:"NO-GO",sourceRevision};
+ it("requires explicit configured read-only checks and retains only allowed health fields",()=>{
+  const health={status:200,body:{...body,privateDetail:"must be omitted"}};
+  expect(()=>previewReadiness(health,sourceRevision)).toThrow();
+  const receipt=previewReadiness(health,sourceRevision,"configured_unverified");
+  expect(receipt).toMatchObject({backend:{status:"configured_unverified",verified:false},sourceRevision,releaseDecision:"NO-GO"});
+  expect(receipt).not.toHaveProperty("privateDetail");
+  const disabled={...body,mode:"protected_preview",gatewayApi:false,backend:{status:"disabled",verified:false}};
+  expect(previewReadiness({status:200,body:disabled},sourceRevision).gatewayApi).toBe(false);
+  expect(()=>previewReadiness({status:200,body:{...disabled,gatewayApi:true}},sourceRevision)).toThrow();
+ });
+ it("refuses mismatched source, backend mode and unsupported release claims",()=>{
+  for(const change of [{ok:false},{sourceRevision:"a".repeat(40)},{mode:"sample-only"},{gatewayApi:null},{backend:{...body.backend,verified:true}},{releaseDecision:"GO"},{hostedCertification:"VERIFIED"}]){
+   expect(()=>previewReadiness({status:200,body:{...body,...change}},sourceRevision,"configured_unverified")).toThrow();
+  }
+ });
  it("recognizes denial and exact Vercel SSO responses without retaining their nonce",()=>{
   for(const status of [401,403])expect(recognizeVercelProtection(status,undefined,origin)).toMatchObject({barrierObserved:true,barrierKind:"http_denial"});
   for(const status of [302,303,307,308]){

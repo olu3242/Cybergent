@@ -3,6 +3,7 @@ import type { AutomationsView, WorkflowRunView } from "@/lib/data/types";
 import { workflowSubjectHref } from "@/lib/data/automation-state";
 import { dateTime, titleCase } from "@/lib/format";
 import { DataPanel, type Cell } from "./data-panel";
+import { SchedulerObservation } from "./scheduler-observation";
 
 const when = (value?: string | null) => value ? dateTime(value) : "Not observed";
 const duration = (value?: number | null) => value == null ? "Not observed" : value < 1000 ? `${value} ms` : `${Math.round(value / 1000)} s`;
@@ -10,7 +11,8 @@ const stepLabels = { scheduled: "Scheduled", leased: "Running (leased)", done: "
 const definitionLabel = { active: "Definition registered", planned: "Planned", retired: "Retired" };
 
 export function AutomationOperations({ view, slug, sample = false }: { view: AutomationsView; slug: string; sample?: boolean }) {
-  const { runtime: observed, definitions, runs } = view;
+  const { definitions, runs } = view;
+  const observed = sample ? null : view.runtime;
   const base = `/w/${encodeURIComponent(slug)}`;
   const snapshotTime = observed ? Date.parse(observed.observed_at) : Date.now();
   const reviewState = (run: WorkflowRunView) => !view.approvalObservationAvailable && run.subjectType === "request" && run.status === "running"
@@ -28,14 +30,15 @@ export function AutomationOperations({ view, slug, sample = false }: { view: Aut
     <section className="glass mt-8 p-5" aria-labelledby="operations-title">
       <h2 id="operations-title" className="text-lg font-semibold">Runtime and scheduler</h2>
       <p className="mt-2 text-sm text-ink-muted">Workflow definitions describe available logic. Tenant configuration, runtime observations and protected execution authority are separate checks.</p>
-      <p className="mt-2 text-sm text-ink-muted">Scheduler activation and its next invocation are not observed by this view. Tick receipts show authenticated invocations; due times below belong to queued workflow steps.</p>
+      <p className="mt-2 text-sm text-ink-muted">Worker invocations cover the shared service. Queue counts cover this workspace. Recurring scheduling and downstream outcomes need separate evidence.</p>
       {!view.approvalObservationAvailable && <p role="status" className="mt-3 rounded-lg border border-line p-3 text-sm">Per-run human approval observations are unavailable. Workflow progress does not establish execution authority.</p>}
       {sample && <p className="mt-3 rounded-lg border border-line p-3 text-sm">Illustrative sample runs. No scheduler, tenant configuration or downstream effect is verified by this workspace.</p>}
       {!observed ? <p role="status" className="mt-4 rounded-lg border border-line p-4 text-sm">{view.runtimeUnavailable ?? "Operational observations unavailable. Scheduler health and queue depth are unknown."}</p> : <>
-        <p className="mt-3 text-sm text-ink-muted">Workspace snapshot {when(observed.observed_at)} · scheduler {titleCase(observed.scheduler.status)}</p>
+        <SchedulerObservation snapshot={observed} />
+        <p className="mt-3 text-sm text-ink-muted">At capture {when(observed.observed_at)} · scheduler {titleCase(observed.scheduler.status)}</p>
         <dl className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Fact label="Queue backlog" value={observed.runtime.queue_depth} detail={`${observed.runtime.due} due · ${observed.runtime.scheduled} scheduled (includes due)`} />
-          <Fact label="Running steps" value={observed.runtime.leased} detail={`${observed.runtime.expired_leases} expired leases awaiting recovery`} />
+          <Fact label="Unexpired leases" value={observed.runtime.leased - observed.runtime.expired_leases} detail={`${observed.runtime.expired_leases} expired leases awaiting recovery`} />
           <Fact label="Retries / dead letters" value={`${observed.runtime.retries} / ${observed.runtime.dead_letters}`} detail="Retained in the existing workflow queue" />
           <Fact label="Human approval holds" value={observed.runtime.approval_waiting} detail={`Includes unsettled expired holds · oldest ${when(observed.runtime.oldest_waiting_at)}`} />
           <Fact label="Oldest due step" value={when(observed.runtime.oldest_due_at)} detail={`Queue lag: ${duration(observed.runtime.oldest_lag_ms)}`} />

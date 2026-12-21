@@ -1,6 +1,6 @@
 # W08 installation and service operations
 
-Current implementation and local/CI/hosted/UAT evidence: [authoritative B01–B20 register](B01-B20_IMPLEMENTATION_REGISTER.md).
+The [original register](B01-B20_IMPLEMENTATION_REGISTER.md) and [staging ledger through B70](B51-B60_HOSTED_CERTIFICATION_REPORT.md) distinguish the implementation history from hosted and human acceptance. The B72 exercise below uses controlled local data.
 
 Implementation: migration `20261214165200_installation_commercial.sql`; installation and service APIs under `/api/v1/workspaces/:slug`; existing setup, keys, integrations and verification screens; `lib/integrations/installation.ts`; inbound `/api/v1/billing/events` adapter.
 
@@ -20,7 +20,7 @@ Safe rollback/disconnection disables the connection while retaining mandatory en
 
 The local plan catalogue is unpriced configuration: evaluation has a 14-day trial and 10 configured integrations; standard and managed configurations have 50 and 200 integrations. These are implementation defaults, not market-tested pricing or customer commitments. New installations are checked in the database under a tenant subscription lock. Existing protection is never switched off by an entitlement check. Decision, protected-action and integration usage is recorded once per source ID and reported per UTC calendar month.
 
-Trial expiration, subscription expiry and payment failure move optional service use toward a controlled transition. New installations are refused; mandatory protection, incident response, existing evidence access and data export remain available. A subscription cannot grant or weaken cybersecurity authorization. Cancellation records a renewal request locally; real provider financial cancellation must be independently confirmed.
+Trial expiration, subscription expiry and payment failure move optional service use toward a controlled transition. The service refuses new installations and retains mandatory protection, incident response, evidence access and data export. A subscription cannot grant or weaken cybersecurity authorization. Owner cancellation stops local renewal and clears pending plan requests. The owner must confirm any financial cancellation with the provider separately.
 
 The inbound billing adapter is disabled unless a server-only secret of at least 32 characters is configured. Events require a timestamp within five minutes and an HMAC-SHA-256 signature over `timestamp.body`; event identifiers are durably deduplicated and conflicting replays are rejected. Paid activation additionally requires a current owner's explicit, matching plan request from the last 24 hours. The adapter makes no purchase, charge or provider subscription-creation calls. No paid service was activated by this implementation. Actual provider provisioning, billing reconciliation and financial cancellation remain unverified external dependencies.
 
@@ -28,4 +28,16 @@ Managed service providers receive only explicit tenant memberships granted by a 
 
 For offboarding, export the retained evidence, arrange a governed replacement, complete fresh MFA and request owner offboarding. The transaction suspends all connections and revokes gateway keys, preserves forensic evidence and records the transition. Data deletion, legal holds and retention follow the audit/retention controls; this operation does not erase history or claim a complete external customer data migration.
 
-Local controlled verification is in `tests/commercial.e2e.test.ts` and `tests/installation-billing.test.ts`. Billing events in those tests are explicit fixtures. Customer willingness to pay, live payment processing, commercial provider validation, independent installation conformance and customer UAT remain unverified.
+## B72 controlled commercial lifecycle
+
+Billing, settings and setup share the same owner controls and versioned plan report. The service report checks the workspace, pinned plan, dates, permissions and case histories before rendering. Invoice, billing, support case and message lists each cover up to 50 recent entries. Invoice and receipt views require an owner, security administrator or auditor. Each case has its own history cursor.
+
+| Step | Trigger and authority | Required local evidence and recovery |
+| --- | --- | --- |
+| Trial and activation | Workspace creation starts an unpriced trial. A current owner uses fresh MFA to request a specific plan and version. | The trial remains in place until an authenticated version 2 activation matches the request within 24 hours. Read back the active plan, period and billing sequence. |
+| Renewal | The inbound adapter receives the next signed event for the same subscription, plan and version. | The period cannot shorten. Repeat the identical body after a lost receipt. Confirm the returned sequence and protection flag. Reconcile gaps before advancing. Invoice assertions alone do not activate service. |
+| Monitoring and handoff | An authorized operator enables bounded in-app monitoring. The existing workflow checks response deadlines and approaching expiry. | Check the actual observation timestamp and in-app reminders. A routed reviewer can escalate an overdue installation case. The owner claims and resolves it. Each action binds to a case revision and records a reason. |
+| Payment failure | A signed payment failure stops local renewal. | Check the transition state, refusal of new installations and retained mandatory protection. A fresh exact owner request and signed activation can restore eligible optional service. Suspension requires a separate review. |
+| Cancellation and offboarding | The owner stops renewal. Provider cancellation moves optional service to transition. Only a separate owner offboarding request with fresh MFA revokes local authority. | Check the local stop receipt, retained evidence export and disabled monitor. Late failure or cancellation receipts cannot reopen the workspace. Reconcile outstanding operations, provider status and downstream containment separately. |
+
+Run `npm test -- tests/commercial-operations.e2e.test.ts tests/commercial-billing-route.test.ts tests/commercial.e2e.test.ts tests/customer-lifecycle.e2e.test.ts tests/installation-billing.test.ts`. The [B72 trace](../tests/commercial-operations.e2e.test.ts) uses the application handlers, migrated SQL, workflow worker, server-rendered billing page and evidence export. Auth/MFA claims, the shifted support deadline and signed billing events are fixtures. [Adapter checks](../tests/commercial-billing-route.test.ts) cover invalid assertions and incomplete acknowledgments. No external provider call, financial transaction, staffed response, hosted automation or human acceptance is established by these tests.

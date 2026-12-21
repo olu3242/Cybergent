@@ -1,11 +1,20 @@
 import {afterAll,beforeAll,describe,expect,it,vi} from "vitest";
+import { createHmac } from "node:crypto";
 vi.mock("server-only",()=>({}));
-const session = vi.hoisted(() => ({ client: null as unknown }));
+const session = vi.hoisted(() => ({ client: null as unknown, admin: null as unknown, secret:"synthetic-commercial-lifecycle-fixture" }));
 vi.mock("@/lib/supabase/server", () => ({ supabaseServer: async () => session.client }));
+vi.mock("@/lib/supabase/admin", () => ({ supabaseAdmin: () => session.admin }));
+vi.mock("@/lib/env", async original => ({
+  ...await original<typeof import("@/lib/env")>(), env: { CG_BILLING_WEBHOOK_SECRET: session.secret },
+}));
 import {createDb} from "../scripts/db-harness.mjs";
 import { createScopedSupabaseFixture } from "./scoped-supabase-fixture";
 import { renderActualPage } from "./rc1-browser";
-import { GET as readService } from "@/app/api/v1/workspaces/[slug]/service/route";
+import { GET as readService, POST as changeService } from "@/app/api/v1/workspaces/[slug]/service/route";
+import { POST as receiveEvent } from "@/app/api/v1/billing/events/route";
+import { GET as exportEvidence } from "@/app/api/v1/workspaces/[slug]/evidence/route";
+import type { CommercialState } from "@/lib/commercial/data";
+import BillingPage from "@/app/w/[workspace]/billing/page";
 import SupportPage from "@/app/w/[workspace]/support/page";
 import {WORKFLOWS,runWorkflowSteps} from "@/lib/workflows";
 import {customerSuccess} from "@/lib/commercial/workflow";
@@ -16,7 +25,7 @@ const ordered=<T,>(fn:()=>Promise<T>)=>{const next=serial.then(fn);serial=next.t
 const user=(fn:string,args:unknown[],actor=OWNER,mfa=true)=>ordered(()=>h.as(actor,async()=>(await h.one(`select public.${fn}(${args.map((_,i)=>`$${i+1}`).join(',')}) r`,args)).r,{aal2:mfa}));
 const service=(fn:string,args:unknown[])=>ordered(()=>h.service(async()=>(await h.one(`select public.${fn}(${args.map((_,i)=>`$${i+1}`).join(',')}) r`,args)).r));
 const errors:{fn:string;code?:string;message:string}[]=[];
-const db:RpcClient={rpc:(fn,args={})=>ordered(()=>h.service(async()=>{try{const expression=`public.${fn}(${Object.keys(args).map((key,i)=>`${key}=>$${i+1}`).join(',')})`,values=Object.values(args).map(value=>value!==null&&typeof value==='object'?JSON.stringify(value):value);return {data:fn==='claim_workflow_steps'?(await h.db.query(`select * from ${expression}`,values)).rows:(await h.one(`select ${expression} r`,values)).r,error:null};}catch(error){const e=error as Error&{code?:string};errors.push({fn,code:e.code,message:e.message});return {data:null,error:{message:e.message}};}}))};
+const db:RpcClient={rpc:(fn,args={})=>ordered(()=>h.service(async()=>{try{const expression=`public.${fn}(${Object.keys(args).map((key,i)=>`${key}=>$${i+1}`).join(',')})`,values=Object.values(args).map(value=>value!==null&&typeof value==='object'?JSON.stringify(value):value);return {data:fn==='claim_workflow_steps'?(await h.db.query(`select * from ${expression}`,values)).rows:(await h.one(`select ${expression} r`,values)).r,error:null};}catch(error){const e=error as Error&{code?:string};errors.push({fn,code:e.code,message:e.message});return {data:null,error:{message:e.message,code:e.code}};}}))};
 const until=()=>new Date(Date.now()+86400000).toISOString();const eventTime=()=>new Date().toISOString();
 const event=(eventId:string,sequence:number,type:string,extra:{version?:number;period?:string;invoice?:unknown;digest?:string;subscription?:string}={})=>service('apply_ordered_billing_event',[ws,eventId,type,'standard',extra.version??2,extra.subscription??'fixture-subscription',extra.period??until(),extra.digest??'b'.repeat(64),sequence,eventTime(),extra.invoice?JSON.stringify(extra.invoice):null]);
 async function drain(){for(let count=0;count<12;count++){const result=await runWorkflowSteps(db,{...WORKFLOWS,...customerSuccess},{limit:50});if(result.failed)throw new Error(JSON.stringify(errors));if(!result.claimed)return;}throw new Error('Customer workflows did not settle');}
@@ -175,4 +184,178 @@ describe('B46–48 local commercial service operations; no charges or outbound d
   expect((await h.one("select app.has_entitlement($1,'data_export') allowed",[ws])).allowed).toBe(true);
   await expect(user('customer_service_report',[ws],OTHER)).rejects.toThrow(/requires/);expect((await user('customer_service_report',[other],OTHER)).messages).toHaveLength(0);
  });
+});
+
+// Actual HTTP handlers, role-scoped SQL, workflow leases and server rendering.
+// Auth/MFA claims, response deadlines and the inbound provider are synthetic.
+it("B72 carries one trial through ordered renewal, support escalation, failure, owner recovery, cancellation and offboarding", async () => {
+  const slug = "commercial-lifecycle", workspaceId = await user("create_workspace", [slug, "Synthetic billing lifecycle"]);
+  const context = { params: Promise.resolve({ slug }) };
+  const endpoint = `https://commercial.example.test/api/v1/workspaces/${slug}/service`;
+  await h.db.query("insert into public.memberships(workspace_id,user_id,role) values($1,$2,'integration_admin')", [workspaceId, ANALYST]);
+  session.admin = db;
+  async function change(body: object, actor = OWNER, aal2 = true, expected = 200) {
+    session.client = createScopedSupabaseFixture(h, actor, { aal2 });
+    const response = await changeService(new Request(endpoint, {
+      method: "POST", body: JSON.stringify(body), headers: { "content-type":"application/json" },
+    }), context);
+    const result = await response.json();
+    expect(response.status, result.error).toBe(expected);
+    return result;
+  }
+  async function report(actor = OWNER): Promise<CommercialState> {
+    session.client = createScopedSupabaseFixture(h, actor);
+    const response = await readService(new Request(endpoint), context);
+    expect(response.status).toBe(200);
+    return response.json();
+  }
+  async function screen(actor = OWNER) {
+    session.client = createScopedSupabaseFixture(h, actor);
+    return renderActualPage(await BillingPage({ params: Promise.resolve({ workspace: slug }) }), `/w/${slug}/billing`);
+  }
+  const initial = await report();
+  const plan = { plan:"standard", planVersion:Math.max(...initial.available_plans.filter(item=>item.plan_id==="standard").map(item=>item.version)) };
+  const request = { operation:"request_plan", plan:plan.plan, version:plan.planVersion };
+  const period = (days: number) => new Date(Date.now() + days * 86400000).toISOString();
+  const event = (sequence: number, type: string, periodEnd: string | null = null) => JSON.stringify({
+    version:2, eventId:`b72-${type}-${sequence}`, workspaceId, sequence, occurredAt:eventTime(),
+    type, ...plan, subscriptionRef:"b72-synthetic-subscription", periodEnd, invoice:null,
+  });
+  async function deliver(body: string, expected = 200) {
+    const timestamp = String(Math.floor(Date.now() / 1000));
+    const signature = createHmac("sha256", session.secret).update(`${timestamp}.${body}`).digest("hex");
+    const response = await receiveEvent(new Request("https://commercial.example.test/api/v1/billing/events", {
+      method:"POST", body, headers:{ "cg-billing-timestamp":timestamp, "cg-billing-signature":`v1=${signature}` },
+    }));
+    const result = await response.json();
+    expect(response.status, result.error).toBe(expected);
+    return result;
+  }
+  expect(initial).toMatchObject({effective_status:"trial", can_install:true, subscription:{billing_sequence:0}});
+  const initialScreen = await screen();
+  expect(initialScreen).toContain(`Request standard v${plan.planVersion}`);
+  expect(initialScreen.match(/trial days/g)).toHaveLength(1);
+  await change(request, OWNER, false, 403);
+  await change(request);
+  expect(await report()).toMatchObject({effective_status:"trial", subscription:{requested_plan:"standard",requested_plan_version:plan.planVersion}});
+  expect(await deliver(event(1,"activated",period(1)))).toMatchObject({sequence:1, replay:false, charge_created:false});
+  const renewedThrough = period(2), renewal = event(2,"renewed",renewedThrough);
+  expect(await deliver(renewal)).toMatchObject({sequence:2,replay:false,protection_preserved:true});
+  expect(await deliver(renewal)).toMatchObject({sequence:2,replay:true});
+  const active = await report();
+  expect(active).toMatchObject({effective_status:"active",subscription:{requested_plan:null,billing_sequence:2}});
+  expect(Date.parse(active.subscription.current_period_end!)).toBe(Date.parse(renewedThrough));
+  expect(active.billing_receipts.map(row => row.event_type)).toEqual(["renewed","activated"]);
+  expect((await report(ANALYST)).billing_receipts).toEqual([]);
+  expect(await screen(ANALYST)).not.toContain("Offboard workspace");
+  expect(await screen()).toContain("Cancel renewal");
+
+  const support = {operation:"support",category:"installation",summary:"Synthetic setup review",idempotencyKey:"b72-support-setup"};
+  const ticket = await change(support);
+  expect(await change(support)).toMatchObject({id:ticket.id,replay:true});
+  await h.db.query("update public.customer_support_cases set response_due_at=clock_timestamp()-interval '1 minute' where id=$1", [ticket.id]);
+  await change({operation:"monitoring",enabled:true,until:until()});
+  await drain();
+  const observed = await report();
+  expect(observed.messages.map(item => item.kind)).toEqual(expect.arrayContaining(["support_sla","renewal"]));
+  expect(observed.monitoring?.last_observation).toMatchObject({external_delivery:"NOT_CONFIGURED",charge_created:false});
+  await change({operation:"route_support",caseId:ticket.id,revision:1,action:"escalate",reason:"Synthetic missed response target"}, ANALYST);
+  await change({operation:"route_support",caseId:ticket.id,revision:2,action:"claim",reason:"Owner picked up overdue installation"});
+  await change({operation:"review_support",caseId:ticket.id,revision:3,status:"resolved",reason:"Owner reviewed the installation"});
+  expect((await report()).support_history.map(entry => entry.status)).toEqual(["resolved","assigned","escalated"]);
+
+  await deliver(event(3,"payment_failed"));
+  expect(await report()).toMatchObject({effective_status:"transition", can_install:false, mandatory_protection:true});
+  await deliver(event(4,"renewed",period(3)),403);
+  await change(request);
+  await deliver(event(4,"activated",period(3)));
+  expect(await report()).toMatchObject({effective_status:"active", can_install:true});
+  await change({operation:"cancel"});
+  expect(await report()).toMatchObject({effective_status:"active",subscription:{cancel_at_period_end:true}});
+  await deliver(event(5,"renewed",period(4)),403);
+  await deliver(event(5,"cancelled"));
+  expect(await report()).toMatchObject({effective_status:"transition",mandatory_protection:true});
+  await change({operation:"offboard"},OWNER,false,401);
+  expect(await change({operation:"offboard"})).toMatchObject({offboarding:{local_access:"revoked",downstream_containment:"UNVERIFIED",evidence:"retained"}});
+  expect(await change({operation:"offboard"})).toMatchObject({replay:true,status:"cancelled",offboarding:{local_access:"revoked",evidence:"retained"}});
+  await deliver(event(6,"payment_failed"));
+  expect(await report()).toMatchObject({effective_status:"cancelled",can_install:false,monitoring_controls:{effective:false}});
+  const stopped = await screen();
+  expect(stopped).toContain("Export retained evidence");
+  expect(stopped).not.toContain("Offboard workspace");
+  expect(stopped).not.toContain("Request standard v");
+  const access = await exportEvidence(new Request(endpoint.replace("/service","/evidence")),context);
+  expect(access.status).toBe(200);
+  const evidence = await access.json();
+  expect(evidence.exportedBy).toBe(OWNER);
+  expect(evidence.records).toEqual(expect.arrayContaining([expect.objectContaining({
+    payload: expect.objectContaining({local_access:"revoked",downstream_containment:"UNVERIFIED"}),
+  })]));
+  expect(await h.one("select count(*)::int n from public.commercial_billing_receipts where workspace_id=$1", [workspaceId])).toEqual({n:6});
+  expect(await h.one("select count(*)::int n from public.events where workspace_id=$1 and type='billing.ordered_receipt' and outcome='reported' and payload->>'charge_created'='false'", [workspaceId])).toEqual({n:6});
+}, 30000);
+
+it("B72 withholds incomplete, mismatched and unscoped service observations", async () => {
+  const client = createScopedSupabaseFixture(h, OWNER);
+  const {data:valid} = await client.rpc("customer_service_report", {p_workspace:ws});
+  const get = () => readService(new Request("https://commercial.example.test/service"), {params:Promise.resolve({slug:"commercial-operations"})});
+  session.client = client;
+  expect((await get()).status).toBe(200);
+  for (const change of [
+    {subscription:{...valid.subscription,workspace_id:other}},
+    {pinned_plan:{...valid.pinned_plan,version:9999}},
+    {messages:[{id:OWNER,workspace_id:other,kind:"renewal",summary:"Mismatched workspace",recorded_at:eventTime()}]},
+    {billing_receipts:null}, {mandatory_protection:false}, {support_cases:[{}]},
+  ]) {
+    session.client = {...client, rpc:async()=>({data:{...valid,...change},error:null})};
+    expect((await get()).status).toBe(503);
+  }
+  session.client = {...client, rpc:async()=>({data:{next_before:null,entries:[
+    {case_id:OTHER,revision:1,status:"open",actor_id:OWNER,reason:"Another case",recorded_at:eventTime()},
+  ]},error:null})};
+  const anotherCase = await readService(new Request(`https://commercial.example.test/service?case=${OWNER}`), {
+    params:Promise.resolve({slug:"commercial-operations"}),
+  });
+  expect(anotherCase.status).toBe(503);
+});
+
+it("B72 requires transition-specific receipts before acknowledging an owner request", async () => {
+  const client = createScopedSupabaseFixture(h, OWNER, {aal2:true});
+  session.admin = db;
+  for (const [body, data] of [
+    [{operation:"request_plan",plan:"standard",version:2}, {workspace_id:ws,requested_plan:"standard",requested_plan_version:1,owner_authorized_by:OWNER,charge_created:false}],
+    [{operation:"cancel"}, {workspace_id:other,cancel_at_period_end:true,requested_plan:null}],
+    [{operation:"suspend"}, {workspace_id:ws,status:"transition"}],
+    [{operation:"offboard"}, {workspace_id:ws,status:"cancelled"}],
+    [{operation:"offboard"}, {workspace_id:ws,status:"cancelled",replay:true,offboarding:{local_access:"revoked"}}],
+  ]) {
+    session.client = {...client, rpc:async()=>({data,error:null})};
+    const response = await changeService(new Request("https://commercial.example.test/service",{
+      method:"POST",body:JSON.stringify(body),headers:{"content-type":"application/json"},
+    }),{params:Promise.resolve({slug:"commercial-operations"})});
+    expect(response.status).toBe(503);
+  }
+});
+
+it("B72 lets a suspended owner cancel renewal without restoring optional service", async () => {
+  const slug = "b72-suspended-owner";
+  const workspace = await user("create_workspace",[slug,"Synthetic suspended service"]);
+  await user("request_service_plan_version",[workspace,"standard",1]);
+  await service("apply_ordered_billing_event",[workspace,"b72-before-suspension","activated","standard",1,
+    "b72-suspended-subscription",until(),"d".repeat(64),1,eventTime(),null]);
+  session.client = createScopedSupabaseFixture(h,OWNER,{aal2:true});
+  session.admin = db;
+  const screen = async () => renderActualPage(await BillingPage({params:Promise.resolve({workspace:slug})}),`/w/${slug}/billing`);
+  const change = (operation:string) => changeService(new Request("https://commercial.example.test/service",{
+    method:"POST",body:JSON.stringify({operation}),headers:{"content-type":"application/json"},
+  }),{params:Promise.resolve({slug})});
+  expect((await change("suspend")).status).toBe(200);
+  const suspended = await screen();
+  expect(suspended).toContain("Cancel renewal");
+  expect(suspended).not.toContain("Request standard v");
+  expect((await change("cancel")).status).toBe(200);
+  expect(await screen()).not.toContain("Cancel renewal");
+  expect(await user("customer_service_report",[workspace])).toMatchObject({
+    effective_status:"suspended",can_install:false,mandatory_protection:true,subscription:{cancel_at_period_end:true},
+  });
 });

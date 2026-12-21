@@ -14,6 +14,7 @@
     "test:db": "node scripts/verify-migrations.mjs",
     "verify": "npm run verify:baseline && npm run verify:sdk && npm run typecheck && npm run test && npm run test:db && npm run build",
     "verify:baseline": "node scripts/check-kit.js && node scripts/check-tokens.js",
+    "verify:release": "node scripts/release-readiness.mjs",
     "test:pg": "node scripts/verify-postgres.mjs",
     "test:recovery": "node scripts/verify-backup-recovery.mjs",
     "test:physical-recovery": "node scripts/verify-physical-recovery.mjs",

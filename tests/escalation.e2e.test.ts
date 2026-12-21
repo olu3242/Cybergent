@@ -248,7 +248,10 @@ describe("engine guarantees", () => {
     expect((await h.as(OWNER, () => h.db.query("select * from public.workflow_runs"))).rows.length).toBeGreaterThan(0);
     expect((await h.as(OTHER, () => h.db.query("select * from public.workflow_runs where workspace_id=$1",[ws]))).rows).toHaveLength(0);
     expect((await h.as(OTHER, () => h.db.query("select * from public.workflow_steps where workspace_id=$1",[ws]))).rows).toHaveLength(0);
-    const catalogue = (await h.as(OTHER, () => h.db.query<{key:string;status:string}>("select key,status from public.workflow_definitions order by key"))).rows;
+    const catalogue = (await h.as(OTHER, () => h.db.query<{key:string;status:string;steps:string[]}>("select key,status,steps from public.workflow_definitions order by key"))).rows;
+    const bindings = catalogue.filter(row => row.status === "active").flatMap(row => row.steps.map(step => row.key + "." + step));
+    expect(bindings).toHaveLength(19);
+    expect(bindings.sort()).toEqual(Object.keys(WORKFLOWS).sort());
     expect(catalogue.map(row => row.key)).toEqual([
       "agent_recovery", "agent_remediation_validation", "approval_escalation", "connector_conformance", "connector_sync", "credential_hygiene",
       "customer_success", "domain_control_check", "emergency_review", "external_lifecycle_projection", "incident_containment", "observation_freshness",
