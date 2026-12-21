@@ -1,5 +1,7 @@
 # B51–B60 module and engine certification matrix
 
+The [December 21 verification index](B71-B80_EVIDENCE_INDEX.md) adds controlled evidence for M03 billing, M04 support, M05 settings, M12 automations and M17 post-offboarding export. Hosted workspace acceptance remains open.
+
 ## B60-C and B61–B70
 
 At the deployed final SHA, the scoped synthetic owner read all 20 module entries through Supabase. Existing and absent agent reads passed for registry, detail and passport projections. A separate owner verified idempotent registration and the unpriced trial entitlement. These operations cover specific database-backed paths for M02, M03 and M06–M08. Each module still needs its protected UI, applicable mutations and recovery evidence. [All 20 per-module results](rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b70-hosted-module-reads.json) · [Registration and entitlement](rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b61-owner-registration-replay.json)

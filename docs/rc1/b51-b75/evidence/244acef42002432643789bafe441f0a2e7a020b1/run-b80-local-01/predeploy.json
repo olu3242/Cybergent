@@ -1,0 +1,82 @@
+{
+  "at": "2026-12-21",
+  "projectId": "prj_wtRlB7v3EWRLMU8cOazlZuaaBh1X",
+  "teamId": "team_zNHlJbJHa4YZFwN4p9lcHzEH",
+  "projectName": "cybergents-staging",
+  "protection": {
+    "enabled": true,
+    "deploymentType": "all_except_custom_domains"
+  },
+  "repository": "olu3242/Cybergent",
+  "branch": "b01-consolidated",
+  "commit": "244acef42002432643789bafe441f0a2e7a020b1",
+  "earlierPreview": "dpl_3BGGZSRBgdjrD2Mt3uSmrX36DbeX",
+  "branchConfiguration": [
+    {
+      "key": "CG_PASSPORT_SIGNING_KEYS",
+      "gitBranch": "b01-consolidated",
+      "target": [
+        "preview"
+      ]
+    },
+    {
+      "key": "CG_HASH_PEPPER",
+      "gitBranch": "b01-consolidated",
+      "target": [
+        "preview"
+      ]
+    },
+    {
+      "key": "SUPABASE_SERVICE_ROLE_KEY",
+      "gitBranch": "b01-consolidated",
+      "target": [
+        "preview"
+      ]
+    },
+    {
+      "key": "NEXT_PUBLIC_SITE_URL",
+      "gitBranch": "b01-consolidated",
+      "target": [
+        "preview"
+      ]
+    },
+    {
+      "key": "NEXT_PUBLIC_CG_DEPLOYMENT_MODE",
+      "gitBranch": "b01-consolidated",
+      "target": [
+        "preview"
+      ]
+    },
+    {
+      "key": "NEXT_PUBLIC_SUPABASE_URL",
+      "gitBranch": "b01-consolidated",
+      "target": [
+        "preview"
+      ]
+    },
+    {
+      "key": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      "gitBranch": "b01-consolidated",
+      "target": [
+        "preview"
+      ]
+    },
+    {
+      "key": "CG_DEPLOYMENT_MODE",
+      "gitBranch": "b01-consolidated",
+      "target": [
+        "preview"
+      ]
+    }
+  ],
+  "database": {
+    "id": "fnihmhirznwmvdvbmkbe",
+    "requested": "Read-only migration count, latest version, due steps, application ticks and claims",
+    "result": "BLOCKED",
+    "http": 403,
+    "detail": "Your account does not have the necessary privileges to access this endpoint.",
+    "freshCounts": null,
+    "migrationsApplied": 0
+  },
+  "releaseScope": "Application-only protected Preview. Local migrations unchanged since the recorded 66-version deployment. No change to customer, payment, provider, scheduler or production settings."
+}

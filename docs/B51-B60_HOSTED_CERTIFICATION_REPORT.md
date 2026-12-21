@@ -1,5 +1,7 @@
 # B51–B60 hosted certification report
 
+On December 21 the [protected readback](docs/rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b76-protected-reads.json) reached the application at `2254da5`. The health response reported `configured_unverified`. The earlier SSO responses and hosted acceptance counts below describe the December 20 checks.
+
 ## B60-C and B61–B70
 
 On December 20, the single forward migration brought the dedicated database to the exact rehearsed 66-version state. Vercel built source `2254da5afb23963766fa0d0cf52857a335abb77c` on `b01-consolidated` and marked protected Preview `dpl_3BGGZSRBgdjrD2Mt3uSmrX36DbeX` READY. Both the immutable and branch URLs returned HTTP 302 to Vercel SSO for an anonymous health request. Protected application health needs an authorized session. [Immutable Preview](https://cybergents-staging-q6jp5o805-eduradiusllc.vercel.app) · [Final release evidence](rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b70-release-and-qualification.json)

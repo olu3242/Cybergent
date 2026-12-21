@@ -1,5 +1,17 @@
 # B51–B60 workflow and automation crosswalk
 
+## December 21 continuation
+
+The [B71–B80 index](B71-B80_EVIDENCE_INDEX.md) records the new source and separates local workflow results from protected application availability. The SQL registry check matches all 19 active step bindings to the runtime. The 17 definitions include 16 active workflows and one planned credential-hygiene sweep. No new execution engine or standing authority was introduced.
+
+| Trigger and dependency | Authority, transitions and recovery | Observed effect and limit |
+| --- | --- | --- |
+| Tenant usage after the synthetic journey stops | Read-only SQL counters feed explicit unit rates. Absent inputs remain unpriced. A rerun uses a fresh evidence directory. | [Usage and economics](rc1/b51-b75/evidence/244acef42002432643789bafe441f0a2e7a020b1/run-b80-local-01/operating-assurance.json) derive one conditional model. No subscription or approval changes. |
+| Ordered billing event and scoped owner request | Verify the signed event and ordered receipt. A suspended owner can still stop renewal. Local offboarding requires current authority and a matching retained-evidence receipt. | [Service regression](../tests/commercial-operations.e2e.test.ts) checks renewal, failure, recovery, cancellation, replay and export. Provider settlement remains unverified. |
+| Authorized monitoring and due support case | The existing customer success workflow checks deadlines and records in-app observations. An eligible reviewer claims or escalates a specific revision. | [Support and installation guide](W08_INSTALLATION_COMMERCIAL.md) describes the boundary. Staffing and external delivery remain unverified. |
+| Authenticated application worker and queued steps | Existing leases, deadlines and terminal receipts apply. Stale or missing worker evidence triggers operator guidance only. Expired leases are counted separately. | [Local lifecycle](rc1/b51-b75/evidence/244acef42002432643789bafe441f0a2e7a020b1/run-b80-local-01/synthetic-smb-service.json) and [open-page checks](rc1/b51-b75/evidence/244acef42002432643789bafe441f0a2e7a020b1/run-b80-local-01/hydrated/scheduler-mobile.json) establish controlled results. A database cron success cannot qualify application invocation. |
+| Explicit pilot worksheet | Review observation and research consent independently. An incomplete or inconsistent input leaves acceptance open. | [Rehearsal](rc1/b51-b75/evidence/244acef42002432643789bafe441f0a2e7a020b1/run-b80-local-01/pilot.json) makes no contact and grants no live authority. |
+
 ## B60-C and B61–B70
 
 At 16:16:02 UTC on December 20, staging had 52 due steps across four synthetic tenants, 14 more steps than the previous observation. The oldest had waited 138,722.631 seconds. The database had zero worker tick records, claims or current leases. Two PostgreSQL cron jobs each recorded 60 successful SQL runs in the previous hour. This leaves recurring application execution unverified. [Post-release database sample](rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b70-database-readback.json)

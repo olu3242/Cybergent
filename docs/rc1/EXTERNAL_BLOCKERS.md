@@ -1,8 +1,22 @@
 # RC1 external decisions and access blockers
 
+## December 21 owner actions
+
+Use the [release register](../B01-B20_IMPLEMENTATION_REGISTER.md) and [verification index](../B71-B80_EVIDENCE_INDEX.md) for current scope. Earlier observations below remain historical. The approved staging project is identified. No replacement project is requested.
+
+| Owner | Next action | Evidence required to close the gate |
+| --- | --- | --- |
+| Release and database owners | Restore authorized read access to the existing isolated database. Confirm its ledger and a tested rollback point before any database change. | The application-only Preview returned HTTP 200 at `244acef`. The database CLI returned HTTP 403. Retain a fresh ledger comparison, recovery exercise and authenticated browser operation. |
+| Platform operations | Designate the recurring machine caller and responder. Check the due queue before enabling work and confirm notification destinations are controlled. | Two or more scheduled invocation times, authenticated tick IDs, claim and terminal step receipts, queue age, retry and recovery results. Separate rescheduled work, human holds and downstream receipts. |
+| Integration and provider owners | Supply the approved isolated I-WAY receiver and provider configurations with explicit test budgets. | Independent allow, deny, hold, readback, containment acknowledgment and recovery evidence. Retain unresolved effects until reconciled. |
+| Business owner, operator and independent reviewers | Bind the review packet to the agreed candidate. Complete the actual T28 Auth/MFA exercise, independent T32 review, security review and manual accessibility review. | Attributable decisions on the same source pair. Keep T24 and T30 deferred until their scope changes. |
+| Service, finance and pilot owners | Confirm staffed support, metered costs and billing sandbox behavior, then review the [monitor-only pilot protocol](RC09_MONITOR_ONLY_PILOT.md). | Provider costs and reconciliation, service terms, separate participation and research consent, and explicit authorization before outreach or external execution. |
+
+## Earlier observations
+
 **December 18 local continuation:** [governed membership writes and selected eight-persona checks](../B30_PERSONA_AUTHORIZATION_CONTINUATION.md) add a57th local candidate migration. [New local receipts](../B22-B30_EVIDENCE_INDEX.md#december-18-local-persona-continuation) are separate from the prior4fa deployment/CI freeze below and resolve no external acceptance gate. Existing owner decisions persist; no repeated access question or new resource is required for this local change.
 
-## Current December 17 super-batch observation
+## December 17 super-batch observation
 
 The [B22–B30 scope view](../B22-B30_IMPLEMENTATION_REGISTER.md) and [new evidence index](../B22-B30_EVIDENCE_INDEX.md) supersede older observations below for the current execution. Local43ac8ed was safely reconciled to remote781bc3b (Direction C retained). Fresh read-only inventories of four connected accounts found no identified approved isolated Cybergents replacement; the historical ref remains inaccessible and ambiguously named projects are not selected automatically. The latest starting protected app deployment is dpl_E4KiGJYXjNMEH7b2hSPmheqKXMdc at781bc3b, READY/target:null; SSO protection remains enabled and branch preview flags remain protected. Ending deployment/health/CI observations retain their own exact source in the new index.
 

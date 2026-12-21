@@ -1,6 +1,8 @@
 # RC1 operational assurance and evidence index
 
-## Current December 17 B22–B30 super batch
+The [B71–B80 index](../B71-B80_EVIDENCE_INDEX.md) distinguishes the latest local source, previous deployed source, original-case dispositions and remaining external gates. Earlier dated entries retain their own source attribution.
+
+## December 17 B22–B30 super batch
 
 Use the [new source-qualified index](../B22-B30_EVIDENCE_INDEX.md), [criterion dispositions](../B22-B30_IMPLEMENTATION_REGISTER.md), [workflow/automation matrix](../B22-B30_WORKFLOW_AUTOMATION_MATRIX.md) and [canonical release register](../B01-B20_IMPLEMENTATION_REGISTER.md) for this later instruction. The local43ac8ed handoff was reconciled to remote781bc3b with Direction C preserved, then extended by independently executable security remediation. The current manifest distinguishes exact ending application/CI/deployment and later packaging sources. Older sections below preserve their actual evidence and do not describe later changed application bytes.
 

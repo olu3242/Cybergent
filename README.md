@@ -4,7 +4,7 @@ AI agent security and accountability layer for small and midsize businesses: ver
 
 This repository contains the marketing site, multi-tenant workspace, deterministic decision engine, gateway API, connector SDK and Supabase schema. It runs on **sample data with no backend**. Current production/live enforcement is **NO-GO**. Local synthetic integration evidence does not establish hosted protection, independent security assurance or customer acceptance.
 
-- Current implementation, verification and release gates: [B01–B20 register](docs/B01-B20_IMPLEMENTATION_REGISTER.md)
+- [Current implementation and release decisions](docs/B01-B20_IMPLEMENTATION_REGISTER.md) · [B71–B80 verification evidence](docs/B71-B80_EVIDENCE_INDEX.md) · [Owner actions](docs/rc1/EXTERNAL_BLOCKERS.md)
 - Authoritative requirements and recovered scenarios: [requirements register](docs/requirements/REQUIREMENTS_REGISTER.md)
 
 - Architecture, invariants, API contract and rollout: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
@@ -25,6 +25,8 @@ npm run verify         # original baseline checks, SDK, typecheck, tests, migrat
 | `npm test` | Engine decisions, approvals, binding hash, glob matcher, sample world, persona contrast (WCAG AA) |
 | `npm run test:db` | Applies migrations to in-process Postgres and checks tenancy isolation, decision → approval → outcome, MFA freshness, separation of duties, idempotency, voiding, hash chain, append-only, admin-only writes |
 | `npm run test:pg` | Requires an explicitly isolated loopback `CG_TEST_DATABASE_URL`; runs migrations and the full suite on real PostgreSQL, including independent concurrent sessions |
+| `npm run verify:release` | Compares the checkout to the recorded protected Preview, verifies requirement and scenario IDs and checks the original evidence files. A successful comparison can still report NO-GO. |
+| `node scripts/pilot-rehearsal.mjs` | Evaluates the [synthetic pilot worksheet](docs/rc1/b51-b75/PILOT_REHEARSAL.example.json) offline. It cannot authorize a pilot or contact a customer. |
 | `tests/workflow.e2e.test.ts` (in `npm test`) | Invoice-export workflow on real migrations: console setup → gateway decision citing the policy version → two MFA reviewers → outcome → evidence, plus cross-tenant, role, monitor-only, delegation, key rotation, binding and publish-conflict negatives |
 
 ## Routes

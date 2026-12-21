@@ -1,0 +1,81 @@
+{
+  "name": "policies",
+  "urlPath": "/policies",
+  "startedAt": "2026-12-21T21:09:00.313Z",
+  "completedAt": "2026-12-21T21:09:04.529Z",
+  "durationMs": 4215.422900000005,
+  "html": "docs/rc1/b51-b75/evidence/244acef42002432643789bafe441f0a2e7a020b1/run-b80-local-01/browser/B52/policies.html",
+  "screenshot": "docs/rc1/b51-b75/evidence/244acef42002432643789bafe441f0a2e7a020b1/run-b80-local-01/browser/B52/policies.png",
+  "sha256": "29a3288f5d60a900d8c999f9e303961e431400979795cd30bc4ac5ec0130c13d",
+  "assertedText": [
+    "Policies and guardrails",
+    "Governed synthetic operations"
+  ],
+  "desktopAccessibility": {
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "horizontalOverflow": false,
+    "axeViolations": 0,
+    "axePasses": 31,
+    "axeIncomplete": 1,
+    "tags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa"
+    ]
+  },
+  "responsive": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "horizontalOverflow": false,
+    "screenshot": "docs/rc1/b51-b75/evidence/244acef42002432643789bafe441f0a2e7a020b1/run-b80-local-01/browser/B52/policies-mobile.png",
+    "sha256": "f824f4201c9b281dd8a757b9f886691b92df705b86be7e02ee0c3451e95b8961",
+    "axeViolations": 0,
+    "axePasses": 29,
+    "axeIncomplete": 1,
+    "tags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa"
+    ]
+  },
+  "fontsLoaded": [
+    {
+      "family": "Instrument Sans Variable",
+      "loaded": true
+    },
+    {
+      "family": "Bricolage Grotesque Variable",
+      "loaded": true
+    }
+  ],
+  "fontAssets": [
+    {
+      "url": "/_next/static/media/bricolage-grotesque-vietnamese-wght-normal.96a5d80f.woff2",
+      "sha256": "33ae5254fa09938c5abef5f1acaf848c0303aa21e3eb5632edb7d434deb3f572"
+    },
+    {
+      "url": "/_next/static/media/bricolage-grotesque-latin-ext-wght-normal.232ded7b.woff2",
+      "sha256": "e808f16b56f84dc7933e498cc8a41d4a5cd853adc6eef154584baa5de1008b15"
+    },
+    {
+      "url": "/_next/static/media/bricolage-grotesque-latin-wght-normal.3e340e57.woff2",
+      "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+    },
+    {
+      "url": "/_next/static/media/instrument-sans-latin-ext-wght-normal.7db92424.woff2",
+      "sha256": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+    },
+    {
+      "url": "/_next/static/media/instrument-sans-latin-wght-normal.ae05c57c.woff2",
+      "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+    }
+  ],
+  "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+}

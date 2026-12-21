@@ -1,5 +1,7 @@
 # B31–B40 verification evidence
 
+This index records the B40 candidate. See the [current release register](B01-B20_IMPLEMENTATION_REGISTER.md), [B51–B70 staging history](B51-B60_EVIDENCE_INDEX.md) and [B71–B80 evidence](B71-B80_EVIDENCE_INDEX.md) for subsequent work.
+
 The frozen native reporter and Git trees qualify all 16 executable workflows and 19 registered bindings at this revision. All 70 exact proof titles matched unique passing rows. The catalogue contains 17 definitions, including the planned credential-hygiene workflow. The 27 candidate source checks, 25 unchanged historical blobs, two reviewed changes and 37 semantic predicates are enumerated in the [candidate workflow qualification](rc1/b31-b40/evidence/b5429566ebaa7ac130bb34aa68e84692d4731a10/certification/semantic-qualification.json).
 
 ### Verified application candidate

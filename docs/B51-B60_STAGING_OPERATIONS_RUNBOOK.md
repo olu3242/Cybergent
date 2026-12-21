@@ -1,5 +1,13 @@
 # B51–B60 protected staging operations
 
+The [December 21 application-only Preview](rc1/b51-b75/evidence/244acef42002432643789bafe441f0a2e7a020b1/run-b80-local-01/deployment.json) supersedes the deployed reference below. Its 66 migration files are unchanged. Retain the December 20 database record as the last verified ledger pending restored owner access. No new migration or recovery point was applied on December 21.
+
+## Read-only Preview checks
+
+Compare the exact project, branch, deployment ID and SHA with the [deployment receipt](rc1/b51-b75/evidence/244acef42002432643789bafe441f0a2e7a020b1/run-b80-local-01/deployment.json). Use an existing authorized Vercel session. For a protected browser run with already authorized temporary access, the verifier takes its URL, source, deployment ID and new output path via private standard input. Use `expectedBackend` set to `configured_unverified` for the configured Preview. This branch allows read-only navigation, requires sign-in before onboarding and omits mutation checks. Omitting the field selects the disabled-backend contract and its disabled-route checks. Keep links, credentials and session files out of evidence.
+
+The previous application rollback reference is `2254da5`. Verify the current database ledger and compatibility before any rollback. Do not restore the older database archive to switch application revisions. The verified local migration files are identical across these application revisions.
+
 ## B60-C recovery and release
 
 The December 20 reference release is `2254da5afb23963766fa0d0cf52857a335abb77c` on `dpl_3BGGZSRBgdjrD2Mt3uSmrX36DbeX`. The branch alias and immutable URL both enforced Vercel SSO. Start subsequent work by verifying that exact project, organization, protected deployment and current ledger. The post-release schema is `8660c31f684716952d68ae48aee31549b81ff3462b41e83926495d5ca3c9a735`. [Verified release](rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b70-release-and-qualification.json)

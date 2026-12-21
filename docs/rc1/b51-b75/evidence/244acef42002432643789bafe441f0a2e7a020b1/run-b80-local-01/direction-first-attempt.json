@@ -1,0 +1,37 @@
+{
+  "sourceRevision": "244acef42002432643789bafe441f0a2e7a020b1",
+  "sourceDirty": false,
+  "startedAt": "2026-12-21T21:06:56.196Z",
+  "mode": "protected_preview",
+  "checks": [],
+  "complete": false,
+  "failures": [
+    {
+      "error": "The operation was aborted due to timeout"
+    }
+  ],
+  "limitations": [
+    "Demo persona appearance does not grant server permissions; actual role boundaries are tested separately.",
+    "Automated axe and keyboard checks do not establish complete human accessibility acceptance, real Auth/MFA or hosted backend operation."
+  ],
+  "outputDirectory": ".verification/direction-c/244acef42002432643789bafe441f0a2e7a020b1/run-1797887216197-9ae91966-f1dd-460e-a592-b1f81c490a36",
+  "buildProvenance": {
+    "receipt": ".verification/direction-c/builds/build-b80-244acef42002432643789bafe441f0a2e7a020b1.json",
+    "receiptSha256": "a28555ea868cedb44f99ef4a396f13913ca5ae791c1fabf9e1cf8ff0f2d9a7a3",
+    "buildId": "bwRK2EgdCzE4knVWx8cMC",
+    "buildDigest": "4d0988d48afdf3da0793a5e408ff029f46e998da0ad10bfc19ed7f047f5b1c4b",
+    "sourceInputDigest": "c57776f7176663a8c79e1bbbe9543d0ee75541ac936ca963009edd938d0ad59d",
+    "assurance": "Successful build wrapper and current byte hashes; not independent bundle or hosted attestation"
+  },
+  "cleanup": {
+    "ownedBrowserPid": null,
+    "ownedBrowserExitObserved": false,
+    "ownedNextPid": 21972,
+    "ownedNextExitObserved": true,
+    "nextExit": {
+      "code": null,
+      "signal": "SIGTERM"
+    }
+  },
+  "completedAt": "2026-12-21T21:07:06.169Z"
+}

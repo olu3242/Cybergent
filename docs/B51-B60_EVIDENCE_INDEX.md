@@ -1,5 +1,7 @@
 # B51–B60 evidence index
 
+The [B71–B80 index](B71-B80_EVIDENCE_INDEX.md) records the later protected health read on the B70 deployment and the separate local candidate.
+
 ## B60-C and B61–B70
 
 Final application source `2254da5afb23963766fa0d0cf52857a335abb77c` passed 824 default tests with ten skips, 832 PostgreSQL tests with two skips and all 807 pinned I-WAY tests. All three suites recorded zero failures. The bounded browser job completed 18 SQL-backed Chromium views and four hydrated public views in CI. [Final application CI](https://github.com/olu3242/Cybergent/actions/runs/50647771223) · [Final browser assurance](https://github.com/olu3242/Cybergent/actions/runs/50647771217) · [Reversible migration rehearsal](rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b70-runtime-migration-rehearsal.json) · [Independent hosted readback](rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b70-hosted-runtime-migration.json)

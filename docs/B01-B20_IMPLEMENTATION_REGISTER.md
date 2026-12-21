@@ -1,6 +1,55 @@
-# B01–B75 / H01–H10 / W01–W10 implementation and release register
+# Cybergents implementation and release register
 
-The current verified application is `b5429566ebaa7ac130bb34aa68e84692d4731a10` with I-WAY `9e5b44d4773c8cc8d347018cb82ff783a5ba12a1`. All 63 migrations passed on both test backends. Original-case replay retained 33 controlled-local passes, T32 partial and three cases not run. The protected staging app still serves `4faa37e` with its backend disabled. Candidate deployment awaits authorized access and configuration of the supplied staging project. [Current verification and exact-source receipts](B31-B40_EVIDENCE_INDEX.md#verified-application-candidate)
+## December 21 · B71–B80
+
+**Protected Preview is READY at [`244acef`](https://cybergents-staging-18i7nts5e-eduradiusllc.vercel.app).** The [health readback](rc1/b51-b75/evidence/244acef42002432643789bafe441f0a2e7a020b1/run-b80-local-01/deployment.json) matched the candidate. The backend remains `configured_unverified`. Production, live enforcement and the external pilot remain NO-GO.
+
+Work began at `c2b8422622bf60de69c23b8028f97a413e89317e` on `b01-consolidated`. Application and test source is `244acef42002432643789bafe441f0a2e7a020b1` with I-WAY `9e5b44d4773c8cc8d347018cb82ff783a5ba12a1`. The [evidence index](B71-B80_EVIDENCE_INDEX.md) records execution by source and environment. The [owner action center](rc1/EXTERNAL_BLOCKERS.md) lists remaining decisions.
+
+The [consolidated mandate](mandates/B51-B75_FINAL_PRODUCT_COMPLETION_MANDATE.md) defines B71–B75. B76–B80 are working labels for the five follow-ups below. They add no requirement IDs or acceptance exceptions. The B61–B70 continuation used a different grouping from the consolidated roadmap. The [B70 ledger](B51-B60_IMPLEMENTATION_REGISTER.md) preserves its original numbering and the [B40 index](B31-B40_EVIDENCE_INDEX.md) preserves the earlier baseline.
+
+| Batch and trace | Implemented or observed | Acceptance limit |
+| --- | --- | --- |
+| B71 · economics · R08, R25 | The [SMB journey](../tests/b21-b50-service.e2e.test.ts) reads one tenant's usage after the worker stops. The [model](rc1/b51-b75/OPERATING_MEASUREMENTS_AND_ECONOMICS.md) prices seven categories from declared inputs and calculates contribution and break-even. | Partial. Usage is synthetic. Provider invoices, paid revenue and customer effort remain unmeasured. |
+| B72 · service lifecycle · R07, R11, R13, R25 | [Ordered billing and support](W08_INSTALLATION_COMMERCIAL.md) checks workspace, plan, event and response identity. An owner can cancel renewal during suspension. The [SQL trace](../tests/commercial-operations.e2e.test.ts) follows trial, activation, renewal, monitoring, escalation, failure, recovery, cancellation and offboarding through export. | Partial. Signed fixture events do not establish real settlement or staffed support. Local offboarding leaves downstream containment unverified. |
+| B73 · pilot · R15, R25 | [Monitor-only protocol](rc1/RC09_MONITOR_ONLY_PILOT.md) and [synthetic rehearsal](../scripts/pilot-rehearsal.mjs) distinguish consent to observation, research consent, terms, service results and buyer response. | Preparation complete for an internal rehearsal. External execution is blocked. BV-11 and BV-12 remain unaccepted. |
+| B74 · readiness · R09, R15, R18 | [Offline comparison](../scripts/release-readiness.mjs) checks the B70 Preview receipt and migration tree against the checkout. New local physical and logical restores exercised quarantine. | Partial. The [baseline health response](rc1/b51-b75/evidence/2254da5afb23963766fa0d0cf52857a335abb77c/staging/b76-protected-reads.json) could not verify database operation. Hosted recovery and rollback still need owner evidence. |
+| B75 · reconciliation · R01–R25 | The [requirements register](requirements/REQUIREMENTS_REGISTER.md) has 24 active IDs. The verifier checks 37 original scenario IDs and all 135 historical receipt references against their files. [Case dispositions](rc1/b51-b75/evidence/244acef42002432643789bafe441f0a2e7a020b1/run-b80-local-01/readiness.json) preserve T24/T30 deferrals, T28 NOT RUN and T32 PARTIAL. | Local trace check complete. R22 stays consolidated. Human and independent release decisions remain open. |
+| B76 · protected Preview · R15 | [Verifier](../scripts/verify-protected-preview.mjs) supports an explicit read-only configured backend contract. Disabled mode still checks both disabled mutation routes. Vercel returned application health and four page responses. | Scoped application readback. A deployment session does not sign a user into a workspace. |
+| B77 · scheduler · R08, R13 | [Runtime observation](../lib/data/automation-state.ts) rejects inconsistent worker and queue counts. [SQL catalogue regression](../tests/escalation.e2e.test.ts) compares every active step with the actual handler registry. | Local mechanism verified. The last hosted database sample had no recorded application ticks. |
+| B78 · operator reporting · R08, R09 | [Automations](../components/workspace/automation-operations.tsx) surfaces missing ticks, stale evidence, due work, delivery issues, expired leases and failed steps. Freshness expires on an open page. | Read-only. No hidden rerun, approval or release authority. |
+| B79 · browser · R08, R15 | [Desktop and mobile regression](../tests/workspace-settings-browser.e2e.test.ts) crosses both clock boundaries without reloading. Scoped SSR and hydrated journeys have separate receipts. | Automated checks cover named states only. Manual accessibility and real operator acceptance remain open. |
+| B80 · harmonization · R09, R15 | Reconciled the canonical register, [requirements trace](REQUIREMENTS_TRACEABILITY.csv), evidence links, [module map](B51-B60_MODULE_ENGINE_CERTIFICATION_MATRIX.md) and [workflow ledger](B51-B60_WORKFLOW_AUTOMATION_MATRIX.md). | Engineering evidence and release decisions remain separate. No completion percentage is inferred. |
+
+### Earlier batches by consolidated mandate
+
+| Batches | Evidence carried forward | Remaining acceptance |
+| --- | --- | --- |
+| B01–B10, B11–B20 | [Baseline](B01-B10_IMPLEMENTATION_REGISTER.md) and grouped historical W/H mappings below. | Partial. Detailed original B11–B20 wording was unavailable. |
+| B21–B30 | [Onboarding, activation, IAM and workforce](B22-B30_IMPLEMENTATION_REGISTER.md) | Partial. Hosted full-path activation, real user approval and bounded model operation. |
+| B31–B40 | [Incident, recovery, audit and integration controls](B31-B40_MODULE_ENGINE_CERTIFICATION_MATRIX.md) | Partial. Hosted provider effects, revocation and recovery evidence. |
+| B41–B50 | [Infrastructure and commercial scope](mandates/B21-B50_CONSOLIDATED_IMPLEMENTATION_MANDATE.md) and the B21–B50 implementation cards below. | Partial. Existing staging later became available. Independent downstream qualification and customer acceptance remain blocked. |
+| B51–B60 | [Staging operations](B51-B60_HOSTED_CERTIFICATION_REPORT.md) cover protected deployment, database rehearsal, synthetic Auth, support and module reads. | Partial. Complete hosted module acceptance remains 0/20. |
+| B61–B70 | [Qualification record](B51-B60_EVIDENCE_INDEX.md) includes registration replay, passport changes, tick counters, configuration and regression. | Partial. No complete hosted circular journey. T28 and T32 still need independent participants. |
+
+### Decisions
+
+| Decision | Scope |
+| --- | --- |
+| Local engineering | GO for controlled development and synthetic verification. |
+| Autonomous operation | Local fixtures only. No acceptance of unattended hosted operation or downstream production effects. |
+| Hosting | GO for isolated protected Preview. Full hosted certification remains blocked. |
+| Human acceptance | T28 NOT RUN. Distinct designated operators and attributable Auth/MFA are required. |
+| Independent security | T32 PARTIAL and unaccepted. External review remains open. |
+| Commercial | NO-GO for live charges or service commitments. |
+| External pilot | NO-GO pending authorization, consent and mandatory acceptance. |
+| Live enforcement and production | NO-GO. Neither draft PR is a release approval. |
+
+## Historical register through B70
+
+The dated sections below describe their own commits. Use the December 21 section for the current handoff.
+
+At the B40 checkpoint, `b5429566ebaa7ac130bb34aa68e84692d4731a10` and I-WAY `9e5b44d4773c8cc8d347018cb82ff783a5ba12a1` passed the 63-migration baseline on both backends. The staging app then served `4faa37e` with its backend disabled. [B40 verification and receipts](B31-B40_EVIDENCE_INDEX.md#verified-application-candidate)
 
 The [B51–B60 hosted execution register](B51-B60_IMPLEMENTATION_REGISTER.md) records the owner-supplied historical project reference, the current access check, and the requirement to configure the dedicated database before deploying the candidate.
 
@@ -27,7 +76,7 @@ The [protected preview](https://cybergents-staging-6ev314x1q-eduradiusllc.vercel
 **Decisions:** GO for authorized development/local synthetic verification and protected application preview. Hosted backend staging acceptance BLOCKED; B21 hosted closure unproven. Actual live AI UNVERIFIED; provider coverage PARTIAL; actual-human T28 NOT RUN; T32 PARTIAL/UNACCEPTED/release blocker; T24/T30 approved deferrals NOT RUN. Independent commercial pilot, live customer enforcement and production NO-GO. Fresh four-account inspection found no identified approved Cybergents backend; I-WAY-UAT and other applications remain independent. Draft PR2/PR28 remain unmerged. [One owner action center](rc1/EXTERNAL_BLOCKERS.md) retains all access/acceptance dependencies.
 
 <!-- B51_B75_CURRENT_START -->
-## Current B51–B75 implementation and separate assurance decisions
+## Earlier B51–B75 implementation and separate assurance decisions
 
 Mandate: [byte-preserved owner instruction](mandates/B51-B75_FINAL_PRODUCT_COMPLETION_MANDATE.md), SHA-256 `2e5e4982673a359a1f09a4a5fca0c5b4320afbfc5d9133439aba64f6e764d9ce`. Owner-facing date: December 15, 2026, America/Chicago; evidence uses actual UTC execution timestamps. Starting handoff: `2fb2cc626cadf228e674d81ff5d0e480b018d8ef`; earlier implementation: `d8d7b203eccc83a27544fc6523fcd74a45794741`; compatible I-WAY: `9e5b44d4773c8cc8d347018cb82ff783a5ba12a1`. Earlier sections retain historical execution pins and their then-current language. This section owns the later program disposition; the [RC04 manifest](rc1/RC04_RELEASE_MANIFEST.json) and [RC10 index](rc1/RC10_EVIDENCE_INDEX.md) resolve actual final source, verification and deployment receipts.
 
