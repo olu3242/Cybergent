@@ -1,0 +1,3 @@
+export const acceptanceStatus:Readonly<{status:"BLOCKED";t28:"NOT RUN";t32:"PARTIAL/UNACCEPTED";production:"NO-GO";acceptanceGranted:false}>;
+export type PreflightSourceCheck={manifestVersion:7|8;inventoryCoverage:"LEGACY_ENUMERATED_ONLY"|"COMPLETE_TRACKED_SOURCE";currentCandidateSourceReady:boolean;binaryAssetsVerified:boolean;expectedCybergentsImplementation:string;observedCybergentsHead:string;expectedImplementationIsAncestor:boolean;expectedIwayImplementation:string;observedIwayHead:string;reviewedSourceEntries:number;matchingFrozenSourceEntries:number;migrationEntries:number;matchingMigrationEntries:number;[key:string]:unknown};
+export function inspectPreflightSources(options:{workspace:string;iwayWorkspace:string;manifest:unknown}):PreflightSourceCheck;

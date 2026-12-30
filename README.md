@@ -4,7 +4,7 @@ AI agent security and accountability layer for small and midsize businesses: ver
 
 This repository contains the marketing site, multi-tenant workspace, deterministic decision engine, gateway API, connector SDK and Supabase schema. It runs on **sample data with no backend**. Current production/live enforcement is **NO-GO**. Local synthetic integration evidence does not establish hosted protection, independent security assurance or customer acceptance.
 
-- [Current implementation and release decisions](docs/B01-B20_IMPLEMENTATION_REGISTER.md) · [B71–B80 verification evidence](docs/B71-B80_EVIDENCE_INDEX.md) · [Owner actions](docs/rc1/EXTERNAL_BLOCKERS.md)
+- [Current implementation and release decisions](docs/B01-B20_IMPLEMENTATION_REGISTER.md) · [B81–B90 readiness work](docs/B81-B90_IMPLEMENTATION_REGISTER.md) · [B71–B80 verification evidence](docs/B71-B80_EVIDENCE_INDEX.md) · [Owner actions](docs/rc1/EXTERNAL_BLOCKERS.md)
 - Authoritative requirements and recovered scenarios: [requirements register](docs/requirements/REQUIREMENTS_REGISTER.md)
 
 - Architecture, invariants, API contract and rollout: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)

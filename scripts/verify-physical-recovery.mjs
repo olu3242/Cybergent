@@ -1,53 +1,46 @@
 // Boot a verified physical backup of a new, synthetic, loopback-only cluster.
 import assert from "node:assert/strict";
-import { execFile, spawn } from "node:child_process";
+import { execFile } from "node:child_process";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
-import { access, cp, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
-import { basename, dirname, join, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { Client } from "pg";
 import { createDb } from "./db-harness.mjs";
+import { createOwnedPostgresWorkspace } from "./owned-postgres-cluster.mjs";
 
 const output = resolve(".verification");
 await mkdir(output,{recursive:true});
-const scratch = await mkdtemp(join(await realpath(output),"physical-"));
-const source = join(scratch,"source");
-const archive = join(scratch,"archive");
-const restored = join(scratch,"restored");
 const bin = process.env.CG_PG_BIN ?? (process.platform === "win32" ? "C:/Program Files/PostgreSQL/18/bin" : "");
+const workspace = await createOwnedPostgresWorkspace({outputDirectory:output,prefix:"physical-",pgBin:bin});
+const scratch = workspace.scratch;
+const source = workspace.registerCluster("source");
+const archive = join(scratch,"archive");
+const restored = workspace.registerCluster("restored");
 const run = promisify(execFile);
 const user = "cybergents_test";
 const password = randomBytes(32).toString("hex");
 const passwordFile = join(scratch,"initial-password");
 const cmd = (name,args,options={}) => run(join(bin,name),args,{windowsHide:true,timeout:120000,...options});
-// A Windows postmaster can inherit a captured pg_ctl pipe past pg_ctl's exit.
-async function control(args) {
-  await new Promise((ok,fail) => {
-    const child = spawn(join(bin,"pg_ctl"),args,{windowsHide:true,stdio:"ignore"});
-    child.once("error",fail);
-    child.once("exit",code => code === 0 ? ok() : fail(new Error("pg_ctl exited " + code)));
-  });
-}
-async function start(dir) {
+async function start(name) {
   const reservation = createServer();
   await new Promise((ok,fail) => reservation.once("error",fail).listen(0,"127.0.0.1",ok));
   const port = reservation.address().port;
   await new Promise(ok => reservation.close(ok));
-  const serverLog = join(output,basename(scratch)+"-"+basename(dir)+".log");
-  await control(["-D",dir,"-l",serverLog,"-w","start","-o","-h 127.0.0.1 -p "+port+" -c unix_socket_directories="]);
+  await workspace.start(name,{port});
   return port;
 }
-const alive = path => access(join(path,"postmaster.pid")).then(()=>true,()=>false);
 const elapsed = since => Math.round(performance.now()-since);
 const startedAt = new Date().toISOString();
-let db, client, report;
+let db, client, report, cleanup;
+const failures = [];
 const applied = [];
 try {
   await writeFile(passwordFile,password+"\n",{flag:"wx",mode:0o600});
   await cmd("initdb",["-D",source,"-U",user,"-A","scram-sha-256","--pwfile="+passwordFile,"--encoding=UTF8","--locale=C"]);
   await rm(passwordFile);
-  const port = await start(source);
+  const port = await start("source");
   process.env.CG_TEST_DATABASE_URL = `postgresql://${user}:${password}@127.0.0.1:${port}/postgres`;
   db = await createDb({beforeMigration:({file})=>{applied.push(file);}});
   const owner = randomUUID(), outsider = randomUUID();
@@ -66,7 +59,7 @@ try {
   await db.as(owner,()=>db.one("select public.request_customer_support($1,'installation','Synthetic post-backup marker','physical-post-backup')",[id]));
   await cp(archive,restored,{recursive:true,errorOnExist:true,force:false});
   await cmd("pg_verifybackup",[restored]);
-  const restoredPort = await start(restored);
+  const restoredPort = await start("restored");
   client = new Client({host:"127.0.0.1",port:restoredPort,user,password,database:name});
   await client.connect();
   const one = async (sql,args) => (await client.query(sql,args)).rows[0];
@@ -90,17 +83,17 @@ try {
     archiveVerified:true,restoredCopyVerified:true,sameSystemIdentifier:true,distinctDataDirectory:true,quarantined:true,
     ticketId:ticket.v.id,workspaceId:id,preBackupCaseRecovered:true,postBackupCaseAbsent:true,ownerRead:true,outsiderRead:false,
     workflow:{runId:run_id,stepId:step_id,stepStatus:job.status,runStatus:job.run_status},workerStarted:false};
+} catch(error) {
+  failures.push(error);
 } finally {
-  await client?.end();
-  await db?.db.close();
-  for (const dir of [restored,source]) {
-    if (await alive(dir)) await control(["-D",dir,"-w","stop","-m","fast"]);
+  for (const close of [()=>client?.end(),()=>db?.db.close()]) {
+    try { await close(); } catch(error) { failures.push(error); }
   }
-  const checked = await realpath(scratch);
-  assert.equal(dirname(checked),await realpath(output));
-  assert.match(basename(checked),/^physical-[a-zA-Z0-9]+$/);
-  await rm(checked,{recursive:true,maxRetries:10,retryDelay:300});
+  try { cleanup = await workspace.cleanup(); } catch(error) { cleanup = error.receipt; failures.push(error); }
+  await writeFile(join(output,"physical-recovery-cleanup.json"),JSON.stringify(cleanup??{verified:false},null,2)+"\n");
 }
-report.disposableClustersRemoved = true;
+if (failures.length) throw new AggregateError(failures,"Physical recovery or disposable cluster cleanup failed");
+report.cleanup = cleanup;
+report.disposableClustersRemoved = cleanup.removed;
 await writeFile(join(output,"physical-recovery.json"),JSON.stringify(report,null,2)+"\n");
 console.log(JSON.stringify(report));

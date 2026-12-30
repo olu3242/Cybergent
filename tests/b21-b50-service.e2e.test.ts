@@ -42,7 +42,7 @@ import {CybergentsAdapter} from "@/lib/integrations/cybergents-adapter";
 import {ReferenceLedger} from "../examples/reference-ledger";
 import {connectorManifest} from "@/lib/connectors/contracts";
 
-const state=vi.hoisted(()=>({admin:null as any,user:null as any,repo:null as any,roles:[] as string[],keys:"",mailUrl:"",interruptClaim:false,lostRows:[] as any[],holdRef:"",grant:null as any,admitUnavailable:false,nativePauseTargets:new Map<string,{connectionId:string;owner:any;captured:boolean}>(),restoreNativeBarriers:[] as (()=>void)[],capturedAdmission:null as any,pendingAdmissions:[] as Promise<any>[],capturedAdmissions:[] as any[],rpcErrors:[] as string[],workerErrors:[] as string[],nativeReaders:[] as any[],handshakeJwks:new Map<string,any>(),dns:{} as Record<string,string[][]>,release:()=>{}}));
+const state=vi.hoisted(()=>({admin:null as any,user:null as any,repo:null as any,roles:[] as string[],keys:"",mailUrl:"",interruptClaim:false,lostRows:[] as any[],holdRef:"",grant:null as any,admitUnavailable:false,nativePauseTargets:new Map<string,{connectionId:string;owner:any;captured:boolean}>(),restoreNativeBarriers:[] as (()=>void)[],capturedAdmission:null as any,pendingAdmissions:[] as Promise<any>[],capturedAdmissions:[] as any[],rpcErrors:[] as string[],workerErrors:[] as string[],asyncFailureCount:0,asyncFailures:[] as {kind:string;code:string}[],nativeReaders:[] as any[],handshakeJwks:new Map<string,any>(),dns:{} as Record<string,string[][]>,release:()=>{}}));
 vi.mock("server-only",()=>({}));
 vi.mock("@/lib/supabase/admin",()=>({supabaseAdmin:()=>state.admin}));
 vi.mock("@/lib/supabase/server",()=>({supabaseServer:async()=>state.user}));
@@ -77,7 +77,7 @@ const OWNER="98900000-0000-4000-8000-000000000001",REVIEWER="98900000-0000-4000-
 const secret="synthetic-local-b21-b50-reliability-only",fenceSecret="synthetic-local-b21-b50-fencing-key-32-bytes",recoverySecret="synthetic-local-b21-b50-separate-recovery-key-32-bytes";
 let h:Awaited<ReturnType<typeof createDb>>,ws:string,connection:string,key:string,primary:any,secondary:any,local:any,cg:Server,iway:Server,mail:Server,cgUrl:string,iwayUrl:string;
 let ledger:ReferenceLedger,ledgerConnection:string,ledgerKey:string,ledgerAgent:string,ledgerServer:Server,ledgerUrl:string,ledgerPath:string,ledgerIdentity:any;
-let queue:Promise<unknown>=Promise.resolve(),pumping=false,pump:Promise<void>|null=null;
+let queue:Promise<unknown>=Promise.resolve(),pumping=false,pump:Promise<void>|null=null,pumpFailed=false,pumpFailure:unknown=null;
 const ticks:any[]=[],gatewayReceipts:any[]=[],mailReceipts=new Map<string,any>(),cleanup:Array<()=>Promise<void>>=[];
 const registrationReceipts:any[]=[];
 const clocks:{initializationStartedAt?:string;onboardingStartedAt?:string;monitoringReadyAt?:string;protectionReadyAt?:string;auditCompletedAt?:string}={};
@@ -154,8 +154,35 @@ async function listen(server:Server){await new Promise<void>(done=>server.listen
 const delay=(ms:number)=>new Promise<void>(r=>setTimeout(r,ms));
 async function until<T>(label:string,read:()=>Promise<T>,accept:(v:T)=>boolean,timeout=20_000):Promise<T>{const start=performance.now();let last:T;do{last=await read();if(accept(last))return last;await delay(25);}while(performance.now()-start<timeout);throw new Error(`Unattended ${label} did not complete; lastState=${JSON.stringify(last)?.slice(0,1200)}; workerErrors=${JSON.stringify(state.workerErrors)}; rpcErrors=${JSON.stringify(state.rpcErrors)}; latest scheduler=${JSON.stringify(ticks.at(-1))}`);}
 async function tick(auth=true){const start=performance.now(),response=await fetch(cgUrl+"/api/internal/reliability",{method:"POST",headers:auth?{authorization:`Bearer ${secret}`}:{},body:"{}"});const body=await response.json();const result={recordedAt:new Date().toISOString(),status:response.status,latencyMs:performance.now()-start,body};ticks.push(result);return result;}
-function start(stopAfterLostClaim=false){if(pumping)return;pumping=true;pump=(async()=>{while(pumping){await tick();if(stopAfterLostClaim&&state.lostRows.length){pumping=false;break;}await delay(25);}})();}
-async function stop(){pumping=false;await pump;pump=null;}
+function asyncFailureCode(error:unknown){
+ try{const candidate=(error as {code?:unknown;cause?:{code?:unknown}})?.cause?.code??(error as {code?:unknown})?.code;
+  return typeof candidate==="string"&&/^[A-Z][A-Z0-9_]{0,47}$/.test(candidate)?candidate:"UNCLASSIFIED";
+ }catch{return "UNCLASSIFIED";}
+}
+function retainAsyncFailure(kind:"scheduler_transport"|"pending_admission"|"cleanup",error:unknown){
+ const code=asyncFailureCode(error);state.asyncFailureCount++;
+ if(state.asyncFailures.length<16)state.asyncFailures.push({kind,code});
+ return code;
+}
+function observePendingAdmission<T>(pending:Promise<T>){
+ state.pendingAdmissions.push(pending);
+ // Observe immediately without replacing the promise: its caller must still
+ // await/rethrow the original rejection and no denied HTTP result is a rejection.
+ void pending.catch(error=>{retainAsyncFailure("pending_admission",error);});
+ return pending;
+}
+function start(stopAfterLostClaim=false){
+ if(pumpFailed)throw new Error("Fixture scheduler previously failed; automatic restart is forbidden",{cause:pumpFailure});
+ if(pumping)return;pumping=true;
+ pump=(async()=>{while(pumping){await tick();if(stopAfterLostClaim&&state.lostRows.length){pumping=false;break;}await delay(25);}})();
+ void pump.catch(error=>{pumpFailed=true;pumpFailure=error;pumping=false;
+  const code=retainAsyncFailure("scheduler_transport",error);state.workerErrors.push("Fixture scheduler transport failed ("+code+")");});
+}
+async function stop(){
+ pumping=false;const current=pump;
+ try{await current;}finally{if(pump===current)pump=null;}
+ if(pumpFailed)throw pumpFailure;
+}
 async function telemetry(agent:any,id:string,observedAt=new Date().toISOString(),permissions=["load.assign"]){const response=await fetch(cgUrl+"/api/v1/discovery/events",{method:"POST",headers:{authorization:`Bearer ${key}`,"cg-connection-id":connection,"idempotency-key":id,"content-type":"application/json"},body:JSON.stringify({stableId:agent.stable,name:agent.stable,origin:"internal",owner:"Synthetic dispatch",permissions,tools:["load.assign"],confidence:"high",observedAt,payload:{source:"synthetic isolated operational telemetry"}})});const body=await response.json();expect([200,201],JSON.stringify(body)).toContain(response.status);return body;}
 async function configureAgent(stable:string,actor:string){const id=(await userRpc("admin_save_agent",[ws,null,JSON.stringify({stable_id:stable,name:stable,owner:"Synthetic dispatch",runtime_binding:"iway-local-server/v1",connection_id:connection})])).id;const fingerprint="synthetic-"+randomUUID();await userRpc("admin_add_credential",[ws,id,JSON.stringify({kind:"workload_jwt",fingerprint,scope:["load.assign"],expires_at:new Date(Date.now()+3_600_000).toISOString()})]);await userRpc("admin_create_delegation",[ws,id,JSON.stringify({principal:"Synthetic dispatch",actions:["load.assign"],resources:["loads"],expires_at:new Date(Date.now()+3_600_000).toISOString()})]);
  const deployment=await userRpc("register_governed_deployment",[ws,id,"sha256:"+createHash("sha256").update(await readFile(join(iwayRoot,"server/operations-cybergents.mjs"))).digest("hex"),"test","iway-local-server/v1"]),assignment=await userRpc("create_governance_assignment",[ws,id,deployment.id,JSON.stringify({objective:"Verify governed local service delivery",purpose:"Synthetic operational proof",accountable_owner:OWNER,actions:["load.assign"],resources:["loads"],destinations:["iway-dispatch"],allow_local:false,data_purposes:[],data_scope:[],required_actions:[],allow_delegation:false,max_depth:1,amount_limit:null,record_limit:1000,action_limit:100,expires_at:new Date(Date.now()+900_000).toISOString()})]);await userRpc("authorize_governance_assignment",[ws,assignment.id,assignment.revision]);const run=await userRpc("start_assignment_run",[ws,assignment.id,assignment.revision,"b21-b50-"+randomUUID()]);const governance={assignmentId:assignment.id,assignmentRevision:assignment.revision,assignmentRunId:run.id,deploymentId:deployment.id};installCybergents(local.store,{tenantId:local.manager.tenantId,actorId:actor,connectionId:connection,agentId:stable,fingerprint,governance});return {id,stable,actor,fingerprint,governance};}
@@ -193,7 +220,30 @@ beforeAll(async()=>{
  const connector=createCybergentsConnector({baseUrl:cgUrl,decisionsKey:key,outcomesKey:key,discoveryKey:key});iway=makeOperationsApp({store:local.store,operations:local.ops,cybergents:connector,fencingControl:{[connection]:{keyId:"b21-b50-control",secret:fenceSecret}},recoveryControl:{[connection]:{keyId:"b21-iway-recovery",secret:recoverySecret,workspaceId:ws}}});iwayUrl=await listen(iway);vi.stubEnv("CG_FENCING_CONNECTORS",JSON.stringify({[connection]:{endpoint:iwayUrl+"/api/ops/security/fence",keyId:"b21-b50-control",secret:fenceSecret}}));primary.session=await session(local.dispatcher.username);secondary.session=await session(secondActor.username);
  const draft=await userRpc("admin_create_policy_draft",[ws]);await userRpc("admin_save_policy_draft",[ws,draft.id,draft.revision,"Governed synthetic operations",JSON.stringify([{name:"Independent protected dispatch",condition:"Protected dispatch requires independent exact approvals",priority:1,match:{actions:["load.assign"]},response:"review",required_approvals:2,approver_roles:["approver","security_admin"],escalation:{remindBeforeMinutes:15,backupRole:"owner",escalateBeforeMinutes:5}}])]);await userRpc("admin_publish_policy",[ws,draft.id,1]);await userRpc("configure_security_advisory",[ws,true,new Date(Date.now()+3_600_000).toISOString()]);await userRpc("configure_observation_freshness",[ws,connection,1800]);
 },60_000);
-afterAll(async()=>{await closeActiveCaptureBrowsers();state.release();for(const capture of state.capturedAdmissions)capture.release();await Promise.allSettled(state.pendingAdmissions);await stop();for(const server of [iway,cg,mail,ledgerServer])if(server)await new Promise<void>((done,reject)=>{server.closeAllConnections();server.close(e=>e?reject(e):done());});for(const reader of state.nativeReaders){try{reader.close();}catch{}}ledger?.close();for(const fn of cleanup)await fn();await h?.db.close();for(const restore of state.restoreNativeBarriers.reverse())restore();vi.unstubAllEnvs();});
+afterAll(async()=>{
+ pumping=false;const cleanupFailures:{resource:string;code:string}[]=[];
+ const attempt=async(resource:string,work:()=>unknown|Promise<unknown>)=>{try{await work();}catch(error){
+  const code=retainAsyncFailure("cleanup",error);if(cleanupFailures.length<16)cleanupFailures.push({resource,code});
+ }};
+ try{
+  await attempt("capture_browsers",()=>closeActiveCaptureBrowsers());
+  await attempt("response_barrier",()=>state.release());
+  for(const capture of state.capturedAdmissions)await attempt("native_barrier",()=>capture.release());
+  await Promise.allSettled(state.pendingAdmissions);
+  await attempt("scheduler_stop",()=>stop());
+  for(const [name,server] of [["iway",iway],["control_plane",cg],["mail",mail],["ledger",ledgerServer]] as const)
+   if(server)await attempt(name,()=>new Promise<void>((done,reject)=>{server.closeAllConnections();server.close(error=>error?reject(error):done());}));
+  for(const reader of state.nativeReaders)if(reader.isOpen!==false)await attempt("native_reader",()=>reader.close());
+  await attempt("ledger_store",()=>ledger?.close());
+  for(const fn of cleanup)await attempt("fixture_cleanup",fn);
+  await attempt("sql_harness",()=>h?.db.close());
+ }finally{
+  for(const restore of state.restoreNativeBarriers.reverse())await attempt("native_prototype",restore);
+  await attempt("environment",()=>vi.unstubAllEnvs());
+ }
+ expect(cleanupFailures,"Every owned cleanup was attempted; retained failures are not ignored").toEqual([]);
+ expect(state.asyncFailureCount,JSON.stringify(state.asyncFailures)).toBe(0);
+});
 
 async function setupLedger(){
  ledgerConnection=(await userRpc("admin_save_connection",[ws,null,JSON.stringify({name:"Synthetic independent ledger boundary",kind:"api_gateway",can_discover:true,can_enforce:true,can_confirm:true})])).id;
@@ -305,7 +355,7 @@ describe.skipIf(!available)("B50 synthetic SMB onboarding and two-application go
   const unaffected=await ledger.credit({accountId:"synthetic-account",amountCents:2500,expectedVersion:2,idempotencyKey:randomUUID()});expect(unaffected.confirmed,JSON.stringify(unaffected)).toBe(true);expect(ledger.account("synthetic-account")).toMatchObject({balance_cents:15000,version:3});
   phases.push({phase:"automatic threat assessment and acknowledged downstream fencing",incident,affectedBefore:blockedBefore,affectedAfter:local.store.get("load",blockedLoad.id,local.manager.tenantId),independentLedgerAfter:ledger.account("synthetic-account")});
   // Root can append coordinated recovery/conformance here using these actual stores.
-  b21B50Fixture={h,ws,connection,ledgerConnection,ledgerAgent,primary,secondary,local,ledger,cgUrl,iwayUrl,ledgerUrl,userRpc,one,query,until,tick,start,stop,phases,trusted,OWNER,REVIEWER,telemetry,send,newLoadFor,approve,installCybergents,lookupCybergentsReceipt,recoverySecret,fenceSecret,iwayRoot,ledgerPath,ledgerIdentity,gatewayReceipts,client,serviceRpc,listen,session,key,ledgerKey,state,onboardingChange,pauseNativeExecution};
+  b21B50Fixture={h,ws,connection,ledgerConnection,ledgerAgent,primary,secondary,local,ledger,cgUrl,iwayUrl,ledgerUrl,userRpc,one,query,until,tick,start,stop,phases,trusted,OWNER,REVIEWER,telemetry,send,newLoadFor,approve,installCybergents,lookupCybergentsReceipt,recoverySecret,fenceSecret,iwayRoot,ledgerPath,ledgerIdentity,gatewayReceipts,client,serviceRpc,listen,session,key,ledgerKey,state,onboardingChange,pauseNativeExecution,observePendingAdmission};
   primary.driverId=secondary.driverId;primary.vehicleId=secondary.vehicleId;
   b21B50Fixture.recovery=await runCoordinatedRecovery(b21B50Fixture);
   b21B50Fixture.conformance=await runCurrentConformance(b21B50Fixture);
@@ -313,6 +363,7 @@ describe.skipIf(!available)("B50 synthetic SMB onboarding and two-application go
   await reassessAfterFinalAudit();
   const protectedSetup=renderActualPage(await SetupPage({params:Promise.resolve({workspace:SLUG})}));expect(protectedSetup).toContain("Protection verified locally");pages.push({name:"locally-verified-setup",html:protectedSetup,requiredText:["Protection verified locally","T32 remains unaccepted"]});
   await until("notification acceptance",async()=>mailReceipts.size,v=>v>0);await stop();
+  expect(state.asyncFailureCount,JSON.stringify(state.asyncFailures)).toBe(0);
   const snapshot=await readTenantSnapshot(ws);
   expect(snapshot.tenantUsage).toMatchObject({workspaceId:ws,providerCallRecords:0});
   expect(snapshot.tenantUsage.decisions).toBeGreaterThan(0);

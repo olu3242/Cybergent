@@ -1,5 +1,18 @@
 import type { AutomationRuntimeState } from "./types";
 
+/** Worker times must describe events already observable in this snapshot. */
+export function schedulerTimesConsistent(snapshot: AutomationRuntimeState) {
+  const observed = Date.parse(snapshot.observed_at);
+  const { last_started_at: started, last_finished_at: finished, last_success_at: succeeded } = snapshot.scheduler;
+  if (!Number.isFinite(observed)) return false;
+  for (const value of [started, finished, succeeded, snapshot.runtime.oldest_due_at, snapshot.runtime.oldest_waiting_at]) {
+    if (value !== null && (!Number.isFinite(Date.parse(value)) || Date.parse(value) > observed)) return false;
+  }
+  if (finished !== null && (started === null || Date.parse(finished) < Date.parse(started))) return false;
+  if (started === null && (finished !== null || succeeded !== null)) return false;
+  return true;
+}
+
 // Invocation freshness is shared across tenants. Only the local queue may supply counts.
 export function schedulerObservation(snapshot: AutomationRuntimeState, now = Date.parse(snapshot.observed_at)) {
   const { scheduler, runtime, notifications } = snapshot;
@@ -9,6 +22,12 @@ export function schedulerObservation(snapshot: AutomationRuntimeState, now = Dat
   const success = scheduler.last_success_at ? Date.parse(scheduler.last_success_at) : null;
   const expires = Math.min(at, started ?? at, scheduler.status === "healthy" ? success ?? at : at) + windowMs;
   const alerts: string[] = [];
+  // A client clock behind the database clock cannot establish current freshness.
+  // This read-only presentation never changes worker or authorization deadlines.
+  if (!schedulerTimesConsistent(snapshot) || !Number.isFinite(now) || now < at) {
+    return { title: "Observation time is unverified", expires,
+      alerts: ["The worker, observation or device times disagree. Check the clocks and refresh before relying on worker freshness."] };
+  }
   if (now >= at + windowMs) {
     return { title: "Snapshot expired", expires, alerts: ["Refresh this page to check current worker and queue state."] };
   }

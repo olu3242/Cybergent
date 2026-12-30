@@ -53,6 +53,33 @@ describe("Automations operational observation boundary", () => {
       expect(readAutomationRuntime({ ...observation, scheduler: { ...observation.scheduler, ...scheduler } })).toBeNull();
     }
   });
+  it("refuses worker events later than their database observation instead of presenting successful freshness", () => {
+    const future = "2026-12-15T12:01:00Z";
+    const current: AutomationRuntimeState = { ...observation, scheduler: { ...observation.scheduler,
+      status: "healthy", last_tick_status: "succeeded", last_started_at: at, last_finished_at: at, last_success_at: at } };
+    expect(readAutomationRuntime(current)).not.toBeNull();
+    for (const field of ["last_started_at", "last_finished_at", "last_success_at"] as const) {
+      const inconsistent = { ...current, scheduler: { ...current.scheduler, [field]: future } };
+      expect(readAutomationRuntime(inconsistent)).toBeNull();
+      expect(schedulerObservation(inconsistent).title).toBe("Observation time is unverified");
+    }
+  });
+  it("rejects reversed completion order and impossible queue observation times", () => {
+    const reversed: AutomationRuntimeState = { ...observation, scheduler: { ...observation.scheduler,
+      status: "degraded", last_tick_status: "failed", last_started_at: at, last_finished_at: "2026-12-15T11:59:00Z" } };
+    expect(readAutomationRuntime(reversed)).toBeNull();
+    for (const field of ["oldest_due_at", "oldest_waiting_at"] as const) {
+      expect(readAutomationRuntime({ ...observation, runtime: { ...observation.runtime, [field]: "2026-12-15T12:01:00Z" } })).toBeNull();
+    }
+  });
+  it("does not hide a device clock discrepancy by advancing the observed browser time", () => {
+    const current: AutomationRuntimeState = { ...observation, scheduler: { ...observation.scheduler,
+      status: "healthy", last_tick_status: "succeeded", last_started_at: at, last_finished_at: at, last_success_at: at } };
+    expect(schedulerObservation(current, Date.parse(at) - 1).title).toBe("Observation time is unverified");
+    expect(schedulerObservation(current, Number.NaN).title).toBe("Observation time is unverified");
+    expect(schedulerObservation(current, Date.parse(at)).title).toBe("Recent successful worker invocation");
+    expect(schedulerObservation(current, Date.parse(at) + 180_000).title).toBe("Snapshot expired");
+  });
   it("keeps a registered active definition separate from configuration, handler and trigger observations", () => {
     const html = renderToStaticMarkup(createElement(AutomationOperations, { view, slug: "synthetic" }));
     expect(html).toContain("Definition registered");

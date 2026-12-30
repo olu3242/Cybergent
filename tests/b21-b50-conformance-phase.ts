@@ -4,7 +4,7 @@
 import {expect,vi} from "vitest";
 import {createServer} from "node:http";
 import {randomUUID,createHash} from "node:crypto";
-import {readFile} from "node:fs/promises";
+import {mkdir,readFile,writeFile} from "node:fs/promises";
 import {join,resolve} from "node:path";
 import {DatabaseSync} from "node:sqlite";
 import {controlDigest,controlHeaders,isConformanceRequest,verifyControl} from "@/lib/integrations/operations-protocol";
@@ -32,7 +32,7 @@ async function freshAssignment(ctx:any,kind:"iway"|"ledger",reason:string){
 }
 function nativeIway(ctx:any,load:any){return{load:ctx.local.store.get("load",load.id,ctx.local.manager.tenantId),assignments:ctx.local.store.list("assignment",ctx.local.manager.tenantId).length,receipts:ctx.local.store.db.prepare("select count(*) n from cybergents_receipts").get().n};}
 async function heldFrames(ctx:any,pending:Promise<any>){
- ctx.state.pendingAdmissions.push(pending);const capture=await ctx.until("genuine validated admission before native consumption",async()=>ctx.state.capturedAdmission,(value:any)=>Boolean(value?.attemptId));
+ ctx.observePendingAdmission(pending);const capture=await ctx.until("genuine validated admission before native consumption",async()=>ctx.state.capturedAdmission,(value:any)=>Boolean(value?.attemptId));
  const decision=[...ctx.gatewayReceipts].reverse().find((r:any)=>r.path==="/api/v1/decisions"&&r.body.ref===capture.ref),resume=[...ctx.gatewayReceipts].reverse().find((r:any)=>r.path===`/api/v1/requests/${capture.ref}/resume`),admission=[...ctx.gatewayReceipts].reverse().find((r:any)=>r.path===`/api/v1/requests/${capture.ref}/admit`);
  expect(decision).toBeTruthy();expect(resume).toBeTruthy();expect(admission?.body).toMatchObject({proceed:true,attemptId:capture.attemptId,admissionId:capture.admissionId,epoch:capture.epoch});expect(Date.parse(capture.validUntil)).toBeGreaterThan(Date.now());
  return{pending,release:capture.release,capture,frames:{decision:{status:decision.status,body:decision.body},resume:{status:resume.status,body:resume.body},admit:{status:admission.status,body:admission.body}}};
@@ -40,6 +40,47 @@ async function heldFrames(ctx:any,pending:Promise<any>){
 async function nativePauseDiagnostics(ctx:any,captures:any[],phase:string){
  const ids=captures.map(value=>value.capture.attemptId),source=await ctx.one("select coalesce(jsonb_agg(jsonb_build_object('attemptId',x.id,'claimedAt',x.claimed_at,'admittedAt',x.admitted_at,'validUntil',x.valid_until,'confirmed',x.confirmed,'requestId',r.id,'requestStatus',r.status,'assignmentRunId',r.assignment_run_id,'runStatus',run.status,'agentStatus',a.status,'agentHeld',a.enforcement_hold,'reservations',(select coalesce(jsonb_agg(jsonb_build_object('assignmentId',b.ancestor_assignment_id,'status',b.status,'actions',b.actions,'amount',b.amount)),'[]') from public.assignment_budget_ledger b where b.attempt_id=x.id))), '[]') attempts from app.execution_attempts x join public.action_requests r on r.id=x.request_id join public.agents a on a.id=r.agent_id and a.workspace_id=r.workspace_id left join public.assignment_runs run on run.id=r.assignment_run_id and run.workspace_id=r.workspace_id where r.workspace_id=$1 and x.id=any($2::uuid[])",[ctx.ws,ids]);
  return{phase,observedAt:new Date().toISOString(),sdkHttpDeadlineMs:8000,executionLeaseCapMs:30000,attempts:source.attempts,nativePauses:captures.map(({capture}:any)=>({requestRef:capture.ref,attemptId:capture.attemptId,admissionId:capture.admissionId,connectionId:capture.connectionId,pausedAt:capture.pausedAt,releasedAt:capture.releasedAt,settledAt:capture.settledAt,validUntil:capture.validUntil,remainingLeaseMs:Date.parse(capture.validUntil)-Date.now(),boundary:capture.boundary}))};
+}
+
+/** Failure-only synthetic state capture. It neither requests work nor changes its authority or clocks. */
+async function assessmentTimeoutDiagnostics(ctx:any){
+ const observed=await ctx.query(`select a.stable_id,a.status,a.identity,a.enforcement_hold,
+  a.security_revision::text,a.posture_assessed_revision::text,a.posture_classification,
+  a.posture_valid_until,clock_timestamp() observed_at,app.observation_current(a.workspace_id,a.id) observation_current,
+  (select count(*)::int from public.action_requests request where request.workspace_id=a.workspace_id and request.agent_id=a.id
+   and request.outcome='blocked' and request.decided_at>clock_timestamp()-interval '24 hours') blocked_24h,
+  (select count(*)::int from public.agent_credentials credential where credential.workspace_id=a.workspace_id and credential.agent_id=a.id
+   and credential.revoked_at is null and credential.expires_at>clock_timestamp()) current_credentials,
+  (select jsonb_build_object('revision',assessment.security_revision::text,'classification',assessment.classification,
+    'assessedAt',assessment.assessed_at,'expiresAt',assessment.expires_at,'findings',
+     (select coalesce(jsonb_agg(left(bounded_finding.value,160)),'[]')
+      from (select value from jsonb_array_elements_text(assessment.findings) limit 8) bounded_finding),
+    'credentialCurrent',assessment.evidence->'credential_current','denials24h',assessment.evidence->'denials_24h',
+    'highFindings',assessment.evidence->'high_findings','criticalFindings',assessment.evidence->'critical_findings')
+   from public.security_assessments assessment where assessment.workspace_id=a.workspace_id and assessment.agent_id=a.id
+   order by assessment.assessed_at desc limit 1) latest_assessment,
+  (select jsonb_build_object('runStatus',run.status,'stepStatus',step.status,'dueAt',step.due_at,'attempts',step.attempts,
+    'lastErrorPresent',step.last_error is not null)
+   from app.posture_jobs job join public.workflow_runs run on run.workspace_id=job.workspace_id and run.subject_id=job.id
+    and run.definition_key='security_assessment'
+   join public.workflow_steps step on step.workspace_id=run.workspace_id and step.run_id=run.id and step.step_key='assess'
+   where job.workspace_id=a.workspace_id and job.agent_id=a.id and job.revision=a.security_revision limit 1) current_job,
+  (select coalesce(jsonb_agg(jsonb_build_object('kind',finding.kind,'severity',finding.severity,'status',finding.status)),'[]')
+   from (select finding.kind,finding.severity,finding.status from public.security_findings finding
+    where finding.workspace_id=a.workspace_id and finding.agent_id=a.id and finding.status in('open','reviewing') limit 16) finding) open_findings
+ from public.agents a where a.workspace_id=$1 and a.connection_id=any($2::uuid[]) order by a.stable_id limit 3`,
+ [ctx.ws,[ctx.connection,ctx.ledgerConnection]]);
+ const record={recordedAt:new Date().toISOString(),scope:'Failure-only controlled synthetic SQL diagnostics; no credential values or untrusted payloads exported',
+  expected:'Three fixture-bound agents have current low_observed_risk assessments',agents:observed.rows};
+ const output=resolve(import.meta.dirname,'../.verification/b81-b90/b50-diagnostic01');
+ await mkdir(output,{recursive:true});
+ const bytes=JSON.stringify(record,null,2)+'\n';
+ if(Buffer.byteLength(bytes)>32768)throw new Error('Synthetic diagnostic exceeded its bound');
+ await writeFile(join(output,'assessment-timeout.json'),bytes,{flag:'wx'});
+ console.error(JSON.stringify({type:'b50-assessment-timeout-diagnostic',artifact:'.verification/b81-b90/b50-diagnostic01/assessment-timeout.json',
+  agents:record.agents.map((agent:any)=>({stableId:agent.stable_id,classification:agent.posture_classification,
+   revision:agent.security_revision,assessedRevision:agent.posture_assessed_revision,blocked24h:agent.blocked_24h,
+   latestAssessment:agent.latest_assessment,currentJob:agent.current_job}))}));
 }
 
 export async function runCurrentConformance(ctx:any){
@@ -103,7 +144,12 @@ export async function runCurrentConformance(ctx:any){
  // organization. They allow testing the strict product gate without weakening it.
  await query("update public.agents set identity='verified' where workspace_id=$1 and id=any($2::uuid[])",[ws,[ctx.secondary.id,ctx.ledgerAgent]]);
  await query("insert into public.events(workspace_id,type,actor_type,actor_id,subject_type,subject_id,summary,outcome,payload) values($1::uuid,'fixture.identity_attestation','user',$2,'workspace',($1::uuid)::text,'Synthetic fixture attestations for strict local activation gate','fixture',$3::jsonb)",[ws,ctx.OWNER,JSON.stringify({fixture:true,agents:[ctx.secondary.id,ctx.ledgerAgent],hosted:"BLOCKED",independent_identity:"unverified"})]);
- await until("all current fixture-bound assessments",()=>one("select count(*)::int n from public.agents where workspace_id=$1 and connection_id=any($2::uuid[]) and posture_assessed_revision=security_revision and posture_classification='low_observed_risk' and posture_valid_until>clock_timestamp()",[ws,[connection,ledgerConnection]]),(v:any)=>v.n===3);
+ try{
+  await until("all current fixture-bound assessments",()=>one("select count(*)::int n from public.agents where workspace_id=$1 and connection_id=any($2::uuid[]) and posture_assessed_revision=security_revision and posture_classification='low_observed_risk' and posture_valid_until>clock_timestamp()",[ws,[connection,ledgerConnection]]),(v:any)=>v.n===3);
+ }catch(error){
+  try{await assessmentTimeoutDiagnostics(ctx);}catch{console.error(JSON.stringify({type:'b50-assessment-timeout-diagnostic',status:'UNAVAILABLE',originalFailurePreserved:true}));}
+  throw error;
+ }
  const sourceArtifacts={iway:createHash("sha256").update(await readFile(join(ctx.iwayRoot,"server/operations-cybergents.mjs"))).digest("hex"),ledger:createHash("sha256").update(await readFile(resolve(import.meta.dirname,"../examples/reference-ledger.ts"))).digest("hex")};
  const bindingSnapshots=new Map<string,any>();for(const id of [connection,ledgerConnection])bindingSnapshots.set(id,await userRpc("connector_conformance_state",[ws,id]));
  const verifierRef="synthetic-smb-native-observer-v1",keyId="b21-native-conformance",secret="synthetic-b21-b50-separate-conformance-control-secret";

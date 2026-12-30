@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { AutomationRuntimeState, WorkflowRunView } from "./types";
+import { schedulerTimesConsistent } from "./scheduler-observation";
 
 const timestamp = z.string().refine((value) => Number.isFinite(Date.parse(value))).nullable();
 const count = z.number().int().nonnegative();
@@ -30,6 +31,7 @@ const runtimeSchema = z.object({
 export function readAutomationRuntime(value: unknown): AutomationRuntimeState | null {
   const parsed = runtimeSchema.safeParse(value);
   if (!parsed.success) return null;
+  if (!schedulerTimesConsistent(parsed.data as AutomationRuntimeState)) return null;
   const { runtime, scheduler } = parsed.data;
   if (runtime.queue_depth !== runtime.scheduled + runtime.leased || runtime.due > runtime.scheduled
     || runtime.retries > runtime.scheduled || runtime.expired_leases > runtime.leased

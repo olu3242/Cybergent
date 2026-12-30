@@ -209,6 +209,19 @@ describe.skipIf(process.env.CG_SETTINGS_BROWSER !== "1")("hydrated local workspa
       // The tick started one minute before the snapshot. Check both sides of each deadline.
       await page.clock.pauseAt(new Date(start + 119_999));
       await browserExpect(title).toHaveText("Recent successful worker invocation");
+
+      // A hydrated page must disclose a clock behind the snapshot. Keep timers paused
+      // while collecting the negative-state scan, then restore the exact pre-deadline time.
+      await page.clock.setSystemTime(new Date(start - 1000));
+      await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+      await browserExpect(title).toHaveText("Observation time is unverified");
+      await browserExpect(status).toContainText("times disagree");
+      await browserExpect(status).not.toContainText("Recent successful worker invocation");
+      await scan("clock-unverified");
+      await page.clock.setSystemTime(new Date(start + 119_999));
+      await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+      await browserExpect(title).toHaveText("Recent successful worker invocation");
+
       await page.clock.runFor(1);
       await browserExpect(title).toHaveText("Worker evidence is stale");
       await browserExpect(status).toContainText("2 due steps need review in this workspace.");
@@ -223,6 +236,17 @@ describe.skipIf(process.env.CG_SETTINGS_BROWSER !== "1")("hydrated local workspa
       await browserExpect(status).not.toContainText("due steps");
       await page.clock.resume();
       await scan("expired");
+
+      // A clock rollback cannot turn already expired evidence into a recent invocation.
+      await page.clock.setSystemTime(new Date(start + 60_000));
+      await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+      await browserExpect(title).toHaveText("Observation time is unverified");
+      await browserExpect(status).not.toContainText("Recent successful worker invocation");
+      await page.clock.setSystemTime(new Date(start + 180_000));
+      await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+      await browserExpect(title).toHaveText("Snapshot expired");
+      await browserExpect(status).not.toContainText("due steps");
+
       expect(errors).toEqual([]);
       await writeFile(resolve(output, `scheduler-${view}.json`), JSON.stringify({
         scope: "Hydrated scheduler observation on loopback with a synthetic snapshot and Playwright clock.",

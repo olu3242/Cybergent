@@ -36,3 +36,8 @@ docs/mandates/B22-B30_UNIFIED_FUNCTIONAL_PLATFORM.md -text -whitespace
 docs/mandates/B31-B40_OPERATIONAL_HARDENING.md -text -whitespace
 docs/rc1/b31-b40/evidence/** -text
 docs/rc1/b31-b40/evidence/**/*.log -text -whitespace
+
+# B81–B90 source-qualified observations and historical manifests are immutable bytes.
+docs/rc1/b81-b90/evidence/** -text
+docs/rc1/b81-b90/evidence/**/*.log -text -whitespace
+docs/rc1/b81-b90/history/** -text

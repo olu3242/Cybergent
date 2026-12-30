@@ -1,9 +1,11 @@
 -- Staging-only scheduler setup. NOT a migration: pg_cron/pg_net are environment features, and the local
 -- PGlite test database does not have them. Idempotent: safe to re-run (cron.schedule upserts by name).
--- Historical application to fnihmhirznwmvdvbmkbe was reported on 2026-12-04;
--- that project is now inaccessible. This is a prepared package, NOT authorization
--- to execute it. Dedicated Cybergents project/account selection and hosted GO are
--- required first. Never use I-WAY-UAT or another application's infrastructure.
+-- The approved isolated project is fnihmhirznwmvdvbmkbe. The December 30, 2026
+-- owner-approved migration-metadata read received 403 during CLI login-role setup.
+-- Restore authorized read access and qualify the current ledger/recovery point first.
+-- This prepared package does NOT authorize SQL changes or scheduler activation.
+-- The recurring machine caller, responder and controlled delivery destinations
+-- require their existing owner decisions. Never use another application's infrastructure.
 
 create extension if not exists pg_cron;
 create extension if not exists pg_net with schema extensions;  -- not public: keeps the Data API surface clean
@@ -19,9 +21,13 @@ where not exists (select 1 from vault.secrets where name = 'cybergents_staging_s
 select cron.schedule('cybergents-staging-expiry', '* * * * *',
   $job$select public.expire_requests(); select public.prune_rate_buckets();$job$);
 
--- 2) Notification delivery runs in the app (it calls the mail provider). The job stays idle until the
+-- 2) The existing authenticated app route dispatches bounded workflow steps and,
+-- when separately configured, notifications. The job stays idle until the
 --    operator stores the deployment URL in Vault:
 --      select vault.create_secret('https://<staging-host>/api/internal/reliability', 'cybergents_staging_scheduler_url');
+-- Protected Preview also requires approved machine access compatible with Vercel
+-- protection. This bearer alone does not establish that access. Do not disable
+-- protection, repurpose a browser session or infer a caller from a successful page read.
 select cron.schedule('cybergents-staging-reliability', '* * * * *', $job$
   select net.http_post(
     url := endpoint.decrypted_secret,
