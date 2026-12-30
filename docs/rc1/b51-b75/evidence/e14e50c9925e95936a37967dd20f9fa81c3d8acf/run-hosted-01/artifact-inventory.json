@@ -1,0 +1,32 @@
+{
+  "source": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "recordedAt": "2026-12-16T03:11:01.379Z",
+  "baseDirectory": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-hosted-01",
+  "classification": "FAILED verifier status expectation only: actual302 redirects anonymous traffic to verified Vercel SSO; no browser launched; application unchanged",
+  "fileCount": 4,
+  "selfExcluded": true,
+  "hashEncoding": "Exact raw bytes; no normalization",
+  "artifacts": [
+    {
+      "file": "anonymous-sso-probe-02.json",
+      "bytes": 448,
+      "sha256": "4d1630c3c580215a31ebec81895acb5eb8577b50899435f21add30f12520b97c"
+    },
+    {
+      "file": "anonymous-sso-probe.json",
+      "bytes": 718,
+      "sha256": "1a8613839da4626ba0779fd90c72a98d3d375ac3a123dfc485c1a39cc701e3d2"
+    },
+    {
+      "file": "hosted-preview/protected-preview-failure.json",
+      "bytes": 356,
+      "sha256": "eb0a18552006a32f7d65986ee62ba74673b38015dc0795882e71271b2a8aada1"
+    },
+    {
+      "file": "hosted-preview/protected-preview-result.json",
+      "bytes": 1232,
+      "sha256": "f63d21f65dc928d6aa16754da5330b155e211061a4e0bccadf99ee7feced00c8"
+    }
+  ]
+}

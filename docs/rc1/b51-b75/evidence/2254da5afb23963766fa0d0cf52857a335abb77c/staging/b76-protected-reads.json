@@ -1,0 +1,82 @@
+{
+  "source": "2254da5afb23963766fa0d0cf52857a335abb77c",
+  "branch": "b01-consolidated",
+  "deployment": {
+    "teamId": "team_zNHlJbJHa4YZFwN4p9lcHzEH",
+    "projectId": "prj_wtRlB7v3EWRLMU8cOazlZuaaBh1X",
+    "name": "cybergents-staging",
+    "id": "dpl_3BGGZSRBgdjrD2Mt3uSmrX36DbeX",
+    "state": "READY",
+    "origin": "https://cybergents-staging-q6jp5o805-eduradiusllc.vercel.app",
+    "target": null,
+    "ssoProtection": {
+      "enabled": true,
+      "deploymentType": "all_except_custom_domains"
+    }
+  },
+  "access": "Vercel connector read-only GET via deployment protection. No application session. Same-origin redirects followed.",
+  "health": {
+    "status": 200,
+    "requestId": "iad1::iad1::g2wbc-1797886073930-9d84550fc3e8",
+    "body": {
+      "ok": true,
+      "application": "available",
+      "mode": "backend-configured",
+      "gatewayApi": true,
+      "backend": {
+        "status": "configured_unverified",
+        "verified": false
+      },
+      "hostedCertification": "UNVERIFIED",
+      "releaseDecision": "NO-GO",
+      "sourceRevision": "2254da5afb23963766fa0d0cf52857a335abb77c",
+      "time": "2026-12-21T20:47:55.420Z"
+    }
+  },
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "date": "Mon, 21 Dec 2026 20:48:51 GMT",
+      "type": "text/html",
+      "requestId": "iad1::iad1::h9kgq-1797886130981-38d2f26ed45a",
+      "cybergents": true,
+      "signIn": false,
+      "sample": false
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "date": "Mon, 21 Dec 2026 20:48:55 GMT",
+      "type": "text/html",
+      "requestId": "iad1::iad1::7s76s-1797886135135-5a36ac57931e",
+      "cybergents": true,
+      "signIn": true,
+      "sample": false
+    },
+    {
+      "path": "/onboarding",
+      "status": 200,
+      "date": "Mon, 21 Dec 2026 20:48:59 GMT",
+      "type": "text/html",
+      "requestId": "iad1::iad1::drc6f-1797886139424-c5c059165e2b",
+      "cybergents": true,
+      "signIn": true,
+      "sample": false
+    },
+    {
+      "path": "/w/demo/overview",
+      "status": 200,
+      "date": "Mon, 21 Dec 2026 20:49:03 GMT",
+      "type": "text/html",
+      "requestId": "iad1::iad1::fmzc6-1797886143322-976719c825e0",
+      "cybergents": true,
+      "signIn": false,
+      "sample": true
+    }
+  ],
+  "limits": [
+    "HTML markers only. No hosted browser or signed-in workspace operation.",
+    "No new database, scheduler, provider, payment or downstream receipt."
+  ]
+}

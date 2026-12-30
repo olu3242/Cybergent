@@ -1,0 +1,26 @@
+{
+  "sourceRevision": "17fe63b95fd22abe9520031cc0410122a3579f4e",
+  "iwayRevision": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "expectedFailure": true,
+  "scope": "Intentional capture-start cancellation; this is process resource isolation proof, not product UI or business authorization evidence",
+  "assertionsPassed": true,
+  "cleanup": {
+    "recordedAt": "2026-12-16T02:20:22.899Z",
+    "ownedBrowserPid": 4450,
+    "browserExitCode": null,
+    "browserExitSignal": "SIGKILL",
+    "browserExitObserved": true,
+    "httpServerListening": false,
+    "allViewChecksFinished": false,
+    "cleanupPassed": true
+  },
+  "failure": {
+    "status": "FAILED",
+    "page": "launch",
+    "phase": "launch",
+    "recordedAt": "2026-12-16T02:20:22.899Z",
+    "reason": "Browser launch cancelled during fixture teardown",
+    "accessibilityFailure": null,
+    "completedPackage": false
+  }
+}

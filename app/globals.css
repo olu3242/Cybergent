@@ -3,9 +3,9 @@
 @tailwind utilities;
 
 :root {
-  --accent: #7fe6c3;
-  --accent-rgb: 127 230 195;
-  color-scheme: dark;
+  --accent: #1555c0;
+  --accent-rgb: 21 85 192;
+  color-scheme: light;
 }
 
 @layer base {
@@ -19,17 +19,17 @@
 
 @layer components {
   .glass {
-    @apply rounded-2xl border border-line bg-white/[0.025] shadow-card backdrop-blur-xl;
+    @apply rounded-xl border border-line bg-surface shadow-card;
   }
-  .glass-strong { @apply rounded-2xl border border-line bg-raised/80 shadow-card backdrop-blur-xl; }
-  .eyebrow { @apply font-mono text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-ink-faint; }
+  .glass-strong { @apply rounded-xl border border-line bg-surface shadow-card; }
+  .eyebrow { @apply font-mono text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-accent; }
   .lead { @apply text-lg leading-relaxed text-ink-muted md:text-xl; }
   .link { color: var(--accent); @apply underline decoration-transparent transition hover:decoration-current; }
   /* Gradient hairline border for hero elements */
   .ring-gradient { position: relative; }
   .ring-gradient::before {
     content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
-    background: linear-gradient(140deg, rgb(var(--accent-rgb) / 0.55), rgba(148,180,210,0.08) 40%, rgba(240,180,106,0.35));
+    background: linear-gradient(140deg, rgb(var(--accent-rgb) / 0.30), rgba(148,180,210,0.12) 40%, rgba(21,85,192,0.16));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor; mask-composite: exclude;
   }
@@ -39,7 +39,7 @@
     mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
   }
   .text-gradient {
-    background: linear-gradient(100deg, #f3f8fc 20%, var(--accent) 55%, #f0b46a 95%);
+    background: linear-gradient(100deg, #0a1426 20%, var(--accent) 75%, #142a4c 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
 }
@@ -48,3 +48,27 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
+
+/* Shared Direction C chrome: dark navy header, light navigation and content. */
+.cg-workspace-header { background: #0c192e; color: #fff; border-color: #2e4565; }
+.cg-workspace-header .cg-header-text { color: #d7e4f4; }
+.cg-workspace-header .cg-header-text:hover { color: #fff; }
+.cg-workspace-header .cg-header-separator { background: #3b506e; }
+.cg-workspace-header .cg-header-sample { color: #ffe3b0; background: #563916; border: 1px solid #b58337; }
+.cg-workspace-header label { color: #d7e4f4; }
+.cg-workspace-header select { color: #0a1426; background: #fff; border-color: #9eb0c8; }
+.cg-workspace-header :focus-visible { outline-color: #a8d1ff; }
+.cg-workspace-header label span[aria-hidden="true"] { outline: 1px solid #d7e4f4; border-radius: 9999px; }
+.cg-sidebar { background: #fff; }
+.cg-sidebar a[aria-current="page"] { border-left-color: var(--accent); }
+.cg-page-heading { padding-bottom: 1.5rem; border-bottom: 1px solid #d1dceb; }
+.cg-access-shell { background: linear-gradient(130deg, #fff 12%, #eef4fc 58%, #dceafb 100%); }
+.cg-access-card { background: #fff; border: 1px solid #c7d6e8; box-shadow: 0 12px 40px -20px #142a4c3d; }
+.cg-table thead { background: #eef4fc; }
+.cg-table tbody tr:hover { background: #f3f7fc; }
+.cg-table a { color: var(--accent); }
+.cg-table a:hover { text-decoration: underline; }
+.cg-stat { border-top: 3px solid var(--accent); }
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea).border-line { border-color: #8294ad; }
+:where(input, select, textarea).border-line:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
+.dc-header :focus-visible, .dc-footer :focus-visible { outline-color: #a8d1ff; }

@@ -1,0 +1,10 @@
+{
+  "recordedAt": "2026-12-18T03:44:51.611Z",
+  "source": "4faa37e50e57996528208f29f88d9e537628aba8",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "ciRun": 50218355352,
+  "classification": "PASSED_CONTROLLED_CI_BROWSER; not hosted or human acceptance",
+  "originalOutput": ".verification/direction-c/4faa37e50e57996528208f29f88d9e537628aba8/run-1797565157295-711c8a50-ef70-49e1-b614-314bce01007d",
+  "archivedOutput": "docs/rc1/b22-b30/evidence/4faa37e50e57996528208f29f88d9e537628aba8/run-direction-c-50218355352-1",
+  "rawFilesUnchanged": true
+}

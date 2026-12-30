@@ -1,0 +1,122 @@
+{
+  "source": "9dc9725057d4a7dc31eea53bdf999efde12c3dfb",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "run": 49698240032,
+  "attempt": 1,
+  "status": "FAILED",
+  "businessAssertions": "PASSED",
+  "scopedSurfaces": "PASSED",
+  "browserCertification": "FAILED accessibility assertions",
+  "ownedCleanup": "PASSED",
+  "baseDirectory": "docs/rc1/b51-b75/evidence/9dc9725057d4a7dc31eea53bdf999efde12c3dfb/run-49698240032-1",
+  "recordedAt": "2026-12-16T02:09:38.032Z",
+  "fileCount": 21,
+  "selfExcluded": true,
+  "artifacts": [
+    {
+      "file": "browser-vitest.json",
+      "bytes": 3101,
+      "sha256": "35f2072be7a099c18b5b8735ff942f993295655030700996d8aeed5de56d961a"
+    },
+    {
+      "file": "browser/B51-cancellation-probe/capture-cleanup.json",
+      "bytes": 257,
+      "sha256": "bbc2579c6356939a24a96583ed76c17f41e562f490e41e96dc5f62a09fbb8c9c"
+    },
+    {
+      "file": "browser/B51-cancellation-probe/capture-failure.json",
+      "bytes": 203,
+      "sha256": "4fae6888720e12c04fd7f138c666bf91880e68946eb4bff8c2a24bc16475ef5f"
+    },
+    {
+      "file": "browser/B51-cancellation-probe/expected-cancellation-result.json",
+      "bytes": 850,
+      "sha256": "7cda8e8bdce7e61011eabca90b03ec7a96891397e4991427f226ed1a470e276e"
+    },
+    {
+      "file": "browser/B52/capture-cleanup.json",
+      "bytes": 249,
+      "sha256": "53d21cd1e08254afac4981a14f2be2b66fb8c2dc894fa2ce9eac0ca55000bf05"
+    },
+    {
+      "file": "browser/B52/capture-failure.json",
+      "bytes": 241,
+      "sha256": "93433c5f4c4a787e01d9894426517e8fe4b49d98868bdfc32ccd71be43a2496c"
+    },
+    {
+      "file": "browser/B52/integrations.html",
+      "bytes": 72437,
+      "sha256": "2b0db4d554222e1da0fb6b04a6167f7d12fa6801a3ab29ee491837582b0dd6b5"
+    },
+    {
+      "file": "browser/B52/integrations.png",
+      "bytes": 331056,
+      "sha256": "e8645a7d297d85489d2d7bd77db23fda837846f5f712fc4849bc46a1c9a22dd5"
+    },
+    {
+      "file": "browser/B52/onboarding-mobile.png",
+      "bytes": 536748,
+      "sha256": "90f93457106328d2307c3cd33bce3b3dc6a47f6e1d4fb06a03910505aec02f3d"
+    },
+    {
+      "file": "browser/B52/onboarding-monitoring-mobile.png",
+      "bytes": 536216,
+      "sha256": "5a611f1976bec625e0c632fd91b693b9d42fb717b52294d77ecc282de7c9e3f1"
+    },
+    {
+      "file": "browser/B52/onboarding-monitoring.html",
+      "bytes": 95298,
+      "sha256": "67c6cbdfeecc68da576fff851aa0855ff723584f7eab032e918407a6cb3eee12"
+    },
+    {
+      "file": "browser/B52/onboarding-monitoring.png",
+      "bytes": 595938,
+      "sha256": "a991cbab13b0ce6cc3840698eabda2e4d8ec77941a8626af2c389e497c60c79a"
+    },
+    {
+      "file": "browser/B52/onboarding-monitoring.result.json",
+      "bytes": 2727,
+      "sha256": "eb85665f61bac480084aae71cbf6be1814ac1241b92f51878a96ee257b4fa7d9"
+    },
+    {
+      "file": "browser/B52/onboarding.html",
+      "bytes": 97145,
+      "sha256": "5f123ca3b06a47ecd2148cbd6f9bd62b4e4f9a7d1492438b5c1656a70b1e2baf"
+    },
+    {
+      "file": "browser/B52/onboarding.png",
+      "bytes": 590623,
+      "sha256": "7a8746b403d202618f5ec1cd473c0dfe36e893b0b2a89d6dba89663e34fcd041"
+    },
+    {
+      "file": "browser/B52/onboarding.result.json",
+      "bytes": 2683,
+      "sha256": "baa4d8a8390560cff88a26fefe3f402cce5f76120e1a0fe59a606aa953503076"
+    },
+    {
+      "file": "github-failed-steps.log",
+      "bytes": 9433,
+      "sha256": "4bbd4d0c9ee9a116c2a18bd4c26917ee32ac260184969da889dbfd625ec7657f"
+    },
+    {
+      "file": "github-run-state.json",
+      "bytes": 3206,
+      "sha256": "61d8feb17e8d483f8f034b557f481433a27b817d86c8386de984d5dc67862590"
+    },
+    {
+      "file": "public-browser/next-runtime.log",
+      "bytes": 143,
+      "sha256": "eafb771d61d03e1f1899a1b38944a90cee1ce896267d668933cc59de685e7ca4"
+    },
+    {
+      "file": "public-browser/public-browser-result.json",
+      "bytes": 2053,
+      "sha256": "291e1ae3ef8e8e3e5318a59a0a80f08faba684d7e2f7b6bff29f2be30a5042cf"
+    },
+    {
+      "file": "synthetic-smb-service.json",
+      "bytes": 225618,
+      "sha256": "cd25a3600174864ce9231377b0e8afea403355761cf3b387a9f9f46a6e165d0d"
+    }
+  ]
+}

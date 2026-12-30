@@ -1,0 +1,9 @@
+{
+  "pid": 12752,
+  "exitCode": null,
+  "stoppedAt": "2026-12-16T02:23:01.8756808Z",
+  "source": "17fe63b95fd22abe9520031cc0410122a3579f4e",
+  "result": "INTERRUPTED; no full-suite pass claimed",
+  "log": ".verification/b51-b75/17fe63b95fd22abe9520031cc0410122a3579f4e-run-01/postgres.log",
+  "commandSessionExitCode": 1
+}

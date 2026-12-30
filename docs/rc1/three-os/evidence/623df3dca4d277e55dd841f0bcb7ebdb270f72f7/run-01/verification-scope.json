@@ -1,0 +1,40 @@
+{
+  "applicationSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+  "runtimeUiSqlFreeze": "4d2d349fbf62b600fde89d2bc00b69b9ba896895",
+  "iwaySource": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "default": {
+    "passed": 353,
+    "skipped": 6,
+    "failed": 0
+  },
+  "postgresql": {
+    "passed": 359,
+    "skipped": 0,
+    "failed": 0
+  },
+  "migrations": 44,
+  "namedDatabaseChecks": 42,
+  "iway": {
+    "passed": 801,
+    "failed": 0
+  },
+  "browser": {
+    "views": 5,
+    "screenshots": 10,
+    "axeViolations": 0,
+    "horizontalMobileOverflow": false,
+    "transport": "Actual SQL-backed SSR components and production CSS, real Chromium; fixture Auth, no hydration or human UAT."
+  },
+  "sourceCi": "https://github.com/olu3242/Cybergent/actions/runs/49582700332",
+  "overlap": "359 unique tests; default/PG/focused/capture/CI repeats overlap. Original37 scenario dispositions unchanged.",
+  "sourceFormat": "Final suites used44SQL files byte-identical to frozen Git blobs. Earlier overlapping CRLF-working-copy runs are retained as diagnostics; committed SQL did not change.",
+  "codeDeltaAfterCore": "623df3d changes only the explicit browser context in the capture helper. Runtime/UI/SQL/SDK are identical to4d2d349.",
+  "nativeRestore": "Actual new disconnected loopback target;50 evidence rows plus tick/lease history preserved; authority quarantined. Consumed lease tested; not a claim that every possible unconsumed workflow lease is globally invalidated.",
+  "ciLimits": "CI runs full default/PG/I-WAY/type/lint/SDK/build. Browser/axe/native restore are separate actual local observations.",
+  "t32": "UNACCEPTED/release blocker",
+  "t28": "NOT RUN",
+  "t24t30": "Approved deferrals; NOT RUN",
+  "hosted": "BLOCKED",
+  "live": "NO-GO",
+  "production": "NO-GO"
+}

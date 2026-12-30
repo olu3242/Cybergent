@@ -1,0 +1,10 @@
+{
+  "recordedAt": "2026-12-15T16:19:26.141593+00:00",
+  "ownedLocalPostgresql": "127.0.0.1:55439",
+  "dataDirectory": "C:/Cdev/Cybergents TBD/.local/postgres-data",
+  "checkedWorkspacePathAndPostmasterOptions": true,
+  "pgCtlStopExit": 0,
+  "result": "server stopped",
+  "productionOrOtherPostgresInstances": "not changed",
+  "source": "807621f376164b2bf61c737dd5b3625edd43f321"
+}

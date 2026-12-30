@@ -1,0 +1,27 @@
+{
+  "recordedAt": "2026-12-15T15:26:44.033Z",
+  "startingHead": "d0c1b1293d0aed06231ae9805a9c51f9da919295",
+  "priorApplication": "e5e46ecbd239a9e6c14eda6f25802e31aca24a4f",
+  "iway": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "inventories": [
+    {
+      "inventory": "docs/rc1/evidence/artifact-inventory.json",
+      "sha256": "9f4644e68e8b597be22dbc7595f532d8174d5219647eff7d6f70272e2be13062",
+      "verified": 70
+    },
+    {
+      "inventory": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/artifact-inventory.json",
+      "sha256": "d19bad858df6e4763c8270f9e8a7b0f5275a9e5b9528aba8a19f385894e17222",
+      "verified": 181
+    },
+    {
+      "inventory": "docs/rc1/final-handoff/evidence/fd001fe9cac22b224a62b9926d4100ec64019c08/run-01/artifact-inventory.json",
+      "sha256": "c57e652727e90ea11db5e058d51e9688d36c79af0b84bc806b5af41cbadb7211",
+      "verified": 26
+    }
+  ],
+  "historicalRawArtifactsVerified": 277,
+  "priorSourceEntriesVerified": 81,
+  "mismatches": [],
+  "boundary": "Local byte/hash verification; not independent acceptance, hosted validation or human UAT."
+}

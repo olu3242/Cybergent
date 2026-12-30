@@ -1,0 +1,189 @@
+{
+  "caseId": "T23",
+  "description": "Durable source receipt, interrupted registered assessment worker and replay comparison",
+  "recordedAt": "2026-12-21T21:07:29.024Z",
+  "sourceRevision": "244acef42002432643789bafe441f0a2e7a020b1",
+  "iwayRevision": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "backend": "real PostgreSQL",
+  "environment": "Isolated migrated SQL/RLS; actual application handlers and UI server-component route fixture over loopback HTTP; synthetic source records and Auth/MFA claims only",
+  "actors": [
+    {
+      "id": "99700000-0000-4000-8000-000000000001",
+      "role": "owner"
+    },
+    {
+      "id": "99700000-0000-4000-8000-000000000003",
+      "role": "security_admin"
+    },
+    {
+      "id": "99700000-0000-4000-8000-000000000002",
+      "role": "auditor (read-only reviewer)"
+    },
+    {
+      "id": "99700000-0000-4000-8000-000000000004",
+      "role": "analyst"
+    }
+  ],
+  "prerequisites": [
+    "Actual migrated tables, grants, RLS and server functions",
+    "Connection-bound key authenticated by actual gateway route for source ingestion",
+    "No hosted data or real personal records"
+  ],
+  "steps": [
+    "Register matched baseline/interrupted workloads and settle initial assessments",
+    "Accept matched new source observations through real authenticated discovery API",
+    "Project control normally; claim interrupted observation's real assessment step without running its handler",
+    "Confirm another tick cannot take the valid lease, then expire only isolated lease and run real registered worker",
+    "Compare control/recovered projection fields, replay source and stale handler, compare receipt IDs/counts and one assessment per revision"
+  ],
+  "expected": "Projection recovers without missing or duplicating observations",
+  "actual": {
+    "workspace": "f00ebd58-6a20-46c9-88e0-82490a27cce6",
+    "baselineId": "0293c3f9-1382-41c1-a23f-e03e00217bd2",
+    "interruptedId": "be99cde4-9759-4063-9e50-ad148c2df2be",
+    "accepted": {
+      "status": 201,
+      "body": {
+        "stale": false,
+        "replay": false,
+        "agent_id": "be99cde4-9759-4063-9e50-ad148c2df2be",
+        "findings": 0,
+        "stable_id": "RC1-T23-INTERRUPTED",
+        "observed_at": "2026-12-21T15:07:28.931-06:00"
+      }
+    },
+    "revision": "6",
+    "durableReceiptsBefore": [
+      {
+        "id": "e13ce172-af77-40e1-9172-387eeb90350f",
+        "stable_id": "RC1-T23-INTERRUPTED",
+        "idempotency_key": "t23-interrupted-source-event",
+        "observed_at": "2026-12-21T21:07:28.931Z",
+        "created_at": "2026-12-21T21:07:28.975Z"
+      },
+      {
+        "id": "e4959aab-77e8-4dbc-b0c2-1f5a7a126496",
+        "stable_id": "RC1-T23-BASELINE",
+        "idempotency_key": "t23-control-source-event",
+        "observed_at": "2026-12-21T21:07:28.931Z",
+        "created_at": "2026-12-21T21:07:28.943Z"
+      }
+    ],
+    "checkpoint": {
+      "id": "0446e83e-f7e7-4c73-bbc6-2626a0353c18",
+      "status": "leased",
+      "attempts": 1,
+      "lease_until": "2026-12-21T21:09:28.988Z",
+      "context": {
+        "agent_id": "be99cde4-9759-4063-9e50-ad148c2df2be",
+        "revision": 6
+      }
+    },
+    "whileLeased": {
+      "claimed": 0,
+      "completed": 0,
+      "rescheduled": 0,
+      "retried": 0,
+      "failed": 0,
+      "fenced": 0,
+      "unrecorded": 0
+    },
+    "recovery": [
+      {
+        "claimed": 2,
+        "completed": 2,
+        "rescheduled": 0,
+        "retried": 0,
+        "failed": 0,
+        "fenced": 0,
+        "unrecorded": 0
+      },
+      {
+        "claimed": 0,
+        "completed": 0,
+        "rescheduled": 0,
+        "retried": 0,
+        "failed": 0,
+        "fenced": 0,
+        "unrecorded": 0
+      }
+    ],
+    "controlProjection": {
+      "identity_assurance": "unverified",
+      "authorization_status": "delegated",
+      "classification": "low_observed_risk",
+      "confidence": "reported",
+      "findings": [],
+      "last_authenticated_telemetry_at": "2026-12-21T15:07:28.931-06:00",
+      "connection_id": "d08b783a-4396-48de-a43b-b668447bc5e0"
+    },
+    "recoveredProjection": {
+      "identity_assurance": "unverified",
+      "authorization_status": "delegated",
+      "classification": "low_observed_risk",
+      "confidence": "reported",
+      "findings": [],
+      "last_authenticated_telemetry_at": "2026-12-21T15:07:28.931-06:00",
+      "connection_id": "d08b783a-4396-48de-a43b-b668447bc5e0"
+    },
+    "sourceReplay": {
+      "status": 200,
+      "body": {
+        "agent": "RC1-T23-INTERRUPTED",
+        "replay": true,
+        "findings": 0
+      }
+    },
+    "replayTick": [
+      {
+        "claimed": 0,
+        "completed": 0,
+        "rescheduled": 0,
+        "retried": 0,
+        "failed": 0,
+        "fenced": 0,
+        "unrecorded": 0
+      }
+    ],
+    "staleLeaseResult": {
+      "fenced": true
+    },
+    "durableReceiptsAfter": [
+      {
+        "id": "e13ce172-af77-40e1-9172-387eeb90350f",
+        "stable_id": "RC1-T23-INTERRUPTED",
+        "idempotency_key": "t23-interrupted-source-event",
+        "observed_at": "2026-12-21T21:07:28.931Z",
+        "created_at": "2026-12-21T21:07:28.975Z"
+      },
+      {
+        "id": "e4959aab-77e8-4dbc-b0c2-1f5a7a126496",
+        "stable_id": "RC1-T23-BASELINE",
+        "idempotency_key": "t23-control-source-event",
+        "observed_at": "2026-12-21T21:07:28.931Z",
+        "created_at": "2026-12-21T21:07:28.943Z"
+      }
+    ],
+    "finalStep": {
+      "id": "0446e83e-f7e7-4c73-bbc6-2626a0353c18",
+      "status": "done",
+      "attempts": 2,
+      "output": {
+        "incident_id": null,
+        "assessment_id": "72316bfc-970b-404f-97de-341081e827e5",
+        "classification": "low_observed_risk"
+      }
+    },
+    "assessmentRowsAtRevision": 1
+  },
+  "localVerification": "LOCAL_PASS",
+  "evidenceClass": "LOCAL_DURABLE_OBSERVATION_DERIVED_ASSESSMENT_PROJECTION",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Synthetic actor claims are fixtures, not a hosted login or human acceptance.",
+    "Loopback UI routing executes the actual server component/data loader and Next notFound boundary; no hydrated-browser journey is asserted.",
+    "The interrupted projection is the existing observation-derived security assessment worker. Discovery inventory and the activity union are synchronous; no separate asynchronous timeline projector is claimed.",
+    "Interruption is deliberately placed after durable claim and before handler dispatch; only the fixture lease deadline is shifted. Configured timeout duration and operating-system process restart are not measured."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "golden:browser",
+  "command": "npx vitest run tests/b21-b50-service.e2e.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile=.verification/b21-b50-golden-final.json",
+  "cybergentsSha": "d8d7b203eccc83a27544fc6523fcd74a45794741",
+  "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "startedAt": "2026-12-15T22:18:29.1725771Z",
+  "finishedAt": "2026-12-15T22:24:06.9774674Z",
+  "exitCode": 1,
+  "log": ".verification/b21-b50/d8d7b203eccc83a27544fc6523fcd74a45794741-run-01/golden-browser.log",
+  "backend": "PostgreSQL"
+}

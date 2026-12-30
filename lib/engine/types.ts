@@ -11,6 +11,7 @@ export type Sensitivity = "public" | "internal" | "protected" | "sensitive";
 export type Outcome = "allowed" | "review_required" | "blocked";
 export type RuleResponse = "allow" | "review" | "block" | "monitor" | "restricted";
 export type Assurance = "verified" | "reported" | "unknown";
+export type AgentLifecycle = "active" | "suspended" | "retired";
 
 export type WorkspaceRole =
   | "owner"
@@ -37,6 +38,18 @@ export interface AgentContext {
   operator?: string | null;
   posture: Posture;
   credential: Credential | null;
+  /** Registry lifecycle. Anything but active is denied before policy is consulted. Undefined = active. */
+  lifecycle?: AgentLifecycle;
+  /** A versioned assessment supplied by the authoritative registry, separate from identity and authority. */
+  assessment?: {
+    classification: "low_observed_risk" | "moderate_risk" | "high_risk" | "critical_risk" | "insufficient_evidence";
+    confidence: "verified" | "reported" | "inferred" | "insufficient";
+    assessedAt: string | null;
+    expiresAt: string | null;
+    revision: number;
+    assessedRevision: number | null;
+    policyVersion: number | null;
+  };
 }
 
 export interface Delegation {
@@ -45,6 +58,11 @@ export interface Delegation {
   resources: string[]; // e.g. ["invoices"], supports "*"
   expiresAt?: string | null;
   revokedAt?: string | null;
+  financialLimit?: number | null;
+  destinationRestrictions?: string[];
+  sensitivityRestrictions?: Sensitivity[];
+  parentDelegationId?: string | null;
+  chainVerifiedAt?: string | null;
 }
 
 export interface ActionProposal {
@@ -80,7 +98,7 @@ export interface PolicyRule {
 }
 
 export interface Check {
-  key: "identity" | "organization" | "credential" | "delegation" | "posture" | "policy";
+  key: "identity" | "organization" | "credential" | "delegation" | "posture" | "policy" | "aggregation" | "consent" | "assignment";
   label: string;
   detail: string;
   tone: Tone;

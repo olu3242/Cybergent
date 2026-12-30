@@ -1,0 +1,41 @@
+{
+  "measuredAt": "2026-12-14T23:41:55.542Z",
+  "environment": "isolated loopback PostgreSQL 18; synthetic data only",
+  "sourceDatabase": "cg_test_3fde2bb4dca343e384154ce7a07c1008",
+  "restoredDatabase": "cg_restore_032cca92858f4850b35b17d3faf69e93",
+  "backup": {
+    "format": "pg_dump custom, exported repeatable-read snapshot",
+    "bytes": 826263,
+    "durationMs": 785.6967,
+    "snapshotObservedAt": "2026-12-14T23:41:52.505Z",
+    "archiveSha256": "380705bb424800eedae58bbe44042f2438a07aa5a264c9682613cb75d1f0fde4"
+  },
+  "recovery": {
+    "measuredRecoveryToFencedReviewMs": 1754.1665999999996,
+    "evidenceRowsRecovered": 50,
+    "hashChainAndRecomputedHashes": "passed",
+    "crossTenantRead": "denied",
+    "crossTenantEvidenceAccessLog": "denied",
+    "immutableEvidence": "passed",
+    "restoredAuthority": "fenced",
+    "assignmentStatus": "suspended",
+    "assignmentRunStatus": "reconciling",
+    "deploymentStatus": "revoked",
+    "assignmentAuthorizationGeneration": "3",
+    "oldCanonicalAssignmentIntentDeniedIndependentlyOfAgentHold": true,
+    "oldGatewayKeyDenied": true,
+    "originalArchivePreserved": true
+  },
+  "recoveryPoint": {
+    "probeCommitObservedAt": "2026-12-14T23:41:53.302Z",
+    "probeAbsentAfterRestore": true,
+    "observedSnapshotToProbeGapMs": 797,
+    "explanation": "Measured loss window for one deliberately post-snapshot commit. This is not a production RPO objective or a maximum loss guarantee."
+  },
+  "limitations": [
+    "Single local run and tiny synthetic database; network, geographic failover and hosted key restoration not exercised.",
+    "External business systems and in-flight mutations require independent reconciliation before activation.",
+    "Restoration stays fenced; owner review and fresh identities, credentials, delegation, posture and connector verification are required.",
+    "No production service objectives are established by this rehearsal."
+  ]
+}

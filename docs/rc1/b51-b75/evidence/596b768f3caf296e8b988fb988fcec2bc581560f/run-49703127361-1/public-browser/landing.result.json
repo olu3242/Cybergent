@@ -1,0 +1,56 @@
+{
+  "name": "landing",
+  "path": "/",
+  "status": 200,
+  "text": "Cybergents",
+  "observedStatus": 200,
+  "fonts": [
+    {
+      "family": "Instrument Sans Variable",
+      "loaded": true
+    },
+    {
+      "family": "Bricolage Grotesque Variable",
+      "loaded": true
+    }
+  ],
+  "hydrationInteraction": {
+    "kind": "sample request selector",
+    "firstButtonPressed": true,
+    "businessEffect": false
+  },
+  "observations": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "reveals": {
+        "observed": 54,
+        "settled": 54
+      },
+      "horizontalOverflow": false,
+      "axeViolations": 0,
+      "axePasses": 29,
+      "axeIncomplete": 1,
+      "screenshot": "landing.png",
+      "sha256": "e26d6ce174a1c84d0085647c50d5f4c7f0c86b087f4235115048c62b2108e380"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "reveals": {
+        "observed": 54,
+        "settled": 54
+      },
+      "horizontalOverflow": false,
+      "axeViolations": 0,
+      "axePasses": 28,
+      "axeIncomplete": 1,
+      "screenshot": "landing-mobile.png",
+      "sha256": "95bbd1058595abaf177bd1a14a880987972d9936d2fe6d6d9ea13693662d7956"
+    }
+  ]
+}

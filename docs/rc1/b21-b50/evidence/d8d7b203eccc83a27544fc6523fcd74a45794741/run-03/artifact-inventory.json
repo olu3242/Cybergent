@@ -1,0 +1,50 @@
+{
+  "baseDirectory": "docs/rc1/b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-03",
+  "source": "d8d7b203eccc83a27544fc6523fcd74a45794741",
+  "iwaySource": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "type": "dependency-advisory-only-supplement",
+  "selfExcluded": true,
+  "fileCount": 8,
+  "artifacts": [
+    {
+      "file": "cybergents.execution.json",
+      "bytes": 530,
+      "sha256": "638d44c742808be60631169ed017217479d0f8997d7b1ed4b60a3b2f6754dd95"
+    },
+    {
+      "file": "cybergents.json",
+      "bytes": 365,
+      "sha256": "25d051e0f7c0b41e21863f85f5e0758dacf04434afb7eddd3fc3fea8a58c019f"
+    },
+    {
+      "file": "cybergents.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "dependency-review.json",
+      "bytes": 2375,
+      "sha256": "3e68680fb7580187cd0fa69d1605a4ef51e6af0a029eca8db5caf1537223c2e2"
+    },
+    {
+      "file": "iway.execution.json",
+      "bytes": 540,
+      "sha256": "73276190b4c008f2266bf64bed3d8f2795a5d74450743ee88e8747d0c223c87f"
+    },
+    {
+      "file": "iway.json",
+      "bytes": 360,
+      "sha256": "f986a479ac1feef8885f3187f284a9a72e1c98f7bbe91010591705f032b60c6c"
+    },
+    {
+      "file": "iway.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "README.md",
+      "bytes": 417,
+      "sha256": "1922a8413be1a9b254eb922838b85eeddbf8a1d94644fee9bd1b6f502d8124e8"
+    }
+  ]
+}

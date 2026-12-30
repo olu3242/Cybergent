@@ -1,0 +1,82 @@
+{
+  "source": "b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "recordedAt": "2026-12-18T03:45:25.108Z",
+  "baseDirectory": "docs/rc1/b22-b30/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-direction-c-50217683288-1",
+  "classification": "HISTORICAL_CI_FAILURE_KEYBOARD_EXPECTATION_NOT_CURRENT_SOURCE",
+  "fileCount": 14,
+  "selfExcluded": true,
+  "hashEncoding": "Exact raw bytes; no normalization",
+  "artifacts": [
+    {
+      "file": "archive-provenance.json",
+      "bytes": 596,
+      "sha256": "e2a22ae42be2b97d547393987ab88faf577bc82378e721a6bc2e4584542ae636"
+    },
+    {
+      "file": "build-receipt.json",
+      "bytes": 70802,
+      "sha256": "43df0769fecbad3023bfa40fcd8a14fde87ddb6c499043436d2f99d5cbae13f1"
+    },
+    {
+      "file": "landing-1440.png",
+      "bytes": 898777,
+      "sha256": "d82f756b1e6851cdbf0c34e8e3ee9f87c561fa15f601fca2d9eac1f249463920"
+    },
+    {
+      "file": "landing-390.png",
+      "bytes": 494653,
+      "sha256": "70e346744e0c28028cb20c9cb3c145f6c68c717caf867da1851b09a88f9462a4"
+    },
+    {
+      "file": "login-1440.png",
+      "bytes": 444272,
+      "sha256": "283198a42cf358868f24e81dd64fd7bff3219af6679ab6ace7b8b255f624fa1f"
+    },
+    {
+      "file": "login-390.png",
+      "bytes": 99430,
+      "sha256": "4b7feff18aac22c4769b4643b81a11cf8e9eb7d9f4275a8f0157f9961ec07cca"
+    },
+    {
+      "file": "next-runtime.log",
+      "bytes": 145,
+      "sha256": "d4affbb912d8cda83d425495f45766415faf73107057f26443d782929ad9d73d"
+    },
+    {
+      "file": "report.json",
+      "bytes": 14159,
+      "sha256": "1f98375913c50733c23c47faba16e122c6469e241a88ab796f7f6a96ccc1d385"
+    },
+    {
+      "file": "w-demo-approvals-1440.png",
+      "bytes": 181671,
+      "sha256": "4bd5c87c89a1f39125ee1ed70f25a197f04e45e29c99530728b8a27143475092"
+    },
+    {
+      "file": "w-demo-approvals-390.png",
+      "bytes": 132455,
+      "sha256": "e981313f050ff9fe4d6482ddebc3d4d5a2863a6bf1b74b49163bfde1c29f29f0"
+    },
+    {
+      "file": "w-demo-evidence-1440.png",
+      "bytes": 214348,
+      "sha256": "f278f9ad4504d075a9b83b9b50c63e9a1ffefefa9c369ff8688f0de43273a68a"
+    },
+    {
+      "file": "w-demo-evidence-390.png",
+      "bytes": 153773,
+      "sha256": "39b0b8043db14a1274296ccf55d75431c3718dfa457b7c7dbef94f7fac9ed516"
+    },
+    {
+      "file": "w-demo-overview-1440.png",
+      "bytes": 215447,
+      "sha256": "3c5ae03574c8780f92e688cf953d09d3e00660c380e5931cc7d11b222264d491"
+    },
+    {
+      "file": "w-demo-overview-390.png",
+      "bytes": 167075,
+      "sha256": "667054a3273567f41d29f303768df128b106c343f68df0f13a205a04a9ea3e07"
+    }
+  ]
+}

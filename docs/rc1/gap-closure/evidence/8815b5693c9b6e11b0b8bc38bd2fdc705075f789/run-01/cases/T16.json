@@ -1,0 +1,518 @@
+{
+  "caseId": "T16",
+  "description": "Suspend deployment during several concurrent actions",
+  "recordedAt": "2026-12-15T03:42:07.412Z",
+  "environment": "isolated migrated SQL plus actual local SQLite business fixture; synthetic records only; no I-WAY application path claimed",
+  "backend": "real PostgreSQL",
+  "sourceRevision": "8815b5693c9b6e11b0b8bc38bd2fdc705075f789",
+  "iwayRevision": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "actors": [
+    {
+      "id": "99100000-0000-4000-8000-000000000001",
+      "role": "synthetic workspace/accountable owner"
+    },
+    {
+      "id": "99100000-0000-4000-8000-000000000002",
+      "role": "synthetic originating approver/security role"
+    },
+    {
+      "id": "99100000-0000-4000-8000-000000000003",
+      "role": "distinct synthetic security approver"
+    },
+    {
+      "id": "99100000-0000-4000-8000-000000000004",
+      "role": "synthetic analyst delegated for exact review"
+    },
+    {
+      "id": "99100000-0000-4000-8000-000000000005",
+      "role": "synthetic consenting subject"
+    }
+  ],
+  "prerequisites": [
+    "Fresh fixture Auth/MFA claims for authorized user RPCs",
+    "Actual connection-bound key, registered business-agent credential/delegation and authenticated telemetry",
+    "Immutable reviewed deployment/assignment/run through existing public RPCs",
+    "Current assessment through existing Workflow OS",
+    "Original conditions evaluated against actual state; unmet predicates explicitly recorded"
+  ],
+  "steps": [
+    "Start three logical actions and commit the first under final admission, withholding its report",
+    "Suspend actual agent while the three logical tasks remain pending",
+    "Copy actual current epoch/hold into connector local fence and acknowledge",
+    "Release concurrent fresh checks and settle only the prior actual effect"
+  ],
+  "expected": "Fresh checks deny; acknowledgments and in-flight state show per connector",
+  "actual": {
+    "suspended": {
+      "id": "a94e19ca-9338-4721-98da-173b9a11877b",
+      "name": "Synthetic suspended workload",
+      "owner": null,
+      "origin": "internal",
+      "status": "suspended",
+      "posture": "normal",
+      "identity": "unverified",
+      "operator": "Synthetic original T16",
+      "stable_id": "RC1-T16-BUSINESS",
+      "created_at": "2026-12-14T21:42:07.206371-06:00",
+      "updated_at": "2026-12-14T21:42:07.369037-06:00",
+      "workspace_id": "b1fa1bd5-c614-428a-9cc4-ae4badbd3fde",
+      "connection_id": "2d230423-e47a-4cc2-958a-f7b3976ca056",
+      "observed_owner": "Synthetic accountable business owner",
+      "observed_tools": [
+        "record.write"
+      ],
+      "organization_id": null,
+      "runtime_binding": "synthetic-rc1-t16-business/v1",
+      "automatic_resume": false,
+      "enforcement_hold": true,
+      "last_observed_at": "2026-12-14T21:42:07.330431-06:00",
+      "enforcement_epoch": "2",
+      "fence_incident_id": "f230c386-16d5-4691-8099-0f1c33474451",
+      "operator_verified": true,
+      "security_revision": 8,
+      "downstream_fencing": "pending",
+      "posture_confidence": "reported",
+      "evidence_confidence": "insufficient",
+      "passport_expires_at": null,
+      "posture_assessed_at": "2026-12-14T21:42:07.275268-06:00",
+      "posture_valid_until": null,
+      "discovery_confidence": "high",
+      "observed_permissions": [
+        "record.write"
+      ],
+      "passport_assessed_at": null,
+      "external_identity_ref": null,
+      "represented_principal": null,
+      "authorization_revision": 2,
+      "posture_classification": "low_observed_risk",
+      "posture_policy_version": 1,
+      "posture_assessed_revision": 6
+    },
+    "connectorAck": {
+      "epoch": "2",
+      "enforcement_hold": true,
+      "status": "suspended"
+    },
+    "settled": [
+      {
+        "status": "executed"
+      },
+      {
+        "value": {
+          "status": "voided",
+          "proceed": false
+        },
+        "error": null
+      },
+      {
+        "value": {
+          "status": "voided",
+          "proceed": false
+        },
+        "error": null
+      }
+    ],
+    "attempts": [
+      {
+        "id": "1b545d19-88ec-42b6-bab7-5e4aa1a8a6cc",
+        "request_id": "89939422-276b-4711-89ce-65cde3879463",
+        "confirmed": true,
+        "admitted_at": "2026-12-15T03:42:07.365Z",
+        "enforcement_epoch": "1"
+      }
+    ],
+    "proof": {
+      "receipt_id": "1b545d19-88ec-42b6-bab7-5e4aa1a8a6cc",
+      "operation_id": "89939422-276b-4711-89ce-65cde3879463",
+      "binding_hash": "528c33e606108d6441d5eb85ed12d5054d45b85fbd590378d375ab5637ef15aa",
+      "resource": "record_1",
+      "kind": "write",
+      "recipient": null,
+      "value": 11,
+      "version": 2
+    },
+    "business": {
+      "records": [
+        {
+          "resource": "accounts",
+          "value": 10,
+          "version": 1
+        },
+        {
+          "resource": "record_1",
+          "value": 11,
+          "version": 2
+        },
+        {
+          "resource": "record_2",
+          "value": 99,
+          "version": 1
+        },
+        {
+          "resource": "records",
+          "value": 10,
+          "version": 1
+        }
+      ],
+      "receipts": [
+        {
+          "operation_id": "89939422-276b-4711-89ce-65cde3879463",
+          "attempt_id": "1b545d19-88ec-42b6-bab7-5e4aa1a8a6cc",
+          "binding": "528c33e606108d6441d5eb85ed12d5054d45b85fbd590378d375ab5637ef15aa",
+          "receipt": "{\"receipt_id\":\"1b545d19-88ec-42b6-bab7-5e4aa1a8a6cc\",\"operation_id\":\"89939422-276b-4711-89ce-65cde3879463\",\"binding_hash\":\"528c33e606108d6441d5eb85ed12d5054d45b85fbd590378d375ab5637ef15aa\",\"resource\":\"record_1\",\"kind\":\"write\",\"recipient\":null,\"value\":11,\"version\":2}"
+        }
+      ],
+      "deliveries": [],
+      "opaqueEffects": []
+    },
+    "traces": [
+      {
+        "request": {
+          "id": "89939422-276b-4711-89ce-65cde3879463",
+          "ref": "REQ-110",
+          "status": "executed",
+          "outcome": "allowed",
+          "binding_hash": "528c33e606108d6441d5eb85ed12d5054d45b85fbd590378d375ab5637ef15aa",
+          "required_approvals": 0,
+          "expires_at": "2026-12-15T03:43:07.312Z",
+          "consent_receipt_ids": [],
+          "reasons": []
+        },
+        "votes": [],
+        "events": [
+          {
+            "id": "377",
+            "type": "decision.made",
+            "actor_id": "2d230423-e47a-4cc2-958a-f7b3976ca056",
+            "subject_id": "89939422-276b-4711-89ce-65cde3879463",
+            "summary": "Synthetic BUSINESS business specialist requested record.write",
+            "occurred_at": "2026-12-15T03:42:07.305Z"
+          },
+          {
+            "id": "380",
+            "type": "execution.claimed",
+            "actor_id": "45a6a185-57af-4f57-8ec0-491d8e30331c",
+            "subject_id": "89939422-276b-4711-89ce-65cde3879463",
+            "summary": "REQ-110 dispatch claimed",
+            "occurred_at": "2026-12-15T03:42:07.340Z"
+          },
+          {
+            "id": "381",
+            "type": "execution.admitted",
+            "actor_id": "45a6a185-57af-4f57-8ec0-491d8e30331c",
+            "subject_id": "89939422-276b-4711-89ce-65cde3879463",
+            "summary": "REQ-110 final admission consumed",
+            "occurred_at": "2026-12-15T03:42:07.358Z"
+          },
+          {
+            "id": "387",
+            "type": "outcome.reported",
+            "actor_id": null,
+            "subject_id": "89939422-276b-4711-89ce-65cde3879463",
+            "summary": "REQ-110 outcome reported",
+            "occurred_at": "2026-12-15T03:42:07.389Z"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "99",
+            "source": "Protected route decision",
+            "assurance": "verified",
+            "payload": {
+              "checks": [
+                {
+                  "key": "identity",
+                  "tone": "ok",
+                  "label": "Agent identity",
+                  "detail": "Workload evidence bound to one deployment",
+                  "result": "Verified"
+                },
+                {
+                  "key": "organization",
+                  "tone": "ok",
+                  "label": "Organization link",
+                  "detail": "Operator: Synthetic original T16",
+                  "result": "Verified"
+                },
+                {
+                  "key": "credential",
+                  "tone": "ok",
+                  "label": "Credential",
+                  "detail": "Scoped and short-lived",
+                  "result": "Fresh"
+                },
+                {
+                  "key": "delegation",
+                  "tone": "ok",
+                  "label": "Delegation",
+                  "detail": "record.write is inside the delegation",
+                  "result": "In scope"
+                },
+                {
+                  "key": "posture",
+                  "tone": "ok",
+                  "label": "Security posture",
+                  "detail": "low_observed_risk · reported evidence · current",
+                  "result": "low observed risk"
+                },
+                {
+                  "key": "policy",
+                  "tone": "ok",
+                  "label": "Policy",
+                  "detail": "No rule matched · policy v1",
+                  "result": "Default"
+                },
+                {
+                  "key": "assignment",
+                  "tone": "ok",
+                  "label": "Governed assignment scope",
+                  "detail": "Exact authorized assignment revision and deployment scope checked",
+                  "result": "Scoped"
+                },
+                {
+                  "key": "consent",
+                  "tone": "ok",
+                  "label": "Consent applicability and scope",
+                  "detail": "inapplicable",
+                  "result": "Covered by reviewed basis"
+                }
+              ],
+              "binding_hash": "528c33e606108d6441d5eb85ed12d5054d45b85fbd590378d375ab5637ef15aa",
+              "policy_version": 1
+            },
+            "recorded_at": "2026-12-15T03:42:07.305Z"
+          },
+          {
+            "id": "102",
+            "source": "Gateway authorization",
+            "assurance": "verified",
+            "payload": {
+              "attempt_id": "1b545d19-88ec-42b6-bab7-5e4aa1a8a6cc",
+              "valid_until": "2026-12-14T21:42:37.348172-06:00",
+              "binding_hash": "528c33e606108d6441d5eb85ed12d5054d45b85fbd590378d375ab5637ef15aa"
+            },
+            "recorded_at": "2026-12-15T03:42:07.340Z"
+          },
+          {
+            "id": "104",
+            "source": "Gateway-reported system of record receipt",
+            "assurance": "reported",
+            "payload": {
+              "receipt": {
+                "kind": "write",
+                "value": 11,
+                "version": 2,
+                "resource": "record_1",
+                "recipient": null,
+                "receipt_id": "1b545d19-88ec-42b6-bab7-5e4aa1a8a6cc",
+                "binding_hash": "528c33e606108d6441d5eb85ed12d5054d45b85fbd590378d375ab5637ef15aa",
+                "operation_id": "89939422-276b-4711-89ce-65cde3879463"
+              },
+              "attempt_id": "1b545d19-88ec-42b6-bab7-5e4aa1a8a6cc"
+            },
+            "recorded_at": "2026-12-15T03:42:07.389Z"
+          }
+        ]
+      },
+      {
+        "request": {
+          "id": "f70af62d-a973-48bf-bf20-419143344a4e",
+          "ref": "REQ-111",
+          "status": "voided",
+          "outcome": "allowed",
+          "binding_hash": "528c33e606108d6441d5eb85ed12d5054d45b85fbd590378d375ab5637ef15aa",
+          "required_approvals": 0,
+          "expires_at": "2026-12-15T03:43:07.324Z",
+          "consent_receipt_ids": [],
+          "reasons": []
+        },
+        "votes": [],
+        "events": [
+          {
+            "id": "378",
+            "type": "decision.made",
+            "actor_id": "2d230423-e47a-4cc2-958a-f7b3976ca056",
+            "subject_id": "f70af62d-a973-48bf-bf20-419143344a4e",
+            "summary": "Synthetic BUSINESS business specialist requested record.write",
+            "occurred_at": "2026-12-15T03:42:07.317Z"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "100",
+            "source": "Protected route decision",
+            "assurance": "verified",
+            "payload": {
+              "checks": [
+                {
+                  "key": "identity",
+                  "tone": "ok",
+                  "label": "Agent identity",
+                  "detail": "Workload evidence bound to one deployment",
+                  "result": "Verified"
+                },
+                {
+                  "key": "organization",
+                  "tone": "ok",
+                  "label": "Organization link",
+                  "detail": "Operator: Synthetic original T16",
+                  "result": "Verified"
+                },
+                {
+                  "key": "credential",
+                  "tone": "ok",
+                  "label": "Credential",
+                  "detail": "Scoped and short-lived",
+                  "result": "Fresh"
+                },
+                {
+                  "key": "delegation",
+                  "tone": "ok",
+                  "label": "Delegation",
+                  "detail": "record.write is inside the delegation",
+                  "result": "In scope"
+                },
+                {
+                  "key": "posture",
+                  "tone": "ok",
+                  "label": "Security posture",
+                  "detail": "low_observed_risk · reported evidence · current",
+                  "result": "low observed risk"
+                },
+                {
+                  "key": "policy",
+                  "tone": "ok",
+                  "label": "Policy",
+                  "detail": "No rule matched · policy v1",
+                  "result": "Default"
+                },
+                {
+                  "key": "assignment",
+                  "tone": "ok",
+                  "label": "Governed assignment scope",
+                  "detail": "Exact authorized assignment revision and deployment scope checked",
+                  "result": "Scoped"
+                },
+                {
+                  "key": "consent",
+                  "tone": "ok",
+                  "label": "Consent applicability and scope",
+                  "detail": "inapplicable",
+                  "result": "Covered by reviewed basis"
+                }
+              ],
+              "binding_hash": "528c33e606108d6441d5eb85ed12d5054d45b85fbd590378d375ab5637ef15aa",
+              "policy_version": 1
+            },
+            "recorded_at": "2026-12-15T03:42:07.317Z"
+          }
+        ]
+      },
+      {
+        "request": {
+          "id": "32465825-29a0-444e-849b-d5994904eb4d",
+          "ref": "REQ-112",
+          "status": "voided",
+          "outcome": "allowed",
+          "binding_hash": "528c33e606108d6441d5eb85ed12d5054d45b85fbd590378d375ab5637ef15aa",
+          "required_approvals": 0,
+          "expires_at": "2026-12-15T03:43:07.335Z",
+          "consent_receipt_ids": [],
+          "reasons": []
+        },
+        "votes": [],
+        "events": [
+          {
+            "id": "379",
+            "type": "decision.made",
+            "actor_id": "2d230423-e47a-4cc2-958a-f7b3976ca056",
+            "subject_id": "32465825-29a0-444e-849b-d5994904eb4d",
+            "summary": "Synthetic BUSINESS business specialist requested record.write",
+            "occurred_at": "2026-12-15T03:42:07.330Z"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "101",
+            "source": "Protected route decision",
+            "assurance": "verified",
+            "payload": {
+              "checks": [
+                {
+                  "key": "identity",
+                  "tone": "ok",
+                  "label": "Agent identity",
+                  "detail": "Workload evidence bound to one deployment",
+                  "result": "Verified"
+                },
+                {
+                  "key": "organization",
+                  "tone": "ok",
+                  "label": "Organization link",
+                  "detail": "Operator: Synthetic original T16",
+                  "result": "Verified"
+                },
+                {
+                  "key": "credential",
+                  "tone": "ok",
+                  "label": "Credential",
+                  "detail": "Scoped and short-lived",
+                  "result": "Fresh"
+                },
+                {
+                  "key": "delegation",
+                  "tone": "ok",
+                  "label": "Delegation",
+                  "detail": "record.write is inside the delegation",
+                  "result": "In scope"
+                },
+                {
+                  "key": "posture",
+                  "tone": "ok",
+                  "label": "Security posture",
+                  "detail": "low_observed_risk · reported evidence · current",
+                  "result": "low observed risk"
+                },
+                {
+                  "key": "policy",
+                  "tone": "ok",
+                  "label": "Policy",
+                  "detail": "No rule matched · policy v1",
+                  "result": "Default"
+                },
+                {
+                  "key": "assignment",
+                  "tone": "ok",
+                  "label": "Governed assignment scope",
+                  "detail": "Exact authorized assignment revision and deployment scope checked",
+                  "result": "Scoped"
+                },
+                {
+                  "key": "consent",
+                  "tone": "ok",
+                  "label": "Consent applicability and scope",
+                  "detail": "inapplicable",
+                  "result": "Covered by reviewed basis"
+                }
+              ],
+              "binding_hash": "528c33e606108d6441d5eb85ed12d5054d45b85fbd590378d375ab5637ef15aa",
+              "policy_version": 1
+            },
+            "recorded_at": "2026-12-15T03:42:07.330Z"
+          }
+        ]
+      }
+    ],
+    "concurrencyScope": "Three overlapping logical tasks; fixture SQL calls serialize SET ROLE. This is not a claim of three independent database sessions.",
+    "connectorScope": "One explicitly modeled SQLite connector acknowledges current agent fence; no third-party provider acknowledgment is inferred."
+  },
+  "localVerification": "LOCAL_PASS",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Auth/MFA identities are fixtures, not real human acceptance.",
+    "This case checks actual SQL authorization and local SQLite effects/read models; it does not claim an I-WAY or hosted business effect.",
+    "Expiration branches explicitly shift only isolated fixture deadlines and invoke the actual expiry checks; elapsed waiting time is not measured.",
+    "Capture follows observed-state assertions and records LOCAL_PASS, PARTIAL or UNMET; a passing characterization test is not original-case acceptance."
+  ]
+}

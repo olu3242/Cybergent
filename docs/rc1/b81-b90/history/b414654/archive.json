@@ -1,0 +1,11 @@
+{
+  "archivedAt": "2026-12-30T13:53:55.471Z",
+  "sourceCommit": "b414654c1d20d14545f956c6e6a5d899f642491f",
+  "sourceFile": "docs/rc1/RC04_RELEASE_MANIFEST.json",
+  "file": "docs/rc1/b81-b90/history/b414654/RC04_RELEASE_MANIFEST.v7.json",
+  "bytes": 514906,
+  "sha256": "821b21a5bf26f6adb9e7a80c333e5a0b30769206a8e74382a6d5b32c129f0662",
+  "manifestVersion": 7,
+  "historicalApplication": "4faa37e50e57996528208f29f88d9e537628aba8",
+  "classification": "Historical immutable manifest, not current qualification"
+}

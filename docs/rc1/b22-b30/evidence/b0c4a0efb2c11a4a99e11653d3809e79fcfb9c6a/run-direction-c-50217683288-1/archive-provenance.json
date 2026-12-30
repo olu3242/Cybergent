@@ -1,0 +1,10 @@
+{
+  "recordedAt": "2026-12-18T03:44:51.392Z",
+  "source": "b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "ciRun": 50217683288,
+  "classification": "FAILED_OVERALL_DIRECTION_C_KEYBOARD_EXPECTATION; scoped/public phases retain their actual results",
+  "originalOutput": ".verification/direction-c/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-1797564780764-7aa03f30-4460-44e4-ab71-20a59e31f53e",
+  "archivedOutput": "docs/rc1/b22-b30/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-direction-c-50217683288-1",
+  "rawFilesUnchanged": true
+}

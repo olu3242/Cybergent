@@ -1,0 +1,13 @@
+{
+  "startingCommit": "fd001fe9cac22b224a62b9926d4100ec64019c08",
+  "implementation": "e30e6114a66a3c6f88adffa13e4e43a504911042",
+  "iway": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "historicalRawArtifactsVerified": 70,
+  "gapClosureRawArtifactsVerified": 181,
+  "migrationsVerified": 42,
+  "sourceEntriesVerified": 81,
+  "mismatches": [],
+  "sdk": "0.3.0",
+  "wireVersion": 3,
+  "classification": "Local byte/hash verification only; no external acceptance, hosted or human verification inferred"
+}

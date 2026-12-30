@@ -1,0 +1,16 @@
+{
+  "name": "knowledge-cutoff-before-late-step",
+  "urlPath": "/knowledge-cutoff-before-late-step",
+  "startedAt": "2026-12-21T21:07:14.017Z",
+  "completedAt": "2026-12-21T21:07:15.347Z",
+  "durationMs": 1330.5882000000001,
+  "html": "docs/rc1/gap-closure/evidence/244acef42002432643789bafe441f0a2e7a020b1/b80-native-01/browser/T04/knowledge-cutoff-before-late-step.html",
+  "screenshot": "docs/rc1/gap-closure/evidence/244acef42002432643789bafe441f0a2e7a020b1/b80-native-01/browser/T04/knowledge-cutoff-before-late-step.png",
+  "sha256": "5b954416cb54d403f14466e815189a2a604e86189796d2fa1a51e036c3416ed2",
+  "assertedText": [
+    "T04-62186652-4b43-4e6e-b9aa-5b12fe07d952: completed",
+    "1 distinct source events",
+    "t04-source-closure"
+  ],
+  "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+}

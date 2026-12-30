@@ -1,0 +1,97 @@
+{
+  "recordedAt": "2026-12-18T03:03:35.358Z",
+  "sourceHead": "781bc3b56ff55f0999f27625c6b7d77be62db3a4",
+  "sourceStatus": "dirty development; concurrent authorized root/lifecycle work; not a frozen CI source",
+  "ownedFiles": [
+    {
+      "file": "lib/workforce/governance.ts",
+      "bytes": 3695,
+      "rawSha256": "81dad3cf4d7b0407ceb1b6935500f5b2d15eac78a0db752f820c2631d90040a0",
+      "normalizedLfSha256": "81dad3cf4d7b0407ceb1b6935500f5b2d15eac78a0db752f820c2631d90040a0"
+    },
+    {
+      "file": "lib/workforce/provider.ts",
+      "bytes": 8283,
+      "rawSha256": "46c21061bc533bb186dde55d14aa9284c21bac5e41dc60680f8e1efda0023430",
+      "normalizedLfSha256": "46c21061bc533bb186dde55d14aa9284c21bac5e41dc60680f8e1efda0023430"
+    },
+    {
+      "file": "lib/connectors/providers.ts",
+      "bytes": 8486,
+      "rawSha256": "b16d05e46ef753f52f36f23274263b1a7ae4c92eb6353a05aa52f7b568fc989a",
+      "normalizedLfSha256": "b16d05e46ef753f52f36f23274263b1a7ae4c92eb6353a05aa52f7b568fc989a"
+    },
+    {
+      "file": "tests/workforce-connector-boundaries.test.ts",
+      "bytes": 7995,
+      "rawSha256": "b4f8b8bbe3ec9acddc843a138eaad9075dd048e98fb63403cc661c519ddf6a98",
+      "normalizedLfSha256": "b4f8b8bbe3ec9acddc843a138eaad9075dd048e98fb63403cc661c519ddf6a98"
+    }
+  ],
+  "reports": [
+    {
+      "file": "workforce-connector-before.json",
+      "bytes": 11687,
+      "sha256": "a6ab2d684a7576155efbbd210b90f463a02c786ad1e466675e6fa0e8aa0d0dba",
+      "success": false,
+      "passed": 0,
+      "failed": 9,
+      "skipped": 0,
+      "startedAt": "2026-12-18T02:57:34.941Z"
+    },
+    {
+      "file": "connector-malformed-credential-before.json",
+      "bytes": 5788,
+      "sha256": "005380ed77ae66c437753ba054e6856b0374c0d70cabf08179f1192f254ed82a",
+      "success": false,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 9,
+      "startedAt": "2026-12-18T03:01:11.486Z"
+    },
+    {
+      "file": "workforce-connector-final-unit.json",
+      "bytes": 30712,
+      "sha256": "e87ff63df973a84d98b357c26f9694f5f9ae2ec2b472a8e43881ae74f62869eb",
+      "success": true,
+      "passed": 64,
+      "failed": 0,
+      "skipped": 0,
+      "startedAt": "2026-12-18T03:01:25.038Z"
+    },
+    {
+      "file": "workforce-connector-postgresql.json",
+      "bytes": 9650,
+      "sha256": "872ba70725330d5a3054d8b8886b188d4cf0e94071bf40c9c19a71c1ccf637d4",
+      "success": true,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "startedAt": "2026-12-18T02:59:47.891Z"
+    },
+    {
+      "file": "connector-final-postgresql.json",
+      "bytes": 3070,
+      "sha256": "a21f67987fc7e9d0f5e6b5a2570e8d31cf5b04db728a46345b1cb9bfad70e9c8",
+      "success": true,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "startedAt": "2026-12-18T03:02:31.419Z"
+    }
+  ],
+  "requirements": [
+    "R01",
+    "R16",
+    "R19",
+    "R23",
+    "R24"
+  ],
+  "migrationCreated": false,
+  "hostedVerification": "NOT PERFORMED",
+  "realProvider": "NOT ACTIVATED",
+  "externalSideEffects": "NONE",
+  "scenarioAcceptance": "Not granted; original dispositions unchanged",
+  "restrictions": "T32 remains UNACCEPTED; no human/independent/commercial acceptance or production GO",
+  "countsOverlap": "Focused and backend repeats overlap; not summed as unique test coverage"
+}

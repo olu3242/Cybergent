@@ -1,0 +1,226 @@
+{
+  "candidate": "2254da5afb23963766fa0d0cf52857a335abb77c",
+  "project_reference": "fnihmhirznwmvdvbmkbe",
+  "organization_id": "ckegzjkxjjmomzzcvvgo",
+  "started_utc": "2026-12-20T16:14:01.815317+00:00",
+  "environment": "protected staging backend",
+  "surface": "Supabase Auth and PostgREST. Application release is SHA-qualified; the protected Next.js route and browser were not exercised.",
+  "actor_fixture": "B",
+  "scope": "one persistent synthetic workspace, two matching registration submissions and end-user RLS readbacks",
+  "registration_attempts": [
+    {
+      "attempt": 1,
+      "requested_at_utc": "2026-12-20T16:14:16.662890+00:00",
+      "outcome": "acknowledged",
+      "workspace_id": "e0572fa1-1f94-4792-9718-f2995a2f975b",
+      "replay": false,
+      "acknowledged_at_utc": "2026-12-20T16:14:16.925034+00:00"
+    },
+    {
+      "attempt": 2,
+      "requested_at_utc": "2026-12-20T16:14:18.237847+00:00",
+      "outcome": "acknowledged",
+      "workspace_id": "e0572fa1-1f94-4792-9718-f2995a2f975b",
+      "replay": true,
+      "acknowledged_at_utc": "2026-12-20T16:14:18.508832+00:00"
+    }
+  ],
+  "readback": [
+    {
+      "after_attempt": 1,
+      "observed_at_utc": "2026-12-20T16:14:18.234624+00:00",
+      "workspace_rows": 1,
+      "owner_memberships": 1,
+      "onboarding_run_count": 1,
+      "onboarding_run_id": "234631bc-475a-40f0-ae13-337f6e7ab135",
+      "onboarding_correlation_id": "4ddd2beb-2a27-4efd-bce9-ae11e0015f55",
+      "onboarding_run_status": "running",
+      "entitlement_rows": 1,
+      "plan": "trial",
+      "plan_version": 1,
+      "billing_sequence": 0,
+      "external_subscription_ref_present": false,
+      "connector_rows": 0,
+      "onboarding_activations": 0
+    },
+    {
+      "after_attempt": 2,
+      "observed_at_utc": "2026-12-20T16:14:19.724764+00:00",
+      "workspace_rows": 1,
+      "owner_memberships": 1,
+      "onboarding_run_count": 1,
+      "onboarding_run_id": "234631bc-475a-40f0-ae13-337f6e7ab135",
+      "onboarding_correlation_id": "4ddd2beb-2a27-4efd-bce9-ae11e0015f55",
+      "onboarding_run_status": "running",
+      "entitlement_rows": 1,
+      "plan": "trial",
+      "plan_version": 1,
+      "billing_sequence": 0,
+      "external_subscription_ref_present": false,
+      "connector_rows": 0,
+      "onboarding_activations": 0
+    }
+  ],
+  "release_gate": {
+    "deployment_id": "dpl_3BGGZSRBgdjrD2Mt3uSmrX36DbeX",
+    "immutable_host": "cybergents-staging-q6jp5o805-eduradiusllc.vercel.app",
+    "source": "2254da5afb23963766fa0d0cf52857a335abb77c",
+    "checked_at_utc": "2026-12-20T16:14:13.042872+00:00",
+    "status": "READY",
+    "migration_bodies_matched": 66,
+    "hook_count_disabled": 6,
+    "noncanonical_webhook_triggers": 0
+  },
+  "preflight": {
+    "actor_and_original_owner_membership_verified": true,
+    "trial_version": 1,
+    "trial_billable": false,
+    "trial_managed": false,
+    "trial_publication_class": "unpriced_local_configuration",
+    "visible_synthetic_slug_rows_before": 0
+  },
+  "registration_key_sha256": "6023777f92fe6179a2a650769d0c4d321134f9b803c58efcc2616630c906edfd",
+  "result": "VERIFIED_DIRECT_BACKEND",
+  "local_session_signed_out": true,
+  "requests": [
+    {
+      "step": "approved_existing_owner_b",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:15.774349+00:00",
+      "provider_request_id": "01a2943b-7cf1-7887-93a9-1a77caacfc70"
+    },
+    {
+      "step": "approved_existing_owner_b",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:15.900676+00:00",
+      "provider_request_id": "01a2943b-7dfa-7dde-9c90-c36277806812"
+    },
+    {
+      "step": "approved_existing_owner_b",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:16.101060+00:00",
+      "provider_request_id": "01a2943b-7e7a-7d7f-95dd-00e739188f1e"
+    },
+    {
+      "step": "unpriced_trial_and_unused_synthetic_address",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:16.266159+00:00",
+      "provider_request_id": "01a2943b-7f53-7a95-8348-c2a9201e0892"
+    },
+    {
+      "step": "unpriced_trial_and_unused_synthetic_address",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:16.525197+00:00",
+      "provider_request_id": "01a2943b-7fe6-772d-8c13-9a97e8ff7ba7"
+    },
+    {
+      "step": "unpriced_trial_and_unused_synthetic_address",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:16.662548+00:00",
+      "provider_request_id": "01a2943b-80e4-7d8b-95db-820d11c741a0"
+    },
+    {
+      "step": "register_organization_workspace_attempt_1",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:16.924880+00:00",
+      "provider_request_id": "01a2943b-8180-7551-8bcd-910921a6d195"
+    },
+    {
+      "step": "owner_rls_readback_1",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:17.206235+00:00",
+      "provider_request_id": "01a2943b-827c-7a58-aa4c-8759514833d6"
+    },
+    {
+      "step": "owner_rls_readback_1",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:17.330112+00:00",
+      "provider_request_id": "01a2943b-838f-7639-88b0-a8aa4664f49f"
+    },
+    {
+      "step": "owner_rls_readback_1",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:17.476637+00:00",
+      "provider_request_id": "01a2943b-840d-796e-ab03-d62d36aafe09"
+    },
+    {
+      "step": "owner_rls_readback_1",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:17.815408+00:00",
+      "provider_request_id": "01a2943b-84b4-7b6c-b02c-7c8e2fbc39cc"
+    },
+    {
+      "step": "owner_rls_readback_1",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:17.946402+00:00",
+      "provider_request_id": "01a2943b-85f4-7b39-be94-197d376020be"
+    },
+    {
+      "step": "owner_rls_readback_1",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:18.087869+00:00",
+      "provider_request_id": "01a2943b-8675-7b8b-8473-769536dabea5"
+    },
+    {
+      "step": "owner_rls_readback_1",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:18.234562+00:00",
+      "provider_request_id": "01a2943b-8704-7448-9778-8e78a1683f23"
+    },
+    {
+      "step": "register_organization_workspace_attempt_2",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:18.508742+00:00",
+      "provider_request_id": "01a2943b-879e-7bce-a5df-9ed2497611d2"
+    },
+    {
+      "step": "owner_rls_readback_2",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:18.659160+00:00",
+      "provider_request_id": "01a2943b-88af-78d6-bb85-ba40e2e1d9f6"
+    },
+    {
+      "step": "owner_rls_readback_2",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:18.787267+00:00",
+      "provider_request_id": "01a2943b-8947-730d-afcf-cd1dc58f5314"
+    },
+    {
+      "step": "owner_rls_readback_2",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:19.045064+00:00",
+      "provider_request_id": "01a2943b-89d0-7bca-9363-35c95bab7660"
+    },
+    {
+      "step": "owner_rls_readback_2",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:19.183252+00:00",
+      "provider_request_id": "01a2943b-8abd-7424-b27e-30a200a7f722"
+    },
+    {
+      "step": "owner_rls_readback_2",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:19.424769+00:00",
+      "provider_request_id": "01a2943b-8b45-7ed2-9f50-ccb64f910536"
+    },
+    {
+      "step": "owner_rls_readback_2",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:19.600965+00:00",
+      "provider_request_id": "01a2943b-8c36-794c-bdfa-532ce228131e"
+    },
+    {
+      "step": "owner_rls_readback_2",
+      "status": 200,
+      "at_utc": "2026-12-20T16:14:19.724724+00:00",
+      "provider_request_id": "01a2943b-8ce5-7ff3-a3bb-88137dd0e822"
+    },
+    {
+      "step": "sign_out_only_fresh_owner_b_session",
+      "status": 204,
+      "at_utc": "2026-12-20T16:14:19.853409+00:00",
+      "provider_request_id": "01a2943b-8d6a-7951-a13d-4153e12e62ce"
+    }
+  ],
+  "completed_utc": "2026-12-20T16:14:19.853477+00:00"
+}

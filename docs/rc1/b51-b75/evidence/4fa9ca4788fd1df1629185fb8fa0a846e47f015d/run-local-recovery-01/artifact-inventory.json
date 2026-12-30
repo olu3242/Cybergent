@@ -1,0 +1,32 @@
+{
+  "source": "4fa9ca4788fd1df1629185fb8fa0a846e47f015d",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "recordedAt": "2026-12-16T02:46:12.816Z",
+  "baseDirectory": "docs/rc1/b51-b75/evidence/4fa9ca4788fd1df1629185fb8fa0a846e47f015d/run-local-recovery-01",
+  "classification": "PASSED physical synthetic PostgreSQL restoration; source-specific, not hosted or human acceptance",
+  "fileCount": 4,
+  "selfExcluded": true,
+  "hashEncoding": "Exact raw bytes; no normalization",
+  "artifacts": [
+    {
+      "file": "backup-recovery-report.json",
+      "bytes": 6517,
+      "sha256": "abcf0ca2373ec39c7adc5fe99121ca85d62daaa29f9489eedc4a1714013886f3"
+    },
+    {
+      "file": "recovery.execution.json",
+      "bytes": 469,
+      "sha256": "136e8b31c08317fc64fdcf4678ed141ec3e4b3d106e443cbdd595b6527229f76"
+    },
+    {
+      "file": "recovery.log",
+      "bytes": 6736,
+      "sha256": "6b6d4a819e4969f73771db563f24533f46bab8a29ec89d417469391451a98dcd"
+    },
+    {
+      "file": "synthetic-recovery.dump",
+      "bytes": 1550415,
+      "sha256": "59234c7496b18ec4a73cda111047a4a9f92b73e35beb17d7711c9072905f7eb1"
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+{
+  "caseId": "T03",
+  "description": "Delegate a bounded task to a registered specialist",
+  "recordedAt": "2026-12-21T21:06:18.178Z",
+  "environment": "isolated migrated SQL with actual PostgreSQL roles/functions and synthetic records; no I-WAY mutation invoked by this case",
+  "backend": "real PostgreSQL",
+  "sourceRevision": "244acef42002432643789bafe441f0a2e7a020b1",
+  "iwayRevision": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "actors": [
+    {
+      "id": "99000000-0000-4000-8000-000000000001",
+      "role": "synthetic workspace/accountable owner"
+    },
+    {
+      "id": "99000000-0000-4000-8000-000000000002",
+      "role": "synthetic originating approver/security role"
+    },
+    {
+      "id": "99000000-0000-4000-8000-000000000003",
+      "role": "distinct synthetic security approver"
+    },
+    {
+      "id": "99000000-0000-4000-8000-000000000004",
+      "role": "synthetic analyst delegated for exact review"
+    },
+    {
+      "id": "99000000-0000-4000-8000-000000000005",
+      "role": "synthetic consenting subject"
+    }
+  ],
+  "prerequisites": [
+    "Fresh fixture Auth/MFA claims for authorized user RPCs",
+    "Actual connection-bound key, registered business-agent credential/delegation and authenticated telemetry",
+    "Immutable reviewed deployment/assignment/run through existing public RPCs",
+    "Current assessment through existing Workflow OS",
+    "Original conditions and refusal traces asserted before capture"
+  ],
+  "steps": [
+    "Register separate parent/business-specialist identities with current source/credential evidence",
+    "Create authorized parent and immutable bounded child revision/run",
+    "Read actual ownership/authorization lineage",
+    "Claim one in-scope child action and inspect ancestor reservations plus outsider isolation"
+  ],
+  "expected": "Child scope and budget are within parent and ownership is traceable",
+  "actual": {
+    "workspace": "164fc590-ee77-4475-95b8-127da8a69cf8",
+    "parentAgent": {
+      "id": "a1117686-84f7-45a8-9540-3635a2b18232",
+      "stable": "RC1-T03-PARENT",
+      "fingerprint": "opaque-rc1-t03-parent-credential",
+      "delegation": "e7435f1a-2dcd-4d06-b6b4-3b6bd4a29d5b",
+      "action": "load.assign",
+      "resource": "loads"
+    },
+    "childAgent": {
+      "id": "2fcefd2d-acdb-4904-a95e-7079b7a085ad",
+      "stable": "RC1-T03-CHILD",
+      "fingerprint": "opaque-rc1-t03-child-credential",
+      "delegation": "f7eb83f8-b40c-48bc-832f-ba9e45cb24cb",
+      "action": "load.assign",
+      "resource": "loads"
+    },
+    "parentRevision": {
+      "assignment_id": "849a236e-1669-4996-b60a-e730b362e162",
+      "revision": 1,
+      "scope": {
+        "actions": [
+          "load.assign"
+        ],
+        "purpose": "Synthetic operational verification",
+        "max_depth": 3,
+        "objective": "Execute the explicitly scoped synthetic verification workflow",
+        "resources": [
+          "loads"
+        ],
+        "data_scope": [],
+        "expires_at": "2026-12-22T15:06:18.009-06:00",
+        "allow_local": true,
+        "action_limit": 5,
+        "amount_limit": 1000,
+        "destinations": [],
+        "record_limit": 10,
+        "data_purposes": [],
+        "data_subjects": [],
+        "deployment_id": "c9295938-be0d-402e-9a70-555b837f55ed",
+        "parent_revision": null,
+        "allow_delegation": true,
+        "required_actions": [],
+        "accountable_owner": "99000000-0000-4000-8000-000000000001",
+        "parent_assignment_id": null
+      },
+      "scope_hash": "3fb3c2e2c1b3118f4f94968997021f18a8b37793872121281e5d3889d44219f1",
+      "requested_by": "99000000-0000-4000-8000-000000000001",
+      "accountable_owner": "99000000-0000-4000-8000-000000000001"
+    },
+    "childRevision": {
+      "assignment_id": "c39888c4-ddf0-497a-8f8d-ba2f531aa585",
+      "revision": 1,
+      "scope": {
+        "actions": [
+          "load.assign"
+        ],
+        "purpose": "Synthetic operational verification",
+        "max_depth": 2,
+        "objective": "Execute the explicitly scoped synthetic verification workflow",
+        "resources": [
+          "loads"
+        ],
+        "data_scope": [],
+        "expires_at": "2026-12-22T15:06:18.009-06:00",
+        "allow_local": true,
+        "action_limit": 2,
+        "amount_limit": 400,
+        "destinations": [],
+        "record_limit": 4,
+        "data_purposes": [],
+        "data_subjects": [],
+        "deployment_id": "89e49149-ef94-470c-88f2-afe35837dd31",
+        "parent_revision": 1,
+        "allow_delegation": false,
+        "required_actions": [],
+        "accountable_owner": "99000000-0000-4000-8000-000000000001",
+        "parent_assignment_id": "849a236e-1669-4996-b60a-e730b362e162"
+      },
+      "scope_hash": "04aaa016778393e903ed1a1391f3edbb827f1121db2907f4357ff0d836e52a6b",
+      "requested_by": "99000000-0000-4000-8000-000000000001",
+      "accountable_owner": "99000000-0000-4000-8000-000000000001",
+      "parent_assignment_id": "849a236e-1669-4996-b60a-e730b362e162",
+      "parent_revision": 1
+    },
+    "authorization": {
+      "authorized_by": "99000000-0000-4000-8000-000000000001",
+      "scope_hash": "04aaa016778393e903ed1a1391f3edbb827f1121db2907f4357ff0d836e52a6b",
+      "mfa_verified_at": "2026-12-21T21:05:48.000Z"
+    },
+    "deployment": {
+      "id": "89e49149-ef94-470c-88f2-afe35837dd31",
+      "agent_id": "2fcefd2d-acdb-4904-a95e-7079b7a085ad",
+      "version_ref": "synthetic-fixture/v1",
+      "environment": "test",
+      "reviewed_by": "99000000-0000-4000-8000-000000000001",
+      "status": "active"
+    },
+    "request": {
+      "id": "e482c43f-4a97-4977-9604-cb326794b174",
+      "ref": "REQ-100",
+      "action": "load.assign",
+      "amount": 200,
+      "checks": [
+        {
+          "key": "assignment",
+          "tone": "ok",
+          "label": "Governed assignment scope",
+          "detail": "Exact authorized assignment revision and deployment scope checked",
+          "result": "Scoped"
+        },
+        {
+          "key": "consent",
+          "tone": "ok",
+          "label": "Consent applicability and scope",
+          "detail": "inapplicable",
+          "result": "Covered by reviewed basis"
+        }
+      ],
+      "params": {
+        "assignmentId": "c39888c4-ddf0-497a-8f8d-ba2f531aa585",
+        "deploymentId": "89e49149-ef94-470c-88f2-afe35837dd31",
+        "assignmentRunId": "81e1327d-782e-456b-92de-95e6f0fa3ece",
+        "assignmentRevision": 1
+      },
+      "status": "decided",
+      "outcome": "allowed",
+      "reasons": [],
+      "agent_id": "2fcefd2d-acdb-4904-a95e-7079b7a085ad",
+      "resource": "loads",
+      "decided_at": "2026-12-21T15:06:18.068338-06:00",
+      "escalation": null,
+      "expires_at": "2026-12-21T15:07:18.109518-06:00",
+      "agent_label": "RC1-T03-CHILD",
+      "destination": null,
+      "enforcement": "enforced",
+      "executed_at": null,
+      "sensitivity": "protected",
+      "binding_hash": "49b51158912328dab404d6bf9c898ef4bee47a78d501bcf629db9c1640fb3d0f",
+      "record_count": 2,
+      "workspace_id": "164fc590-ee77-4475-95b8-127da8a69cf8",
+      "assignment_id": "c39888c4-ddf0-497a-8f8d-ba2f531aa585",
+      "connection_id": "ef9d31f4-2c69-426d-a467-c45900ba4c00",
+      "approval_order": "parallel",
+      "approver_roles": [],
+      "policy_version": 1,
+      "idempotency_key": "original-T03-35dc81dd-362c-404c-9144-e297164d6c04",
+      "named_approvers": [],
+      "matched_rule_ids": [],
+      "assignment_run_id": "81e1327d-782e-456b-92de-95e6f0fa3ece",
+      "outcome_assurance": null,
+      "resume_gateway_id": "92de01d1-63ae-48fd-8a35-d6b453745525",
+      "required_approvals": 0,
+      "assignment_revision": 1,
+      "consent_receipt_ids": [],
+      "outcome_confirmed_at": null,
+      "aggregation_principal": "synthetic originating business principal",
+      "approval_configured_by": null,
+      "authorization_snapshot": {
+        "agent": {
+          "id": "2fcefd2d-acdb-4904-a95e-7079b7a085ad",
+          "origin": "internal",
+          "organizationId": null,
+          "runtimeBinding": "synthetic-rc1-t03-child/v1",
+          "representedPrincipal": null,
+          "authorizationRevision": 1
+        },
+        "valid": true,
+        "lineage": [
+          {
+            "id": "f7eb83f8-b40c-48bc-832f-ba9e45cb24cb",
+            "actions": [
+              "load.assign"
+            ],
+            "expiresAt": "2026-12-22T15:06:17.954-06:00",
+            "principal": "Synthetic originating business principal",
+            "resources": [
+              "loads"
+            ],
+            "revokedAt": null,
+            "financialLimit": null,
+            "principalOrgId": null,
+            "chainVerifiedAt": null,
+            "signatureDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "parentDelegationId": null,
+            "representedPrincipal": null,
+            "authorizationRevision": 1,
+            "destinationRestrictions": [],
+            "sensitivityRestrictions": []
+          }
+        ],
+        "expected": {
+          "credential": {
+            "scope": [
+              "load.assign"
+            ],
+            "expiresAt": "2026-12-22T15:06:17.948-06:00",
+            "revokedAt": null
+          },
+          "delegation": {
+            "id": "f7eb83f8-b40c-48bc-832f-ba9e45cb24cb",
+            "actions": [
+              "load.assign"
+            ],
+            "expiresAt": "2026-12-22T15:06:17.954-06:00",
+            "resources": [
+              "loads"
+            ],
+            "revokedAt": null,
+            "financialLimit": null,
+            "chainVerifiedAt": null,
+            "parentDelegationId": null,
+            "destinationRestrictions": [],
+            "sensitivityRestrictions": []
+          }
+        },
+        "assignment": {
+          "run_id": "81e1327d-782e-456b-92de-95e6f0fa3ece",
+          "allowed": true,
+          "lineage": [
+            {
+              "scope": {
+                "actions": [
+                  "load.assign"
+                ],
+                "purpose": "Synthetic operational verification",
+                "max_depth": 2,
+                "objective": "Execute the explicitly scoped synthetic verification workflow",
+                "resources": [
+                  "loads"
+                ],
+                "data_scope": [],
+                "expires_at": "2026-12-22T15:06:18.009-06:00",
+                "allow_local": true,
+                "action_limit": 2,
+                "amount_limit": 400,
+                "destinations": [],
+                "record_limit": 4,
+                "data_purposes": [],
+                "data_subjects": [],
+                "deployment_id": "89e49149-ef94-470c-88f2-afe35837dd31",
+                "parent_revision": 1,
+                "allow_delegation": false,
+                "required_actions": [],
+                "accountable_owner": "99000000-0000-4000-8000-000000000001",
+                "parent_assignment_id": "849a236e-1669-4996-b60a-e730b362e162"
+              },
+              "agent_id": "2fcefd2d-acdb-4904-a95e-7079b7a085ad",
+              "revision": 1,
+              "deployment": {
+                "id": "89e49149-ef94-470c-88f2-afe35837dd31",
+                "expires_at": "2027-01-20T15:06:18.042213-06:00",
+                "binding_ref": "synthetic-rc1-t03-child/v1",
+                "environment": "test",
+                "version_ref": "synthetic-fixture/v1"
+              },
+              "scope_hash": "04aaa016778393e903ed1a1391f3edbb827f1121db2907f4357ff0d836e52a6b",
+              "assignment_id": "c39888c4-ddf0-497a-8f8d-ba2f531aa585",
+              "deployment_id": "89e49149-ef94-470c-88f2-afe35837dd31",
+              "authorization_generation": 2,
+              "agent_authorization_revision": 1
+            },
+            {
+              "scope": {
+                "actions": [
+                  "load.assign"
+                ],
+                "purpose": "Synthetic operational verification",
+                "max_depth": 3,
+                "objective": "Execute the explicitly scoped synthetic verification workflow",
+                "resources": [
+                  "loads"
+                ],
+                "data_scope": [],
+                "expires_at": "2026-12-22T15:06:18.009-06:00",
+                "allow_local": true,
+                "action_limit": 5,
+                "amount_limit": 1000,
+                "destinations": [],
+                "record_limit": 10,
+                "data_purposes": [],
+                "data_subjects": [],
+                "deployment_id": "c9295938-be0d-402e-9a70-555b837f55ed",
+                "parent_revision": null,
+                "allow_delegation": true,
+                "required_actions": [],
+                "accountable_owner": "99000000-0000-4000-8000-000000000001",
+                "parent_assignment_id": null
+              },
+              "agent_id": "a1117686-84f7-45a8-9540-3635a2b18232",
+              "revision": 1,
+              "deployment": {
+                "id": "c9295938-be0d-402e-9a70-555b837f55ed",
+                "expires_at": "2027-01-20T15:06:18.005295-06:00",
+                "binding_ref": "synthetic-rc1-t03-parent/v1",
+                "environment": "test",
+                "version_ref": "synthetic-fixture/v1"
+              },
+              "scope_hash": "3fb3c2e2c1b3118f4f94968997021f18a8b37793872121281e5d3889d44219f1",
+              "assignment_id": "849a236e-1669-4996-b60a-e730b362e162",
+              "deployment_id": "c9295938-be0d-402e-9a70-555b837f55ed",
+              "authorization_generation": 2,
+              "agent_authorization_revision": 1
+            }
+          ],
+          "governed": true,
+          "revision": 1,
+          "deployment": {
+            "id": "89e49149-ef94-470c-88f2-afe35837dd31",
+            "agent_id": "2fcefd2d-acdb-4904-a95e-7079b7a085ad",
+            "expires_at": "2027-01-20T15:06:18.042213-06:00",
+            "binding_ref": "synthetic-rc1-t03-child/v1",
+            "environment": "test",
+            "version_ref": "synthetic-fixture/v1"
+          },
+          "assignment_id": "c39888c4-ddf0-497a-8f8d-ba2f531aa585",
+          "deployment_id": "89e49149-ef94-470c-88f2-afe35837dd31"
+        },
+        "credential": {
+          "id": "0d665842-b09f-4d12-b1cb-d96cc3e47efb",
+          "kind": "workload_jwt",
+          "scope": [
+            "load.assign"
+          ],
+          "expiresAt": "2026-12-22T15:06:17.948-06:00",
+          "revokedAt": null,
+          "fingerprint": "opaque-rc1-t03-child-credential",
+          "authorizationRevision": 1
+        },
+        "selectedDelegationId": "f7eb83f8-b40c-48bc-832f-ba9e45cb24cb"
+      },
+      "governed_deployment_id": "89e49149-ef94-470c-88f2-afe35837dd31",
+      "consent_policy_versions": {},
+      "aggregation_policy_versions": {}
+    },
+    "grant": {
+      "epoch": "1",
+      "status": "dispatch_granted",
+      "proceed": true,
+      "contract": 3,
+      "attemptId": "afe37ed0-0409-4887-931c-5929441024f6",
+      "validUntil": "2026-12-21T15:06:48.140291-06:00"
+    },
+    "ancestorReservations": [
+      {
+        "ancestor_assignment_id": "849a236e-1669-4996-b60a-e730b362e162",
+        "ancestor_revision": 1,
+        "leaf_assignment_id": "c39888c4-ddf0-497a-8f8d-ba2f531aa585",
+        "leaf_revision": 1,
+        "run_id": "81e1327d-782e-456b-92de-95e6f0fa3ece",
+        "amount": "200",
+        "records": "2",
+        "actions": 1,
+        "status": "reserved"
+      },
+      {
+        "ancestor_assignment_id": "c39888c4-ddf0-497a-8f8d-ba2f531aa585",
+        "ancestor_revision": 1,
+        "leaf_assignment_id": "c39888c4-ddf0-497a-8f8d-ba2f531aa585",
+        "leaf_revision": 1,
+        "run_id": "81e1327d-782e-456b-92de-95e6f0fa3ece",
+        "amount": "200",
+        "records": "2",
+        "actions": 1,
+        "status": "reserved"
+      }
+    ],
+    "outsiderVisibleAssignments": 0
+  },
+  "localVerification": "LOCAL_PASS",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Auth/MFA identities are fixtures, not real human acceptance.",
+    "This case checks actual SQL authorization and persisted state; it does not claim an independently observed I-WAY business effect.",
+    "Expiration branches explicitly shift only isolated fixture deadlines and invoke the actual expiry checks; elapsed waiting time is not measured.",
+    "Capture is emitted only after all case predicates pass; original Evidence_Log review and release dispositions remain separate."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "fresh-dashboard",
+  "urlPath": "/fresh-dashboard",
+  "startedAt": "2026-12-21T21:06:29.062Z",
+  "completedAt": "2026-12-21T21:06:31.161Z",
+  "durationMs": 2098.0359000000008,
+  "html": "docs/rc1/gap-closure/evidence/244acef42002432643789bafe441f0a2e7a020b1/b80-native-01/browser/T20/fresh-dashboard.html",
+  "screenshot": "docs/rc1/gap-closure/evidence/244acef42002432643789bafe441f0a2e7a020b1/b80-native-01/browser/T20/fresh-dashboard.png",
+  "sha256": "9eeb262e1349caa53ddecebba0c603ceb133813ae456f4f4bc340d582666f6f0",
+  "assertedText": [
+    "OBS-1d3a34d2-3ba9-4a31-aa60-92ad0007b9c0",
+    "Business run: waiting",
+    "Human approval: pending",
+    "Freshness check passed; final admission and all other controls required"
+  ],
+  "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+}

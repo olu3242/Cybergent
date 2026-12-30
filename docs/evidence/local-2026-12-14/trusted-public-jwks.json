@@ -1,0 +1,13 @@
+{
+  "keys": [
+    {
+      "kid": "local-evidence-20261214",
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "AIapIn3ZpqDa-cPp66CLqAATftKDD_ewww9rT5glVf0",
+      "y": "y4YjR-rbDWa50xv4WCfXPiSqoLLim4GYtZZFUrECfJE",
+      "alg": "ES256",
+      "use": "sig"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "recordedAt": "2026-12-15T00:35:00.135Z",
+  "ownerFacingDate": "2026-12-14",
+  "source": "Explicit session-user reply to asynchronous RC03/staging decision questions",
+  "requirementDecision": "Approve five adoptions and R22 consolidation",
+  "adopt": [
+    "R20",
+    "R21",
+    "R23",
+    "R24",
+    "R25"
+  ],
+  "consolidate": {
+    "id": "R22",
+    "into": [
+      "R01",
+      "R16"
+    ],
+    "crossReferences": [
+      "R05",
+      "R06"
+    ],
+    "retain": "All W02 issuer/JWKS/PoP/replay/key rotation/delegation controls and tests"
+  },
+  "stagingDecision": "Leave hosted validation BLOCKED while local security assurance finishes",
+  "historicalProject": {
+    "ref": "fnihmhirznwmvdvbmkbe",
+    "status": "Inaccessible"
+  },
+  "isolation": "Do not repurpose I-WAY-UAT or any other application's database, authentication, credentials or security evidence",
+  "authorization": {
+    "localAssurance": "GO",
+    "replacementProject": "Awaiting separate project/account selection",
+    "newSupabaseProject": "NOT AUTHORIZED",
+    "additionalCosts": "NOT AUTHORIZED",
+    "hostedEnforcement": "NO-GO",
+    "production": "NO-GO"
+  },
+  "scope": "Requirement documentation and continued local RC01–RC10 assurance only; no case acceptance, UAT, merge, paid activation or production authorization",
+  "signature": "No named signature or independent acceptance is inferred"
+}

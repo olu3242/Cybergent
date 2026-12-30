@@ -1,0 +1,156 @@
+{
+  "candidate": "b5429566ebaa7ac130bb34aa68e84692d4731a10",
+  "evidence_starting_commit": "8d7df1c87bb2fd83016cfed0831687df8ef1af5e",
+  "compatible_iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "scope": "Owner-authorized, target-derived logical backup and disconnected local restore",
+  "source": {
+    "project": "fnihmhirznwmvdvbmkbe",
+    "organization": "ckegzjkxjjmomzzcvvgo",
+    "status": "ACTIVE_HEALTHY",
+    "region": "us-east-1",
+    "owner_session": "Previously owner-confirmed CLI profile revalidated against the project and organization.",
+    "catalog": {
+      "active_cron": 2,
+      "auth_users": 1,
+      "cron_jobs": 2,
+      "custom_triggers": 25,
+      "db_bytes": 33052339,
+      "ledger_rows": 7,
+      "objects": 0,
+      "observed_at": "2026-12-19 00:55:08.472241+00",
+      "pg_version": "17.12",
+      "policies": 48,
+      "publications": 1,
+      "scheduler_entries": 1,
+      "vault_entries": 1
+    },
+    "listed_provider_backups": 0,
+    "pitr_enabled": false
+  },
+  "backup": {
+    "kind": "Logical SQL schema and password-free roles; one data snapshot of six application and managed schemas; protected catalog and managed-service supplements.",
+    "archive_id": "b60-fnihmhirznwmvdvbmkbe-20261219T005540Z",
+    "storage": "Private Windows user recovery directory outside Git. Directory ACL grants the Windows user and SYSTEM access. DPAPI recovery needs this user's Windows profile.",
+    "integrity": {
+      "file_count": 19,
+      "encrypted_bytes": 2028274,
+      "manifest_sha256": "a7b7bee981c04e0c4cba9338aae8a429d791a22b1a8e037d6e1a695ecbe5156a",
+      "key_scope": "current Windows user",
+      "start_utc": "2026-12-19T00:58:35.7224917Z",
+      "end_utc": "2026-12-19T01:08:43.1405937Z",
+      "all_decryptable": true
+    },
+    "definition_and_count_stability": {
+      "catalog-security": true,
+      "counts": true,
+      "catalog-code": true
+    },
+    "source_base_and_partitioned_tables": 65,
+    "copy_blocks_with_matching_counts": 62,
+    "supplemental_auth_migration_rows": 85,
+    "supplemental_storage_migration_rows": 84,
+    "empty_partitioned_parent": "realtime.messages",
+    "snapshot_coverage": "Source data came from one pg_dump data snapshot. Role, schema, cron and security inventory reads were separate. The observed catalog and per-table counts matched across the export window.",
+    "cron_template_sha256_matches": 2,
+    "vault_handling": "Original scheduler value and Vault root excluded. Archived only Vault metadata, command fingerprints and matched static templates.",
+    "hosted_physical_recovery": "Not performed."
+  },
+  "migration_body_comparison": {
+    "matched_version_name_pairs": 7,
+    "identical_bytes": 3,
+    "only_one_trailing_newline_differs": 4,
+    "other_differences": 0,
+    "remaining_versions_absent_from_original_ledger": 56
+  },
+  "restore_verification": {
+    "postgres_image": "supabase/postgres:17.12.0.002",
+    "image_digest": "sha256:3049c3a081fcc259894ee962edbe2331901fbf7eb0e46c2930c61649a5a7b64a",
+    "isolation": "Docker network none, no published ports, Unix socket only, cron.launch_active_jobs off, two restored schedules disabled, pg_net worker confined to inert template1, no running application workers.",
+    "credential_strategy": "A new independent local scheduler credential was generated in the isolated Vault. Its new record identity and database-only readability passed. The original hosted credential and Vault root stayed in place. Vercel synchronization was not exercised by this local test.",
+    "source_and_restored": {
+      "matching_table_counts_and_content_digests": 65,
+      "matching_sequence_values_and_called_flags": 6,
+      "source_role_and_catalog_comparisons": 41,
+      "unexplained_catalog_differences": 0,
+      "verified_application_migration_rows": 7,
+      "verified_auth_migration_rows": 85,
+      "verified_storage_migration_rows": 84,
+      "verified_realtime_migration_rows": 101,
+      "verified_hosted_policies": 48,
+      "verified_ordinary_triggers": 25,
+      "verified_constraints": 262,
+      "verified_extensions": 7
+    },
+    "functional_clone": {
+      "checks_passed": 9,
+      "checks_failed": 0,
+      "checked": "Two synthetic tenants, owner visibility and cross-tenant refusal, evidence-chain verification, an actual workflow claim/finish, wrong lease refusal, duplicate completion refusal and rollback.",
+      "scope": "The source had zero tenant workspaces, in-flight runs or evidence rows. These were synthetic behavioral tests on a disposable clone of the recovered target.",
+      "elapsed_ms": 882,
+      "completed_utc": "2026-12-19T01:14:22Z"
+    },
+    "schema_import_seconds": 1.331,
+    "data_import_seconds": 0.378,
+    "portable_roles_import_seconds": 0.296,
+    "final_static_verification_ms": 2361,
+    "static_verification_completed_utc": "2026-12-19T01:11:46Z",
+    "sample_memory_mib": 127.5,
+    "physical_hosted_restore": "Unverified",
+    "fresh_replay": {
+      "seconds": 28.914,
+      "unexplained_differences": 0,
+      "scripts": "The private Replay-LocalBackup.ps1 driver and OFFLINE-RESTORE-PROCEDURE.md cover a new compatible disconnected instance."
+    }
+  },
+  "clean_baseline": {
+    "compared_scope": "All object sections in the app and public schemas of a PostgreSQL 17.12 clean first-seven-migration baseline versus the actual recovered target. Managed objects and out-of-band scheduler definitions were examined separately.",
+    "matching_sections": 421,
+    "unexplained_differences": 0
+  },
+  "rehearsal": {
+    "candidate": "b5429566ebaa7ac130bb34aa68e84692d4731a10",
+    "first_seven_clean_sections": 421,
+    "pending_migrations_applied_locally": 56,
+    "final_local_ledger": 63,
+    "byte_exact_recorded_bodies": 59,
+    "body_differences_limited_to_single_terminal_lf": 4,
+    "seconds_including_qualification_and_recheck": 32.503,
+    "hosted_cli_dry_run": {
+      "planned": 56,
+      "unrecognized_files": 0,
+      "first": "20261204111848_gateway_resume.sql",
+      "last": "20261218231549_external_notification_visibility.sql",
+      "hosted_changes": 0,
+      "observed_utc": "2026-12-19T01:19:48.0185354+00:00"
+    },
+    "release": "BLOCKED for this candidate by effective low-privilege table grants.",
+    "effective_grants_in_restored_rehearsal": {
+      "authenticated_truncate_tables": 47,
+      "authenticated_trigger_tables": 48,
+      "authenticated_references_tables": 48,
+      "application_tables_with_low_privilege_grants_and_rls_disabled": 0,
+      "unexpected_destructive_statements_executed": 0
+    },
+    "source_changes_in_hosted_database": 0
+  },
+  "regressions": {
+    "source": "b5429566ebaa7ac130bb34aa68e84692d4731a10",
+    "default": {
+      "passed": 811,
+      "failed": 0,
+      "skipped": 10
+    },
+    "native_postgres": {
+      "passed": 819,
+      "failed": 0,
+      "skipped": 2
+    },
+    "iway": {
+      "passed": 807,
+      "failed": 0,
+      "skipped": 0
+    },
+    "ci_attempt": "https://github.com/olu3242/Cybergent/actions/runs/50410255125/attempts/2",
+    "browser_attempt": "https://github.com/olu3242/Cybergent/actions/runs/50410255206/attempts/2"
+  }
+}

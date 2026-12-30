@@ -1,0 +1,38 @@
+{
+  "recordedAt": "2026-12-15T03:55:22.241309Z",
+  "fullLocalSuiteSource": "8815b5693c9b6e11b0b8bc38bd2fdc705075f789",
+  "finalCandidate": "e30e6114a66a3c6f88adffa13e4e43a504911042",
+  "onlyFollowupChange": "One display-label string UTC to ISO 8601 plus its browser expected-text correction; no data/control change. Intermediate label capture failed only the old-text assertion and is retained under384f.",
+  "fullDefault": {
+    "passed": 315,
+    "skipped": 5,
+    "failed": 0
+  },
+  "fullPostgresql": {
+    "passed": 320,
+    "skipped": 0,
+    "failed": 0
+  },
+  "fullTestFiles": 49,
+  "finalSourcePairedCapture": {
+    "source": "e30e6114a66a3c6f88adffa13e4e43a504911042",
+    "passed": 52,
+    "failed": 0,
+    "files": 7,
+    "originalReceipts": 34,
+    "browserScreenshots": 9
+  },
+  "iway": {
+    "source": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+    "passed": 801,
+    "failed": 0
+  },
+  "migrations": 42,
+  "namedDatabaseChecks": 42,
+  "typecheck": "passed",
+  "lint": "passed",
+  "build": "passed; no deployment",
+  "backupRuntimeSource": "8815b5693c9b6e11b0b8bc38bd2fdc705075f789",
+  "finalSourceFullCi": "See ci-verification.json for actual final-source CI; it is not inferred from parent local results.",
+  "countsOverlap": true
+}

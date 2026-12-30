@@ -1,0 +1,9 @@
+{
+  "status": "FAILED",
+  "page": "passports",
+  "phase": "mobile layout",
+  "recordedAt": "2026-12-16T02:30:56.947Z",
+  "reason": "Operational workspace has horizontal mobile overflow",
+  "accessibilityFailure": null,
+  "completedPackage": false
+}

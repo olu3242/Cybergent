@@ -1,0 +1,77 @@
+{
+  "status": "BLOCKED; incomplete capture diagnostics only",
+  "reason": "Two optional capture attempts exceeded120/300-second overall test deadlines. Windows free physical memory was observed at79368KiB and23760KiB of16453048KiB. No completed new browser or per-phase golden package exists; owner resource question pending. Full non-capture local and current CI B50 assertions passed separately.",
+  "collections": [
+    {
+      "inventory": "docs/rc1/b21-b50/evidence/ce0514cd685142fd5b4d085c3f8f6109bf07db25/run-01/artifact-inventory.json",
+      "inventorySha256": "023d8afaf1755398adbf74a26dbe7b6d83af63df5ca3355d1eb7ee81f0cadf48",
+      "source": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+      "iwaySource": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+      "status": "FAILED; retained diagnostic only",
+      "selfExcluded": true,
+      "verifiedArtifacts": 9,
+      "completedServiceJsonPresent": false,
+      "failedAssertion": "B50 synthetic SMB onboarding and two-application governed service runs scoped onboarding, signed initial audit, business mutations and acknowledged containment through actual HTTP scheduler ticks",
+      "execution": {
+        "name": "golden:browser",
+        "command": "npx vitest run tests/b21-b50-service.e2e.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile=.verification/b21-b50-golden-final.json",
+        "cybergentsSha": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+        "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+        "startedAt": "2026-12-15T22:12:50.8123660Z",
+        "finishedAt": "2026-12-15T22:15:31.8241504Z",
+        "exitCode": 1,
+        "log": "raw/golden-browser-failed.log",
+        "backend": "PostgreSQL"
+      },
+      "assurance": "Partial screenshots/HTML do not prove a completed browser, axe, font, overflow or phase package"
+    },
+    {
+      "inventory": "docs/rc1/b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-01/artifact-inventory.json",
+      "inventorySha256": "6636b69b4f4983f835a240cff7e3023b42859c76594f54dc6aeb376b505bde46",
+      "source": "d8d7b203eccc83a27544fc6523fcd74a45794741",
+      "iwaySource": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+      "status": "FAILED; retained diagnostic only",
+      "selfExcluded": true,
+      "verifiedArtifacts": 4,
+      "completedServiceJsonPresent": false,
+      "failedAssertion": "B50 synthetic SMB onboarding and two-application governed service runs scoped onboarding, signed initial audit, business mutations and acknowledged containment through actual HTTP scheduler ticks",
+      "execution": {
+        "name": "golden:browser",
+        "command": "npx vitest run tests/b21-b50-service.e2e.test.ts --maxWorkers=1 --reporter=default --reporter=json --outputFile=.verification/b21-b50-golden-final.json",
+        "cybergentsSha": "d8d7b203eccc83a27544fc6523fcd74a45794741",
+        "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+        "startedAt": "2026-12-15T22:18:29.1725771Z",
+        "finishedAt": "2026-12-15T22:24:06.9774674Z",
+        "exitCode": 1,
+        "log": "raw/golden-browser-failed.log",
+        "backend": "PostgreSQL"
+      },
+      "assurance": "Partial screenshots/HTML do not prove a completed browser, axe, font, overflow or phase package"
+    }
+  ],
+  "completedBrowserOrPhasePackage": false,
+  "b50FullSuiteProof": {
+    "localDefault": {
+      "source": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+      "status": "passed",
+      "assertion": "B50 synthetic SMB onboarding and two-application governed service runs scoped onboarding, signed initial audit, business mutations and acknowledged containment through actual HTTP scheduler ticks",
+      "sourceFile": "tests/b21-b50-service.e2e.test.ts",
+      "durationMs": 19674.363999999994
+    },
+    "localPostgresql": {
+      "source": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+      "status": "passed",
+      "assertion": "B50 synthetic SMB onboarding and two-application governed service runs scoped onboarding, signed initial audit, business mutations and acknowledged containment through actual HTTP scheduler ticks",
+      "sourceFile": "tests/b21-b50-service.e2e.test.ts",
+      "durationMs": 30197.300900000002
+    },
+    "currentCi": {
+      "status": "passed",
+      "assertion": "B50 synthetic SMB onboarding and two-application governed service runs scoped onboarding, signed initial audit, business mutations and acknowledged containment through actual HTTP scheduler ticks",
+      "requestedSource": "d8d7b203eccc83a27544fc6523fcd74a45794741",
+      "actualExecutionCheckout": "af343c8ffd1b697f664f78317da376136314b177",
+      "observedFullSuitePasses": 2,
+      "assurance": "Actual current job log assertion lines; not a completed capture/per-phase JSON, hydrated browser result or independent acceptance"
+    }
+  }
+}

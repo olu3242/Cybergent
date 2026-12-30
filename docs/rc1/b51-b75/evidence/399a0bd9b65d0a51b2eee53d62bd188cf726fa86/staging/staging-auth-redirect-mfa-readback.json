@@ -1,0 +1,32 @@
+{
+  "environment": "protected staging",
+  "candidate": "399a0bd9b65d0a51b2eee53d62bd188cf726fa86",
+  "project": "fnihmhirznwmvdvbmkbe",
+  "organization": "ckegzjkxjjmomzzcvvgo",
+  "scope": "Supabase Auth configuration readback",
+  "before_utc": "2026-12-19T01:55:14.671Z",
+  "readback_utc": "2026-12-19T01:57:13.433Z",
+  "changed_property": "auth.additional_redirect_urls",
+  "prior_entries": 0,
+  "preserved_prior_entries": 0,
+  "final_entries": [
+    "https://cybergents-staging-git-b01-consolidated-eduradiusllc.vercel.app/auth/callback",
+    "https://cybergents-staging-git-b01-consolidated-eduradiusllc.vercel.app/auth/callback\\?next=%2Fw",
+    "https://cybergents-staging-q0t803mwz-eduradiusllc.vercel.app/auth/callback",
+    "https://cybergents-staging-q0t803mwz-eduradiusllc.vercel.app/auth/callback\\?next=%2Fw"
+  ],
+  "matching_entries": 4,
+  "readback_method": "Owner CLI configuration diff with independent post-change readback",
+  "configuration_push_exit": 0,
+  "final_entries_sha256": "a4cf2146cb7724eb3770f96b766f93b1fdd50e7c439a2353101cb237100f54fa",
+  "prior_max_enrolled_factors": 10,
+  "totp_before": {
+    "enroll_enabled": true,
+    "verify_enabled": true
+  },
+  "totp_after": {
+    "enroll_enabled": true,
+    "verify_enabled": true
+  },
+  "query_separator": "The backslash makes the query separator literal in the Supabase Auth redirect matcher."
+}

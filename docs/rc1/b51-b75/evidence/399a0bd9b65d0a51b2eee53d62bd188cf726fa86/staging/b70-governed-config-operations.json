@@ -1,0 +1,250 @@
+{
+  "project": "fnihmhirznwmvdvbmkbe",
+  "organization": "ckegzjkxjjmomzzcvvgo",
+  "workspace_id": "64e63443-4e88-486d-85c1-a468b5c2384a",
+  "run_id": "5595015a-5ee3-45d5-802c-6820d6a19abc",
+  "started_utc": "2026-12-19T16:54:33.915520+00:00",
+  "surface": "Supabase Auth and public user-scoped PostgREST RPCs on the synthetic A workspace",
+  "checks": {
+    "confirmed_exact_project_and_auth_hook_state": true,
+    "schema_version_names_match_expected_source": true,
+    "no_unexpected_webhook_trigger": true,
+    "prior_fixture_matched": true,
+    "issuer_verified_own_fixture": true,
+    "confirmed_owner_membership": true,
+    "fixture_had_no_draft": true,
+    "captured_restore_point": true,
+    "existing_factor_set_empty": true,
+    "issuer_verified_aal2": true,
+    "draft_cloned_active_rules": true,
+    "saved_draft_revision_read_back": true,
+    "original_active_policy_and_rules_preserved": true,
+    "temporary_display_attributed_readback": true,
+    "restored_through_revision_history": true,
+    "test_factor_removed": true,
+    "local_test_session_signed_out": true
+  },
+  "scope": "Non-operative policy draft and reversible workspace display name. No policy activation, protected UI, actual simulation, scheduler or human acceptance.",
+  "verified_schema_source": "399a0bd9b65d0a51b2eee53d62bd188cf726fa86",
+  "migration_count": 65,
+  "policy": {
+    "active_id": "bccf7137-bee2-437d-940d-432cfe1e25ef",
+    "active_version": 1,
+    "active_revision": 0,
+    "rules_count": 4,
+    "rules_digest": "cfd8f66e8df1fb1eaf277647e41ea25aef52db747c2e7ffc71fc2420cebad3b0",
+    "draft_id": "4cd8e5ef-b041-432d-a339-f30236c06626",
+    "draft_version": 2,
+    "created_revision": 0,
+    "saved_revision": 1
+  },
+  "settings": {
+    "previous_revision": 1,
+    "saved_revision": 2,
+    "restored_revision": 3
+  },
+  "finished_utc": "2026-12-19T16:55:05.708968+00:00",
+  "requests": [
+    {
+      "step": "synthetic_password_session",
+      "status": 200,
+      "at_utc": "2026-12-19T16:54:57.699751+00:00",
+      "provider_request_id": "01a28f3a-5e7d-7a97-a8fd-702b0190900a"
+    },
+    {
+      "step": "verify_synthetic_user",
+      "status": 200,
+      "at_utc": "2026-12-19T16:54:57.968456+00:00",
+      "provider_request_id": "01a28f3a-627f-7152-8604-b4721c0e3ef8"
+    },
+    {
+      "step": "check_owner",
+      "status": 200,
+      "at_utc": "2026-12-19T16:54:58.667046+00:00",
+      "provider_request_id": "01a28f3a-63a8-7d04-a62b-3a01021234b1"
+    },
+    {
+      "step": "read_active_policy",
+      "status": 200,
+      "at_utc": "2026-12-19T16:54:58.976633+00:00",
+      "provider_request_id": "01a28f3a-663a-7682-9f60-ef78697521ae"
+    },
+    {
+      "step": "read_draft_policy",
+      "status": 200,
+      "at_utc": "2026-12-19T16:54:59.254965+00:00",
+      "provider_request_id": "01a28f3a-677b-7964-9ce2-b967fd524718"
+    },
+    {
+      "step": "read_canonical_rules",
+      "status": 200,
+      "at_utc": "2026-12-19T16:54:59.460617+00:00",
+      "provider_request_id": "01a28f3a-689f-72f0-99aa-98a679a4c800"
+    },
+    {
+      "step": "read_settings_history",
+      "status": 200,
+      "at_utc": "2026-12-19T16:54:59.736647+00:00",
+      "provider_request_id": "01a28f3a-6963-77d8-8163-d9cf59443910"
+    },
+    {
+      "step": "enroll_bounded_synthetic_totp",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:00.119749+00:00",
+      "provider_request_id": "01a28f3a-6a84-7800-8a8c-4ac53a09875d"
+    },
+    {
+      "step": "challenge_totp",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:00.294114+00:00",
+      "provider_request_id": "01a28f3a-6c05-7a75-9c0d-dba257776d6d"
+    },
+    {
+      "step": "verify_totp",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:00.562823+00:00",
+      "provider_request_id": "01a28f3a-6cb6-73e2-8f6f-6c5ac06df299"
+    },
+    {
+      "step": "readback_aal2",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:00.784699+00:00",
+      "provider_request_id": "01a28f3a-6d9f-79ea-bb07-5d81126b372d"
+    },
+    {
+      "step": "create_nonoperative_draft",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:01.111581+00:00",
+      "provider_request_id": "01a28f3a-6e86-769e-8b3e-2705de3a7154"
+    },
+    {
+      "step": "read_draft_policy",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:01.405419+00:00",
+      "provider_request_id": "01a28f3a-6fc8-7fb4-a39a-d425d8f8d996"
+    },
+    {
+      "step": "read_canonical_rules",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:01.584411+00:00",
+      "provider_request_id": "01a28f3a-70f2-7054-8daf-6ce5598190ec"
+    },
+    {
+      "step": "save_nonoperative_draft",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:01.775399+00:00",
+      "provider_request_id": "01a28f3a-71b1-78d4-9dff-557d7f733dce"
+    },
+    {
+      "step": "read_draft_policy",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:01.960209+00:00",
+      "provider_request_id": "01a28f3a-7278-7e47-9415-c077e59e5b95"
+    },
+    {
+      "step": "read_canonical_rules",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:02.241486+00:00",
+      "provider_request_id": "01a28f3a-7316-7993-bd65-884577039231"
+    },
+    {
+      "step": "read_draft_policy",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:02.519312+00:00",
+      "provider_request_id": "01a28f3a-7440-7ec4-a3c0-78f2254db0d4"
+    },
+    {
+      "step": "discard_only_this_draft",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:02.665253+00:00",
+      "provider_request_id": "01a28f3a-7544-72cf-be95-0b52c954b755"
+    },
+    {
+      "step": "read_draft_policy",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:02.802968+00:00",
+      "provider_request_id": "01a28f3a-75d6-7614-828d-1b20702adc44"
+    },
+    {
+      "step": "read_active_policy",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:02.942339+00:00",
+      "provider_request_id": "01a28f3a-7665-78b8-b5e0-d0a2eaf12ed1"
+    },
+    {
+      "step": "read_canonical_rules",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:03.117093+00:00",
+      "provider_request_id": "01a28f3a-76ed-7719-bed3-3bfb0a28183d"
+    },
+    {
+      "step": "read_draft_policy",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:03.302253+00:00",
+      "provider_request_id": "01a28f3a-77c1-75fa-a521-62c07f1bfd41"
+    },
+    {
+      "step": "save_temporary_workspace_display",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:03.630202+00:00",
+      "provider_request_id": "01a28f3a-786d-7270-b6d9-abffa83d8620"
+    },
+    {
+      "step": "read_settings_history",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:03.906141+00:00",
+      "provider_request_id": "01a28f3a-79c4-7995-8d91-19a4c15a5e78"
+    },
+    {
+      "step": "read_settings_history",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:04.225652+00:00",
+      "provider_request_id": "01a28f3a-7aef-7fa1-a7a7-6ba2ea55d4f9"
+    },
+    {
+      "step": "restore_original_revision",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:04.371608+00:00",
+      "provider_request_id": "01a28f3a-7bf8-79a9-9f7d-eeb648aeb5f1"
+    },
+    {
+      "step": "read_settings_history",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:04.643002+00:00",
+      "provider_request_id": "01a28f3a-7c9a-7ee0-b76b-55d607517493"
+    },
+    {
+      "step": "read_settings_history",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:04.788198+00:00",
+      "provider_request_id": "01a28f3a-7da4-7db6-b450-c279595a0d42"
+    },
+    {
+      "step": "read_final_workspace",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:05.078234+00:00",
+      "provider_request_id": "01a28f3a-7e4d-7086-8a6c-2ad040a8c478"
+    },
+    {
+      "step": "remove_only_test_factor",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:05.316375+00:00",
+      "provider_request_id": "01a28f3a-7f8b-70c8-939d-418da8017d1b"
+    },
+    {
+      "step": "verify_factor_set_restored",
+      "status": 200,
+      "at_utc": "2026-12-19T16:55:05.453868+00:00",
+      "provider_request_id": "01a28f3a-8047-775e-9ff3-7c798d0f4217"
+    },
+    {
+      "step": "sign_out_only_this_session",
+      "status": 204,
+      "at_utc": "2026-12-19T16:55:05.708914+00:00",
+      "provider_request_id": "01a28f3a-80bd-7d9f-ba15-24b4b7cf243e"
+    }
+  ],
+  "passed_checks": 17,
+  "failed_checks": 0,
+  "status": "PASS"
+}

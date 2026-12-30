@@ -1,0 +1,13 @@
+{
+  "observedAt": "2026-12-18T23:20:13.178Z",
+  "browser": "156.0.8078.4",
+  "status": "passed",
+  "cases": [
+    "open-page expiry",
+    "bounded timer past 24.8 days",
+    "undated key remains active"
+  ],
+  "clock": "Playwright-controlled time",
+  "component": "KeysAdmin",
+  "scope": "local component"
+}

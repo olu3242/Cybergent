@@ -1,0 +1,17 @@
+{
+  "name": "current-terminal-after-late-step",
+  "urlPath": "/current-terminal-after-late-step",
+  "startedAt": "2026-12-21T21:07:10.667Z",
+  "completedAt": "2026-12-21T21:07:12.267Z",
+  "durationMs": 1599.9757000000009,
+  "html": "docs/rc1/gap-closure/evidence/244acef42002432643789bafe441f0a2e7a020b1/b80-native-01/browser/T04/current-terminal-after-late-step.html",
+  "screenshot": "docs/rc1/gap-closure/evidence/244acef42002432643789bafe441f0a2e7a020b1/b80-native-01/browser/T04/current-terminal-after-late-step.png",
+  "sha256": "d1a3f2017e9c61ea58291d5120d93aa5f283285a275533b502dda9a72512f4ca",
+  "assertedText": [
+    "T04-62186652-4b43-4e6e-b9aa-5b12fe07d952: completed",
+    "2 distinct source events",
+    "Terminal",
+    "t04-source-earlier-step"
+  ],
+  "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+}

@@ -1,0 +1,9 @@
+{
+  "status": "FAILED",
+  "page": "integrations",
+  "phase": "desktop accessibility",
+  "recordedAt": "2026-12-16T02:20:22.836Z",
+  "reason": "Operational workspace has horizontal mobile overflow",
+  "accessibilityFailure": null,
+  "completedPackage": false
+}

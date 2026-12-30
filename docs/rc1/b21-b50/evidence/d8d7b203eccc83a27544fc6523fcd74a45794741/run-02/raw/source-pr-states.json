@@ -1,0 +1,32 @@
+{
+  "recordedAt": "2026-12-15 22:32:24 UTC",
+  "cybergents": {
+    "url": "https://github.com/olu3242/Cybergent/pull/2",
+    "number": 2,
+    "state": "open",
+    "merged": false,
+    "draft": true,
+    "title": "Require final admission and acknowledged fencing for protected execution",
+    "base": "main",
+    "base_sha": "a6ca14f7730633bbfa665bd15ae6e5d19c6eea2c",
+    "head": "b01-consolidated",
+    "head_sha": "d8d7b203eccc83a27544fc6523fcd74a45794741",
+    "merge_commit_sha": "af343c8ffd1b697f664f78317da376136314b177",
+    "merged_at": null
+  },
+  "iway": {
+    "url": "https://github.com/olu3242/I-WAY/pull/28",
+    "number": 28,
+    "state": "open",
+    "merged": false,
+    "draft": true,
+    "title": "Fence protected SQLite mutations with final admission and durable binding holds",
+    "base": "ui-opt-001-010",
+    "base_sha": "1bb110c7a8caf8301702ce403b3ca430394e1389",
+    "head": "cybergents-w04-enforcement",
+    "head_sha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+    "merge_commit_sha": "9077d96e2af0f550676bd6fa19c1b5f07a2a4e65",
+    "merged_at": null
+  },
+  "assurance": "Read-only source-candidate metadata; both draft/unmerged; no metadata mutations"
+}

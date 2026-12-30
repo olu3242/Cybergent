@@ -1,0 +1,8 @@
+{
+  "status": "FAILED",
+  "page": "integrations",
+  "phase": "desktop accessibility",
+  "recordedAt": "2026-12-16T02:06:01.003Z",
+  "reason": "Operational accessibility violations: scrollable-region-focusable",
+  "completedPackage": false
+}

@@ -1,0 +1,226 @@
+{
+  "source_sha": "399a0bd9b65d0a51b2eee53d62bd188cf726fa86",
+  "project_ref": "fnihmhirznwmvdvbmkbe",
+  "organization_id": "ckegzjkxjjmomzzcvvgo",
+  "started_utc": "2026-12-19T02:01:13.922896+00:00",
+  "module": "M04 Support",
+  "domain": "Commercial/Entitlements, Audit/Evidence",
+  "surface": "Authenticated Supabase Auth and PostgREST application RPCs",
+  "scope": "One existing synthetic installation case and its own tenant B owner. Protected application browser, MFA-gated security/offboarding resolution, and human acceptance are outside this receipt.",
+  "steps": [
+    {
+      "action": "claim",
+      "from_revision": 1,
+      "at_utc": "2026-12-19T02:01:25.843301+00:00",
+      "normal_report_verified": true,
+      "state": {
+        "revision": 2,
+        "status": "in_review",
+        "assigned_role": "integration_admin",
+        "assignee_id": "cff7f934-59f5-4e1b-b00a-128d6543f28d",
+        "escalated_at": null,
+        "first_response_at": "2026-12-19T02:01:25.898408+00:00",
+        "resolved_at": null
+      }
+    },
+    {
+      "action": "escalate",
+      "from_revision": 2,
+      "at_utc": "2026-12-19T02:01:26.155756+00:00",
+      "normal_report_verified": true,
+      "state": {
+        "revision": 3,
+        "status": "in_review",
+        "assigned_role": "owner",
+        "assignee_id": null,
+        "escalated_at": "2026-12-19T02:01:26.226119+00:00",
+        "first_response_at": "2026-12-19T02:01:25.898408+00:00",
+        "resolved_at": null
+      }
+    },
+    {
+      "action": "claim",
+      "from_revision": 3,
+      "at_utc": "2026-12-19T02:01:26.438419+00:00",
+      "normal_report_verified": true,
+      "state": {
+        "revision": 4,
+        "status": "in_review",
+        "assigned_role": "owner",
+        "assignee_id": "cff7f934-59f5-4e1b-b00a-128d6543f28d",
+        "escalated_at": "2026-12-19T02:01:26.226119+00:00",
+        "first_response_at": "2026-12-19T02:01:25.898408+00:00",
+        "resolved_at": null
+      }
+    },
+    {
+      "action": "in_review",
+      "from_revision": 4,
+      "at_utc": "2026-12-19T02:01:26.749504+00:00",
+      "normal_report_verified": true,
+      "state": {
+        "revision": 5,
+        "status": "in_review",
+        "assigned_role": "owner",
+        "assignee_id": "cff7f934-59f5-4e1b-b00a-128d6543f28d",
+        "escalated_at": "2026-12-19T02:01:26.226119+00:00",
+        "first_response_at": "2026-12-19T02:01:25.898408+00:00",
+        "resolved_at": null
+      }
+    },
+    {
+      "action": "resolved",
+      "from_revision": 5,
+      "at_utc": "2026-12-19T02:01:27.025837+00:00",
+      "normal_report_verified": true,
+      "state": {
+        "revision": 6,
+        "status": "resolved",
+        "assigned_role": "owner",
+        "assignee_id": "cff7f934-59f5-4e1b-b00a-128d6543f28d",
+        "escalated_at": "2026-12-19T02:01:26.226119+00:00",
+        "first_response_at": "2026-12-19T02:01:25.898408+00:00",
+        "resolved_at": "2026-12-19T02:01:27.105397+00:00"
+      }
+    }
+  ],
+  "actor_id": "cff7f934-59f5-4e1b-b00a-128d6543f28d",
+  "workspace_id": "2ff0f9f2-dc92-4853-acee-f316497a7082",
+  "case_id": "3f7f9270-44af-4fd1-af9c-ac774cd0556e",
+  "initial": {
+    "revision": 1,
+    "status": "open",
+    "assigned_role": "integration_admin",
+    "assignee_id": null,
+    "escalated_at": null,
+    "first_response_at": null,
+    "resolved_at": null
+  },
+  "history": [
+    {
+      "revision": 2,
+      "status": "assigned",
+      "actor_id": "cff7f934-59f5-4e1b-b00a-128d6543f28d",
+      "recorded_at": "2026-12-19T02:01:25.899771+00:00"
+    },
+    {
+      "revision": 3,
+      "status": "escalated",
+      "actor_id": "cff7f934-59f5-4e1b-b00a-128d6543f28d",
+      "recorded_at": "2026-12-19T02:01:26.22624+00:00"
+    },
+    {
+      "revision": 4,
+      "status": "assigned",
+      "actor_id": "cff7f934-59f5-4e1b-b00a-128d6543f28d",
+      "recorded_at": "2026-12-19T02:01:26.516482+00:00"
+    },
+    {
+      "revision": 5,
+      "status": "in_review",
+      "actor_id": "cff7f934-59f5-4e1b-b00a-128d6543f28d",
+      "recorded_at": "2026-12-19T02:01:26.835169+00:00"
+    },
+    {
+      "revision": 6,
+      "status": "resolved",
+      "actor_id": "cff7f934-59f5-4e1b-b00a-128d6543f28d",
+      "recorded_at": "2026-12-19T02:01:27.105568+00:00"
+    }
+  ],
+  "status": "VERIFIED",
+  "final_revision": 6,
+  "completed_utc": "2026-12-19T02:01:27.167183+00:00",
+  "requests": [
+    {
+      "step": "fixture_b_auth",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:24.786309+00:00",
+      "provider_request_id": "01a28c08-5035-723c-b329-615801d335e0"
+    },
+    {
+      "step": "fixture_b_auth",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:25.030161+00:00",
+      "provider_request_id": "01a28c08-5166-7c4a-b365-a74a60b2c0c9"
+    },
+    {
+      "step": "fixture_b_auth",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:25.352071+00:00",
+      "provider_request_id": "01a28c08-525f-74e5-b9ea-ce980a1d40af"
+    },
+    {
+      "step": "fixture_b_initial_case_report",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:25.519890+00:00",
+      "provider_request_id": "01a28c08-53a1-798c-88d0-da9e4ae21099"
+    },
+    {
+      "step": "support_claim_from_1",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:25.690406+00:00",
+      "provider_request_id": "01a28c08-544d-7655-bf44-19484db0fe85"
+    },
+    {
+      "step": "support_claim_from_1_stored_readback",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:25.842483+00:00",
+      "provider_request_id": "01a28c08-5503-744b-acf5-622dec186480"
+    },
+    {
+      "step": "support_escalate_from_2",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:26.004123+00:00",
+      "provider_request_id": "01a28c08-5596-7bce-95c5-4627d1537638"
+    },
+    {
+      "step": "support_escalate_from_2_stored_readback",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:26.155677+00:00",
+      "provider_request_id": "01a28c08-5640-72f6-af1d-cf5e7ba65053"
+    },
+    {
+      "step": "support_claim_from_3",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:26.293975+00:00",
+      "provider_request_id": "01a28c08-56c7-7cfc-a58c-f4eb7454578e"
+    },
+    {
+      "step": "support_claim_from_3_stored_readback",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:26.438339+00:00",
+      "provider_request_id": "01a28c08-5750-738f-80cf-58f5371566ed"
+    },
+    {
+      "step": "support_in_review_from_4",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:26.616442+00:00",
+      "provider_request_id": "01a28c08-57f6-7e2e-a79d-942777e17f1f"
+    },
+    {
+      "step": "support_in_review_from_4_stored_readback",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:26.749382+00:00",
+      "provider_request_id": "01a28c08-588e-7f38-8100-467b80871cfe"
+    },
+    {
+      "step": "support_resolved_from_5",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:26.883567+00:00",
+      "provider_request_id": "01a28c08-5915-782c-803c-2a54fee56c2a"
+    },
+    {
+      "step": "support_resolved_from_5_stored_readback",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:27.025761+00:00",
+      "provider_request_id": "01a28c08-59a1-7fc7-92cb-f20de0fb49e2"
+    },
+    {
+      "step": "support_history_attributed_readback",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:27.166929+00:00",
+      "provider_request_id": "01a28c08-5a2b-7102-a1bf-1ba865fd31ee"
+    }
+  ]
+}

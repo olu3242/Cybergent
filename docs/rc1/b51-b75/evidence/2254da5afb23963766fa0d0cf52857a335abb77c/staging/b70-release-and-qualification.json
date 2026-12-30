@@ -1,0 +1,346 @@
+{
+  "format": 1,
+  "source": "2254da5afb23963766fa0d0cf52857a335abb77c",
+  "starting_source": "463ae1907278105f61336a2dd5a5c2292d218588",
+  "first_candidate": "ad88705968966552a1a9e892b7ac3f94cc9973ff",
+  "previous_deployed_source": "399a0bd9b65d0a51b2eee53d62bd188cf726fa86",
+  "iway_source": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "branch": "b01-consolidated",
+  "scope": "Existing isolated Cybergents staging project and synthetic CI and local fixtures",
+  "project": "fnihmhirznwmvdvbmkbe",
+  "organization": "ckegzjkxjjmomzzcvvgo",
+  "backup": {
+    "frozen_archive_verified_utc": "2026-12-20T15:56:04.7497271Z",
+    "encrypted_file_count": 19,
+    "manifest_sha256": "49cc8ff25bce858191466da695a7c771905da55ae7fa669f1ef635c5dea83f92",
+    "replay": {
+      "status": "CHECKS_MATCH",
+      "verified_utc": "2026-12-19T11:02:34.273664-06:00",
+      "verification_elapsed_ms": 20390,
+      "catalog_categories": 41,
+      "unexplained": 0,
+      "allowlisted": 6,
+      "counts": {
+        "source": 162,
+        "restore": 162,
+        "missing": 0,
+        "additional": 0,
+        "different": 0
+      },
+      "content_validation": {
+        "source": 162,
+        "restore": 162,
+        "missing": 0,
+        "additional": 0,
+        "different": 0
+      },
+      "ledgers": {
+        "application": {
+          "source": 65,
+          "restore": 65,
+          "identical": true
+        },
+        "auth": {
+          "source": 85,
+          "restore": 85,
+          "identical": true
+        },
+        "realtime": {
+          "source": 101,
+          "restore": 101,
+          "identical": true
+        },
+        "storage": {
+          "source": 84,
+          "restore": 84,
+          "identical": true
+        },
+        "source_matches_candidate_65": true,
+        "restore_matches_candidate_65": true
+      },
+      "import_start": "2026-12-19T10:57:23.551521-06:00",
+      "import_elapsed_s": [
+        16.73,
+        3.713,
+        1.906
+      ],
+      "exact_provider_check_constraint": true
+    },
+    "scope": "65-version full logical snapshot before later synthetic configuration events. An encrypted routine-specific preimage supports the narrower rollback."
+  },
+  "local_exact_source": {
+    "identity_regressions": {
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "elapsed_seconds": 39.98
+    },
+    "synthetic_logical_recovery": {
+      "started": "2026-12-20T16:06:42.077949+00:00",
+      "finished": "2026-12-20T16:07:06.245660+00:00",
+      "sha": "2254da5afb23963766fa0d0cf52857a335abb77c",
+      "status": "PASS",
+      "report_sha256": "67a9084e55fa2224cf3b192aed47a5c6e215c8ea7b4737717740f927791e51a9",
+      "ephemeral_cluster_removed": true,
+      "backup_bytes": 1605312,
+      "backup_ms": 696.0935,
+      "archive_sha256": "0f348544406abd6898749dfe0997c7dce20329c0740f256072aaa0bb68d77df6",
+      "restore_ms": 3858.9997000000003,
+      "rows_recovered": 68,
+      "integrity": "passed",
+      "cross_tenant": "denied",
+      "restored_authority": "fenced",
+      "late_marker_absent": true
+    },
+    "synthetic_physical_recovery": {
+      "startedAt": "2026-12-20T16:05:24.786Z",
+      "completedAt": "2026-12-20T16:06:38.314Z",
+      "migrations": 66,
+      "files": 1935,
+      "backupMs": 20136,
+      "verifiedRestoreToReviewMs": 29304,
+      "archiveVerified": true,
+      "restoredCopyVerified": true,
+      "distinctDataDirectory": true,
+      "quarantined": true,
+      "disposableClustersRemoved": true,
+      "manifestSha256": "ce4388a879a6c6e402c2be0e94037b26c0aed50439b2baa2824b113c8eb9654f"
+    }
+  },
+  "counts": {
+    "module_inventory": 20,
+    "engine_domains_mapped": 9,
+    "specialists_mapped": 6,
+    "responsibilities_mapped": 12,
+    "workflow_definitions_catalogued": 17,
+    "workflow_definitions_active": 16,
+    "bindings_registered": 19,
+    "complete_hosted_modules": 0,
+    "complete_hosted_engines": 0,
+    "complete_hosted_os": 0,
+    "verified_scheduled_definitions": 0,
+    "verified_scheduled_bindings": 0,
+    "certified_configuration_lifecycles": 0,
+    "certified_personas": 0,
+    "complete_b22": 0,
+    "complete_b40": 0,
+    "complete_b60": 0,
+    "complete_b61_b70": 0,
+    "live_ai_calls_verified": 0,
+    "hosted_native_iway_scenarios_verified": 0
+  },
+  "decisions": {
+    "isolated_staging": "GO within existing isolated authorization",
+    "full_hosted_certification": "NO-GO",
+    "controlled_pilot": "NO-GO",
+    "production": "NO-GO",
+    "T28": "Designated human execution outstanding",
+    "T32": "UNACCEPTED pending independent designated review"
+  },
+  "owner_gates": [
+    [
+      "Vercel project owner",
+      "Approve an identified identity for Preview-only authenticated QA, or use normal project-owner SSO. Automatic approval review rejected the attempted OIDC access."
+    ],
+    [
+      "Platform operations",
+      "Authorize the recurring machine caller and route. The prior supplied URLs identify deployments only."
+    ],
+    [
+      "I-WAY integration owner",
+      "Identify an isolated synthetic tenant, independent native receiver and scoped identity. I-WAY production and shared operations are outside scope."
+    ],
+    [
+      "Identity and policy owners",
+      "Review scoped security-definer functions and password protection entitlement. Decide authority for any generic credential revocation."
+    ],
+    [
+      "Human acceptance owners",
+      "Supply designated T28 participants, independent T32 reviewer and explicit acceptance."
+    ],
+    [
+      "Database recovery and AI provider owners",
+      "Hosted physical restoration and model-backed execution require a separately available, approved, no-additional-cost path."
+    ]
+  ],
+  "cost": "Existing resources used; no purchase or plan change requested. Per-project metered incremental charges were not available.",
+  "ci": {
+    "ci": "https://github.com/olu3242/Cybergent/actions/runs/50647771223",
+    "browser": "https://github.com/olu3242/Cybergent/actions/runs/50647771217",
+    "cybergents": [
+      {
+        "numPassedTests": 824,
+        "numFailedTests": 0,
+        "numPendingTests": 10,
+        "numTotalTests": 834,
+        "file": "regression-default.json"
+      },
+      {
+        "numPassedTests": 832,
+        "numFailedTests": 0,
+        "numPendingTests": 2,
+        "numTotalTests": 834,
+        "file": "regression-postgresql.json"
+      }
+    ],
+    "iway": {
+      "passed": 807,
+      "failed": 0,
+      "skipped": 0
+    },
+    "browser_ci": {
+      "status": "LOCAL_PASS",
+      "complete": true,
+      "views": 18,
+      "names": [
+        "onboarding-monitoring",
+        "onboarding",
+        "integrations",
+        "workforce",
+        "billing",
+        "support",
+        "settings",
+        "passports",
+        "posture",
+        "overview",
+        "registry",
+        "policies",
+        "approvals",
+        "activity",
+        "incidents",
+        "automations",
+        "audit",
+        "activity-invalid-cutoff"
+      ]
+    },
+    "hydrated_public_views": 4,
+    "sdk_migrations_lint_typecheck_build": "PASS",
+    "isolated_hydrated_desktop_mobile": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "deployment": {
+    "id": "dpl_3BGGZSRBgdjrD2Mt3uSmrX36DbeX",
+    "state": "READY",
+    "source": "2254da5afb23963766fa0d0cf52857a335abb77c",
+    "branch": "b01-consolidated",
+    "project": "prj_wtRlB7v3EWRLMU8cOazlZuaaBh1X",
+    "url": "cybergents-staging-q6jp5o805-eduradiusllc.vercel.app",
+    "alias": [
+      "cybergents-staging-git-b01-consolidated-eduradiusllc.vercel.app"
+    ],
+    "ready": 1797783181489,
+    "createdAt": 1797783102639,
+    "target": null,
+    "created_utc": "2026-12-20T16:11:42.639Z",
+    "ready_utc": "2026-12-20T16:13:01.489Z",
+    "target_environment": "protected Preview",
+    "project_name": "cybergents-staging",
+    "eight_branch_scoped_environment_bindings": true,
+    "anonymous_health": [
+      {
+        "host": "cybergents-staging-q6jp5o805-eduradiusllc.vercel.app",
+        "path": "/api/health",
+        "method": "HEAD",
+        "http": 302,
+        "redirect_host": "vercel.com",
+        "request_id": "cle1::ltdt5-1797783208969-11ded24e9cfb",
+        "utc": "2026-12-20T16:13:28.4577363Z"
+      },
+      {
+        "host": "cybergents-staging-git-b01-consolidated-eduradiusllc.vercel.app",
+        "path": "/api/health",
+        "method": "HEAD",
+        "http": 302,
+        "redirect_host": "vercel.com",
+        "request_id": "cle1::86ldv-1797783209461-589e92481f40",
+        "utc": "2026-12-20T16:13:28.7490561Z"
+      }
+    ],
+    "application_health_authenticated": "BLOCKED pending authorized access through Vercel protection"
+  },
+  "migration": {
+    "version": "20261219170004",
+    "new_total": 66,
+    "sha256": "f6c4e8f119df1e605909304673bd5b4e0987f6a4505ae0d2423cacea3be4d2d9",
+    "receipt_file": "b70-hosted-runtime-migration.json",
+    "rehearsal_file": "b70-runtime-migration-rehearsal.json",
+    "submission_count": 1,
+    "state": "independently matched exact 66-version schema after commit"
+  },
+  "authenticated_backend_entry_checks": {
+    "modules_passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "domains_mapped": 9,
+    "projection_requests_passed": 6,
+    "projection_assertions_passed": 7,
+    "module_and_projection_provider_request_ids": 38,
+    "start": "2026-12-20T16:13:46.642Z",
+    "end": "2026-12-20T16:13:59.048Z",
+    "logout_confirmed": true,
+    "scope": "Real Auth and PostgREST under a synthetic tenant. Whole-module UI, engine execution and lifecycle acceptance remain open.",
+    "evidence_file": "b70-hosted-module-reads.json",
+    "digest_match": {
+      "triggers": 126,
+      "routines": 360
+    }
+  },
+  "synthetic_registration": {
+    "scope": "Normal public registration RPC using an independently authenticated synthetic staging owner",
+    "http_status": [
+      200,
+      200
+    ],
+    "replay": [
+      false,
+      true
+    ],
+    "workspaces": 1,
+    "owners": 1,
+    "unpriced_trial_entitlements": 1,
+    "onboarding_runs": 1,
+    "onboarding_run_state": "running",
+    "provider_request_ids": 23,
+    "connectors": 0,
+    "billing_sequence": 0,
+    "local_session_signed_out": true,
+    "disposition": "Synthetic workspace retained for audit",
+    "evidence_file": "b61-owner-registration-replay.json"
+  },
+  "recovery_cleanup": {
+    "disposable_pg17_restore_stopped_utc": "2026-12-20T16:12:46Z",
+    "network": "none",
+    "published_ports": 0,
+    "storage": "tmpfs",
+    "encrypted_archive_retained": true
+  },
+  "post_release_database": {
+    "receipt_file": "b70-database-readback.json",
+    "observed_utc": "2026-12-20T16:16:02Z",
+    "catalogued_workflows": 17,
+    "active_definitions": 16,
+    "matching_bindings": 19,
+    "invalid_constraints": 0,
+    "invalid_indexes": 0,
+    "structural_checks_denied": 1000,
+    "sequence_checks_denied": 30,
+    "callback_checks_denied": 12,
+    "exposed_unprotected_table_role_pairs": 0,
+    "due_steps": 52,
+    "tenants_with_due_steps": 4,
+    "oldest_due_seconds": 138722.631,
+    "worker_tick_records": 0,
+    "claim_records": 0,
+    "leases": 0,
+    "database_cron_sql_successes_in_hour": 120,
+    "database_cron_sql_failures_in_hour": 0,
+    "database_bytes": 43742899,
+    "open_connections": 7,
+    "max_connections": 60
+  },
+  "receipt_scope": "The source SHA identifies the application on Preview. Each referenced receipt states whether the observation came from Vercel metadata, direct Auth/PostgREST, PostgreSQL, CI, local restoration or an independent reviewer.",
+  "assessment_time_utc": "2026-12-20T16:16:02Z"
+}

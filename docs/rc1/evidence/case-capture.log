@@ -1,0 +1,81 @@
+
+ RUN  v5.1.2 C:/Cdev/Cybergents TBD/cybergents
+
+stderr | tests/iway-enforcement.e2e.test.ts > W04/W10 actual local I-WAY enforcement (requires the independent checkout) > authenticates telemetry, holds for independent approvals, mutates once, persists a real receipt, and contains a subsequent threat
+controlled HTTP /api/v1/requests/REQ-103/outcome 503 {"error":"controlled delivery outage"}
+
+stderr | tests/iway-enforcement.e2e.test.ts > RC03 original case-level controlled local execution > T12 fails closed with a visible dependency issue when the actual authorization HTTP service is unavailable
+controlled HTTP /api/v1/decisions 503 {"error":"controlled authorization dependency unavailable"}
+
+stderr | tests/iway-enforcement.e2e.test.ts > RC03 original case-level controlled local execution > T21 rejects source-event conflicts and disallowed metadata without changing the durable observation
+controlled HTTP /api/v1/discovery/events 409 {"error":"discovery idempotency key reused with different content","code":"CONFLICT"}
+
+stderr | tests/iway-enforcement.e2e.test.ts > RC03 original case-level controlled local execution > T21 rejects source-event conflicts and disallowed metadata without changing the durable observation
+controlled HTTP /api/v1/discovery/events 422 {"error":"Invalid discovery event","issues":[{"code":"custom","path":["payload"],"message":"Raw credentials or oversized metadata are not accepted"}]}
+
+ ✓ tests/rc1-remaining-boundary-cases.e2e.test.ts (9 tests) 28154ms
+   ✓ RC03 remaining original boundary cases, actual local gateway/SQL/SQLite (9)
+     ✓ T18 inventories enabled alternative routes and blocks missing enforcement including an observation-only connector 4926ms
+     ✓ T26 executes both ordered revocation races and records the claim-wins operation as in flight 5953ms
+     ✓ T29 refuses task input requesting an out-of-scope recipient at the actual scoped adapter 1244ms
+     ✓ T31 rotates the supported connection-bound gateway credential and independently verifies new and old access 866ms
+     ✓ T33 evidences local containment while a controlled provider revocation dependency is unavailable 890ms
+     ✓ T34 restores an older actual I-WAY snapshot and rejects its previously issued opaque claim without lowering hold or trusted generation 3540ms
+     ✓ T35 blocks initial decisions, held resumes and every attempt issuer when actual incident authority is unavailable 2920ms
+     ✓ T36 reconciles a prior in-flight write, verifies replacement credential and authorizes fresh work without duplicating the old commit 2673ms
+     ✓ T37 blocks an actual consequential connector without mandatory acknowledged-isolation configuration and exposes manual fallback 1136ms
+stderr | tests/iway-enforcement.e2e.test.ts > RC03 original case-level controlled local execution > missing mandatory fencing configuration fails closed before final admission
+controlled HTTP /api/v1/requests/REQ-131/admit 503 {"error":"Mandatory downstream fencing is not configured for this connection","proceed":false}
+
+ ✓ tests/iway-enforcement.e2e.test.ts (15 tests) 28082ms
+   ✓ W04/W10 actual local I-WAY enforcement (requires the independent checkout) (4)
+     ✓ discovers an actual unregistered I-WAY workload through authenticated telemetry without granting it authority 373ms
+     ✓ enforces a second independent application's real SQLite mutation using the universal SDK 403ms
+     ✓ authenticates telemetry, holds for independent approvals, mutates once, persists a real receipt, and contains a subsequent threat 6767ms
+     ✓ cryptographically verifies an unknown external identity, denies missing authority, then enforces signed delegated execution in I-WAY 779ms
+   ✓ RC03 original case-level controlled local execution (11)
+     ✓ T05 refuses a known agent with a mismatched workload credential and leaves actual state unchanged 703ms
+     ✓ T07 requires new review for materially modified approved payload and refuses reuse of its old digest 766ms
+     ✓ T12 fails closed with a visible dependency issue when the actual authorization HTTP service is unavailable 1543ms
+     ✓ T13 reconciles a lost actual downstream HTTP response to one committed operation without re-execution 1284ms
+     ✓ T19 admits one concurrent duplicate logical operation at the exact assignment budget edge 2207ms
+     ✓ T21 rejects source-event conflicts and disallowed metadata without changing the durable observation 1283ms
+     ✓ T26/T32 rejects an issued claim when authenticated downstream fencing wins before final admission 2126ms
+     ✓ manual suspension fences a final-admitted operation before local consumption without automatic-quarantine opt-in 735ms
+     ✓ lost downstream acknowledgment leaves containment pending and recovers without another business execution 708ms
+     ✓ already committed operations reconcile after containment without duplicate execution 784ms
+     ✓ missing mandatory fencing configuration fails closed before final admission 652ms
+ ✓ tests/rc1-original-sql-cases.e2e.test.ts (4 tests) 9876ms
+   ✓ RC03 original SQL case-level controlled execution (4)
+     ✓ T03 creates and authorizes a bounded registered specialist child with traceable ownership and parent budget 1296ms
+     ✓ T10 refuses expired delegated review and duplicate originating authority without counting an eligible second approval 1385ms
+     ✓ T11 refuses wider child authority and excess combined sibling budget while preserving every ancestor ledger 1142ms
+     ✓ T27 distinguishes declined consent, rejected review and timed-out partial approval and denies every branch 1131ms
+stderr | tests/rc1-remaining-authority-cases.e2e.test.ts > RC03 remaining original authority cases > T20 probes separate waiting and stale reporting state in actual dashboard and history projections
+T20 original acceptance UNMET {"predicates":{"runStillWaiting":false,"originalObservationRetained":true,"dashboardShowsObservationAge":true,"separateReportingStaleState":false},"source":{"authenticated_observation":"2026-12-14 20:43:25.814-06","general_activity":"2026-12-14 20:43:26.221322-06"},"current":{"request_status":"on_hold","run_status":"queued"}}
+
+ ✓ tests/rc1-remaining-authority-cases.e2e.test.ts (9 tests) 10662ms
+   ✓ RC03 remaining original authority cases (9)
+     ✓ T01 links an activated deployment and assignment to the only scoped routine read 884ms
+     ✓ T02 waits for scoped consent and both distinct approvals before the matching disclosure 543ms
+     ✓ T06 refuses actual requesting-agent self approval after one of two reviews 654ms
+     ✓ T08 blocks queued work after withdrawal and separately settles an already committed in-flight disclosure 718ms
+     ✓ T09 refuses a different recipient and expired exact consent without any disclosure 317ms
+     ✓ T16 fences fresh concurrent work after suspension and records the connector acknowledgment and in-flight result 436ms
+     ✓ T14 withholds retry and leaves a visible unresolved case after an opaque committed write loses its return 371ms
+     ✓ T15 independently probes a reported success contradicted by permanent no-effect evidence 670ms
+     ✓ T20 probes separate waiting and stale reporting state in actual dashboard and history projections 1006ms
+ ✓ tests/rc1-remaining-observation-cases.e2e.test.ts (5 tests) 6970ms
+   ✓ RC03 remaining original observation cases (5)
+     ✓ T04 executes closure-before-step ingestion and both clocks, exposing the missing terminal-state projection 673ms
+     ✓ T17 queries a foreign workspace through actual UI route, API and export boundaries 460ms
+     ✓ T22 exercises read-only review and scoped exports with actual retained-history coverage boundaries 954ms
+     ✓ T23 recovers an observation-derived assessment projection after durable acceptance and worker interruption 688ms
+     ✓ T25 compares a labeled synthetic shadow dataset and independently verifies zero business writes 1049ms
+
+ Test Files  5 passed (5)
+      Tests  42 passed (42)
+   Start at  20:42:42
+   Duration  53.58s (tests 88%, import 11%, transform 1%)
+
+JSON report written to C:/Cdev/Cybergents TBD/cybergents/.verification/rc1-case-capture-postgresql.json

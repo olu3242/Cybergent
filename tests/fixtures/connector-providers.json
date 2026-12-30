@@ -1,0 +1,13 @@
+{
+  "classification": "Synthetic local provider response fixtures; no provider connection or customer evidence",
+  "microsoft365": {
+    "organization": {"value": [{"id": "tenant-fixture"}]},
+    "servicePrincipals": {"value": [{"id": "workload-fixture", "displayName": "Synthetic workload", "accountEnabled": true, "servicePrincipalType": "Application"}]}
+  },
+  "google_workspace": {
+    "customer": {"id": "tenant-fixture"},
+    "tokens": {"items": [{"userKey": "user-fixture", "clientId": "client-fixture", "displayText": "Synthetic application grant", "scopes": ["read-fixture"], "anonymous": false, "nativeApp": false}]}
+  },
+  "quickbooks": {"CompanyInfo": {"Id": "1", "CompanyName": "Synthetic company; discarded by adapter"}},
+  "salesforce": {"organization_id": "tenant-fixture", "user_id": "subject-fixture", "email": "discarded@example.invalid"}
+}

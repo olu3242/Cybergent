@@ -1,0 +1,221 @@
+
+> cybergents@0.2.0 test:pg
+> node scripts/verify-postgres.mjs
+
+backend PostgreSQL; isolated database cg_test_5ae88d47a5734c878f6515d864fe7fe4
+applied 20261204000659_core.sql
+applied 20261204001255_hardening.sql
+applied 20261204010307_admin_console.sql
+applied 20261204010413_admin_fk_indexes.sql
+applied 20261204013434_operational_reliability.sql
+applied 20261204013443_rate_bucket_pruning.sql
+applied 20261204030103_workflow_os.sql
+applied 20261204111848_gateway_resume.sql
+applied 20261214150000_discovery_lifecycle.sql
+applied 20261214152000_security_passport.sql
+applied 20261214153000_vertical1_passports.sql
+applied 20261214154000_external_handshake.sql
+applied 20261214160000_w01_passport_discovery.sql
+applied 20261214161000_handshake_hardening.sql
+applied 20261214162000_continuous_posture.sql
+applied 20261214163000_execution_grants.sql
+applied 20261214163100_mfa_future_rejection.sql
+applied 20261214163200_ingestion_rate_limits.sql
+applied 20261214165000_accountability_audits.sql
+applied 20261214165100_governed_workforce.sql
+applied 20261214165200_installation_commercial.sql
+applied 20261214165300_layered_authorization.sql
+applied 20261214165400_supply_chain_intelligence.sql
+applied 20261214170000_transaction_aggregation.sql
+applied 20261214171000_reported_receipts.sql
+applied 20261214172000_workflow_queue_fairness.sql
+applied 20261214173000_scoped_consent.sql
+applied 20261214174000_connection_bound_keys.sql
+applied 20261214175000_authenticated_telemetry_freshness.sql
+applied 20261214224341_originating_authority_binding.sql
+applied 20261214225536_provider_dependency_reassessment.sql
+applied 20261214225620_governed_assignments.sql
+applied 20261214230130_temporal_activity_views.sql
+applied 20261214232218_independent_finality_attestations.sql
+tenancy
+  ✓ member sees only own workspace
+  ✓ other tenant cannot read policies
+  ✓ anon has no table access
+  ✓ anon cannot read leads
+  ✓ slug 'demo' is reserved
+  ✓ anon cannot create workspaces
+  ✓ anon cannot read member security
+  ✓ direct table writes are refused, even for owners (admin functions only)
+  ✓ starter policy v1 active with 4 rules
+  ✓ active policy rules are immutable, even to the table owner
+discovery ingestion
+  ✓ authenticated discovery creates agent and security findings
+  ✓ duplicate discovery ingestion is replayed
+  ✓ discovery events are deduplicated
+  ✓ unmanaged and excessive-permission findings are recorded
+security passport
+  ✓ unreviewed organization remains OV-0
+  ✓ submitted organization evidence cannot assert verification
+  ✓ organization evidence cannot be self-approved
+  ✓ a distinct authorized reviewer can verify organizational evidence
+external handshake
+  ✓ replayed external credential and proof rejected atomically
+  ✓ verified external identity can carry explicit delegation
+  ✓ replay creates no duplicate identity or authority records
+decision → approval → outcome
+  ✓ users cannot record decisions directly
+  ✓ review_required is put on hold
+  ✓ idempotency key replays the same request
+  ✓ one notification per approver role
+  ✓ vote without fresh MFA is refused
+  ✓ AAL2 with a stale TOTP check is refused
+  ✓ vote for a different binding is refused
+  ✓ other tenant cannot vote
+  ✓ first approval keeps the hold (1 of 2)
+  ✓ same person cannot fill a second slot, even holding both roles
+  ✓ second independent approval approves
+  ✓ executing a different payload voids the request
+  ✓ unconfirmed outcome is recorded as unknown, never success
+  ✓ blocked protected request opens incident; local block ≠ provider revocation
+  ✓ a confirmed outcome is recorded after two approvals
+  ✓ request evidence links the decision, two distinct approvals, and outcome receipt
+evidence integrity
+  ✓ evidence rows form a hash chain
+  ✓ evidence is append-only
+  ✓ events are append-only
+  ✓ other tenant cannot read evidence
+  ✓ member security lists MFA readiness
+
+All database checks passed.
+{"namedDatabaseChecks":42,"backend":"PostgreSQL"}
+
+ RUN  v5.1.2 C:/Cdev/Cybergents TBD/cybergents
+
+ ✓ tests/scoped-consent.e2e.test.ts (8 tests) 5173ms
+   ✓ R03 explicit applicability and purpose/recipient/data/subject-bound consent (8)
+     ✓ a valid subject decision enables only its exact purpose, recipient and data scope at final admission 560ms
+     ✓ representatives need independent explicit subject authority and revocation invalidates their consent 491ms
+     ✓ isolates subject records and rejects cross-tenant withdrawal 423ms
+ ✓ tests/audit-package.test.ts (8 tests) 6895ms
+   ✓ signed accountability packages (4)
+     ✓ verifies through the standalone public-key CLI and rejects a modified exported file 464ms
+   ✓ audit sharing, access and legal-hold database controls (4)
+     ✓ permits only owner-created redacted shares; rejects cross-tenant reports and expiry escalation 1413ms
+     ✓ audits access and rejects expired and revoked bearer shares 614ms
+     ✓ preserves immutable evidence and confines legal holds to the tenant owner 378ms
+stderr | tests/iway-enforcement.e2e.test.ts > W04/W10 actual local I-WAY enforcement (requires the independent checkout) > authenticates telemetry, holds for independent approvals, mutates once, persists a real receipt, and contains a subsequent threat
+controlled HTTP /api/v1/requests/REQ-103/outcome 503 {"error":"controlled delivery outage"}
+
+ ✓ tests/iway-enforcement.e2e.test.ts (4 tests) 10227ms
+   ✓ W04/W10 actual local I-WAY enforcement (requires the independent checkout) (4)
+     ✓ authenticates telemetry, holds for independent approvals, mutates once, persists a real receipt, and contains a subsequent threat 414ms
+     ✓ cryptographically verifies an unknown external identity, denies missing authority, then enforces signed delegated execution in I-WAY 305ms
+ ✓ tests/workflow.e2e.test.ts (20 tests) 12212ms
+   ✓ 1 · owner configures the workflow through the console (4)
+     ✓ registers an internal agent, its credential and a narrow, expiring delegation 386ms
+     ✓ drafts, edits and publishes policy v2 with a *.export two-person review 867ms
+   ✓ 2-4 · gateway submits, two independent reviewers approve, gateway reports, evidence links it all (4)
+     ✓ puts the synthetic invoice export on hold under the active policy version 1024ms
+     ✓ refuses votes without fresh MFA, keeps the hold after one, and blocks the same person from a second slot 691ms
+   ✓ gateway resume (3)
+     ✓ resumes automatically after two approvals and reconciles an uncertain outcome without executing again 1550ms
+     ✓ refuses dispatch after the original approval deadline or a loss of enforcement 372ms
+   ✓ 5 · negative cases (9)
+     ✓ denies admin actions to roles without that permission 664ms
+     ✓ marks monitor-only coverage as advisory and never proceeds 639ms
+     ✓ refuses decisions on a disabled connection while keeping its history 369ms
+     ✓ serializes conflicting policy publications 448ms
+ ✓ tests/security-operations.e2e.test.ts (7 tests) 6203ms
+   ✓ W03/W05 integrated security operations on PostgreSQL migrations (7)
+     ✓ rejects unauthorized, cross-tenant, stale-MFA and future-MFA containment policy changes 353ms
+     ✓ recovers interrupted assessment leases without duplicating assessment history 469ms
+ ✓ tests/reliability.test.ts (9 tests) 3862ms
+ ✓ tests/governed-assignments.e2e.test.ts (9 tests) 13903ms
+   ✓ R02/R06 governed assignments, immutable revisions and ancestor hard budgets (9)
+     ✓ requires the named accountable owner's fresh authorization and isolates assignment data 419ms
+     ✓ material revision invalidates old actions and preserves spending across stable assignment revisions 601ms
+     ✓ children cannot expand scope, destination, lifetime, delegation depth or hard limits, and cannot create cycles 728ms
+     ✓ consumes cumulative financial and record budgets across siblings and every ancestor atomically 432ms
+     ✓ unknown/in-flight outcomes retain budget until independent final no-effect proof and cannot close a run 2230ms
+     ✓ bounds issued grants by ancestor deadlines and preserves parent lifecycle generations 755ms
+     ✓ rejects known reusable credentials before direct RPC persistence and append-only audit 1028ms
+     ✓ admits only the parent action budget across eight independent PostgreSQL claims 2397ms
+ ✓ tests/performance.e2e.test.ts (3 tests) 3226ms
+ ✓ tests/layered-authorization.e2e.test.ts (8 tests) 8001ms
+   ✓ W04 layered and emergency authorization through the existing vote and execution engines (8)
+     ✓ enforces named sequential three-person review and issues only one actual fresh execution claim 557ms
+     ✓ a different originating principal cannot borrow an earlier exact-transaction approval 506ms
+     ✓ material restriction changes and credential replacement require a fresh request even when transaction parameters match 1264ms
+     ✓ emergency review cannot override denial and requires documented necessity, independent reviewers, exact scope and fresh MFA 1016ms
+ ✓ tests/transaction-aggregation.e2e.test.ts (9 tests) 5996ms
+   ✓ W04 cumulative transaction admission (synthetic PostgreSQL records) (9)
+     ✓ aggregates different agents representing the same principal and rechecks already-reserved actions before a claim 310ms
+     ✓ serializes cumulative action reservations across eight independent PostgreSQL sessions 1792ms
+ ✓ tests/supply-chain.e2e.test.ts (6 tests) 6288ms
+   ✓ W03 supply-chain evidence changes protected-action eligibility (6)
+     ✓ rejects unauthorized sources and deduplicates authenticated inventory events 629ms
+ ✓ tests/reconciled-golden.e2e.test.ts (2 tests) 6722ms
+   ✓ reconciled golden scenarios with meaningful joined workflows (2)
+     ✓ GS21 propagates attributed provider compromise only to explicit current dependencies in the same tenant/source and handles expiry/revocation 919ms
+     ✓ GS24 lets two tenant owners establish distinct bounded issuer/organization records without shared data or expanded delegated authority 724ms
+ ✓ tests/escalation.e2e.test.ts (13 tests) 7757ms
+   ✓ policy escalation settings (2)
+     ✓ rejects escalation on non-review rules and inconsistent timings 812ms
+     ✓ publishes escalation as part of the versioned, digested policy 521ms
+ ✓ tests/workforce.e2e.test.ts (4 tests) 7460ms
+   ✓ W07 governed specialist database workflow (deterministic fallback) (4)
+     ✓ refuses unauthorized role and cross-tenant evidence requests 323ms
+     ✓ executes a durable evidence-attributed fallback and preserves the original forensic evidence 752ms
+     ✓ revoked specialist lifecycle fences queued work and prevents authority restoration under retired identities 528ms
+ ✓ tests/passport-discovery.test.ts (7 tests) 7251ms
+   ✓ W01 real migration controls in PGlite (synthetic records) (4)
+     ✓ rejects cross-tenant source selection and finding changes without remediation evidence 355ms
+     ✓ requires DNS control and independent organizational evidence; OV-3 remains unavailable 1575ms
+ ✓ tests/connection-scope.e2e.test.ts (6 tests) 8533ms
+   ✓ W08/W09 immutable connection-bound gateway authority (6)
+     ✓ requires a valid tenant binding and keeps broad compatibility explicit 313ms
+     ✓ rechecks connection scope in recording, discovery, claim and readiness database functions 479ms
+     ✓ does not confuse fresh attempted decisions or another source's telemetry with fresh bound-source discovery 517ms
+ ✓ tests/handshake-route.e2e.test.ts (4 tests) 7157ms
+ ✓ tests/handshake-db.e2e.test.ts (6 tests) 7987ms
+   ✓ W02 tenant, replay and delegated-authority database boundaries (6)
+     ✓ limits issuer administration to a tenant owner or security administrator 479ms
+     ✓ keeps identity separate from delegated authority and requires proof of possession 341ms
+     ✓ reserves replay identifiers atomically without duplicate credentials or identities 476ms
+     ✓ rejects issuer scope expansion and recursively revokes child authority 466ms
+ ✓ tests/handshake.test.ts (7 tests) 100ms
+ ✓ tests/integration-adapter.test.ts (10 tests) 114ms
+ ✓ tests/engine.test.ts (18 tests) 74ms
+ ✓ tests/commercial.e2e.test.ts (8 tests) 6517ms
+   ✓ W08 service entitlements, installation and safe transitions (local fixtures) (8)
+     ✓ enforces tenant isolation and permits no direct customer subscription changes 312ms
+     ✓ requires current owner authorization before a signed-provider fixture can activate paid entitlements 477ms
+     ✓ grants managed service reviewers explicit tenant-limited roles and requires fresh MFA 396ms
+     ✓ preserves protection through payment failure and requires fresh MFA for offboarding 602ms
+ ✓ tests/metadata-security.test.ts (2 tests) 84ms
+ ✓ tests/temporal-activity.e2e.test.ts (3 tests) 4780ms
+ ✓ tests/installation-billing.test.ts (4 tests) 217ms
+ ✓ tests/governance-ingress.test.ts (3 tests) 70ms
+ ✓ tests/workforce.test.ts (5 tests) 25ms
+ ✓ tests/workflow-fairness.e2e.test.ts (6 tests) 6657ms
+   ✓ W09 fair, prioritized durable workflow admission (6)
+     ✓ preserves SKIP LOCKED fencing across independent concurrent PostgreSQL workers 332ms
+ ✓ tests/handshake-fetch.test.ts (6 tests) 32ms
+ ✓ tests/approval-freshness.test.ts (5 tests) 14ms
+ ✓ tests/personas.test.ts (1 test) 11ms
+ ✓ tests/supply-chain.test.ts (4 tests) 26ms
+ ✓ tests/audit-classifications.test.ts (1 test) 6ms
+ ✓ tests/postgres-concurrency.test.ts (2 tests) 7143ms
+   ✓ real PostgreSQL concurrent replay (2)
+     ✓ commits exactly one credential across eight independent database sessions 3497ms
+     ✓ issues exactly one protected execution grant across eight independent sessions 3642ms
+
+ Test Files  34 passed (34)
+      Tests  218 passed (218)
+   Start at  17:42:47
+   Duration  55.71s (tests 89%, import 10%, transform 1%)
+
+    Isolate  34 workers spawned · ~547ms startup each (spawn + environment, per file)
+             at least ~4.10s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Cdev/Cybergents TBD/cybergents/.verification/regression-postgresql.json

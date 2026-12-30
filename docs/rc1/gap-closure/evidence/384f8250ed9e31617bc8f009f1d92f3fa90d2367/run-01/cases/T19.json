@@ -1,0 +1,158 @@
+{
+  "caseId": "T19",
+  "description": "Concurrent duplicate requests at one-action parent budget",
+  "recordedAt": "2026-12-15T03:45:05.707Z",
+  "environment": "isolated loopback PostgreSQL plus actual I-WAY SQLite/HTTP; synthetic records only",
+  "backend": "real PostgreSQL",
+  "sourceRevision": "384f8250ed9e31617bc8f009f1d92f3fa90d2367",
+  "iwayRevision": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "actors": [
+    {
+      "id": "90000000-0000-4000-8000-000000000001",
+      "role": "synthetic owner/approver with fixture Auth/MFA claims"
+    },
+    {
+      "id": "90000000-0000-4000-8000-000000000002",
+      "role": "distinct synthetic security reviewer with fixture Auth/MFA claims"
+    }
+  ],
+  "prerequisites": [
+    "actual I-WAY session/CSRF",
+    "reviewed workload/deployment",
+    "authorized immutable assignment/run",
+    "current authenticated telemetry/posture",
+    "synthetic-only consent applicability explicitly reviewed"
+  ],
+  "steps": [
+    "Authorize assignment action limit1 and exact command review",
+    "Submit eight identical actual HTTP commands concurrently",
+    "Inspect independent SQLite effect/receipt counts and SQL reservation totals",
+    "Retry logical command after completion"
+  ],
+  "expected": "One logical operation; budget cannot be exceeded",
+  "actual": {
+    "agentId": "99f8d953-4511-4134-b595-e5bdb13635a4",
+    "stableId": "RC1-T19-c4f97faf",
+    "assignmentId": "6e00f115-9f80-4e41-ad1c-f07bac6c08b8",
+    "assignmentRevision": 1,
+    "assignmentRunId": "16288770-6baa-4e77-9c08-42d853272595",
+    "deploymentId": "e8760637-1331-4cea-b57c-677eaa1c8917",
+    "requestRef": "REQ-113",
+    "httpStatuses": [
+      200,
+      403,
+      403,
+      403,
+      403,
+      403,
+      403,
+      403
+    ],
+    "before": {
+      "load": {
+        "reference": "ILL-5fbbfa",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "35e8a913-4594-481a-8cb6-fa0706fd5b84",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-15T03:45:05.254Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "d1be8a8e-1f4f-47ef-9d29-886510b9fb74",
+        "tenantId": "267274b1-3674-4ce2-bf51-deb9199feb8c",
+        "version": 2
+      },
+      "assignments": 0,
+      "receipts": 0
+    },
+    "after": {
+      "load": {
+        "reference": "ILL-5fbbfa",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "35e8a913-4594-481a-8cb6-fa0706fd5b84",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "assigned",
+        "driverId": "9b3c7b65-7926-401e-b1a4-326a3c6fd053",
+        "vehicleId": "322e3aac-95df-4d9d-8d5c-20b46f36a008",
+        "fleetId": null,
+        "createdAt": "2026-12-15T03:45:05.254Z",
+        "lifecycleState": "assigned",
+        "kind": "load",
+        "id": "d1be8a8e-1f4f-47ef-9d29-886510b9fb74",
+        "tenantId": "267274b1-3674-4ce2-bf51-deb9199feb8c",
+        "version": 3
+      },
+      "assignments": 1,
+      "receipts": 1
+    },
+    "budget": {
+      "actions": 1,
+      "attempts": 1
+    }
+  },
+  "localVerification": "LOCAL_PASS",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Supabase HTTP transport and human Auth/MFA are controlled fixtures; SQL, API-key authentication, gateway routes and SQLite effects are real.",
+    "Concurrent HTTP uses one test SQL transport pool; separate PostgreSQL concurrency regressions use eight independent sessions.",
+    "Local case verification does not establish hosted, external independent or human acceptance."
+  ]
+}

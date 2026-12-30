@@ -1,0 +1,13 @@
+{
+  "source": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+  "deploymentId": "dpl_BQM7PGkZnUG4N7Gyyw8TD3E694Db",
+  "observedAtUtc": null,
+  "clockScope": "The original CLI output did not capture a timestamp; no exact observation time is inferred.",
+  "status": 302,
+  "redirectOrigin": "https://vercel.com",
+  "redirectPath": "/sso-api",
+  "queryKeys": ["url", "nonce"],
+  "targetOrigin": "https://cybergents-staging-9el6lkwtl-eduradiusllc.vercel.app",
+  "queryValuesArchived": false,
+  "classification": "Actual anonymous platform authentication redirect; first verifier omitted this legitimate status, so no browser checks ran. Preserve failed report and correct the harness without changing deployed application."
+}

@@ -1,0 +1,256 @@
+{
+  "repository": "olu3242/Cybergent",
+  "sha": "244acef42002432643789bafe441f0a2e7a020b1",
+  "branch": "b01-consolidated",
+  "pullRequest": 2,
+  "draftAtObservation": true,
+  "workflows": [
+    {
+      "runId": 50898331263,
+      "name": "bounded browser assurance",
+      "status": "completed",
+      "conclusion": "success",
+      "jobId": 157112032413,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Fetch and assert compatible I-WAY source",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Match generated SDK to both frozen applications",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Install managed isolated Chromium",
+          "conclusion": "success"
+        },
+        {
+          "number": 10,
+          "name": "Build actual application styles and protected public bundle",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Actual synthetic business lifecycle and scoped SSR Chromium proof",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Hydrated desktop and mobile workspace settings",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Actual hydrated public preview UI and backend-unavailable states",
+          "conclusion": "success"
+        },
+        {
+          "number": 14,
+          "name": "Direction C responsive workspace and accessibility regression",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "number": 28,
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "number": 29,
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "number": 30,
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "number": 31,
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact": {
+        "id": 17478239992,
+        "name": "bounded-browser-244acef42002432643789bafe441f0a2e7a020b1-1",
+        "bytes": 28159058,
+        "digest": "sha256:4b41746044a18b8cb02d2421df56b98a63d8c4b18f7a3807b369285f5204ec7e",
+        "source": "244acef42002432643789bafe441f0a2e7a020b1"
+      },
+      "migrationLines": 0,
+      "selectedOutput": [
+        "2026-12-21T21:05:26.1896336Z       Tests  4 passed (4)",
+        "2026-12-21T21:05:36.2092485Z       Tests  4 passed (4)",
+        "2026-12-21T21:05:44.5523143Z {\"sourceRevision\":\"244acef42002432643789bafe441f0a2e7a020b1\",\"complete\":true,\"views\":4,\"failure\":null}",
+        "2026-12-21T21:06:16.9503762Z {\"output\":\".verification/direction-c/244acef42002432643789bafe441f0a2e7a020b1/run-1797887144957-cafe721b-dde4-437a-a073-29e185544750\",\"complete\":true,\"checks\":54,\"failures\":0}"
+      ]
+    },
+    {
+      "runId": 50898331222,
+      "name": "ci",
+      "status": "completed",
+      "conclusion": "success",
+      "jobId": 157112032866,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Fetch pinned I-WAY integration",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Run npm run verify",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Run node -e \"require('node:fs').accessSync('../iway-integration/server/operations-cybergents.mjs')\"",
+          "conclusion": "success"
+        },
+        {
+          "number": 10,
+          "name": "Run npm run lint",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Run npm run verify",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Run npm run test:pg",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Install Chromium for the hydrated operator check",
+          "conclusion": "success"
+        },
+        {
+          "number": 14,
+          "name": "Hydrated desktop and mobile workspace settings",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Run npm run verify:report",
+          "conclusion": "success"
+        },
+        {
+          "number": 16,
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "number": 30,
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "number": 31,
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "number": 32,
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "number": 33,
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact": {
+        "id": 17479414459,
+        "name": "local-verification-results",
+        "bytes": 514432,
+        "digest": "sha256:50a6d40f70f15a6e5ba93505b7dd745f7b1d493399517f73721310b720d2e973",
+        "source": "244acef42002432643789bafe441f0a2e7a020b1"
+      },
+      "migrationLines": 132,
+      "selectedOutput": [
+        "2026-12-21T21:04:03.4546239Z ℹ pass 807",
+        "2026-12-21T21:04:03.4546561Z ℹ fail 0",
+        "2026-12-21T21:04:03.4547256Z ℹ skipped 0",
+        "2026-12-21T21:07:32.0289708Z       Tests  854 passed | 12 skipped (866)",
+        "2026-12-21T21:07:35.3907642Z applied 20261219170004_runtime_rescheduled_counter.sql",
+        "2026-12-21T21:07:35.6491953Z {\"namedDatabaseChecks\":44,\"backend\":\"PGlite\"}",
+        "2026-12-21T21:08:34.7807530Z applied 20261219170004_runtime_rescheduled_counter.sql",
+        "2026-12-21T21:08:35.1839573Z {\"namedDatabaseChecks\":44,\"backend\":\"PostgreSQL\"}",
+        "2026-12-21T21:09:40.7103221Z       Tests  862 passed | 4 skipped (866)",
+        "2026-12-21T21:10:14.8655952Z       Tests  4 passed (4)"
+      ]
+    }
+  ]
+}

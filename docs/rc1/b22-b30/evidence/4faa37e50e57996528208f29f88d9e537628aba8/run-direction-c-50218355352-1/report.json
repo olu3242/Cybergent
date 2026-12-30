@@ -1,0 +1,577 @@
+{
+  "sourceRevision": "4faa37e50e57996528208f29f88d9e537628aba8",
+  "sourceDirty": false,
+  "startedAt": "2026-12-18T03:39:17.295Z",
+  "mode": "protected_preview",
+  "checks": [
+    {
+      "path": "/",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(11, 26, 49)",
+      "violations": []
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(11, 26, 49)",
+      "violations": []
+    },
+    {
+      "path": "/login",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/login",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/onboarding",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/onboarding",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/onboarding/invitation",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/onboarding/invitation",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/direction-c-missing",
+      "width": 1440,
+      "status": 404,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/direction-c-missing",
+      "width": 390,
+      "status": 404,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/overview",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/overview",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/setup",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/setup",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/agents",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/agents",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/verification",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/verification",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/passports",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/passports",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/posture",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/posture",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/policies",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/policies",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/approvals",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/approvals",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/automations",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/automations",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/workforce",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/workforce",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/activity",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/activity",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/incidents",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/incidents",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/notifications",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/notifications",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/evidence",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/evidence",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/integrations",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/integrations",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/keys",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/keys",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/people",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/people",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/billing",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/billing",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/support",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/support",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/settings",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/settings",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/agents/AGT-104",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/agents/AGT-104",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/approvals/REQ-104",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    },
+    {
+      "path": "/w/demo/approvals/REQ-104",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "background": "rgb(243, 247, 252)",
+      "heading": "rgb(10, 20, 38)",
+      "violations": []
+    }
+  ],
+  "complete": true,
+  "failures": [],
+  "limitations": [
+    "Demo persona appearance does not grant server permissions; actual role boundaries are tested separately.",
+    "Automated axe and keyboard checks do not establish complete human accessibility acceptance, real Auth/MFA or hosted backend operation."
+  ],
+  "outputDirectory": ".verification/direction-c/4faa37e50e57996528208f29f88d9e537628aba8/run-1797565157295-711c8a50-ef70-49e1-b614-314bce01007d",
+  "buildProvenance": {
+    "receipt": ".verification/direction-c/builds/build-50218355352-1.json",
+    "receiptSha256": "1c65f939851843fb5f5ad7a8e515407012dcd5af7445d2fdeb58c13af1df1c39",
+    "buildId": "j5ubCviEPBDqphRiZx2Fv",
+    "buildDigest": "da551066d50c70b332d9d819fd555a0487cd64faf88e7989473db0d9146c8805",
+    "sourceInputDigest": "798de2fe6cd95bcffe491b246c7e9d5d728a39b6a57d481f32badc8f9d9f495f",
+    "assurance": "Successful build wrapper and current byte hashes; not independent bundle or hosted attestation"
+  },
+  "startup": {
+    "ownedNextPid": 5220,
+    "ownReadyOutput": true,
+    "loopbackPort": 46607,
+    "healthObserved": true
+  },
+  "personas": [
+    {
+      "key": "platform-admin",
+      "appearanceObserved": true,
+      "authorityGranted": false
+    },
+    {
+      "key": "owner",
+      "appearanceObserved": true,
+      "authorityGranted": false
+    },
+    {
+      "key": "security-admin",
+      "appearanceObserved": true,
+      "authorityGranted": false
+    },
+    {
+      "key": "analyst",
+      "appearanceObserved": true,
+      "authorityGranted": false
+    },
+    {
+      "key": "approver",
+      "appearanceObserved": true,
+      "authorityGranted": false
+    },
+    {
+      "key": "integration-admin",
+      "appearanceObserved": true,
+      "authorityGranted": false
+    },
+    {
+      "key": "auditor",
+      "appearanceObserved": true,
+      "authorityGranted": false
+    },
+    {
+      "key": "external-owner",
+      "appearanceObserved": true,
+      "authorityGranted": false
+    }
+  ],
+  "keyboard": {
+    "nativeSelectorChanged": true,
+    "tabMovedFocus": true
+  },
+  "personaAppearance": true,
+  "cleanup": {
+    "ownedBrowserPid": 5236,
+    "ownedBrowserExitObserved": true,
+    "browserExit": {
+      "code": 0,
+      "signal": null
+    },
+    "ownedNextPid": 5220,
+    "ownedNextExitObserved": true,
+    "nextExit": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  "completedAt": "2026-12-18T03:39:50.672Z"
+}

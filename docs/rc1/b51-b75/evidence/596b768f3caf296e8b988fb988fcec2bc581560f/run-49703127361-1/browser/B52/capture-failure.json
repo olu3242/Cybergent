@@ -1,0 +1,19 @@
+{
+  "status": "FAILED",
+  "page": "activity-invalid-cutoff",
+  "phase": "mobile accessibility",
+  "recordedAt": "2026-12-16T02:39:42.238Z",
+  "reason": "Operational browser checks failed for 1/18 views: automations",
+  "accessibilityFailure": null,
+  "attemptedViews": 18,
+  "totalViews": 18,
+  "failedViews": [
+    {
+      "name": "automations",
+      "phase": "mobile layout",
+      "reason": "Operational workspace has horizontal mobile overflow",
+      "artifact": "automations-capture-failure.json"
+    }
+  ],
+  "completedPackage": false
+}

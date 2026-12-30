@@ -1,0 +1,12 @@
+{
+  "name": "test:pg",
+  "command": "npm run test:pg",
+  "cybergentsSha": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+  "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "startedAt": "2026-12-16T02:50:09.2488977Z",
+  "finishedAt": "2026-12-16T02:57:12.4290140Z",
+  "exitCode": 0,
+  "maxWorkers": 1,
+  "log": ".verification/b51-b75/e14e50c9925e95936a37967dd20f9fa81c3d8acf-run-01/postgres.log",
+  "backend": "PostgreSQL18 loopback55439"
+}

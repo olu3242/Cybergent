@@ -1,0 +1,16 @@
+2026-12-15T04:33:29.6815439Z HEAD is now at aa522e8 Merge e5e46ecbd239a9e6c14eda6f25802e31aca24a4f into a6ca14f7730633bbfa665bd15ae6e5d19c6eea2c
+2026-12-15T04:33:29.7124898Z git -C iway-integration fetch --depth=1 https://github.com/olu3242/I-WAY.git 92a93a6c03c53384b2cdce429be16c1decacbcc3
+2026-12-15T04:33:29.7126079Z test "$(git -C iway-integration rev-parse HEAD)" = "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+2026-12-15T04:33:30.4966409Z  * branch            92a93a6c03c53384b2cdce429be16c1decacbcc3 -> FETCH_HEAD
+2026-12-15T04:33:30.5576550Z HEAD is now at 92a93a6 fix: fence governed executions with final admission
+2026-12-15T04:34:33.3842842Z ℹ tests 801
+2026-12-15T04:34:33.3843321Z ℹ pass 801
+2026-12-15T04:36:18.7504407Z  Test Files  48 passed | 1 skipped (49)
+2026-12-15T04:36:18.7507845Z       Tests  315 passed | 5 skipped (320)
+2026-12-15T04:36:21.9136078Z {"namedDatabaseChecks":42,"backend":"PGlite"}
+2026-12-15T04:37:14.7231199Z {"namedDatabaseChecks":42,"backend":"PostgreSQL"}
+2026-12-15T04:37:42.2939968Z  Test Files  49 passed (49)
+2026-12-15T04:37:42.2946620Z       Tests  320 passed (320)
+2026-12-15T04:37:42.6879854Z With the provided path, there will be 5 files uploaded
+2026-12-15T04:37:43.4593761Z SHA256 digest of uploaded artifact zip is 1b32a21043b570b18ef9f5d56cc4d5d6d80b2ab0c060112b960fe23fb8b86505
+2026-12-15T04:37:43.8559537Z Artifact local-verification-results has been successfully uploaded! Final size is 42253 bytes. Artifact ID is 16843343659

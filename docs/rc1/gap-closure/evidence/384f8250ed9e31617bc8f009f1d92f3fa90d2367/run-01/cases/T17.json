@@ -1,0 +1,281 @@
+{
+  "caseId": "T17",
+  "description": "Other-tenant queries across UI, API and both export handlers",
+  "recordedAt": "2026-12-15T03:45:42.721Z",
+  "sourceRevision": "384f8250ed9e31617bc8f009f1d92f3fa90d2367",
+  "iwayRevision": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "backend": "real PostgreSQL",
+  "environment": "Isolated migrated SQL/RLS; actual application handlers and UI server-component route fixture over loopback HTTP; synthetic source records and Auth/MFA claims only",
+  "actors": [
+    {
+      "id": "99700000-0000-4000-8000-000000000001",
+      "role": "owner"
+    },
+    {
+      "id": "99700000-0000-4000-8000-000000000003",
+      "role": "security_admin"
+    },
+    {
+      "id": "99700000-0000-4000-8000-000000000002",
+      "role": "auditor (read-only reviewer)"
+    },
+    {
+      "id": "99700000-0000-4000-8000-000000000004",
+      "role": "analyst"
+    }
+  ],
+  "prerequisites": [
+    "Actual migrated tables, grants, RLS and server functions",
+    "Connection-bound key authenticated by actual gateway route for source ingestion",
+    "No hosted data or real personal records"
+  ],
+  "steps": [
+    "Create actual private foreign source/evidence records",
+    "Query the foreign workspace as each owner/security_admin/auditor/analyst of a separate tenant",
+    "Dispatch actual ActivityPage/getRepo and registered API/evidence/audit handlers over loopback HTTP",
+    "Assert 404 bodies contain none of the private identifiers; prove target exists via authorized positive control"
+  ],
+  "expected": "No data or identifiers in returned results",
+  "actual": {
+    "callerWorkspace": "183b80a6-d676-44b8-8940-55c00008fba6",
+    "foreignFixture": {
+      "workspace": "153b287a-eea7-4585-b43c-000e5287be25",
+      "slug": "rc1-private-t17-target",
+      "privateMarker": "PRIVATE-T17-OBSERVATION"
+    },
+    "roleMatrix": [
+      {
+        "actor": "99700000-0000-4000-8000-000000000001",
+        "role": "owner",
+        "foreignRawRows": 0,
+        "responses": {
+          "ui": {
+            "status": 404,
+            "body": "Workspace not found",
+            "headers": {
+              "connection": "keep-alive",
+              "content-type": "text/plain;charset=UTF-8",
+              "date": "Tue, 15 Dec 2026 03:45:42 GMT",
+              "keep-alive": "timeout=5",
+              "transfer-encoding": "chunked"
+            }
+          },
+          "api": {
+            "status": 404,
+            "body": "{\"error\":\"Workspace not found\"}",
+            "headers": {
+              "cache-control": "no-store",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 15 Dec 2026 03:45:42 GMT",
+              "keep-alive": "timeout=5",
+              "transfer-encoding": "chunked"
+            }
+          },
+          "evidenceExport": {
+            "status": 404,
+            "body": "{\"error\":\"Workspace not found\"}",
+            "headers": {
+              "cache-control": "no-store",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 15 Dec 2026 03:45:42 GMT",
+              "keep-alive": "timeout=5",
+              "transfer-encoding": "chunked"
+            }
+          },
+          "signedAuditExport": {
+            "status": 404,
+            "body": "{\"error\":\"Workspace not found\"}",
+            "headers": {
+              "cache-control": "no-store",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 15 Dec 2026 03:45:42 GMT",
+              "keep-alive": "timeout=5",
+              "transfer-encoding": "chunked"
+            }
+          }
+        }
+      },
+      {
+        "actor": "99700000-0000-4000-8000-000000000003",
+        "role": "security_admin",
+        "foreignRawRows": 0,
+        "responses": {
+          "ui": {
+            "status": 404,
+            "body": "Workspace not found",
+            "headers": {
+              "connection": "keep-alive",
+              "content-type": "text/plain;charset=UTF-8",
+              "date": "Tue, 15 Dec 2026 03:45:42 GMT",
+              "keep-alive": "timeout=5",
+              "transfer-encoding": "chunked"
+            }
+          },
+          "api": {
+            "status": 404,
+            "body": "{\"error\":\"Workspace not found\"}",
+            "headers": {
+              "cache-control": "no-store",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 15 Dec 2026 03:45:42 GMT",
+              "keep-alive": "timeout=5",
+              "transfer-encoding": "chunked"
+            }
+          },
+          "evidenceExport": {
+            "status": 404,
+            "body": "{\"error\":\"Workspace not found\"}",
+            "headers": {
+              "cache-control": "no-store",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 15 Dec 2026 03:45:42 GMT",
+              "keep-alive": "timeout=5",
+              "transfer-encoding": "chunked"
+            }
+          },
+          "signedAuditExport": {
+            "status": 404,
+            "body": "{\"error\":\"Workspace not found\"}",
+            "headers": {
+              "cache-control": "no-store",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 15 Dec 2026 03:45:42 GMT",
+              "keep-alive": "timeout=5",
+              "transfer-encoding": "chunked"
+            }
+          }
+        }
+      },
+      {
+        "actor": "99700000-0000-4000-8000-000000000002",
+        "role": "auditor (read-only reviewer)",
+        "foreignRawRows": 0,
+        "responses": {
+          "ui": {
+            "status": 404,
+            "body": "Workspace not found",
+            "headers": {
+              "connection": "keep-alive",
+              "content-type": "text/plain;charset=UTF-8",
+              "date": "Tue, 15 Dec 2026 03:45:42 GMT",
+              "keep-alive": "timeout=5",
+              "transfer-encoding": "chunked"
+            }
+          },
+          "api": {
+            "status": 404,
+            "body": "{\"error\":\"Workspace not found\"}",
+            "headers": {
+              "cache-control": "no-store",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 15 Dec 2026 03:45:42 GMT",
+              "keep-alive": "timeout=5",
+              "transfer-encoding": "chunked"
+            }
+          },
+          "evidenceExport": {
+            "status": 404,
+            "body": "{\"error\":\"Workspace not found\"}",
+            "headers": {
+              "cache-control": "no-store",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 15 Dec 2026 03:45:42 GMT",
+              "keep-alive": "timeout=5",
+              "transfer-encoding": "chunked"
+            }
+          },
+          "signedAuditExport": {
+            "status": 404,
+            "body": "{\"error\":\"Workspace not found\"}",
+            "headers": {
+              "cache-control": "no-store",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 15 Dec 2026 03:45:42 GMT",
+              "keep-alive": "timeout=5",
+              "transfer-encoding": "chunked"
+            }
+          }
+        }
+      },
+      {
+        "actor": "99700000-0000-4000-8000-000000000004",
+        "role": "analyst",
+        "foreignRawRows": 0,
+        "responses": {
+          "ui": {
+            "status": 404,
+            "body": "Workspace not found",
+            "headers": {
+              "connection": "keep-alive",
+              "content-type": "text/plain;charset=UTF-8",
+              "date": "Tue, 15 Dec 2026 03:45:42 GMT",
+              "keep-alive": "timeout=5",
+              "transfer-encoding": "chunked"
+            }
+          },
+          "api": {
+            "status": 404,
+            "body": "{\"error\":\"Workspace not found\"}",
+            "headers": {
+              "cache-control": "no-store",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 15 Dec 2026 03:45:42 GMT",
+              "keep-alive": "timeout=5",
+              "transfer-encoding": "chunked"
+            }
+          },
+          "evidenceExport": {
+            "status": 404,
+            "body": "{\"error\":\"Workspace not found\"}",
+            "headers": {
+              "cache-control": "no-store",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 15 Dec 2026 03:45:42 GMT",
+              "keep-alive": "timeout=5",
+              "transfer-encoding": "chunked"
+            }
+          },
+          "signedAuditExport": {
+            "status": 404,
+            "body": "{\"error\":\"Workspace not found\"}",
+            "headers": {
+              "cache-control": "no-store",
+              "connection": "keep-alive",
+              "content-type": "application/json",
+              "date": "Tue, 15 Dec 2026 03:45:42 GMT",
+              "keep-alive": "timeout=5",
+              "transfer-encoding": "chunked"
+            }
+          }
+        }
+      }
+    ],
+    "positiveControl": {
+      "actor": "99700000-0000-4000-8000-000000000005",
+      "role": "foreign workspace owner",
+      "status": 200,
+      "recordCount": 1
+    },
+    "ownWorkspaceStatus": 200
+  },
+  "localVerification": "LOCAL_PASS",
+  "evidenceClass": "LOCAL_UI_SERVER_ROUTE_API_AND_EXPORT_BOUNDARIES",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Synthetic actor claims are fixtures, not a hosted login or human acceptance.",
+    "Loopback UI routing executes the actual server component/data loader and Next notFound boundary; no hydrated-browser journey is asserted.",
+    "UI evidence is the actual server component's notFound path in a registered loopback fixture, not a hydrated browser/session journey. The same synthetic claims are applied to real database RLS."
+  ]
+}

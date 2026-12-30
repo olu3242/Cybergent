@@ -1,0 +1,5 @@
+
+> cybergents@0.2.0 verify:sdk
+> node scripts/build-connector-sdk.mjs --check --iway=../iway-integration
+
+Connector SDK matches its authoritative source.

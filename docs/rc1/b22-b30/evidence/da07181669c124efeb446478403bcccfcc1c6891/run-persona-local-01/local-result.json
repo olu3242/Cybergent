@@ -1,0 +1,68 @@
+{
+  "recordedAt": "2026-12-18T22:37:46.824Z",
+  "implementationCommit": "c66c997aa524dc7bd866a7a93c80a0bce8d63719",
+  "baseGitHead": "da07181669c124efeb446478403bcccfcc1c6891",
+  "sourceDirtyAtInvocation": true,
+  "sourceQualification": "Executed local source is bound by source-snapshot.json; source commit was created during the native invocation without changing tested file bytes. Documentation changed during verification. These are not clean exact-head invocations.",
+  "nodeVersion": "v24.16.0",
+  "postgresqlVersion": "18.3",
+  "default": {
+    "command": "npm run verify",
+    "exitCode": 0,
+    "passed": 781,
+    "failed": 0,
+    "skipped": 8,
+    "total": 789,
+    "success": true,
+    "files": 96,
+    "testsStartedAt": "2026-12-18T22:22:53.030Z",
+    "latestTestEndedAt": "2026-12-18T22:27:48.589Z",
+    "migrationCount": 57,
+    "namedDatabaseChecks": 42,
+    "sdk": "passed",
+    "typecheck": "passed",
+    "build": "passed"
+  },
+  "postgresql": {
+    "command": "npm run test:pg",
+    "exitCode": 0,
+    "CG_TEST_MAX_WORKERS": 2,
+    "target": "isolated loopback 127.0.0.1:55439/postgres",
+    "passed": 789,
+    "failed": 0,
+    "skipped": 0,
+    "total": 789,
+    "success": true,
+    "files": 96,
+    "testsStartedAt": "2026-12-18T22:30:01.823Z",
+    "latestTestEndedAt": "2026-12-18T22:36:33.798Z",
+    "migrationCount": 57,
+    "namedDatabaseChecks": 42
+  },
+  "lint": {
+    "command": "npm run lint",
+    "exitCode": 0
+  },
+  "scope": {
+    "newMembershipTests": 19,
+    "newRpcCases": 112,
+    "newReadCases": 33,
+    "newTotal": 164,
+    "existingConnectionPersonaCases": 8,
+    "completePersonaAcceptance": false,
+    "actualHumanAuthentication": false,
+    "hostedFamilyAcceptance": "0/20"
+  },
+  "preservedFailures": [
+    "Typecheck optional-row typing error before final correction",
+    "Focused RPC fixture failures: invalid support category and insufficient log-reader scope; final 112/112 passed",
+    "Concurrent PostgreSQL invocation: two recovery-test timeouts, then owned process tree stopped; incomplete invocation, not a pass. Full standalone 789/789 passed without changing assertions/timeouts."
+  ],
+  "release": {
+    "hostedBackend": "BLOCKED",
+    "T28": "NOT RUN",
+    "T32": "PARTIAL/UNACCEPTED",
+    "pilot": "NO-GO",
+    "production": "NO-GO"
+  }
+}

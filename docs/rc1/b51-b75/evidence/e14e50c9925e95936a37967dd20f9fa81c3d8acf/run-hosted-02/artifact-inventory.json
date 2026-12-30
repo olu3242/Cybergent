@@ -1,0 +1,92 @@
+{
+  "source": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "recordedAt": "2026-12-16T03:28:10.820Z",
+  "baseDirectory": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-hosted-02",
+  "classification": "PASSED actual protected deployment5views10scans; verifier67d vs deployede14 with strict runtime-byte equality; backenddisabled and human/independent acceptance not inferred",
+  "fileCount": 16,
+  "selfExcluded": true,
+  "hashEncoding": "Exact raw bytes; no normalization",
+  "artifacts": [
+    {
+      "file": "hosted-preview/demo-overview-mobile.png",
+      "bytes": 174971,
+      "sha256": "c86788df5225af2feffb9ab6937343604584a998febf901430509c65a05f9ec1"
+    },
+    {
+      "file": "hosted-preview/demo-overview.png",
+      "bytes": 253528,
+      "sha256": "c5871ca293ae61b209c752baa3754c8e4c0186874fe8d9647d2cbde945f48975"
+    },
+    {
+      "file": "hosted-preview/demo-overview.result.json",
+      "bytes": 1230,
+      "sha256": "59fa85ac0f8195d52377b0508e22a48ad8344170f517a89a7136fc6d3f0c1ac8"
+    },
+    {
+      "file": "hosted-preview/landing-mobile.png",
+      "bytes": 1365606,
+      "sha256": "67cfc061091ad671651cf8fb249b7f29c2cedae224dd07b8e214a58ffc1ee0ad"
+    },
+    {
+      "file": "hosted-preview/landing.png",
+      "bytes": 1515942,
+      "sha256": "a9095199fff4f9b1526fb5f1eb1c71c2f1c507f60123e63eec03bb52a53d30c8"
+    },
+    {
+      "file": "hosted-preview/landing.result.json",
+      "bytes": 1185,
+      "sha256": "cb687829ea6c9f2e0aaadddbd2739418c83359191183a4223a9fe393968988c7"
+    },
+    {
+      "file": "hosted-preview/not-found-mobile.png",
+      "bytes": 29155,
+      "sha256": "e007463d7c7fc7b8c74264abafa162271fca0551635fc8867290ff38388d690c"
+    },
+    {
+      "file": "hosted-preview/not-found.png",
+      "bytes": 33039,
+      "sha256": "2778b59f8fe223c7eed8d42fff8f154eecfd292865afc2c6b4260b9e087ba83b"
+    },
+    {
+      "file": "hosted-preview/not-found.result.json",
+      "bytes": 1264,
+      "sha256": "53b6c36e27f26dd34d55d74f94a99792694e473ed3945bf6090df493de2bb2cd"
+    },
+    {
+      "file": "hosted-preview/onboarding-unavailable-mobile.png",
+      "bytes": 47660,
+      "sha256": "f6591a6eaf9ba4dabf54ec637ecb6c2f4de0378e8c6388c2bddc50f40511d42e"
+    },
+    {
+      "file": "hosted-preview/onboarding-unavailable.png",
+      "bytes": 58473,
+      "sha256": "9d1e24b07b974970c15d784144f2e250fb9344adb265868491b4fc497cab35c5"
+    },
+    {
+      "file": "hosted-preview/onboarding-unavailable.result.json",
+      "bytes": 1253,
+      "sha256": "0a330ca86205a5db7765254e8c97efb8f7fa44eca0be47411411aa24ea5555a1"
+    },
+    {
+      "file": "hosted-preview/protected-preview-result.json",
+      "bytes": 10725,
+      "sha256": "0ef23be8e44ceb4691d382142a14c3f8ee9e26cc1dc74dd618830666720140ee"
+    },
+    {
+      "file": "hosted-preview/sign-in-mobile.png",
+      "bytes": 45015,
+      "sha256": "8b6916d3969a4d5cf07ac3e5fadc88ed83350a25d5fc25c4b02647222b946aea"
+    },
+    {
+      "file": "hosted-preview/sign-in.png",
+      "bytes": 68551,
+      "sha256": "9ee0dbbdb301a347574c8985c51d2aac7c83e820d7c14d3815a53b854e7396c3"
+    },
+    {
+      "file": "hosted-preview/sign-in.result.json",
+      "bytes": 1206,
+      "sha256": "e4d07062bb563d7aab907664ac24c1a229ceae763c9157bf3389a732a869e668"
+    }
+  ]
+}

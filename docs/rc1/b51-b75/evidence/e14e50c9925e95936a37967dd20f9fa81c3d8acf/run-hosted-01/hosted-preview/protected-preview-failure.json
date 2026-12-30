@@ -1,0 +1,8 @@
+{
+  "expectedSource": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+  "deploymentId": "dpl_BQM7PGkZnUG4N7Gyyw8TD3E694Db",
+  "origin": "https://cybergents-staging-9el6lkwtl-eduradiusllc.vercel.app",
+  "phase": "anonymous protection barrier",
+  "reason": "Anonymous deployment protection barrier was not observed",
+  "recordedAt": "2026-12-16T03:06:31.596Z"
+}

@@ -1,0 +1,13 @@
+
+ RUN  v5.1.2 C:/Cdev/Cybergents TBD/cybergents
+
+ ✓ tests/three-os-service.e2e.test.ts (1 test) 34120ms
+   ✓ OS10 unattended governed operational lifecycle (1)
+     ✓ routes authenticated events through actual scheduled HTTP, approval, mutation, containment, advisory analysis, audit and interruption recovery 29207ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:55:34
+   Duration  39.05s (tests 91%, import 7%, transform 2%)
+
+JSON report written to C:/Cdev/Cybergents TBD/cybergents/docs/rc1/three-os/evidence/623df3dca4d277e55dd841f0bcb7ebdb270f72f7/run-01/flagship-capture-postgresql.json

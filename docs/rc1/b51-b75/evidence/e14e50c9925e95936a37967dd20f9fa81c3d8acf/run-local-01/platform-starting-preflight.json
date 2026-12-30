@@ -1,0 +1,143 @@
+{
+  "recordedAt": "2026-12-16T01:55:30.090Z",
+  "startingCommit": "2fb2cc626cadf228e674d81ff5d0e480b018d8ef",
+  "iwayCommit": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "vercel": {
+    "teamName": "EduRadius LLC",
+    "teamId": "team_zNHlJbJHa4YZFwN4p9lcHzEH",
+    "project": {
+      "id": "prj_wtRlB7v3EWRLMU8cOazlZuaaBh1X",
+      "name": "cybergents-staging",
+      "accountId": "team_zNHlJbJHa4YZFwN4p9lcHzEH",
+      "framework": "nextjs",
+      "nodeVersion": "22.x",
+      "ssoProtection": {
+        "enabled": true,
+        "deploymentType": "all_except_custom_domains"
+      }
+    },
+    "linkedRepository": "olu3242/Cybergent",
+    "gitBranch": "b01-consolidated",
+    "previousDeployment": {
+      "id": "dpl_GRSiFmFz7TqQQ7i3PJHNJYf2ht9K",
+      "url": "cybergents-staging-hlbfcn3q5-eduradiusllc.vercel.app",
+      "target": null,
+      "readyState": "READY",
+      "meta": {
+        "githubCommitRef": "b01-consolidated",
+        "githubCommitSha": "2fb2cc626cadf228e674d81ff5d0e480b018d8ef",
+        "githubRepo": "Cybergent",
+        "githubOrg": "olu3242"
+      }
+    },
+    "environmentMetadata": [
+      {
+        "id": "lKhvpKplOFHCg7H7",
+        "key": "NEXT_PUBLIC_CG_DEPLOYMENT_MODE",
+        "target": [
+          "preview"
+        ],
+        "gitBranch": "b01-consolidated",
+        "hasValue": true
+      },
+      {
+        "id": "ebFLtmuE8DdBGRoh",
+        "key": "NEXT_PUBLIC_SUPABASE_URL",
+        "target": [
+          "preview"
+        ],
+        "gitBranch": "b01-consolidated",
+        "hasValue": false
+      },
+      {
+        "id": "PoKHSTDdTz1oVURu",
+        "key": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+        "target": [
+          "preview"
+        ],
+        "gitBranch": "b01-consolidated",
+        "hasValue": false
+      },
+      {
+        "id": "ftiM48vttaursQ4l",
+        "key": "CG_DEPLOYMENT_MODE",
+        "target": [
+          "preview"
+        ],
+        "gitBranch": "b01-consolidated",
+        "hasValue": true
+      },
+      {
+        "id": "dJ8MAAc1TFaekbGp",
+        "key": "NEXT_PUBLIC_SITE_URL",
+        "target": [
+          "production",
+          "preview",
+          "development"
+        ],
+        "gitBranch": null,
+        "hasValue": true
+      },
+      {
+        "id": "RicTFW2XECWUCxUj",
+        "key": "NEXT_PUBLIC_SUPABASE_URL",
+        "target": [
+          "preview",
+          "production",
+          "development"
+        ],
+        "gitBranch": null,
+        "hasValue": true
+      },
+      {
+        "id": "YKsnd0b04O4lJPY5",
+        "key": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+        "target": [
+          "preview",
+          "production",
+          "development"
+        ],
+        "gitBranch": null,
+        "hasValue": true
+      }
+    ],
+    "authorizedChanges": {
+      "scope": "b01-consolidated preview only",
+      "modeFlags": [
+        "CG_DEPLOYMENT_MODE=protected_preview",
+        "NEXT_PUBLIC_CG_DEPLOYMENT_MODE=protected_preview"
+      ],
+      "emptyBackendVariables": [
+        "NEXT_PUBLIC_SUPABASE_URL",
+        "NEXT_PUBLIC_SUPABASE_ANON_KEY"
+      ],
+      "globalProductionEnvironmentUntouched": true
+    },
+    "deployment": "NOT YET CREATED"
+  },
+  "startingCi": [
+    {
+      "id": 49669826248,
+      "name": "ci",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "supabase": {
+    "accountsInspected": 4,
+    "approvedCybergentsProjectIdentified": false,
+    "historicalProject": "fnihmhirznwmvdvbmkbe inaccessible",
+    "otherApplicationsUntouched": true,
+    "hostedWrites": false
+  },
+  "release": {
+    "T32": "PARTIAL/UNACCEPTED",
+    "T28": "NOT RUN",
+    "T24": "APPROVED DEFERRAL/NOT RUN",
+    "T30": "APPROVED DEFERRAL/NOT RUN",
+    "hostedBackend": "BLOCKED",
+    "pilot": "NO-GO",
+    "liveEnforcement": "NO-GO",
+    "production": "NO-GO"
+  }
+}

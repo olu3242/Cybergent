@@ -1,0 +1,41 @@
+{
+  "measuredAt": "2026-12-14T23:43:09.285Z",
+  "environment": "controlled local postgresql; synthetic records and authentication claims",
+  "limitations": [
+    "Single process and tiny dataset; no concurrency capacity or production SLO is inferred.",
+    "Pure engine latency excludes HTTP, identity crypto, database and external service time.",
+    "Notification timing ends at durable outbox creation, not provider delivery.",
+    "Lease expiry is forced in the fixture; measured recovery excludes the configured lease timeout.",
+    "MFA claims in this harness are controlled authentication fixtures, not a live identity-provider exercise."
+  ],
+  "pureDecision": {
+    "samples": 10000,
+    "meanMs": 0.00808547000000085,
+    "p50Ms": 0.006400000000212458,
+    "p95Ms": 0.010800000000017462,
+    "p99Ms": 0.039399999999659485,
+    "maxMs": 3.247200000000248,
+    "allowed": 5000,
+    "blocked": 5000,
+    "warmupCallsExcluded": 500
+  },
+  "initialAssessment": {
+    "elapsedMs": 187.6232,
+    "completedSteps": 15
+  },
+  "criticalFindingToVerifiedLocalContainment": {
+    "elapsedMs": 59.89090000000033,
+    "eventCommitMs": 2.867200000000139,
+    "completedSteps": 4,
+    "credentialsRevoked": true,
+    "agentSuspended": true,
+    "incidentToDurableNotificationMs": 16.136,
+    "providerDelivery": "not measured"
+  },
+  "forcedLeaseExpiryRecovery": {
+    "elapsedMs": 10.214500000000044,
+    "completedSteps": 1,
+    "staleLeaseFenced": true,
+    "configuredLeaseWaitExcluded": true
+  }
+}

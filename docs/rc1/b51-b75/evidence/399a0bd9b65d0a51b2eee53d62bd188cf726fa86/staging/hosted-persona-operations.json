@@ -1,0 +1,517 @@
+{
+  "candidate": "399a0bd9b65d0a51b2eee53d62bd188cf726fa86",
+  "project": "fnihmhirznwmvdvbmkbe",
+  "organization": "ckegzjkxjjmomzzcvvgo",
+  "surface": "Independent hosted end-user Supabase Auth/PostgREST, synthetic accounts; no browser, Next.js route, human acceptance or live delivery",
+  "started_utc": "2026-12-19T02:01:37.141315+00:00",
+  "personas": {
+    "owner": {
+      "status": "DEDICATED_OWNER_VERIFIED"
+    },
+    "auditor": {
+      "pending_invite_issued": true,
+      "accepted_role": true,
+      "status": "BOUNDED_MEMBERSHIP_VERIFIED"
+    },
+    "security_admin": {
+      "pending_invite_issued": true,
+      "status": "PENDING_ISSUE_REVOCATION_VERIFIED_ACCEPTED_GRANT_NOT_RUN"
+    },
+    "integration_admin": {
+      "pending_invite_issued": true,
+      "status": "PENDING_ISSUE_REVOCATION_VERIFIED_ACCEPTED_GRANT_NOT_RUN"
+    },
+    "approver": {
+      "pending_invite_issued": true,
+      "status": "PENDING_ISSUE_REVOCATION_VERIFIED_ACCEPTED_GRANT_NOT_RUN"
+    },
+    "analyst": {
+      "status": "BLOCKED_MANAGED_GRANT_DENIED",
+      "http_status": 403
+    },
+    "platform_admin": {
+      "status": "BLOCKED_PLATFORM_AUTHORITY_OUTSIDE_TENANT"
+    },
+    "external_contact": {
+      "status": "BLOCKED_NO_GOVERNED_TENANT_GRANT_PATH"
+    }
+  },
+  "checks": {
+    "authenticated_owner_handle": true,
+    "issuer_confirms_owner": true,
+    "new_workspace_isolated": true,
+    "dedicated_owner_member": true,
+    "auditor_labeled_confirmed": true,
+    "auditor_actor_matches": true,
+    "auditor_starts_outside": true,
+    "auditor_bounded_pending": true,
+    "auditor_own_role": true,
+    "auditor_workspace_visible": true,
+    "auditor_original_tenants_hidden": true,
+    "auditor_owner_rpc_denied": true,
+    "auditor_final_membership_absent_owner": true,
+    "auditor_final_workspace_hidden_recipient": true,
+    "security_admin_labeled_confirmed": true,
+    "security_admin_actor_matches": true,
+    "security_admin_starts_outside": true,
+    "security_admin_bounded_pending": true,
+    "security_admin_revoked_pending": true,
+    "security_admin_accept_denied": true,
+    "security_admin_no_member_after_revoke": true,
+    "security_admin_final_membership_absent_owner": true,
+    "security_admin_final_workspace_hidden_recipient": true,
+    "integration_admin_labeled_confirmed": true,
+    "integration_admin_actor_matches": true,
+    "integration_admin_starts_outside": true,
+    "integration_admin_bounded_pending": true,
+    "integration_admin_revoked_pending": true,
+    "integration_admin_accept_denied": true,
+    "integration_admin_no_member_after_revoke": true,
+    "integration_admin_final_membership_absent_owner": true,
+    "integration_admin_final_workspace_hidden_recipient": true,
+    "approver_labeled_confirmed": true,
+    "approver_actor_matches": true,
+    "approver_starts_outside": true,
+    "approver_bounded_pending": true,
+    "approver_revoked_pending": true,
+    "approver_accept_denied": true,
+    "approver_no_member_after_revoke": true,
+    "approver_final_membership_absent_owner": true,
+    "approver_final_workspace_hidden_recipient": true,
+    "analyst_labeled_confirmed": true,
+    "analyst_actor_matches": true,
+    "analyst_starts_outside": true,
+    "analyst_final_membership_absent_owner": true,
+    "analyst_final_workspace_hidden_recipient": true,
+    "final_only_owner": true
+  },
+  "cleanup": {
+    "auditor": "owner membership readback empty; recipient workspace hidden",
+    "security_admin": "owner membership readback empty; recipient workspace hidden",
+    "integration_admin": "owner membership readback empty; recipient workspace hidden",
+    "approver": "owner membership readback empty; recipient workspace hidden",
+    "analyst": "owner membership readback empty; recipient workspace hidden"
+  },
+  "workspace_id": "8166754b-5e84-46fe-9077-e2db0ee065fa",
+  "status": "EXECUTED_BOUNDED_SUBSET",
+  "finished_utc": "2026-12-19T02:01:58.570486+00:00",
+  "requests": [
+    {
+      "step": "issuer_owner_identity",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:48.087438+00:00",
+      "provider_request_id": "01a28c08-abf2-729e-8d91-73a4e672ff05"
+    },
+    {
+      "step": "register_dedicated_persona_workspace",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:48.356904+00:00",
+      "provider_request_id": "01a28c08-ac71-7f35-bd3a-a369d8cb743b"
+    },
+    {
+      "step": "register_dedicated_persona_workspace",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:48.494512+00:00",
+      "provider_request_id": "01a28c08-ad80-7420-b6d5-83ad8590243a"
+    },
+    {
+      "step": "auditor_create_confirmed_synthetic_no_mail",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:48.749132+00:00",
+      "provider_request_id": "01a28c08-ae19-7ae1-a965-a6708bcf6247"
+    },
+    {
+      "step": "auditor_normal_password_auth",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:48.956301+00:00",
+      "provider_request_id": "01a28c08-af07-71b1-b5e4-864667dcd8c2"
+    },
+    {
+      "step": "auditor_normal_password_auth",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:49.100227+00:00",
+      "provider_request_id": "01a28c08-afda-7187-8957-4bb15be5ecac"
+    },
+    {
+      "step": "auditor_normal_password_auth",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:49.245641+00:00",
+      "provider_request_id": "01a28c08-b062-79b7-9ae8-f10a936b1760"
+    },
+    {
+      "step": "auditor_owner_issue",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:49.387779+00:00",
+      "provider_request_id": "01a28c08-b0f5-7139-b96f-11c84f625ebb"
+    },
+    {
+      "step": "auditor_matching_recipient_accept",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:49.696572+00:00",
+      "provider_request_id": "01a28c08-b18e-7654-9745-67b0072ffd98"
+    },
+    {
+      "step": "auditor_authorized_read",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:49.845596+00:00",
+      "provider_request_id": "01a28c08-b2c4-7625-8040-9421425e3281"
+    },
+    {
+      "step": "auditor_authorized_read",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:49.987748+00:00",
+      "provider_request_id": "01a28c08-b34a-7a2b-8269-1a31309fe201"
+    },
+    {
+      "step": "auditor_authorized_read",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:50.275486+00:00",
+      "provider_request_id": "01a28c08-b3de-7ae5-85d0-06ae89e04683"
+    },
+    {
+      "step": "auditor_authorized_read",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:50.405944+00:00",
+      "provider_request_id": "01a28c08-b4f2-7324-8ba0-481efb446c3d"
+    },
+    {
+      "step": "auditor_owner_operation_denied",
+      "status": 403,
+      "code": "42501",
+      "at_utc": "2026-12-19T02:01:50.575486+00:00"
+    },
+    {
+      "step": "auditor_governed_cleanup",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:50.801832+00:00",
+      "provider_request_id": "01a28c08-b620-7da3-9868-6d40e406ac9d"
+    },
+    {
+      "step": "auditor_governed_cleanup",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:50.947373+00:00",
+      "provider_request_id": "01a28c08-b715-7bb3-a063-52e6671fd7f9"
+    },
+    {
+      "step": "auditor_governed_cleanup",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:51.107549+00:00",
+      "provider_request_id": "01a28c08-b798-70f0-8b7b-26ea79651b3d"
+    },
+    {
+      "step": "auditor_governed_cleanup",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:51.225094+00:00",
+      "provider_request_id": "01a28c08-b835-7a21-b3f4-65be5a79dddf"
+    },
+    {
+      "step": "auditor_signout",
+      "status": 204,
+      "at_utc": "2026-12-19T02:01:51.381659+00:00",
+      "provider_request_id": "01a28c08-b8c6-7639-b0bb-dea5f76edf24"
+    },
+    {
+      "step": "security_admin_create_confirmed_synthetic_no_mail",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:51.616673+00:00",
+      "provider_request_id": "01a28c08-b966-7e96-89b2-7d3467006c9d"
+    },
+    {
+      "step": "security_admin_normal_password_auth",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:51.828104+00:00",
+      "provider_request_id": "01a28c08-ba3b-7780-b589-f6f690b24a6d"
+    },
+    {
+      "step": "security_admin_normal_password_auth",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:51.974094+00:00",
+      "provider_request_id": "01a28c08-bb04-7cd9-89a4-fef292f97b7a"
+    },
+    {
+      "step": "security_admin_normal_password_auth",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:52.108083+00:00",
+      "provider_request_id": "01a28c08-bb9d-762e-ab17-f94a3bc2d01d"
+    },
+    {
+      "step": "security_admin_owner_issue",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:52.241941+00:00",
+      "provider_request_id": "01a28c08-bc28-764b-86bd-dd111dfb481e"
+    },
+    {
+      "step": "security_admin_owner_revoke_pending",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:52.507884+00:00",
+      "provider_request_id": "01a28c08-bcbd-758d-8fb8-716bfe6e5b3c"
+    },
+    {
+      "step": "security_admin_confirmed_recipient_cannot_accept_revoked_invite",
+      "status": 403,
+      "code": "42501",
+      "at_utc": "2026-12-19T02:01:52.643973+00:00"
+    },
+    {
+      "step": "security_admin_confirmed_recipient_cannot_accept_revoked_invite",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:52.779893+00:00",
+      "provider_request_id": "01a28c08-be37-7864-9751-a26103a6063b"
+    },
+    {
+      "step": "security_admin_confirmed_recipient_cannot_accept_revoked_invite",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:52.908796+00:00",
+      "provider_request_id": "01a28c08-bec1-730b-9fa0-913877f7c79f"
+    },
+    {
+      "step": "security_admin_governed_cleanup",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:53.064358+00:00",
+      "provider_request_id": "01a28c08-bf48-7f1d-9a1b-938863d64595"
+    },
+    {
+      "step": "security_admin_governed_cleanup",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:53.197083+00:00",
+      "provider_request_id": "01a28c08-bfe0-77e1-85f7-5db217aacc11"
+    },
+    {
+      "step": "security_admin_signout",
+      "status": 204,
+      "at_utc": "2026-12-19T02:01:53.331473+00:00",
+      "provider_request_id": "01a28c08-c06f-7814-a293-9acac4ed5be3"
+    },
+    {
+      "step": "integration_admin_create_confirmed_synthetic_no_mail",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:53.521919+00:00",
+      "provider_request_id": "01a28c08-c0e5-759f-9a92-9949326ced99"
+    },
+    {
+      "step": "integration_admin_normal_password_auth",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:53.720894+00:00",
+      "provider_request_id": "01a28c08-c1a6-7bfd-9cd4-4d9efa3c0ff8"
+    },
+    {
+      "step": "integration_admin_normal_password_auth",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:53.898348+00:00",
+      "provider_request_id": "01a28c08-c28e-722e-9351-1880e70361bf"
+    },
+    {
+      "step": "integration_admin_normal_password_auth",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:54.036075+00:00",
+      "provider_request_id": "01a28c08-c321-77da-ae3f-60a98f04e906"
+    },
+    {
+      "step": "integration_admin_owner_issue",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:54.159237+00:00",
+      "provider_request_id": "01a28c08-c3a9-7fc7-a48b-b142f0331cd9"
+    },
+    {
+      "step": "integration_admin_owner_revoke_pending",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:54.353850+00:00",
+      "provider_request_id": "01a28c08-c427-7468-a358-806769ddf0a3"
+    },
+    {
+      "step": "integration_admin_confirmed_recipient_cannot_accept_revoked_invite",
+      "status": 403,
+      "code": "42501",
+      "at_utc": "2026-12-19T02:01:54.474293+00:00"
+    },
+    {
+      "step": "integration_admin_confirmed_recipient_cannot_accept_revoked_invite",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:54.625409+00:00",
+      "provider_request_id": "01a28c08-c578-7627-9355-0c55a31a99b6"
+    },
+    {
+      "step": "integration_admin_confirmed_recipient_cannot_accept_revoked_invite",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:54.773636+00:00",
+      "provider_request_id": "01a28c08-c60b-7bd6-aa7a-958d017a025e"
+    },
+    {
+      "step": "integration_admin_governed_cleanup",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:54.899456+00:00",
+      "provider_request_id": "01a28c08-c68e-7e27-a346-70afdf3b7004"
+    },
+    {
+      "step": "integration_admin_governed_cleanup",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:55.018393+00:00",
+      "provider_request_id": "01a28c08-c707-7b5d-b1d8-15cf286f9df4"
+    },
+    {
+      "step": "integration_admin_signout",
+      "status": 204,
+      "at_utc": "2026-12-19T02:01:55.135476+00:00",
+      "provider_request_id": "01a28c08-c77f-79d1-b64b-0e4069c33cea"
+    },
+    {
+      "step": "approver_create_confirmed_synthetic_no_mail",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:55.338553+00:00",
+      "provider_request_id": "01a28c08-c7f3-7966-8b60-1f377c1b6e38"
+    },
+    {
+      "step": "approver_normal_password_auth",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:55.536554+00:00",
+      "provider_request_id": "01a28c08-c8bd-72bc-aafe-9b6a7e214b02"
+    },
+    {
+      "step": "approver_normal_password_auth",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:55.790259+00:00",
+      "provider_request_id": "01a28c08-c995-7ed8-8213-7bcaf8f086bd"
+    },
+    {
+      "step": "approver_normal_password_auth",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:55.911141+00:00",
+      "provider_request_id": "01a28c08-ca81-789c-94c0-1e5e63af07da"
+    },
+    {
+      "step": "approver_owner_issue",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:56.042946+00:00",
+      "provider_request_id": "01a28c08-caf9-7fc1-ac57-e65d8b07d6d7"
+    },
+    {
+      "step": "approver_owner_revoke_pending",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:56.180261+00:00",
+      "provider_request_id": "01a28c08-cb84-73a4-b43f-86aaa047b7dd"
+    },
+    {
+      "step": "approver_confirmed_recipient_cannot_accept_revoked_invite",
+      "status": 403,
+      "code": "42501",
+      "at_utc": "2026-12-19T02:01:56.326127+00:00"
+    },
+    {
+      "step": "approver_confirmed_recipient_cannot_accept_revoked_invite",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:56.486187+00:00",
+      "provider_request_id": "01a28c08-cc9e-7d50-a0ac-738049ca3a1b"
+    },
+    {
+      "step": "approver_confirmed_recipient_cannot_accept_revoked_invite",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:56.624317+00:00",
+      "provider_request_id": "01a28c08-cd4b-798a-ba40-3b19b1e83608"
+    },
+    {
+      "step": "approver_governed_cleanup",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:56.753441+00:00",
+      "provider_request_id": "01a28c08-cdc4-7959-9366-b0225dd747ce"
+    },
+    {
+      "step": "approver_governed_cleanup",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:56.875589+00:00",
+      "provider_request_id": "01a28c08-ce4c-7ae9-9ea2-6f60853ca3c2"
+    },
+    {
+      "step": "approver_signout",
+      "status": 204,
+      "at_utc": "2026-12-19T02:01:57.014538+00:00",
+      "provider_request_id": "01a28c08-ceca-743e-bec0-31edceb2226e"
+    },
+    {
+      "step": "analyst_create_confirmed_synthetic_no_mail",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:57.238883+00:00",
+      "provider_request_id": "01a28c08-cf55-7fd5-b7ce-ab302bb0e363"
+    },
+    {
+      "step": "analyst_normal_password_auth",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:57.453146+00:00",
+      "provider_request_id": "01a28c08-d030-7d36-aa74-61c0c6b5d187"
+    },
+    {
+      "step": "analyst_normal_password_auth",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:57.624333+00:00",
+      "provider_request_id": "01a28c08-d135-7a70-9531-9200ceccd7d7"
+    },
+    {
+      "step": "analyst_normal_password_auth",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:57.762538+00:00",
+      "provider_request_id": "01a28c08-d1af-72e1-9017-c08f1e0037fc"
+    },
+    {
+      "step": "analyst_managed_entitlement_gate",
+      "status": 403,
+      "code": "42501",
+      "at_utc": "2026-12-19T02:01:57.914907+00:00"
+    },
+    {
+      "step": "analyst_governed_cleanup",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:58.044535+00:00",
+      "provider_request_id": "01a28c08-d2d3-71f4-bda8-83265df08407"
+    },
+    {
+      "step": "analyst_governed_cleanup",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:58.162470+00:00",
+      "provider_request_id": "01a28c08-d350-77a6-ac25-ef48763a8477"
+    },
+    {
+      "step": "analyst_governed_cleanup",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:58.303521+00:00",
+      "provider_request_id": "01a28c08-d3d2-73bf-a6d4-6d960bcfdb3c"
+    },
+    {
+      "step": "analyst_signout",
+      "status": 204,
+      "at_utc": "2026-12-19T02:01:58.438909+00:00",
+      "provider_request_id": "01a28c08-d461-73bf-a0c4-204fc2b020f8"
+    },
+    {
+      "step": "analyst_signout",
+      "status": 200,
+      "at_utc": "2026-12-19T02:01:58.570402+00:00",
+      "provider_request_id": "01a28c08-d4e6-7e46-8806-49b1d2085728"
+    }
+  ],
+  "independent_postflight": {
+    "accepted_invites": 1,
+    "confirmed_recipients": 5,
+    "final_owner_memberships": 1,
+    "final_workspace_memberships": 1,
+    "managed_entitlement": false,
+    "pending_invites": 0,
+    "plan": "trial",
+    "recipient_grants_any_workspace": 0,
+    "revoked_invites": 3
+  },
+  "independent_postflight_utc": "2026-12-19T02:03:38.392889+00:00",
+  "counts": {
+    "passed_assertions": 47,
+    "failed_assertions": 0,
+    "api_responses_recorded": 65,
+    "recipient_auth_sessions_signed_out": 5,
+    "live_email_sends": 0,
+    "browser_scenarios_run": 0
+  },
+  "limits": [
+    "Owner and auditor exercised through real end-user Auth/PostgREST only. Three additional roles reached pending-invitation revocation only.",
+    "No tenant RPC revokes an accepted security_admin, approver or integration_admin individually. The invitation revocation operation acts only on pending invitations.",
+    "Source offboarding fences operational access; it does not delete accepted membership records. No offboarding was issued.",
+    "Analyst managed grant requires managed_provider entitlement. Platform authority and external_contact grants are outside the tested owner RPCs.",
+    "Five labeled synthetic Auth accounts remain confirmed and have no workspace grants. The dedicated workspace retains only its synthetic owner. T28 and T32 were not performed."
+  ]
+}

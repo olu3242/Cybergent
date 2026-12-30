@@ -1,0 +1,81 @@
+{
+  "name": "passports",
+  "urlPath": "/passports",
+  "startedAt": "2026-12-16T02:48:55.489Z",
+  "completedAt": "2026-12-16T02:48:57.236Z",
+  "durationMs": 1746.7579929999993,
+  "html": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-49704392627-1/browser/B52/passports.html",
+  "screenshot": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-49704392627-1/browser/B52/passports.png",
+  "sha256": "43654e34b920ebc410a85e7efbb1452b0e027c18a4619b18bea3cb9ec30c38ff",
+  "assertedText": [
+    "B21-B50-AFFECTED",
+    "Registered workloads"
+  ],
+  "desktopAccessibility": {
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "horizontalOverflow": false,
+    "axeViolations": 0,
+    "axePasses": 22,
+    "axeIncomplete": 1,
+    "tags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa"
+    ]
+  },
+  "responsive": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "horizontalOverflow": false,
+    "screenshot": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-49704392627-1/browser/B52/passports-mobile.png",
+    "sha256": "854c41dbf7b9531e1af447fb2c7d1cccdb077f10d9328060215b92417e4013d0",
+    "axeViolations": 0,
+    "axePasses": 19,
+    "axeIncomplete": 0,
+    "tags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa"
+    ]
+  },
+  "fontsLoaded": [
+    {
+      "family": "Instrument Sans Variable",
+      "loaded": true
+    },
+    {
+      "family": "Bricolage Grotesque Variable",
+      "loaded": true
+    }
+  ],
+  "fontAssets": [
+    {
+      "url": "/_next/static/media/bricolage-grotesque-vietnamese-wght-normal.96a5d80f.woff2",
+      "sha256": "33ae5254fa09938c5abef5f1acaf848c0303aa21e3eb5632edb7d434deb3f572"
+    },
+    {
+      "url": "/_next/static/media/bricolage-grotesque-latin-ext-wght-normal.232ded7b.woff2",
+      "sha256": "e808f16b56f84dc7933e498cc8a41d4a5cd853adc6eef154584baa5de1008b15"
+    },
+    {
+      "url": "/_next/static/media/bricolage-grotesque-latin-wght-normal.3e340e57.woff2",
+      "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+    },
+    {
+      "url": "/_next/static/media/instrument-sans-latin-ext-wght-normal.7db92424.woff2",
+      "sha256": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+    },
+    {
+      "url": "/_next/static/media/instrument-sans-latin-wght-normal.ae05c57c.woff2",
+      "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+    }
+  ],
+  "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+}

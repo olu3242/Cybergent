@@ -1,0 +1,80 @@
+{
+  "generatedAt": "2026-12-18T03:42:06.055Z",
+  "runs": [
+    {
+      "backend": "PGlite",
+      "reporter": ".verification/regression-default.json",
+      "success": true,
+      "passed": 617,
+      "failed": 0,
+      "skipped": 8,
+      "groups": {
+        "databaseAndWorkflowIntegration": {
+          "passed": 337,
+          "failed": 0,
+          "skipped": 8
+        },
+        "unit": {
+          "passed": 230,
+          "failed": 0,
+          "skipped": 0
+        },
+        "crossApplication": {
+          "passed": 18,
+          "failed": 0,
+          "skipped": 0
+        },
+        "performance": {
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "controlledAiEvaluation": {
+          "passed": 29,
+          "failed": 0,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "backend": "real local PostgreSQL18",
+      "reporter": ".verification/regression-postgresql.json",
+      "success": true,
+      "passed": 625,
+      "failed": 0,
+      "skipped": 0,
+      "groups": {
+        "databaseAndWorkflowIntegration": {
+          "passed": 345,
+          "failed": 0,
+          "skipped": 0
+        },
+        "unit": {
+          "passed": 230,
+          "failed": 0,
+          "skipped": 0
+        },
+        "crossApplication": {
+          "passed": 18,
+          "failed": 0,
+          "skipped": 0
+        },
+        "performance": {
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "controlledAiEvaluation": {
+          "passed": 29,
+          "failed": 0,
+          "skipped": 0
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Backend runs overlap and must not be summed as unique tests. Original T01–T37 scenario statuses require their own case evidence.",
+    "Human Supabase Auth/MFA and issuer transport are controlled fixtures. AI evaluation uses controlled model-tool fixtures, not a live provider.",
+    "Hosted, customer UAT, external independent security review and willingness to pay are not established by these local test reports."
+  ]
+}

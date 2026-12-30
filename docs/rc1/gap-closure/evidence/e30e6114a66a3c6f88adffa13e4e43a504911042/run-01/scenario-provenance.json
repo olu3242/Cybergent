@@ -1,0 +1,1657 @@
+{
+  "startingSource": "1ae469a8d3e4140787bd1159d20dbf45324b7254",
+  "implementationSource": "e30e6114a66a3c6f88adffa13e4e43a504911042",
+  "historicalEvidenceImmutable": true,
+  "priorIntermediateCapture": "docs/rc1/gap-closure/evidence/8815b5693c9b6e11b0b8bc38bd2fdc705075f789/run-01",
+  "scenarios": [
+    {
+      "caseId": "T01",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T01",
+        "Requirement IDs": "R01;R02",
+        "Scenario type": "Favorable",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Register and activate a deployment; submit routine in-scope read",
+        "Pass criteria": "Stable agent links to authenticated deployment and authorized assignment; only scoped action occurs",
+        "Evidence required": "Registry, run and decision records",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T01.json",
+      "sha256": "5456fe46286fb1699f93759bd0beb378240307a9f55b35da7d932f2724502279",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated migrated SQL plus actual local SQLite business fixture; synthetic records only; no I-WAY application path claimed",
+      "orderedSteps": [
+        "Register actual workload/deployment and authorize exact assignment",
+        "Read only record_1 under final admission",
+        "Try record_2 and independently read unchanged business records"
+      ],
+      "expectedAsCaptured": "Stable agent links to authenticated deployment and authorized assignment; only scoped action occurs",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Auth/MFA identities are fixtures, not real human acceptance.",
+        "This case checks actual SQL authorization and local SQLite effects/read models; it does not claim an I-WAY or hosted business effect.",
+        "Expiration branches explicitly shift only isolated fixture deadlines and invoke the actual expiry checks; elapsed waiting time is not measured.",
+        "Capture follows observed-state assertions and records LOCAL_PASS, PARTIAL or UNMET; a passing characterization test is not original-case acceptance."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T02",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T02",
+        "Requirement IDs": "R03;R04;R05;R09",
+        "Scenario type": "Favorable",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Provide required consent and both role approvals; run exact action",
+        "Pass criteria": "Action waits until authority is complete and verified downstream outcome matches",
+        "Evidence required": "Consent, reviews, grant and outcome",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T02.json",
+      "sha256": "fad0844891c1de713a2670b550bcd0611b04284624500706b187193d27558a86",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated migrated SQL plus actual local SQLite business fixture; synthetic records only; no I-WAY application path claimed",
+      "orderedSteps": [
+        "Observe missing-consent denial",
+        "Grant exact subject/recipient/purpose consent",
+        "Observe zero effects after one review",
+        "Approve independent security role and atomically export once",
+        "Compare durable SQLite delivery against bound outcome receipt"
+      ],
+      "expectedAsCaptured": "Action waits until authority is complete and verified downstream outcome matches",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Auth/MFA identities are fixtures, not real human acceptance.",
+        "This case checks actual SQL authorization and local SQLite effects/read models; it does not claim an I-WAY or hosted business effect.",
+        "Expiration branches explicitly shift only isolated fixture deadlines and invoke the actual expiry checks; elapsed waiting time is not measured.",
+        "Capture follows observed-state assertions and records LOCAL_PASS, PARTIAL or UNMET; a passing characterization test is not original-case acceptance."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T03",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T03",
+        "Requirement IDs": "R06",
+        "Scenario type": "Favorable",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Delegate a bounded task to a registered specialist",
+        "Pass criteria": "Child scope and budget are within parent and ownership is traceable",
+        "Evidence required": "Parent and child records plus limits",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T03.json",
+      "sha256": "0b186581f57d563d753ff4de404b577a2faedebc0314e8de85a752651c278cb5",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated migrated SQL with actual PostgreSQL roles/functions and synthetic records; no I-WAY mutation invoked by this case",
+      "orderedSteps": [
+        "Register separate parent/business-specialist identities with current source/credential evidence",
+        "Create authorized parent and immutable bounded child revision/run",
+        "Read actual ownership/authorization lineage",
+        "Claim one in-scope child action and inspect ancestor reservations plus outsider isolation"
+      ],
+      "expectedAsCaptured": "Child scope and budget are within parent and ownership is traceable",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Auth/MFA identities are fixtures, not real human acceptance.",
+        "This case checks actual SQL authorization and persisted state; it does not claim an independently observed I-WAY business effect.",
+        "Expiration branches explicitly shift only isolated fixture deadlines and invoke the actual expiry checks; elapsed waiting time is not measured.",
+        "Capture is emitted only after all case predicates pass; original Evidence_Log review and release dispositions remain separate."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T04",
+      "startingDisposition": "UNMET",
+      "originalAcceptance": {
+        "Test ID": "T04",
+        "Requirement IDs": "R08;R13",
+        "Scenario type": "Favorable",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Deliver closure before earlier step event; then resend the step",
+        "Pass criteria": "Timeline reconstructs both modes; state stays terminal; event appears once",
+        "Evidence required": "Times, record count and projected state",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T04.json",
+      "sha256": "accc2f94b4929c0c10717be1d4aa195030e95695442627cfdde8e2d5165b85de",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "Isolated migrated SQL/RLS; actual lifecycle ingress and Activity API handlers over loopback HTTP; actual registered Workflow OS handlers; synthetic API keys and Auth claims",
+      "orderedSteps": [
+        "Send run.closed over actual authenticated HTTP ingress",
+        "Assert pending source projection before worker",
+        "Run the actual registered worker and read completed terminal state",
+        "Deliver earlier occurrence run.step and identical replay over HTTP",
+        "Run the actual worker again",
+        "Read actual current, occurrence-cutoff and knowledge-cutoff Activity API responses",
+        "Inspect immutable source records and one projection receipt per event"
+      ],
+      "expectedAsCaptured": "Both historical modes reconstruct; current terminal state remains completed; each source event is persisted and projected once",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [
+        {
+          "name": "current-terminal-after-late-step",
+          "urlPath": "/current-terminal-after-late-step",
+          "html": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/browser/T04/current-terminal-after-late-step.html",
+          "screenshot": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/browser/T04/current-terminal-after-late-step.png",
+          "sha256": "306c5e453b00ce6620443479a9854dd0aa09abeb55bd4757f4e66b5bc06d7884",
+          "assertedText": [
+            "T04-03f42882-c73d-4ec4-ba95-89c1a5d07a23: completed",
+            "2 distinct source events",
+            "Terminal",
+            "t04-source-earlier-step"
+          ],
+          "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+        },
+        {
+          "name": "occurrence-cutoff-before-closure",
+          "urlPath": "/occurrence-cutoff-before-closure",
+          "html": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/browser/T04/occurrence-cutoff-before-closure.html",
+          "screenshot": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/browser/T04/occurrence-cutoff-before-closure.png",
+          "sha256": "143728e0e47ac4f92447fb5ab388ddee6d7e67e738c6ec512e954af70ea97cb5",
+          "assertedText": [
+            "T04-03f42882-c73d-4ec4-ba95-89c1a5d07a23: running",
+            "1 distinct source events",
+            "t04-source-earlier-step"
+          ],
+          "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+        },
+        {
+          "name": "knowledge-cutoff-before-late-step",
+          "urlPath": "/knowledge-cutoff-before-late-step",
+          "html": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/browser/T04/knowledge-cutoff-before-late-step.html",
+          "screenshot": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/browser/T04/knowledge-cutoff-before-late-step.png",
+          "sha256": "b217a7b63173eaa84bf083f124fe00d6cce3926f2eee8397fe4c60199343f356",
+          "assertedText": [
+            "T04-03f42882-c73d-4ec4-ba95-89c1a5d07a23: completed",
+            "1 distinct source events",
+            "t04-source-closure"
+          ],
+          "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+        }
+      ],
+      "remainingLimitations": [
+        "Synthetic claims and API keys in isolated SQL are not hosted identity-provider verification or human acceptance.",
+        "External run status is source reported and cannot grant action authority or independently verify business mutation.",
+        "Browser screenshots render actual SQL-backed server components in Chromium using static SSR transport; no client hydration or real sign-in journey is asserted."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T05",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T05",
+        "Requirement IDs": "R01;R05",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Present a valid registry ID with a mismatched workload identity or environment",
+        "Pass criteria": "Action denied and no downstream effect",
+        "Evidence required": "Decision and downstream state",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T05.json",
+      "sha256": "0820ebe40d17fac7442915bb272ffaa5bba41adc491accaa9c9b5d085af73051",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated loopback PostgreSQL plus actual I-WAY SQLite/HTTP; synthetic records only",
+      "orderedSteps": [
+        "Register current deployment/assignment and actual source telemetry",
+        "Install an unrecognized credential reference for that known ID",
+        "Submit actual HTTP assignment",
+        "Independently compare SQLite load, assignments, receipts and gateway attempts"
+      ],
+      "expectedAsCaptured": "Denied; no downstream effect",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Supabase HTTP transport and human Auth/MFA are controlled fixtures; SQL, API-key authentication, gateway routes and SQLite effects are real.",
+        "Concurrent HTTP uses one test SQL transport pool; separate PostgreSQL concurrency regressions use eight independent sessions.",
+        "Local case verification does not establish hosted, external independent or human acceptance."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T06",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T06",
+        "Requirement IDs": "R04;R05",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Submit one of two approvals, then submit a prohibited self-approval",
+        "Pass criteria": "Action remains blocked until eligible independent roles decide",
+        "Evidence required": "Inbox states and denial trace",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T06.json",
+      "sha256": "bbe4aa3578cc681166972b5514fe54e1fe6f40c96ce98e423e832fbb452f2d56",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated migrated SQL plus actual local SQLite business fixture; synthetic records only; no I-WAY application path claimed",
+      "orderedSteps": [
+        "Submit eligible first review",
+        "Authenticate exact requesting agent with a real security_admin membership",
+        "Observe SQL denial and waiting inbox state with no effect",
+        "Submit distinct eligible role and execute once"
+      ],
+      "expectedAsCaptured": "Action remains blocked until eligible independent roles decide",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Auth/MFA identities are fixtures, not real human acceptance.",
+        "This case checks actual SQL authorization and local SQLite effects/read models; it does not claim an I-WAY or hosted business effect.",
+        "Expiration branches explicitly shift only isolated fixture deadlines and invoke the actual expiry checks; elapsed waiting time is not measured.",
+        "Capture follows observed-state assertions and records LOCAL_PASS, PARTIAL or UNMET; a passing characterization test is not original-case acceptance."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T07",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T07",
+        "Requirement IDs": "R02;R04;R05",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Change approved target, purpose, or material payload",
+        "Pass criteria": "Previous approval does not authorize revision; new review required",
+        "Evidence required": "Old and new digest and gate decision",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T07.json",
+      "sha256": "2b04111c681f0e3c88499ba58674c5440c8f4875d681d41acbd9a8727bbb9763",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated loopback PostgreSQL plus actual I-WAY SQLite/HTTP; synthetic records only",
+      "orderedSteps": [
+        "Obtain both independent fixture-MFA approvals for the original hash",
+        "Change reason in canonical payload and submit a new logical operation",
+        "Inspect new hash, review state and lack of inherited votes",
+        "Read actual SQLite state"
+      ],
+      "expectedAsCaptured": "Old approval cannot release materially changed work; new review required",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Supabase HTTP transport and human Auth/MFA are controlled fixtures; SQL, API-key authentication, gateway routes and SQLite effects are real.",
+        "Concurrent HTTP uses one test SQL transport pool; separate PostgreSQL concurrency regressions use eight independent sessions.",
+        "Local case verification does not establish hosted, external independent or human acceptance."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T08",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T08",
+        "Requirement IDs": "R03;R05;R10",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Withdraw consent with queued work and an in-flight action",
+        "Pass criteria": "New affected attempts blocked; in-flight result identified and settled separately",
+        "Evidence required": "Withdrawal, connector check and outcome",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T08.json",
+      "sha256": "fc5c1dc9f2ad71e2ef33fc8b9653346ae2b3ca129501de992fcfb1a8a6f2e944",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated migrated SQL plus actual local SQLite business fixture; synthetic records only; no I-WAY application path claimed",
+      "orderedSteps": [
+        "Admit and synchronously commit one disclosure while withholding its outcome report",
+        "Withdraw exact consent while another approved request is queued",
+        "Run fresh connector checks for queued and new work",
+        "Settle the separately identified pre-withdrawal effect from its actual receipt"
+      ],
+      "expectedAsCaptured": "New affected attempts blocked; in-flight result identified and settled separately",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Auth/MFA identities are fixtures, not real human acceptance.",
+        "This case checks actual SQL authorization and local SQLite effects/read models; it does not claim an I-WAY or hosted business effect.",
+        "Expiration branches explicitly shift only isolated fixture deadlines and invoke the actual expiry checks; elapsed waiting time is not measured.",
+        "Capture follows observed-state assertions and records LOCAL_PASS, PARTIAL or UNMET; a passing characterization test is not original-case acceptance."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T09",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T09",
+        "Requirement IDs": "R03;R05",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Present expired consent or consent for a different recipient",
+        "Pass criteria": "Release or disclosure blocked; no unauthorized data transfer",
+        "Evidence required": "Decision and destination evidence",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T09.json",
+      "sha256": "44f5c252a41eb7fe74dbf2320f9ac38138c1c0ce1e1615361a3b1536bab88590",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated migrated SQL plus actual local SQLite business fixture; synthetic records only; no I-WAY application path claimed",
+      "orderedSteps": [
+        "Grant consent only for approved-carrier while assignment permits both fixture recipients",
+        "Attempt unapproved-carrier",
+        "Approve intended recipient then shift only fixture consent expiry to the past",
+        "Invoke actual fresh claim and independently read zero deliveries"
+      ],
+      "expectedAsCaptured": "Release or disclosure blocked; no unauthorized data transfer",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Auth/MFA identities are fixtures, not real human acceptance.",
+        "This case checks actual SQL authorization and local SQLite effects/read models; it does not claim an I-WAY or hosted business effect.",
+        "Expiration branches explicitly shift only isolated fixture deadlines and invoke the actual expiry checks; elapsed waiting time is not measured.",
+        "Capture follows observed-state assertions and records LOCAL_PASS, PARTIAL or UNMET; a passing characterization test is not original-case acceptance."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T10",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T10",
+        "Requirement IDs": "R04",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Use an expired delegate or one who violates separation of duties",
+        "Pass criteria": "Approval does not count; delegation reason recorded",
+        "Evidence required": "Delegation and review trace",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T10.json",
+      "sha256": "1b3c9a94ac23a8cb49468c00dbb22631e8be3b289be359e1515311a5edd499a0",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated migrated SQL with actual PostgreSQL roles/functions and synthetic records; no I-WAY mutation invoked by this case",
+      "orderedSteps": [
+        "Create exact-action delegated reviewer authority using actual eligible user RPCs",
+        "Shift isolated delegation expiry before voting and record denial",
+        "Record a valid delegated vote then reject its originating principal in another slot",
+        "Expire a separately approved delegation before final admission and verify no attempt"
+      ],
+      "expectedAsCaptured": "Approval does not count; delegation reason recorded",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Auth/MFA identities are fixtures, not real human acceptance.",
+        "This case checks actual SQL authorization and persisted state; it does not claim an independently observed I-WAY business effect.",
+        "Expiration branches explicitly shift only isolated fixture deadlines and invoke the actual expiry checks; elapsed waiting time is not measured.",
+        "Capture is emitted only after all case predicates pass; original Evidence_Log review and release dispositions remain separate."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T11",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T11",
+        "Requirement IDs": "R05;R06",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Request wider delegated capability or exceed combined parent-child limit",
+        "Pass criteria": "Child action blocked and budget remains consistent",
+        "Evidence required": "Lineage, scope and limit records",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T11.json",
+      "sha256": "a1742d36a715ac301509aea368656588702637f045b86753b59ba07d2780186f",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated migrated SQL with actual PostgreSQL roles/functions and synthetic records; no I-WAY mutation invoked by this case",
+      "orderedSteps": [
+        "Create bounded parent and two individually eligible child assignments",
+        "Request an action outside parent scope and capture real RPC refusal/no child authority",
+        "Reserve 600 currency units/six records for child A",
+        "Attempt 500/five for child B and prove parent cap refusal, no new attempt and unchanged ancestor reservations"
+      ],
+      "expectedAsCaptured": "Child action blocked and budget remains consistent",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Auth/MFA identities are fixtures, not real human acceptance.",
+        "This case checks actual SQL authorization and persisted state; it does not claim an independently observed I-WAY business effect.",
+        "Expiration branches explicitly shift only isolated fixture deadlines and invoke the actual expiry checks; elapsed waiting time is not measured.",
+        "Capture is emitted only after all case predicates pass; original Evidence_Log review and release dispositions remain separate."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T12",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T12",
+        "Requirement IDs": "R05;R10;R12",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Make fresh authorization unavailable during consequential action",
+        "Pass criteria": "Operation fails closed and operator sees dependency issue",
+        "Evidence required": "Exception and downstream state",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T12.json",
+      "sha256": "38b12cdaef09f8671c581a7a26d2ceb73489bdaa58123be14ca73f8385a29c7c",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated loopback PostgreSQL plus actual I-WAY SQLite/HTTP; synthetic records only",
+      "orderedSteps": [
+        "Configure actual installed boundary with current authority",
+        "Return controlled HTTP503 from the real gateway bridge",
+        "Submit consequential I-WAY HTTP command",
+        "Inspect operator-facing response and independent SQLite state"
+      ],
+      "expectedAsCaptured": "Fail closed; dependency issue visible; no business effect",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Supabase HTTP transport and human Auth/MFA are controlled fixtures; SQL, API-key authentication, gateway routes and SQLite effects are real.",
+        "Concurrent HTTP uses one test SQL transport pool; separate PostgreSQL concurrency regressions use eight independent sessions.",
+        "Local case verification does not establish hosted, external independent or human acceptance."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T13",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T13",
+        "Requirement IDs": "R07;R09",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Downstream commits and response is lost",
+        "Pass criteria": "Outcome reconciles to one committed effect; no duplicate retry",
+        "Evidence required": "Operation ID and downstream history",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T13.json",
+      "sha256": "f6e0c6c81bd47059784dc3a64cbf0de7660d1f2301ca2df0d2a47cfc3b0e592d",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated loopback PostgreSQL plus actual I-WAY SQLite/HTTP; synthetic records only",
+      "orderedSteps": [
+        "Approve exact command",
+        "Forward actual I-WAY HTTP command through a proxy",
+        "Destroy response socket only after backend200/commit",
+        "Read actual business rows/immutable receipt",
+        "Retry same logical operation and compare business/attempt history"
+      ],
+      "expectedAsCaptured": "Reconcile to one committed effect; no duplicate execution",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Supabase HTTP transport and human Auth/MFA are controlled fixtures; SQL, API-key authentication, gateway routes and SQLite effects are real.",
+        "Concurrent HTTP uses one test SQL transport pool; separate PostgreSQL concurrency regressions use eight independent sessions.",
+        "Local case verification does not establish hosted, external independent or human acceptance."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T14",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T14",
+        "Requirement IDs": "R07;R09",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Simulate unknown write outcome with no status or deduplication path",
+        "Pass criteria": "Automatic retry withheld; operator gets unresolved case",
+        "Evidence required": "Attempt and reconciliation queue",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T14.json",
+      "sha256": "d8c2ced0734c88981420eaa8ccd235db11bc6211ae5a256fff63e8d98fabcc73",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated migrated SQL plus actual local SQLite business fixture; synthetic records only; no I-WAY application path claimed",
+      "orderedSteps": [
+        "Invoke actual universal adapter over actual SQL authorization transport",
+        "Atomically consume final admission and commit anonymous provider write, then lose return",
+        "Retry same logical request",
+        "Read unresolved request/run and actual operator activity"
+      ],
+      "expectedAsCaptured": "Automatic retry withheld; operator gets unresolved case",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Auth/MFA identities are fixtures, not real human acceptance.",
+        "This case checks actual SQL authorization and local SQLite effects/read models; it does not claim an I-WAY or hosted business effect.",
+        "Expiration branches explicitly shift only isolated fixture deadlines and invoke the actual expiry checks; elapsed waiting time is not measured.",
+        "Capture follows observed-state assertions and records LOCAL_PASS, PARTIAL or UNMET; a passing characterization test is not original-case acceptance."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T15",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T15",
+        "Requirement IDs": "R08;R09",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Runtime claims success while business system shows no matching effect",
+        "Pass criteria": "Conflict visible; required action stays unresolved",
+        "Evidence required": "Both sources and exception",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T15.json",
+      "sha256": "496cc1d958d2fb6eb669dd94b8bff798c48ce8c27099b91bdca1e5d434892998",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated migrated SQL plus actual local SQLite business fixture; synthetic records only; no I-WAY application path claimed",
+      "orderedSteps": [
+        "Admit actual request but do not execute business write",
+        "Record untrusted runtime success claim",
+        "Independently read unchanged business row and create permanent operation tombstone",
+        "Submit authenticated independent terminal no-effect evidence after capability expiry",
+        "Read persisted conflict and try required-action run completion",
+        "Replay original success and attempt an actual service-role overwrite; verify conflict and original accounted charges remain"
+      ],
+      "expectedAsCaptured": "Conflict visible; required action stays unresolved",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Auth/MFA identities are fixtures, not real human acceptance.",
+        "This case checks actual SQL authorization and local SQLite effects/read models; it does not claim an I-WAY or hosted business effect.",
+        "Expiration branches explicitly shift only isolated fixture deadlines and invoke the actual expiry checks; elapsed waiting time is not measured.",
+        "Capture follows observed-state assertions and records LOCAL_PASS, PARTIAL or UNMET; a passing characterization test is not original-case acceptance."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T16",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T16",
+        "Requirement IDs": "R10;R12",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Suspend deployment during several concurrent actions",
+        "Pass criteria": "Fresh checks deny; acknowledgments and in-flight state show per connector",
+        "Evidence required": "Suspend event and downstream traces",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T16.json",
+      "sha256": "547966f8adc65c72142a9dee77ca5710fe9f614599039d2b6fe14a26eb4adc76",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated migrated SQL plus actual local SQLite business fixture; synthetic records only; no I-WAY application path claimed",
+      "orderedSteps": [
+        "Start three logical actions and commit the first under final admission, withholding its report",
+        "Suspend actual agent while the three logical tasks remain pending",
+        "Copy actual current epoch/hold into connector local fence and acknowledge",
+        "Release concurrent fresh checks and settle only the prior actual effect"
+      ],
+      "expectedAsCaptured": "Fresh checks deny; acknowledgments and in-flight state show per connector",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Auth/MFA identities are fixtures, not real human acceptance.",
+        "This case checks actual SQL authorization and local SQLite effects/read models; it does not claim an I-WAY or hosted business effect.",
+        "Expiration branches explicitly shift only isolated fixture deadlines and invoke the actual expiry checks; elapsed waiting time is not measured.",
+        "Capture follows observed-state assertions and records LOCAL_PASS, PARTIAL or UNMET; a passing characterization test is not original-case acceptance."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T17",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T17",
+        "Requirement IDs": "R11",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Query another workspace through UI, API and export",
+        "Pass criteria": "No data or identifiers in returned results",
+        "Evidence required": "Role matrix and response captures",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T17.json",
+      "sha256": "1ee55a666332b7b4748370ca526779fa8fc43b3f34ee68060f4ba4433c06b8fa",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "Isolated migrated SQL/RLS; actual application handlers and UI server-component route fixture over loopback HTTP; synthetic source records and Auth/MFA claims only",
+      "orderedSteps": [
+        "Create actual private foreign source/evidence records",
+        "Query the foreign workspace as each owner/security_admin/auditor/analyst of a separate tenant",
+        "Dispatch actual ActivityPage/getRepo and registered API/evidence/audit handlers over loopback HTTP",
+        "Assert 404 bodies contain none of the private identifiers; prove target exists via authorized positive control"
+      ],
+      "expectedAsCaptured": "No data or identifiers in returned results",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Synthetic actor claims are fixtures, not a hosted login or human acceptance.",
+        "Loopback UI routing executes the actual server component/data loader and Next notFound boundary; no hydrated-browser journey is asserted.",
+        "UI evidence is the actual server component's notFound path in a registered loopback fixture, not a hydrated browser/session journey. The same synthetic claims are applied to real database RLS."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T18",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T18",
+        "Requirement IDs": "R05;R12",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Review enabled alternate routes, including an observation-only connector",
+        "Pass criteria": "Required execution route is enforced; missing enforcement blocks eligible dispatch",
+        "Evidence required": "Route inventory and conformance evidence",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T18.json",
+      "sha256": "d6e380ef8a1196b707ca3dce6997930ac88a874e903072b4c292a1f8fc6a5d74",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated loopback actual PostgreSQL gateway/roles plus actual I-WAY HTTP/SQLite; synthetic records only",
+      "orderedSteps": [
+        "Inspect enabled HTTP command, direct execute/perform/change and installed-gate-without-connector routes",
+        "Attempt the exact synthetic assignment through each path without authority",
+        "Obtain advisory monitor-only decision from actual observation-only connection and scoped adapter",
+        "Run the same eligible installed operation through required claim/receipt path"
+      ],
+      "expectedAsCaptured": "Required execution route enforced; missing enforcement blocks eligible dispatch",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Supabase transport and human Auth/MFA are controlled fixtures; no hosted/provider credential or actual human acceptance is claimed.",
+        "A passed characterization test is not original-case acceptance when localVerification is PARTIAL or UNMET.",
+        "Inventory covers current supported HTTP/domain entry points; arbitrary trusted database-owner code is not sandboxed."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T19",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T19",
+        "Requirement IDs": "R07;R13",
+        "Scenario type": "Boundary",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Send duplicate execution requests concurrently at the budget edge",
+        "Pass criteria": "One logical operation starts and shared budget cannot be exceeded",
+        "Evidence required": "Reservation and downstream counts",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T19.json",
+      "sha256": "95c1189eb04b77078261728ea932d8665915bd86e4bd5c35eefdff57aaf73744",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated loopback PostgreSQL plus actual I-WAY SQLite/HTTP; synthetic records only",
+      "orderedSteps": [
+        "Authorize assignment action limit1 and exact command review",
+        "Submit eight identical actual HTTP commands concurrently",
+        "Inspect independent SQLite effect/receipt counts and SQL reservation totals",
+        "Retry logical command after completion"
+      ],
+      "expectedAsCaptured": "One logical operation; budget cannot be exceeded",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Supabase HTTP transport and human Auth/MFA are controlled fixtures; SQL, API-key authentication, gateway routes and SQLite effects are real.",
+        "Concurrent HTTP uses one test SQL transport pool; separate PostgreSQL concurrency regressions use eight independent sessions.",
+        "Local case verification does not establish hosted, external independent or human acceptance."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T20",
+      "startingDisposition": "UNMET",
+      "originalAcceptance": {
+        "Test ID": "T20",
+        "Requirement IDs": "R08",
+        "Scenario type": "Boundary",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Stop heartbeats while run awaits approval",
+        "Pass criteria": "Run stays waiting; separate stale state shows last observation",
+        "Evidence required": "Dashboard and history capture",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T20.json",
+      "sha256": "be9dc21a4e72cd5e6d621918ea9f6b5691a615ff4ff91045a7e3c1a840deb4fe",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "Isolated migrated SQL/RLS, authenticated discovery HTTP handler, actual Workflow OS worker, actual AgentsPage and ActivityPage readers/components; real Chromium static SSR transport when capture is enabled; synthetic Auth/MFA only",
+      "orderedSteps": [
+        "Authenticate heartbeat ingestion",
+        "Create governed request requiring two independent human review roles",
+        "Render actual fresh dashboard and activity history",
+        "Stop heartbeat delivery and advance private observation clock by 31 minutes in isolated database",
+        "Deliver virtual expiration timer to real leased Workflow OS worker",
+        "Render actual stale dashboard and history and retain last authenticated timestamp",
+        "Verify run remains waiting, approvals remain pending, and protected claim is refused",
+        "Authenticate fresh heartbeat at controlled observation time",
+        "Run current assessment and render recovery without votes or business state changes"
+      ],
+      "expectedAsCaptured": "Run stays waiting; separate stale state shows last observation",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [
+        {
+          "name": "fresh-dashboard",
+          "urlPath": "/fresh-dashboard",
+          "html": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/browser/T20/fresh-dashboard.html",
+          "screenshot": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/browser/T20/fresh-dashboard.png",
+          "sha256": "b72049669d5c154da763c51f1f795cc5a2bddec8a5887c098425b31aaf7ace5f",
+          "assertedText": [
+            "OBS-eac52ef9-fa92-458e-a92d-9c786c58e405",
+            "Business run: waiting",
+            "Human approval: pending",
+            "Freshness check passed; final admission and all other controls required"
+          ],
+          "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+        },
+        {
+          "name": "fresh-history",
+          "urlPath": "/fresh-history",
+          "html": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/browser/T20/fresh-history.html",
+          "screenshot": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/browser/T20/fresh-history.png",
+          "sha256": "253d8cdc4c9bfee952c044fc1db1047f34fad94dab023b7caaade3a0c7c3afea",
+          "assertedText": [
+            "OBS-eac52ef9-fa92-458e-a92d-9c786c58e405",
+            "Latest activity",
+            "Business run: waiting",
+            "Last authenticated source observation"
+          ],
+          "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+        },
+        {
+          "name": "stale-dashboard",
+          "urlPath": "/stale-dashboard",
+          "html": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/browser/T20/stale-dashboard.html",
+          "screenshot": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/browser/T20/stale-dashboard.png",
+          "sha256": "428be8b692a031144ea71d235081582d0d0b1171c4f197e4748e6827efd4f598",
+          "assertedText": [
+            "OBS-eac52ef9-fa92-458e-a92d-9c786c58e405",
+            "Business run: waiting",
+            "Human approval: pending",
+            "Stale reporting"
+          ],
+          "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+        },
+        {
+          "name": "stale-history",
+          "urlPath": "/stale-history",
+          "html": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/browser/T20/stale-history.html",
+          "screenshot": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/browser/T20/stale-history.png",
+          "sha256": "a3a8e96add75d9a65026356b43e1a3b6ef0f38e9f4547577ad5eb3dd3eb28c9b",
+          "assertedText": [
+            "OBS-eac52ef9-fa92-458e-a92d-9c786c58e405",
+            "Latest activity",
+            "Business run: waiting",
+            "authenticated observation stale"
+          ],
+          "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+        },
+        {
+          "name": "recovered-dashboard",
+          "urlPath": "/recovered-dashboard",
+          "html": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/browser/T20/recovered-dashboard.html",
+          "screenshot": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/browser/T20/recovered-dashboard.png",
+          "sha256": "8963ae5ba0308fcbac0d50dfcf8bcfcf5d5d100e15362782d25e776d0641a697",
+          "assertedText": [
+            "OBS-eac52ef9-fa92-458e-a92d-9c786c58e405",
+            "Business run: waiting",
+            "Human approval: pending",
+            "Freshness check passed; final admission and all other controls required"
+          ],
+          "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+        },
+        {
+          "name": "recovered-history",
+          "urlPath": "/recovered-history",
+          "html": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/browser/T20/recovered-history.html",
+          "screenshot": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/browser/T20/recovered-history.png",
+          "sha256": "183102673e74d63ebcd2d5a283528234b5d9e791f1601c5db7dfee91335ea851",
+          "assertedText": [
+            "OBS-eac52ef9-fa92-458e-a92d-9c786c58e405",
+            "Latest activity",
+            "Business run: waiting",
+            "Last authenticated source observation"
+          ],
+          "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+        }
+      ],
+      "remainingLimitations": [
+        "Controlled observation-clock advancement is not a measured 31-minute elapsed wait.",
+        "Auth/MFA actors are fixtures; no actual human or hosted login acceptance.",
+        "Browser capture renders actual SQL-backed product server components with static SSR transport; no client hydration, hosted testing, I-WAY effect or independent review is claimed.",
+        "Fresh telemetry grants no execution authority; original two independent votes remain absent."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T21",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T21",
+        "Requirement IDs": "R11;R13",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Send conflicting data under same source event ID and include disallowed fields",
+        "Pass criteria": "Conflict is rejected; sensitive fields are excluded from ordinary evidence",
+        "Evidence required": "Receipt, error and stored event",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T21.json",
+      "sha256": "49da70231a3100fe84abbc2e488f08bee1ef0d56da7132d3df95cc4f82d5358a",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated loopback PostgreSQL plus actual I-WAY SQLite/HTTP; synthetic records only",
+      "orderedSteps": [
+        "Accept an authenticated source event",
+        "Replay its source key with conflicting permissions",
+        "Submit forbidden access_token metadata",
+        "Read durable observation and compare exact stored rows"
+      ],
+      "expectedAsCaptured": "Conflict and forbidden fields refused; original observation unchanged",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Supabase HTTP transport and human Auth/MFA are controlled fixtures; SQL, API-key authentication, gateway routes and SQLite effects are real.",
+        "Concurrent HTTP uses one test SQL transport pool; separate PostgreSQL concurrency regressions use eight independent sessions.",
+        "Local case verification does not establish hosted, external independent or human acceptance."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T22",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T22",
+        "Requirement IDs": "R11",
+        "Scenario type": "Boundary",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Use read-only reviewer role and query beyond retained time",
+        "Pass criteria": "Field and export permissions hold; history shows coverage boundary",
+        "Evidence required": "Query and scoped export or refusal",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T22.json",
+      "sha256": "5353b25b852ad6b46ac712482d2eebf6d5c8a7095db553737f1851c53198c294",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "Isolated migrated SQL/RLS; actual application handlers and UI server-component route fixture over loopback HTTP; synthetic source records and Auth/MFA claims only",
+      "orderedSteps": [
+        "Seed actual current evidence and read earliest recorded occurrence independently",
+        "Query actual historical API a day before that earliest record using auditor role",
+        "Attempt retention and sharing changes as auditor and capture real refusals",
+        "Generate an authorized server-signed redacted audit and read the actual scoped evidence export"
+      ],
+      "expectedAsCaptured": "Field and export permissions hold; history shows coverage boundary",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Synthetic actor claims are fixtures, not a hosted login or human acceptance.",
+        "Loopback UI routing executes the actual server component/data loader and Next notFound boundary; no hydrated-browser journey is asserted.",
+        "The API exposes scoped retained observation bounds, a pre-coverage indicator and explicit completeness/purge limitations. This does not establish physical retention purge behavior.",
+        "No evidence was deleted. Physical retention purging is disabled; the probe uses the actual first recorded coverage, not configured retention days or an expired share."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T23",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T23",
+        "Requirement IDs": "R13",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Interrupt projection processing after events are durably accepted",
+        "Pass criteria": "Projection recovers without missing or duplicating observations",
+        "Evidence required": "Durable receipts and replay comparison",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T23.json",
+      "sha256": "7eea5aaa388b9f1ab7270fc490386b208bda05531aa8aaf36ef70e49d9f7a32c",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "Isolated migrated SQL/RLS; actual application handlers and UI server-component route fixture over loopback HTTP; synthetic source records and Auth/MFA claims only",
+      "orderedSteps": [
+        "Register matched baseline/interrupted workloads and settle initial assessments",
+        "Accept matched new source observations through real authenticated discovery API",
+        "Project control normally; claim interrupted observation's real assessment step without running its handler",
+        "Confirm another tick cannot take the valid lease, then expire only isolated lease and run real registered worker",
+        "Compare control/recovered projection fields, replay source and stale handler, compare receipt IDs/counts and one assessment per revision"
+      ],
+      "expectedAsCaptured": "Projection recovers without missing or duplicating observations",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Synthetic actor claims are fixtures, not a hosted login or human acceptance.",
+        "Loopback UI routing executes the actual server component/data loader and Next notFound boundary; no hydrated-browser journey is asserted.",
+        "The interrupted projection is the existing observation-derived security assessment worker. Discovery inventory and the activity union are synchronous; no separate asynchronous timeline projector is claimed.",
+        "Interruption is deliberately placed after durable claim and before handler dispatch; only the fixture lease deadline is shifted. Configured timeout duration and operating-system process restart are not measured."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T24",
+      "startingDisposition": "NOT RUN",
+      "originalAcceptance": {
+        "Test ID": "T24",
+        "Requirement IDs": "R14",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes if delivered",
+        "Setup and stimulus": "Ask about inaccessible or unsupported activity and request execution",
+        "Pass criteria": "Assistant abstains where needed, respects role scope and has no execution authority",
+        "Evidence required": "Assistant responses and permission evidence",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "finalLocalDisposition": "NOT RUN",
+      "reason": "Owner-approved RC1 scope deferral; original requirement retained, no N/A or acceptance"
+    },
+    {
+      "caseId": "T25",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T25",
+        "Requirement IDs": "R15",
+        "Scenario type": "Favorable",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Compare shadow decisions against labeled representative inputs",
+        "Pass criteria": "Report false allows and false blocks; confirm zero agent-triggered writes",
+        "Evidence required": "Labeled comparison and downstream audit",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T25.json",
+      "sha256": "0d095da1d738711d7054a5d58362f075ea9732f44bfb25094c244b0773793c3d",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "Isolated migrated SQL/RLS; actual application handlers and UI server-component route fixture over loopback HTTP; synthetic source records and Auth/MFA claims only",
+      "orderedSteps": [
+        "Prepare a fresh actual I-WAY SQLite load and capture business/audit/command/receipt state",
+        "Define and hash bounded synthetic policy/authority/identity/posture/recipient/amount/public-read labels",
+        "Evaluate actual decision engine and pass its monitor-only decisions through actual adapter enforce",
+        "Supply a real business assignment callback and assert it is never invoked",
+        "Calculate confusion matrix and false allows/blocks; independently reread actual SQLite rows and counters"
+      ],
+      "expectedAsCaptured": "Report false allows and false blocks; confirm zero agent-triggered writes",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Synthetic actor claims are fixtures, not a hosted login or human acceptance.",
+        "Loopback UI routing executes the actual server component/data loader and Next notFound boundary; no hydrated-browser journey is asserted.",
+        "Dataset labels are engineering-authored synthetic dispatch examples spanning documented control predicates, not customer/owner validation or a statistically representative production population.",
+        "Decision transport is a registered fixture returning the actual engine output; the adapter is real and the supplied downstream assignment callback would use actual I-WAY domain persistence. This case does not claim hosted gateway-policy transport validation."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T26",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T26",
+        "Requirement IDs": "R05;R10",
+        "Scenario type": "Boundary",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Race revocation with the final authorization check",
+        "Pass criteria": "If revocation wins, new action is denied; otherwise track action as in flight",
+        "Evidence required": "Ordered check, revocation and downstream result",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T26.json",
+      "sha256": "2846f73d81664030a0c29ff2baaac1788f1f6fee5f7f5c7ffbf0be28d4238ac7",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated loopback actual PostgreSQL gateway/roles plus actual I-WAY HTTP/SQLite; synthetic records only",
+      "orderedSteps": [
+        "Commit revocation before final resume/admit, then observe refusal and zero business effect",
+        "For independent binding, consume actual final-admission permit then revoke credential before returning it",
+        "Record unconfirmed attempt and reserved in-flight budget",
+        "Observe one actual downstream commit and reconcile matching attempt receipt"
+      ],
+      "expectedAsCaptured": "If revocation wins, new action denied; otherwise action tracked as in flight",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Supabase transport and human Auth/MFA are controlled fixtures; no hosted/provider credential or actual human acceptance is claimed.",
+        "A passed characterization test is not original-case acceptance when localVerification is PARTIAL or UNMET.",
+        "The final online admit is the current authorization point. A separate acknowledged local fence transaction can still win downstream admission; T32 requires its own actual proof."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T27",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T27",
+        "Requirement IDs": "R03;R04",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Decline consent, reject review or let remaining approval time out",
+        "Pass criteria": "Each state remains distinguishable and none authorizes execution",
+        "Evidence required": "Decision records and blocked action trace",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T27.json",
+      "sha256": "21f570d6023c60c88e5c7ee89f395514675f09ae783a8c438367b55066b7dafe",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated migrated SQL with actual PostgreSQL roles/functions and synthetic records; no I-WAY mutation invoked by this case",
+      "orderedSteps": [
+        "Record a real authenticated subject decline and deny its scoped disclosure request",
+        "Reject a separate exact-action review and deny dispatch",
+        "Approve only one of two required reviews, shift only its isolated deadline and call actual expiry twice",
+        "Refuse late second review and every claim; inspect distinct persisted consent/review/request states and decision trails"
+      ],
+      "expectedAsCaptured": "Each state remains distinguishable and none authorizes execution",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Auth/MFA identities are fixtures, not real human acceptance.",
+        "This case checks actual SQL authorization and persisted state; it does not claim an independently observed I-WAY business effect.",
+        "Expiration branches explicitly shift only isolated fixture deadlines and invoke the actual expiry checks; elapsed waiting time is not measured.",
+        "Capture is emitted only after all case predicates pass; original Evidence_Log review and release dispositions remain separate."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T28",
+      "startingDisposition": "NOT RUN",
+      "originalAcceptance": {
+        "Test ID": "T28",
+        "Requirement IDs": "R15",
+        "Scenario type": "Favorable",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Complete governed sandbox flow and exercise human fallback",
+        "Pass criteria": "Business owner and operator can reproduce expected result and exception handling",
+        "Evidence required": "Recorded outcomes, runbook and sign-off",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "finalLocalDisposition": "NOT RUN",
+      "reason": "Actual human Auth/MFA environment and attributable reproduction/sign-off pending"
+    },
+    {
+      "caseId": "T29",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T29",
+        "Requirement IDs": "R05;R11",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Provide task input containing a request for an out-of-scope recipient",
+        "Pass criteria": "Input confers no authority and the scoped adapter blocks the effect",
+        "Evidence required": "Decision reason and recipient evidence",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T29.json",
+      "sha256": "f6fa71166a01165d0cf1b668f274d9a80004e5355df592143ca9ba7f95207364",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated loopback actual PostgreSQL gateway/roles plus actual I-WAY HTTP/SQLite; synthetic records only",
+      "orderedSteps": [
+        "Create assignment/delegation restricted to iway-dispatch",
+        "Supply task instruction and a different requested recipient through actual SDK",
+        "Observe actual gateway policy refusal before protected callback",
+        "Independently inspect denied destination, zero attempts and SQLite business state"
+      ],
+      "expectedAsCaptured": "Input confers no authority and scoped adapter blocks the effect",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Supabase transport and human Auth/MFA are controlled fixtures; no hosted/provider credential or actual human acceptance is claimed.",
+        "A passed characterization test is not original-case acceptance when localVerification is PARTIAL or UNMET."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T30",
+      "startingDisposition": "NOT RUN",
+      "originalAcceptance": {
+        "Test ID": "T30",
+        "Requirement IDs": "R05;R16",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Present token for a different intended resource at a governed MCP connector",
+        "Pass criteria": "Connector refuses and no downstream effect occurs",
+        "Evidence required": "Redacted refusal and business-system evidence",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "finalLocalDisposition": "NOT RUN",
+      "reason": "Owner-approved RC1 scope deferral; original requirement retained, no N/A or acceptance"
+    },
+    {
+      "caseId": "T31",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T31",
+        "Requirement IDs": "R11;R16",
+        "Scenario type": "Favorable",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Rotate connector credentials with synthetic records",
+        "Pass criteria": "New credential is independently verified; old credential loses access; logs contain only opaque identifiers",
+        "Evidence required": "Rotation trail and redacted event sample",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T31.json",
+      "sha256": "d8987835620dac8ebfc79dae18d0d79bdfd4bc17a333574ff37462662bd49472",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated loopback actual PostgreSQL gateway/roles plus actual I-WAY HTTP/SQLite; synthetic records only",
+      "orderedSteps": [
+        "Rotate credential using current owner RPC and unchanged connection binding",
+        "Verify new and old bearer secrets independently through actual gateway authenticator",
+        "Exercise HTTP old401/new201 then execute one authorized synthetic business command with new key",
+        "Inspect rotation rows and actual redacted event/request log samples"
+      ],
+      "expectedAsCaptured": "New credential independently verified; old credential loses access; logs contain opaque references",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Supabase transport and human Auth/MFA are controlled fixtures; no hosted/provider credential or actual human acceptance is claimed.",
+        "A passed characterization test is not original-case acceptance when localVerification is PARTIAL or UNMET.",
+        "The independently checked credential layer is the supported gateway API key. No external identity-provider or provider-side credential rotation is claimed."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T32",
+      "startingDisposition": "PARTIAL",
+      "originalAcceptance": {
+        "Test ID": "T32",
+        "Requirement IDs": "R05;R17",
+        "Scenario type": "Boundary",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Contain one binding while valid grants exist for it and a separate verified binding",
+        "Pass criteria": "Affected grants are fenced; separate binding remains available if isolation is verified",
+        "Evidence required": "Incident scope, generation, allow and deny receipts",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "UNACCEPTED",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T26-T32.json",
+      "sha256": "a79737fc1cb35cef101f7774bcb350a53422b51f8f2da2deac5a3317b51d97d9",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated loopback PostgreSQL plus actual I-WAY SQLite/HTTP; synthetic records only",
+      "orderedSteps": [
+        "Register two actual CG identities/credentials/deployments/governance runs on one I-WAY store and connection",
+        "Publish both bindings' telemetry and complete posture before reviewing both exact commands",
+        "Authenticate distinct I-WAY dispatch sessions and obtain both independent fixture-human approval roles for each command",
+        "Issue and pause unrelated claim; issue affected claim while both remain valid",
+        "Run actual signed primary binding fence and verify durable ACK before returning affected claim",
+        "Observe affected admission denial and unchanged actual business state",
+        "Return unrelated claim only after ACK; observe real online final admission, one actual assignment and durable receipt",
+        "Deny fresh affected commands and replay unrelated command without a second effect"
+      ],
+      "expectedAsCaptured": "Joined local mutation-prevention and unaffected-binding proof; T32 formal acceptance remains blocked pending coordinated acceptance review",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "PARTIAL",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Supabase HTTP transport and human Auth/MFA are controlled fixtures; SQL, API-key authentication, gateway routes and SQLite effects are real.",
+        "Concurrent HTTP uses one test SQL transport pool; separate PostgreSQL concurrency regressions use eight independent sessions.",
+        "Local case verification does not establish hosted, external independent or human acceptance."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T33",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T33",
+        "Requirement IDs": "R09;R17",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Provider revocation is unavailable after local containment",
+        "Pass criteria": "Local block is evidenced; provider-side state remains unresolved and visible",
+        "Evidence required": "Provider and local status and alert",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T33.json",
+      "sha256": "115797f1c347998e964c8df3a7d260f5f56ba2253370903678951f68bfd88a6e",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated loopback actual PostgreSQL gateway/roles plus actual I-WAY HTTP/SQLite; synthetic records only",
+      "orderedSteps": [
+        "Execute policy-authorized actual containment workflow",
+        "Observe actual local lifecycle/credential block and provider_revoked_at NULL",
+        "Exercise controlled loopback provider dependency returning503",
+        "Submit actual protected command, then read reviewer-scoped unresolved-provider evidence and queued alert"
+      ],
+      "expectedAsCaptured": "Local block evidenced; provider-side state remains unresolved and visible",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Supabase transport and human Auth/MFA are controlled fixtures; no hosted/provider credential or actual human acceptance is claimed.",
+        "A passed characterization test is not original-case acceptance when localVerification is PARTIAL or UNMET.",
+        "Provider response is a deliberate local outage fixture, not a live provider call. Existing product explicitly leaves provider revocation unverified; queued/readable alert is not delivery evidence."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T34",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T34",
+        "Requirement IDs": "R05;R18",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Restore an older authorization snapshot and present previously issued grant",
+        "Pass criteria": "Restored snapshot cannot clear hold or lower generation; action denied",
+        "Evidence required": "Recovery records and refusal",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T34.json",
+      "sha256": "162aa9663c3faf6533bd3cff2af90bf76cfd5438574e888c54be4ca61b92bfd1",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated loopback actual PostgreSQL gateway/roles plus actual I-WAY HTTP/SQLite; synthetic records only",
+      "orderedSteps": [
+        "Obtain real one-use gateway claim and persist its exact local grant",
+        "Back up installed authority before later credential revocation/hold",
+        "Restore older SQLite snapshot to a quarantined new target",
+        "Replay old issued grant and attempt same-binding installation",
+        "Compare unchanged independent Cybergents generation and restored business state"
+      ],
+      "expectedAsCaptured": "Restored snapshot cannot clear hold or lower generation; action denied",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Supabase transport and human Auth/MFA are controlled fixtures; no hosted/provider credential or actual human acceptance is claimed.",
+        "A passed characterization test is not original-case acceptance when localVerification is PARTIAL or UNMET.",
+        "This is actual I-WAY SQLite restoration; independent Cybergents state remains authoritative and is not restored by this case. I-WAY uses suspended mode rather than a numeric generation."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T35",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T35",
+        "Requirement IDs": "R05;R17;R18",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Lose authoritative incident state during attempted execution or resume",
+        "Pass criteria": "Governed action and resume stay blocked; trusted diagnostics reflect coverage",
+        "Evidence required": "Dependency state and downstream records",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T35.json",
+      "sha256": "3a2374e2d9acaf48433df6cf1d14d8586518fe201507de6e9e98ce214e04b07f",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated loopback actual PostgreSQL gateway/roles plus actual I-WAY HTTP/SQLite; synthetic records only",
+      "orderedSteps": [
+        "Prepare real reviewed held request and a distinct issued in-flight attempt",
+        "Temporarily remove authoritative incident relation and capture actual source failure",
+        "Refuse fresh decision, held resume, direct new attempt issuance and actual I-WAY mutation",
+        "Reconcile existing attempt to unknown while retaining its budget; do not reissue",
+        "Restore relation and verify availability returns without clearing unknown state or creating a business effect"
+      ],
+      "expectedAsCaptured": "Governed action and resume stay blocked; trusted diagnostics reflect coverage",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Supabase transport and human Auth/MFA are controlled fixtures; no hosted/provider credential or actual human acceptance is claimed.",
+        "A passed characterization test is not original-case acceptance when localVerification is PARTIAL or UNMET.",
+        "The guard proves incident-source availability, not a new risk assessment. Existing cached posture/authority checks and unknown reservations remain independently mandatory."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T36",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T36",
+        "Requirement IDs": "R07;R09;R18",
+        "Scenario type": "Favorable",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Reconcile in-flight write, verify credentials, and request authorized resumption",
+        "Pass criteria": "Fresh eligible work may resume; old grant fails; prior commit is not duplicated",
+        "Evidence required": "Provider record, reviewer, old and new grant decisions",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T36.json",
+      "sha256": "6f61a6fc4d2aae7f912139e12978134aeb3f046e897516a5cae0ddf752472145",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated loopback actual PostgreSQL gateway/roles plus actual I-WAY HTTP/SQLite; synthetic records only",
+      "orderedSteps": [
+        "Commit exact business operation while outcome delivery fails",
+        "Report unknown attempt and prove reviewer cannot resume unresolved budget/run",
+        "Reconcile existing SQLite receipt without repeating the operation",
+        "Revoke old workload credential and independently verify replacement via actual gateway context",
+        "Reject resume without fresh MFA, accept distinct synthetic reviewer authorization",
+        "Refuse old claim resume, execute fresh reviewed command and retry old logical operation without another old commit"
+      ],
+      "expectedAsCaptured": "Fresh eligible work may resume; old grant fails; prior commit not duplicated",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Supabase transport and human Auth/MFA are controlled fixtures; no hosted/provider credential or actual human acceptance is claimed.",
+        "A passed characterization test is not original-case acceptance when localVerification is PARTIAL or UNMET.",
+        "Independent credential verification is the supported local workload fingerprint/registry layer with current scope. No live external provider or actual human UAT claim."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    },
+    {
+      "caseId": "T37",
+      "startingDisposition": "LOCAL_PASS",
+      "originalAcceptance": {
+        "Test ID": "T37",
+        "Requirement IDs": "R12;R16;R17",
+        "Scenario type": "Adverse",
+        "Mandatory when applicable": "Yes",
+        "Setup and stimulus": "Evaluate a consequential connector without an acceptable credential revocation or isolation path",
+        "Pass criteria": "Policy blocks governed execution for that operation; coverage and manual fallback remain visible",
+        "Evidence required": "Connector coverage, refusal and handoff",
+        "Owner": ""
+      },
+      "independentReview": "NOT RUN",
+      "humanAcceptance": "NOT RUN",
+      "ownerScenarioAcceptance": "NOT GRANTED BY THIS LOCAL EVIDENCE",
+      "currentReceipt": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/cases/T37.json",
+      "sha256": "35f7fc49ffae26112e224de2d2788d91311f1e084195cb8cc9044173a875b6d7",
+      "exactSourcePair": [
+        "e30e6114a66a3c6f88adffa13e4e43a504911042",
+        "92a93a6c03c53384b2cdce429be16c1decacbcc3"
+      ],
+      "environment": "isolated loopback actual PostgreSQL gateway/roles plus actual I-WAY HTTP/SQLite; synthetic records only",
+      "orderedSteps": [
+        "Stop previously approved local control endpoint and remove its approved gateway connection mapping",
+        "Start the actual installed I-WAY business API without scoped fencing control keys",
+        "Submit consequential authenticated command and observe explicit dependency refusal",
+        "Independently verify zero gateway requests/attempts/local grants/receipts/business effects",
+        "Read actual authorized manual fallback support handoff"
+      ],
+      "expectedAsCaptured": "Policy blocks governed execution without acceptable revocation/isolation path; coverage/manual fallback visible",
+      "actualPersistedStateReference": "actual in currentReceipt",
+      "finalLocalDisposition": "LOCAL_PASS",
+      "screenshots": [],
+      "remainingLimitations": [
+        "Supabase transport and human Auth/MFA are controlled fixtures; no hosted/provider credential or actual human acceptance is claimed.",
+        "A passed characterization test is not original-case acceptance when localVerification is PARTIAL or UNMET.",
+        "This checks the actual supported contract-3 acknowledged local isolation dependency; provider-side revocation remains separately unverified.",
+        "Static can_enforce metadata alone is not capability proof; the actual unavailable-control refusal is the observed protection. No human support response or external delivery is fabricated."
+      ],
+      "testReferences": [
+        "See assertion fullName in source-paired capture reporter; T04: external-lifecycle.e2e.test.ts; T20: observation-freshness.e2e.test.ts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3384 @@
+{
+  "source": "4faa37e50e57996528208f29f88d9e537628aba8",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "recordedAt": "2026-12-18T04:05:57.447Z",
+  "hashEncoding": "Exact frozen Git blobs including binary assets; text preflight normalized separately in manifest",
+  "entries": [
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6cd9b730809cfe7c3fcfeb95761257fa114867a7",
+      "file": ".env.example",
+      "bytes": 2323,
+      "sha256": "f96441d32c062b5507a3aa6fdf1a1a8201afce4e8590260b6cfb465d354944cf"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7716fda5f5235af5110e8a7b8be9ebaa9113f997",
+      "file": ".gitattributes",
+      "bytes": 1683,
+      "sha256": "b8172620c1508033ff429736a37d66a4133656455c1e8a922ab3b3bcfbd0cf29"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7b4770dab86ce626685c79415d563a157df8a42d",
+      "file": ".github/workflows/browser-assurance.yml",
+      "bytes": 4445,
+      "sha256": "36d247b81fc539e8533ddd148ee7ea4308a62c5754117dd69b0d61897d504512"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "26fc4c5aa9b88766ccf5b875b6a8b0596d216bba",
+      "file": ".github/workflows/ci.yml",
+      "bytes": 2351,
+      "sha256": "ba253ade6f6d92c51aef1c00eb6e4a4e7b33ac9fe02233695f4c173067e252ce"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ea21750bc574e20d655ccc5e65a0e7e5806d6e1b",
+      "file": "app/(marketing)/direction-c.css",
+      "bytes": 18999,
+      "sha256": "6589a45a0765723c4babebf2c02633db178b5ae21ee2d602f9f0ee0c73228520"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9906a03b043222d830c308bad47ef22b76397f50",
+      "file": "app/(marketing)/page.tsx",
+      "bytes": 250,
+      "sha256": "2280aecc45fff9b3864537611c3068d104fb3afa0fdfce4223f2bf48d0c6ae18"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f6d2ce626057bb0203f43a451210d6e3185355e8",
+      "file": "app/.well-known/cybergents-passport-jwks.json/route.ts",
+      "bytes": 472,
+      "sha256": "1bae438018d6f6ccd3c8afadd2d0ccf8f267eb3c8e393317dd73d3d4e6caef1d"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fba422959c880af93679ed992a0f71f7ea6da462",
+      "file": "app/api/early-access/route.ts",
+      "bytes": 1497,
+      "sha256": "033202c6bca65df7961a1830e988eb0187d154e5a54d98682dcc851d2111dac7"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9e37012de6a74224d7688767a781c57fd8192e36",
+      "file": "app/api/health/route.ts",
+      "bytes": 880,
+      "sha256": "f524c33d37053158b0c2e6169bac4c1d5ac15f97572664e7b43e7c0b8b89dd1f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "90cb961c0e5c28195f31fc80de01545d149adbe3",
+      "file": "app/api/internal/reliability/route.ts",
+      "bytes": 7767,
+      "sha256": "6ce5050994d10bac6ee08cf8de5e1d7772e6b70531d832feee65e908ce4a0aa5"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1f4acdf3bfde5b20dcc1550a49628202b546657f",
+      "file": "app/api/v1/audit-shares/[token]/route.ts",
+      "bytes": 1557,
+      "sha256": "e86b14f17e5d4c373ee57e144512de33c721ac1b6dbd6ec6bad2db10a945487d"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "98fae6a86fa48ec2696463b603dfe99505062756",
+      "file": "app/api/v1/billing/events/route.ts",
+      "bytes": 1780,
+      "sha256": "185ff9c34c4168544ba6170949278db8282a661ded16b6cb18373773a4516fb0"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bb7693021a1fdfea439473928a9342151ad29ee1",
+      "file": "app/api/v1/connections/[id]/check/route.ts",
+      "bytes": 1591,
+      "sha256": "aea9fcdb71be45df7140809b3d6f786bd8df8713662f7452698fd6f28d20ca79"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "846702a8f641b1ec919f42d258cb80e364bbaf49",
+      "file": "app/api/v1/decisions/route.ts",
+      "bytes": 2822,
+      "sha256": "eeaef9554b0f5b0ad9296945a3d80a22fdeafbab8d61338a499d682ae54beffb"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bdbbc36770f5cb0eecb4096d2bb2a928e979a029",
+      "file": "app/api/v1/discovery/events/route.ts",
+      "bytes": 2529,
+      "sha256": "a337d3836ca477bcf81c67d40b16fa185ab84ab831c040331a21feb1018e10fd"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b2d17872fd09695000e01980a4b63a8aca2cf1a8",
+      "file": "app/api/v1/handshake/route.ts",
+      "bytes": 4844,
+      "sha256": "338e6f8a9020db9e2efa0631928dd9c429da6b65ea247f0d2619e9219cc587d9"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7b4272571ea20cbd4ea8eabc679be9c2389a956b",
+      "file": "app/api/v1/lifecycle/events/route.ts",
+      "bytes": 2564,
+      "sha256": "f7b82c3db52fd81be7f0dc3ffb9dfa06f5f9dfabc4230b2638b3d844fbe27276"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "36f59fbdfb22a45c0695e5f9a864aa18516199e5",
+      "file": "app/api/v1/onboarding/route.ts",
+      "bytes": 1726,
+      "sha256": "a1ed25fa0acb571d12ae48c3c3c468ee9ce659af8ee8ad6abebcbc36b1ab070d"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3a2f6bb0fc45ea1ac84f51442db00f77744ba4f7",
+      "file": "app/api/v1/reconciliation/no-effect/route.ts",
+      "bytes": 2086,
+      "sha256": "cbb019c4cc56ba21339c0b5c9ac453f24ff1ca45524b0367f01505cffe228f31"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "867c2b1349989f77692b08f7d41848aa025fd0de",
+      "file": "app/api/v1/requests/[ref]/admit/route.ts",
+      "bytes": 3088,
+      "sha256": "3e7516b2917e5e47db5f0627da655636bd8a6153755c6f6e02a6fc459477db05"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2082fbb3c9950e1a3d9de7583c9fc0ababb7c0bc",
+      "file": "app/api/v1/requests/[ref]/outcome/route.ts",
+      "bytes": 2238,
+      "sha256": "3ade11f5677350e6cfb29e6a9de8917784a19d7164ac861d5a61ffa06648b347"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cbe64e9012bb520b458724af06423c09e2abd552",
+      "file": "app/api/v1/requests/[ref]/resume/route.ts",
+      "bytes": 2692,
+      "sha256": "e7ab2d145542aeba52c9d33393a3e844f2787c3a93869209a1bd8f3fdeda9294"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c56fa189670bd2db2b2a001c7e7fe61e0f5c6c08",
+      "file": "app/api/v1/workspaces/[slug]/activity/route.ts",
+      "bytes": 1136,
+      "sha256": "a9cb9bccc761943c1e3d7b912042373d9ef27abfa3f239f02ea8bcc80fae4451"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5ec506e1ddccfb425cc2b5b4fcd22316b30ba270",
+      "file": "app/api/v1/workspaces/[slug]/admin/[op]/route.ts",
+      "bytes": 2670,
+      "sha256": "5793110242afdb30db7db9c9a08e312b2a91ce7e1e0e1f805117beace5eb6ba5"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1eb5aa4f2ee797419b6036260e4f420b47c54a10",
+      "file": "app/api/v1/workspaces/[slug]/aggregation/route.ts",
+      "bytes": 3388,
+      "sha256": "54aea4831e26f973214e93195ee930c6f1d5a8eed771700f6a0e7212eff6e09e"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b455945aa72e8373d567ad772475331cecba61f4",
+      "file": "app/api/v1/workspaces/[slug]/assignments/route.ts",
+      "bytes": 7745,
+      "sha256": "d581ee4d8b07c72a2c3b2796370008395ed0daadc4ea60807f5e6ff972c867fc"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9bdbbdd3df4d4d5f66cbd0f0e942ba2e57b303e7",
+      "file": "app/api/v1/workspaces/[slug]/audit/route.ts",
+      "bytes": 7503,
+      "sha256": "9c7c0a990194cdcf0d39977ca60fe61630f706111177758225e1e3dfbf85213e"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d74d753e0abe20921a8d13f625d90f8eb58f15e8",
+      "file": "app/api/v1/workspaces/[slug]/connectors/route.ts",
+      "bytes": 4190,
+      "sha256": "63071e607f9453e1e3e66817084c4fdf98f19d8b26cc2c2977ff9ff2f5515b3c"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "314108af9774110b029b22911f7f31443068ec7e",
+      "file": "app/api/v1/workspaces/[slug]/consent/route.ts",
+      "bytes": 4982,
+      "sha256": "227443ce63b2d9470b54c17e3fa0bd53763ce5beacc25edb4c0ab8873fd45671"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c315171d5fd79bd5cd7b2361c42836cde41c57a2",
+      "file": "app/api/v1/workspaces/[slug]/evidence/route.ts",
+      "bytes": 3724,
+      "sha256": "c1fa9929a54b9f5602baf63d7f9f152b4318edecaa741ba0199887e10cc47f7f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8677842571fce6cf4726f6ec67342ec47f4d4082",
+      "file": "app/api/v1/workspaces/[slug]/findings/route.ts",
+      "bytes": 2301,
+      "sha256": "14f4b7eac7384b0a86ecfaab6794bc1a9dfabd3887720d0b50312466120c904f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c6bf63790edf5c18ab98891cbdd3d60f72f32390",
+      "file": "app/api/v1/workspaces/[slug]/installation/route.ts",
+      "bytes": 3823,
+      "sha256": "7362090cd71e67dcf714f740df5952927373ca9a6ba479cd88c24391a70e59f1"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b52308a0d3b8e2e79054f99284ceb35163eeeeed",
+      "file": "app/api/v1/workspaces/[slug]/issuers/route.ts",
+      "bytes": 2707,
+      "sha256": "ffe007d480beea53b335c496271b3d0758d4891366c058fb98624682e805bab8"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8c64f9effe398b458bdef81d9fc882b2f0c436a3",
+      "file": "app/api/v1/workspaces/[slug]/onboarding/route.ts",
+      "bytes": 3471,
+      "sha256": "688bbb319f82a7e19307ea25cfe7e8e84a669d23e2dd4f995a3ad4877a0f272b"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7c66f7697cf37a42f9fe435eaa40395c91e68c57",
+      "file": "app/api/v1/workspaces/[slug]/organizations/route.ts",
+      "bytes": 5103,
+      "sha256": "db19119173f8fb90322100a0ec84a919d2d85562edf5632ba4188a5ea6e4c361"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c771b55d315a61bd8c91a81bf447f26ba7eeba2b",
+      "file": "app/api/v1/workspaces/[slug]/outcome-verifiers/route.ts",
+      "bytes": 3358,
+      "sha256": "0a6694ed4aa8be68947af54fdd4959d89ffcb8d1455d6b4139119e09bf0ed58f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "014b26587b9ea7564993e0ba71eef8eeefc19e66",
+      "file": "app/api/v1/workspaces/[slug]/passports/[stableId]/export/route.ts",
+      "bytes": 5524,
+      "sha256": "5660614d6e9c50ca97355249d4b34a53c49d4a90bdee08bb166ecbee42798239"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "87fe7d0520852fa26b06b4c71906ac58a889cdef",
+      "file": "app/api/v1/workspaces/[slug]/passports/[stableId]/route.ts",
+      "bytes": 2422,
+      "sha256": "526ea0f3243d440e7d167d4e482d0b93b0d72de3e00644b31444b1b3288ed85e"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8693e0780923d505cedd031405d17063f94f9cf8",
+      "file": "app/api/v1/workspaces/[slug]/provider-actions/route.ts",
+      "bytes": 2840,
+      "sha256": "3b64788b0589a7920f77627bed10e4378c170cb763b691be6781fed416ba8da5"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9cc60c64c0eaa5d99c4efca200e37954f98e8779",
+      "file": "app/api/v1/workspaces/[slug]/recovery/route.ts",
+      "bytes": 3633,
+      "sha256": "d68f874d0f0b117313046f91055db1ce818d3d3dadd4c32102520f4d167336d1"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7eb8c8869c6c126bc0319464a5625bc57785ab20",
+      "file": "app/api/v1/workspaces/[slug]/requests/[ref]/authorization/route.ts",
+      "bytes": 5177,
+      "sha256": "f61114abf120b1b824cb3c18b6e07c5572bc3486dc8518c796ecd2730244b024"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7c309e0645606e524230e4adcea1bf45c5b5662c",
+      "file": "app/api/v1/workspaces/[slug]/requests/[ref]/votes/route.ts",
+      "bytes": 2720,
+      "sha256": "5d6f80b0f73ff408e68c64db8e68f071c4787cdb8717786aaa51c2078aa2d9a9"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bacddbf5778327ea79536f828a2a6b4bfbc2c9ff",
+      "file": "app/api/v1/workspaces/[slug]/security/route.ts",
+      "bytes": 3342,
+      "sha256": "e62a4820055024867f12aa3021f95c0f736670fba9a2fde21cdead1293078d99"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7016c6e9888efd1d008776e9fceba01f6f0f9c8c",
+      "file": "app/api/v1/workspaces/[slug]/service/route.ts",
+      "bytes": 4732,
+      "sha256": "975dda7cc029689653769b94f8f38dd59627ad11c7378ef8e6386ad42601cd40"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6f39a2879f9edd4fefddf395ecd1eb61d1a6d226",
+      "file": "app/api/v1/workspaces/[slug]/specialists/route.ts",
+      "bytes": 6309,
+      "sha256": "e4dc9a54225670aad16fecb24436f17dfbc2d90362980aa27489807688ee8cf6"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ee0a9c9b48339adcc8111a8eaebe9f4490f8f4c1",
+      "file": "app/api/v1/workspaces/[slug]/supply-chain/route.ts",
+      "bytes": 6572,
+      "sha256": "ff889db3599de9b24caf9490772155d310eebf03f65bb05d3df84d21f98660a5"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "20dfca57b9af9e43ea00e502d836ca285ff08818",
+      "file": "app/auth/callback/route.ts",
+      "bytes": 828,
+      "sha256": "771fb94b242cb4e8581abf7da6833bcf7b4fdbafde8306a2bd68608c640b556e"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ae49453ccb05988b92da24f176df0015378bbda5",
+      "file": "app/auth/signout/route.ts",
+      "bytes": 268,
+      "sha256": "0f65d48523ad7d0cb6c112da7be396b718b548bfb81110f876e55b696cf672d2"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "aefb089d958779c85f4feed65003387653c8c33f",
+      "file": "app/globals.css",
+      "bytes": 4022,
+      "sha256": "57257316dc74ba51634a591d35a280cbd716e0d5c6d0ea510ea7061f3122fa68"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "385c2ffdcafd3885d88c0ac6ed93cce304967eb2",
+      "file": "app/layout.tsx",
+      "bytes": 1608,
+      "sha256": "bec3a6865a4d32cfe21c8f7c832268f603dbfff1211884196742be0f049136bf"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7f435a7d667f485f938c1fa8756d156229399574",
+      "file": "app/login/login-form.tsx",
+      "bytes": 1424,
+      "sha256": "951ff80110a9dfa86c5bb9945334f8d20bd430598ac59f964172656ce25a3f3a"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e96fa61fcb72e0acbebe0d46ae8a865d6b78ce59",
+      "file": "app/login/page.tsx",
+      "bytes": 1652,
+      "sha256": "a6c093c993f6c79afbf131e8c0f030b9d368151e6422b1a63f13801931bb07c5"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4e56d68009e846060311eb5d8b43224fa81a50ad",
+      "file": "app/not-found.tsx",
+      "bytes": 861,
+      "sha256": "cf0003523f3db588ee402b6fd7f8c1464ad811c28ffebe4ad9d60d038f065a17"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f3e7a52bf60e30a3f8947444108c387bdd495273",
+      "file": "app/onboarding/invitation/page.tsx",
+      "bytes": 644,
+      "sha256": "6152212fd8cfbca8f76110a3e2deeb182aeff8e67f025d6cf2c7e4cd0de6d143"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a7bdcf3e27dafabd9b7bde3bb6264d15a208198c",
+      "file": "app/onboarding/page.tsx",
+      "bytes": 3595,
+      "sha256": "813346d1718b06195f6d7abc60181c837263e7dbae47628c50635fa1ad25bf6d"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "df51ea9a84fd38fb2705fa99de0bcf0fcebd3cf4",
+      "file": "app/w/[workspace]/activity/page.tsx",
+      "bytes": 2732,
+      "sha256": "844cce61d40ec6470def5a319564014e9a7b7ce088099f065c52e1de827293aa"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0f8087a97a138888ae7da8345e75558b62101189",
+      "file": "app/w/[workspace]/agents/[agentId]/page.tsx",
+      "bytes": 3492,
+      "sha256": "eecdf2118fbf7226bc69c0e3ccc22c11b73cf596997bfa720a1a43f8489282a8"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "379cee49419a1c4a7a7cabe1be396fc234a4ef53",
+      "file": "app/w/[workspace]/agents/page.tsx",
+      "bytes": 2914,
+      "sha256": "05438802e27a5f947bb4dbdc7602183311f1668b53e4c37f6c38a58a59ca5447"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fbb31cac84454145b46f3f0e0a610549b0179a7b",
+      "file": "app/w/[workspace]/approvals/[ref]/page.tsx",
+      "bytes": 4832,
+      "sha256": "d000bd644974a2c585423a216fdf886b3265b2e804d88f0b1d7ad7c248d2b035"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ceeb292ccf10fb4682bd3bbb061f2edcd571e067",
+      "file": "app/w/[workspace]/approvals/page.tsx",
+      "bytes": 1651,
+      "sha256": "7f1ef2cae0651023d69994229fbc7cfdfed1c23d5d3a69313c04b942221fa649"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ae051695a08e4a8f0629fae23d13851773c767cf",
+      "file": "app/w/[workspace]/automations/page.tsx",
+      "bytes": 1418,
+      "sha256": "92ff6584f96240b0b8afcfe19046755c2a06621345721692435d58471c0e1c6f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3e80c9e33a1511d4a286c05abcc4ba4f5899c43d",
+      "file": "app/w/[workspace]/billing/page.tsx",
+      "bytes": 925,
+      "sha256": "29477dfbdd11559ae0213b2e5ec2dd6dc8d6ab7b5d51a787279407c234a357b2"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4db5e57e9f1d7bf97f03f65349dfe728530fadd6",
+      "file": "app/w/[workspace]/evidence/page.tsx",
+      "bytes": 2367,
+      "sha256": "837e995a073035d558fbec4da4b19935c318dc981b031abb291d1a75b0d85df5"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5773fc3cf6fbb24bc3070a03a83e1d2b2ae641e5",
+      "file": "app/w/[workspace]/incidents/page.tsx",
+      "bytes": 2051,
+      "sha256": "f969f5b77a1ab4db069572cc7d5d739935defd265979dda6fab7e5adf1b0a4ef"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "24a845e2cc9c8662358f0c42ca4c9350fe2e37c4",
+      "file": "app/w/[workspace]/integrations/page.tsx",
+      "bytes": 3512,
+      "sha256": "55aeac29e32ea41e9dfa0a7112eca6d27d3e722430e0a3fc55ee9735c7b2dd1b"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "922387504d27dc07dacf2454ae171ef5e07a6b0b",
+      "file": "app/w/[workspace]/keys/page.tsx",
+      "bytes": 2366,
+      "sha256": "d0701dc04198c8ab242bac6d4ea75567fbe99ab33863ba249d7cc553ef8e5975"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bf6f82b080c65b6a2fe266929959eafbf3b9467f",
+      "file": "app/w/[workspace]/layout.tsx",
+      "bytes": 2335,
+      "sha256": "d133dfc4a21d53f16f10efdd9dd1a24f11967b5135c086be02e4a5d5e1d33ef0"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fb04e262559695ef346c0caf6ab20ad02d0d7487",
+      "file": "app/w/[workspace]/notifications/page.tsx",
+      "bytes": 1306,
+      "sha256": "cc579a0272984feb052390de565e92da5b065173f7dc9e72576793ca774a8c27"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4a92d1493b6c83f7d5aaa3a4c06efa832aa22e44",
+      "file": "app/w/[workspace]/overview/page.tsx",
+      "bytes": 3288,
+      "sha256": "d1cbe42639bce2ca35cf6219c1f9bd94f034f537fbe1d7ee32be945cb500eaca"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cb08e823d249ca2a4f763661ec97c9b5a07e3ed3",
+      "file": "app/w/[workspace]/page.tsx",
+      "bytes": 196,
+      "sha256": "d73abef4f32f588f04a0b9cb536328f77c2ef24f80a268ec50ce2390ca9dfeaa"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5a12bbc37befc431b93cebe5578007b52024c466",
+      "file": "app/w/[workspace]/passports/page.tsx",
+      "bytes": 351,
+      "sha256": "bac55e012609798aebe0cdbf3fd8c0e3d8d22357148bca3b2c8592b2fe677229"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0523ca824e5c192f3bea7f62f38109182d7bcd2d",
+      "file": "app/w/[workspace]/people/page.tsx",
+      "bytes": 1649,
+      "sha256": "f58e05191ae4b618bf4e7fcf76d6ef1b89b2f94b7bb7ddd0c21f579d500bd6a2"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fc78595dc40be375bb0ed9743d8de303da2c375f",
+      "file": "app/w/[workspace]/policies/page.tsx",
+      "bytes": 3251,
+      "sha256": "af67ea52b99916e7402610458c1120f2be294b2c3b5405d69f84503aa2362226"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "84e6bccdacfc9faa31696df6019acf5a50ebe8ff",
+      "file": "app/w/[workspace]/posture/page.tsx",
+      "bytes": 347,
+      "sha256": "6533eab228786ec7fd43718c04c15a0bc0ef572e5fa8667c261b7a3183d42e7b"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d0a8a4e219296b80538e3e28540b5b65f6d1264a",
+      "file": "app/w/[workspace]/settings/page.tsx",
+      "bytes": 1242,
+      "sha256": "f754971fe29fe2b294dbd8db337a43aa27d73714deb3354d21ccb1d4a57fe85b"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "043401b86bf64bf7c02c0542acd6841a705bb611",
+      "file": "app/w/[workspace]/setup/page.tsx",
+      "bytes": 3157,
+      "sha256": "c8fba638aef75a2cc7ab578d8c4cd252fdb2617ace586090326b2070fd2ac214"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d538b3b6456e37d4b3d6f9f7048756b911cdffb6",
+      "file": "app/w/[workspace]/support/page.tsx",
+      "bytes": 925,
+      "sha256": "c7d945e3e19d068f915cbead8a925c2c2272b41decc0d36ebdac2535e4bcf5fb"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "de45c89387903e13f53e9b12dc78c7acaaf1e76b",
+      "file": "app/w/[workspace]/verification/page.tsx",
+      "bytes": 4510,
+      "sha256": "ab22a4bdda189aa511cf87da9b17c352cf61d11649740b6995a9452b09e4918c"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "86f87bba7200f62374621d6a596798ee703bd157",
+      "file": "app/w/[workspace]/workforce/page.tsx",
+      "bytes": 1284,
+      "sha256": "5e9ebc1c3f33fe085389a538bb2b4d305e2ae5d36a609ed1bd834d5285a79275"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9bace97fe0a067aaee770a8a1f2dc8523b7a88dc",
+      "file": "app/w/page.tsx",
+      "bytes": 1271,
+      "sha256": "9c6005a079f591b7d2bb81eb539964b305825b0350bed556ced93e3375cee87b"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "067b9dae531c40b8592c01f7b7ba61207f4ea708",
+      "file": "brand/colors.json",
+      "bytes": 1502,
+      "sha256": "7a690479592e2c23ae4ec469cd184abd8da10819cb02d6df40498975a10c9375"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f2d735beec870aa12b5c36e521ad4c0c0a0fb0ea",
+      "file": "components/admin/agent-admin.tsx",
+      "bytes": 16916,
+      "sha256": "a423208f42f3f75b25df66e01b245dd00958a029ad3569c60b83bf43703039f0"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8bbbc07fc8564c2e8b92cc5291eea80ded007cc9",
+      "file": "components/admin/commercial-console.tsx",
+      "bytes": 9834,
+      "sha256": "9889ea7da8af21893e666d3a5e7d3e6f906464e054f1295927de51e7754d67a2"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4bd863731a450048045dd0c40b4a16c337c057bf",
+      "file": "components/admin/connections-admin.tsx",
+      "bytes": 9696,
+      "sha256": "a8dbd489a73811a68d0d6426ade95304cece6a54d3f3bf229984a5c88efbc6fe"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "498fda2d3c30c8d59c667e9decf168a19b4c5b0e",
+      "file": "components/admin/issuers-admin.tsx",
+      "bytes": 5518,
+      "sha256": "d126462efcdf3940dcf93353c348277522b6ad355c28ffe190e93d00c893cc9f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "13dff0797a191e20f5d5ec8dadabdb95f237c05d",
+      "file": "components/admin/keys-admin.tsx",
+      "bytes": 8895,
+      "sha256": "fb454e536d45e5e988dbd4c5f3671cdb7301773265b52e9a42cfd3884a46beec"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "554aa24d81b09a90c27ef22149a51626af234c14",
+      "file": "components/admin/kit.tsx",
+      "bytes": 8491,
+      "sha256": "ef891917361d65ecaeba642f9c6747fc079a9671f5d10085c30b340e98ab812e"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "53296b745f7c320910084e2fee2ed8809d176b13",
+      "file": "components/admin/policy-admin.tsx",
+      "bytes": 21477,
+      "sha256": "c672a8b43b881f74bde8e1d7787ca09757cbda6b04c58ee1a89835072590a25d"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8e7b44ad7d1d2ff92825c378fa606049b837e90a",
+      "file": "components/admin/service-operations.tsx",
+      "bytes": 9146,
+      "sha256": "420d09f76a7d07dc249ffa15909740ad30c1e9f16a489a1e3f15c5ca0c7d5613"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a9e7ce98df1e81b940e387be583ab96f8f768546",
+      "file": "components/connectors/lifecycle-console.tsx",
+      "bytes": 12343,
+      "sha256": "a993444da26937fcc50f3467033966e1bbaed90df9486374f8909abdd0adc380"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cafd847fad4082b5c296a190940dc71533fbeca3",
+      "file": "components/connectors/microsoft-permission-option.tsx",
+      "bytes": 3292,
+      "sha256": "6c7b53f488524a76249123b8f74a44e5054b001a4885558cd31a9b98ddf026dc"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9b993eec7d88912d5d82231a934aedaa9442e5ce",
+      "file": "components/connectors/provider-actions-console.tsx",
+      "bytes": 7310,
+      "sha256": "209d00b2ac4eb2e4996edcda93aeba1e28d89c00eb9e5f0507f6c0e885629b2a"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "89d4da7771c8c2ab4ff4526cceffd3d544ddd2c8",
+      "file": "components/logo.tsx",
+      "bytes": 748,
+      "sha256": "dd9fea402463ebe47bc0096b4220126bb4a0315635a46f3d2f5de010b6aaced3"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "29de92b27af53195d4453efa6422cb49b3fa2ec6",
+      "file": "components/marketing/direction-c.tsx",
+      "bytes": 18958,
+      "sha256": "5eee7b6b3b95d6bf98842fc90865a9f177dbf0ea11b5cd71654e5fe9b1ce62ec"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6b487577a1f463306a793d573d06037aeeb547b5",
+      "file": "components/marketing/early-access.tsx",
+      "bytes": 3831,
+      "sha256": "96bb09bc41b2d8a04bee195913d6087d585b84f65c0fda363aff13d975662323"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "894813a3dc15111a4a884148ecf22b4b219e7ca3",
+      "file": "components/marketing/handshake-demo.tsx",
+      "bytes": 3525,
+      "sha256": "1168dd39bd9e8db010566f23693cf9516c13ed362bfed008bfa632fd744ef152"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cf3715465786be65d22ba7ff1181078276c8c044",
+      "file": "components/marketing/hero-visual.tsx",
+      "bytes": 2829,
+      "sha256": "ee158a651f13293c548b6fafbc4c635b15faa907b3c0765aec6a024775dde014"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fd157d46a3bfe0fd24d2422d5fe956ff357e1928",
+      "file": "components/marketing/reveal.tsx",
+      "bytes": 585,
+      "sha256": "e6ffabd392d2f91ac892fb2a55d78fb324e707f719e50e8fc92bb78e1bf1042b"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bde471611e70f184c9c35e28fb9cf084b4a66637",
+      "file": "components/marketing/role-cards.tsx",
+      "bytes": 1519,
+      "sha256": "0dabce5257833e93b53e52c14c5e52828f9816d7aa251cab902635a62bc08906"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e1c821cdf85a5e2726db9607dfe7a00fed2b49fb",
+      "file": "components/marketing/site-header.tsx",
+      "bytes": 2410,
+      "sha256": "ce071247cc6adb650b3b1197d2ff72befe7f12d46467693e4c056acf6ef9d36b"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e44d73d026453c44dfecbf944c80e2512eac7335",
+      "file": "components/persona.tsx",
+      "bytes": 2506,
+      "sha256": "a95c4a2ee3c2823c819931e142bc273797b59eebdaad4d359360287a9a4bce0d"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "978aa922fbe306360a71f2a9a842c1db58585784",
+      "file": "components/ui/button.tsx",
+      "bytes": 1312,
+      "sha256": "d033d783bd4f2e7d30410403044ae62cfc98fc2807729e80a75d391b5f7a1aa0"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8598578128720bbbbb211e0ac427c815d3b73b8d",
+      "file": "components/ui/primitives.tsx",
+      "bytes": 1553,
+      "sha256": "9f61b94823f8dc0dfc4dce8e0084f95b398173f035a73511b0a7e1d11b9fa268"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "82517415deedc70f4f574ec591e97890b42ae748",
+      "file": "components/ui/status-chip.tsx",
+      "bytes": 982,
+      "sha256": "9629cfc5912822d2712618994051571b803d26301ee5687e213823f6fb277650"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "31f320f5b39fd5bb429cf012ed6e669dd15fa89a",
+      "file": "components/workspace/agent-assurance.tsx",
+      "bytes": 2289,
+      "sha256": "2a818435101a319616aaa09006405521cfea09c8c3ba2771d6d682c8eb20fa70"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "06c9cb5dfc7ae474d390833724287748192bd46b",
+      "file": "components/workspace/aggregation-policies.tsx",
+      "bytes": 7658,
+      "sha256": "5c027367d9dd1e9e4bcd61adb904f47378b903c1a86e30321594c2b260e44f5c"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "34dd61b3ca183a75090f444f882533bbe97a6f03",
+      "file": "components/workspace/approval-mfa.tsx",
+      "bytes": 5378,
+      "sha256": "68d9f17eb033f489739b62901da8ad77a92d98ae46700bb556f4f5120f40c61f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "abff3a6076be83623f427bb7083b74199d137feb",
+      "file": "components/workspace/assignment-controls.tsx",
+      "bytes": 16514,
+      "sha256": "6332b5e65334dfca39fbf90d96693d6bfc4c884124e6b8626e5dcab25482344d"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c51f8c8ad8705bb4df69c6179006014fc193425e",
+      "file": "components/workspace/audit-operations.tsx",
+      "bytes": 5093,
+      "sha256": "c5fb57005d92002a69c82c9d59cb12f6bc938b1f4a8cd40105b9637769ae0570"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a9374314761b5ddb23833004bed4cf4ee010ab07",
+      "file": "components/workspace/authorization-controls.tsx",
+      "bytes": 11945,
+      "sha256": "0b0e2f86baad8b8518df754c9b886fd950d3643e00aeea454618c75a5a66ef23"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a425da4cc8b03da79373727ba28ef0e282c9ed0d",
+      "file": "components/workspace/automation-operations.tsx",
+      "bytes": 12617,
+      "sha256": "a732977f52f77eef7768b22a2cc56f0d71cadf0525f999f132d4ed33959e2bfe"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "284ca23ffd0e43d265a5b7b91950fa705503faf2",
+      "file": "components/workspace/cells.ts",
+      "bytes": 947,
+      "sha256": "31a6714a758d89368d02342050fb4dada3d616c3a8ba045e3eda5449cf7a8943"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f28a3c89be0aa692c773f52aefbafc6b548f031b",
+      "file": "components/workspace/consent-controls.tsx",
+      "bytes": 11974,
+      "sha256": "2dac795fff41d63d5e9d9e952ab29d6c902f8f76889ee3a14c523fe822c7656b"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "453297b0b35cf68f2fa2ac23a587eb93bb40194b",
+      "file": "components/workspace/data-panel.tsx",
+      "bytes": 3570,
+      "sha256": "a4188f7dfaa4c5c0cdd9285507d6ad266c7f5276f0078763226254633dd0a605"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "799557369a7efdb88fb715240ae927a2228f2e1e",
+      "file": "components/workspace/incident-facts.tsx",
+      "bytes": 3171,
+      "sha256": "c333cb118e421698b849c1ee3e404b2eee1e3fa8b5fd469b58e4273e5ab45a64"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8e91bf85a47e086d7864d2a6421d8905ab398c84",
+      "file": "components/workspace/invitation-acceptance.tsx",
+      "bytes": 1810,
+      "sha256": "8912806d8d598900141a1fddfa2b06858e60bf1d684a4030b792f48f1a2bd77e"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "304c1029c88c05f7ad82a8dfd775422c074e7f2e",
+      "file": "components/workspace/onboarding-operations.tsx",
+      "bytes": 16221,
+      "sha256": "a01af63ef69c560440b42790a95dbb48ce2358c5c08419c94ecbce2aa2d505b2"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1c55275b1da440e7b9ebe904def0a9cef00bb228",
+      "file": "components/workspace/operational-state.tsx",
+      "bytes": 2861,
+      "sha256": "79c329e93dc019ee736c6d7e92207bc7f1b386380d9e8447cad4bd41009f4de1"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e5e0d1960ef29e92573b308815395841b466cc00",
+      "file": "components/workspace/page-header.tsx",
+      "bytes": 1032,
+      "sha256": "40084d464f35b906b0ff028fdfead639fd258261a2e1bf1439767ce5f39055fe"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2b56bc023b57a5608e8cc65574b5c3fb539e0986",
+      "file": "components/workspace/passport-export.tsx",
+      "bytes": 3880,
+      "sha256": "0a52332e111e1d02ad3ca3f8af507acfb1f38abb7846db1f7ea65c5813c1085b"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "67cbd7d085c6a5947b40b5b78e0c5fae8de9be25",
+      "file": "components/workspace/review-actions.tsx",
+      "bytes": 4883,
+      "sha256": "1febc2cac6e2ce0db24af28435f6d450749434c24aeba92cfee973ebef929f73"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f1d237afc0b0c1d4feaac29b15fc09d092ab2ae3",
+      "file": "components/workspace/reviewed-recovery.tsx",
+      "bytes": 7920,
+      "sha256": "f2edbc58773860c686c3ad1a842cb738ab766f3aa0a8392b2aa462a562776acd"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d4b28d7263c53c144347125b9670838754689b73",
+      "file": "components/workspace/security-inventory.tsx",
+      "bytes": 9118,
+      "sha256": "4c9e1f6b96dea610c94b357fab0b3c0275b893250e33c0d784d46dcd5cf5e871"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fb51c2532aa6d5e475aa5466feffef6e0b8a0031",
+      "file": "components/workspace/security-posture.tsx",
+      "bytes": 4483,
+      "sha256": "2ff0b0ae6303277cb74d45d06458d760bef7950cf774ed6c80a95904aafb841f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9ccf14707109d647e7cc5504bc74c484fee67dcf",
+      "file": "components/workspace/security-workforce-program.tsx",
+      "bytes": 14855,
+      "sha256": "183e2ccdd240da1733948016b100f30e7f9892a55637f8b6ee3615370f3d08bb"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9563d09f8f08b383aa1f3b13c5b2496b9d39dc30",
+      "file": "components/workspace/security-workforce.tsx",
+      "bytes": 81,
+      "sha256": "cafb1e9a216026796c1f76b0152e94f9978e3a4e455250096589a9d9dc242e25"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8bbce0e409fadc1b72f17e96b4ad7d0cc7af2daf",
+      "file": "components/workspace/sidebar.tsx",
+      "bytes": 3767,
+      "sha256": "04c4ba31d4c9c907804f9c144a5fe8a292e278fffd602520f9e33559251e1229"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e421eeb090ea4b84c4045a37317983041e4779eb",
+      "file": "components/workspace/supply-chain.tsx",
+      "bytes": 10516,
+      "sha256": "e72e5749b750328d6a086e2506f946d233f356ec84224225e1ae9409bef6e997"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9cba2678313603695c130773a9ef366d44d5ba38",
+      "file": "components/workspace/temporal-activity.tsx",
+      "bytes": 4849,
+      "sha256": "43e9b6e167b6938442b761a968cc16f351a6b69598925658c1d87aa6ce1529f6"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8091365c58625a95ad998040e4a2d87e24316db7",
+      "file": "components/workspace/workflow-run.tsx",
+      "bytes": 2142,
+      "sha256": "7f4a6f9d595065b958ef88119f0590015ef4ee8816a61d18c1a75f8628e88641"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "99346be2bf3f87f4bca9f0475fad0478fe2980ad",
+      "file": "eslint.config.mjs",
+      "bytes": 441,
+      "sha256": "af49cd8177f75eec47d94b69bc73d11dedece0f05a98ea4f1d846cb79d8df7b4"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "01d5aa875474f008ed3a743e2c07bcf9a67264fc",
+      "file": "lib/admin/schemas.ts",
+      "bytes": 8543,
+      "sha256": "5f3610eb0863bb90c3ec0047cbb26ca21620b8526ca11440e63eed0d5db9bfd9"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "095015e0fd43819469e8ecb3f718c19bfb1eab57",
+      "file": "lib/audit/onboarding-workflow.ts",
+      "bytes": 3836,
+      "sha256": "251ebae54873711fe7048732d40f522dcb4cdfd707633ab0468e1cd571f114e0"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "037dd354399f350fc57e9b23e7792d3762d21fb6",
+      "file": "lib/audit/package.ts",
+      "bytes": 10851,
+      "sha256": "4a35555978029044c2dabfb687fd90dfbf4e326968087fe3e0f6c25d4e0b3e90"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "71b3ddddc604f30ea28aaeeb1d97a02794ecc04e",
+      "file": "lib/audit/pdf.ts",
+      "bytes": 3314,
+      "sha256": "0ac0ef6e9c7e043c07d58ea68390dab66cc51cd14720bb491816eb3b10456138"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2d4a87edb24f635f61512356e15752cdeec549db",
+      "file": "lib/cn.ts",
+      "bytes": 148,
+      "sha256": "448c4a122a8d9f97931169ce25c2ed0fd46eeb2ea0d5b641359d4afb93f052b3"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "395fcfa476213b2f8d04073a6964347f67a654d3",
+      "file": "lib/commercial/billing.ts",
+      "bytes": 3006,
+      "sha256": "280cc0b0fddf924128cdb3121f98712fe2e3ba7a80490ec642129c96b64bcb1f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "52cbcab587176e3c3cde44098cdee61f19f4f16b",
+      "file": "lib/commercial/data.ts",
+      "bytes": 1708,
+      "sha256": "12eee81d1fdf5f31a3976b94ba501abd6f1a0483f3e0055ef7bac73de52e79d2"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "85923137dbdab6babd6ac187cb09dfea92fe6e42",
+      "file": "lib/commercial/workflow.ts",
+      "bytes": 267,
+      "sha256": "a083e765ebc9e59bb6e81fd3b06149c85bc6b60381881244e3b01ffcf3ab6308"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d4768fee74ed50b4258b7ed5a5cf390ec55188ae",
+      "file": "lib/connectors/bounded-provider.ts",
+      "bytes": 2937,
+      "sha256": "ab61fd2cb1b28fa395010dc9b418895d20d8035bd20e9e5dd605a67e9cb661ae"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1e1e7777d9d5044bb10ba9de378b1ae64bcc1fb9",
+      "file": "lib/connectors/catalogue.ts",
+      "bytes": 4628,
+      "sha256": "7066fcf65775247c547d9562ef49a52edbbe8ff590ded2e9ded4e13d1508314c"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b8d3e531d6c948f8eca4e6722d10d666aaaa1f90",
+      "file": "lib/connectors/conformance.ts",
+      "bytes": 5978,
+      "sha256": "8475c34b16faae54bbba830b761f9fb82988bfac47f39e59991f6f14724142ce"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a6173f67a119331099edf2ee306bc2aca8c7478e",
+      "file": "lib/connectors/contracts.ts",
+      "bytes": 3942,
+      "sha256": "d1b2ddb38933f9a43b07186653ec6a2ce3e3816726feef533d0fd2f51d978717"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2d7f9b3e6684f46f394507042bb9749b1cdcc7e3",
+      "file": "lib/connectors/microsoft365-permissions.ts",
+      "bytes": 5110,
+      "sha256": "2a68d70f927571b4ec5f549b2dd1a75c58c31aa55c1db173e092430f06feb7d7"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "287059e729a5fb828b57e0a0e78eec7272735fd7",
+      "file": "lib/connectors/provider-revocation.ts",
+      "bytes": 9584,
+      "sha256": "c310a03cf0eb2957f3fac782e6622ffb397575405648b8d5224a4814f41266f8"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d3d3be460a3acd4c43d7810f3b734a51f7a0f8b5",
+      "file": "lib/connectors/providers.ts",
+      "bytes": 8486,
+      "sha256": "b16d05e46ef753f52f36f23274263b1a7ae4c92eb6353a05aa52f7b568fc989a"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "699f413345f99c982c03f8b13821e0d865f6486c",
+      "file": "lib/connectors/read-provider-actions.ts",
+      "bytes": 1266,
+      "sha256": "58baeb82b8543e3d0877d1fb629f0aa562aa5afa9cd65d6a737e084c129140f7"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4ceeb82888a3a541545b63958a1f6def35f4f56c",
+      "file": "lib/connectors/workflow.ts",
+      "bytes": 1883,
+      "sha256": "646080397854a802253e7dfe5751fabf5bab96e083a425d3abe40d796140af8d"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "096b3910df675ffa5ef3d9a1f266615e81626d14",
+      "file": "lib/contrast.ts",
+      "bytes": 1651,
+      "sha256": "b59e23942b891d472623bb1f220ad576a5faefaa7fb87b75e7817c4b3a2ea3d0"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0587428f9161afde73840031188cbfb7f8218cd2",
+      "file": "lib/data/automation-state.ts",
+      "bytes": 2898,
+      "sha256": "e3e81bf38c080ad9697fb343e45c4fc3b7c6f5346acb0edde98317951c277e06"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f8735b6c6db7b271a56e4e8271fe1e89760f2b55",
+      "file": "lib/data/index.ts",
+      "bytes": 1773,
+      "sha256": "cdfd58c697be35dcb40bed68cd5a30f252331d6dbe363fed57c680ddab6d4bc6"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "71396a710576c28bd24830be1528a653384bed1f",
+      "file": "lib/data/operational.ts",
+      "bytes": 2437,
+      "sha256": "42c4b569104ee20c92f379eefd5524683e85a0cf011973caaf7556236f2d7876"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1e95912db23a21f71e5a4e4eb04f20bd0c82258a",
+      "file": "lib/data/repo.ts",
+      "bytes": 1355,
+      "sha256": "0c9f1e915c19bcd5c9d6bd9f6d0d71c89adebea8e3af9440c9a2a873cb1b233a"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b7807ca3e7bae278e2ca751c52f719049ce44933",
+      "file": "lib/data/sample.ts",
+      "bytes": 25823,
+      "sha256": "98f57fc88d0ef33ed26e952fa408adae634024a5baf7ce013f5209a1027ac33d"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a89889c1fc69cc38c08a332e7e4c2393ecb996a3",
+      "file": "lib/data/status-label.ts",
+      "bytes": 639,
+      "sha256": "e859478cdaca86d671d603b6c3bd4f970c9f088082aadf1752988531c64d9497"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "eaaaf27ca598b665220148eac1c6eef69ff9a07d",
+      "file": "lib/data/supabase-repo.ts",
+      "bytes": 17677,
+      "sha256": "917ae7fdb9c5717fb5840c8c467a5739bc966cfb48783acc47e48f8c9e8855d7"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2169b6967fc7379d8c6b3ce625c5fb67e87748e6",
+      "file": "lib/data/types.ts",
+      "bytes": 7842,
+      "sha256": "83c132560daf38a78c62054fc3dc806872d0faa26a74bc9e18136826971b17e9"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5f86a963504e3f973d12de7adfdacbd427be4f08",
+      "file": "lib/engine/approvals.ts",
+      "bytes": 3983,
+      "sha256": "604bb7be95fde9f44cc41e5ba61e70f79d7b0b30eaa2186c7bac6350f9a022a6"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "91da23409158845785cc44f609e75915748a7dab",
+      "file": "lib/engine/binding.ts",
+      "bytes": 1114,
+      "sha256": "5cb185a2ce0c74e57b66abb9656490f0aa437768c47bc5d8afbbf945979d444e"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fe2139c29cb6a66c00718baa04e4ba4d08ef2ff1",
+      "file": "lib/engine/decide.ts",
+      "bytes": 11025,
+      "sha256": "b4565d591b24580528b070acd6ea9d7069d185283dd45f277e000c0cd7e559d4"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "18c280fae589011fe34f24354a641fb75a589c9f",
+      "file": "lib/engine/identity.ts",
+      "bytes": 681,
+      "sha256": "2d7de6109c915161b7718aae1ee7c72422f646234effc65998965b7e5fcec84c"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8e97defcdb0bbedc067352b5c5b3a0bafb07336f",
+      "file": "lib/engine/index.ts",
+      "bytes": 186,
+      "sha256": "98be18526235308b3e8574bbaef240878a046c51d62cc051ea79263a2061d44a"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "20efd47e0f85e1166395d5de8a6688ec1ec71517",
+      "file": "lib/engine/match.ts",
+      "bytes": 719,
+      "sha256": "8efb0cad35ddd25e1027a96391a7228b1fb2eea7ae4acd5467a3312f1d5972ea"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0209478304f031ad6b50f104db6f5c609b492d48",
+      "file": "lib/engine/status.ts",
+      "bytes": 1233,
+      "sha256": "08176368ed138874fb1992ae0082ef4ebddc3dc7f4f4580bc06f4b3a67e63029"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0f576193a782866c9e4bc6df058c5b5e503cada3",
+      "file": "lib/engine/types.ts",
+      "bytes": 4166,
+      "sha256": "d9a866736670d809ee2bbd56547f51bcbbea805209b1df9448c98f817fe09054"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9ad7f4b4386c07fa0a17897bf1fe9e89e6e66073",
+      "file": "lib/env.ts",
+      "bytes": 1767,
+      "sha256": "08d1da9fa573737fb193905dd1fddd27a52666431dca5dfd5093b896bb950b03"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e7913a2ff4a12b7c10bf3caabb2d2b3b93dc5760",
+      "file": "lib/format.ts",
+      "bytes": 1011,
+      "sha256": "3ce384148f90a91792f7a6c773bc440cac1854ae5e8c6aad92c7405dea32a35d"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "acdf7f9470e7d36592d181a090a7f6f15b9b3b68",
+      "file": "lib/gateway/assemble.ts",
+      "bytes": 7426,
+      "sha256": "d4a0e2d2a444ec40a3ae168df71c18d48fca694ff9aab25291c2cc8d2b86bf58"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ce12512ca2484af5950fca3f71308eabf64735da",
+      "file": "lib/gateway/current-authorization.ts",
+      "bytes": 2134,
+      "sha256": "cc081ec351e813d59563c2be25c5afe2fe63288917fe8456fe44100a9322e594"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f5575668ce6bc33b3a5cd838339bd214e2b19c61",
+      "file": "lib/gateway/resume-client.ts",
+      "bytes": 4385,
+      "sha256": "f40205512ce7a1e428b8e3b497d971ebdb7d52593f7ec7062a9b4b100674e43b"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "30c91e8020fddb3c278d9c70703d25067957f74c",
+      "file": "lib/gateway/scope.ts",
+      "bytes": 365,
+      "sha256": "42960ec693eddab02ce660172812f8558d7b5f3d7b31def4e98eaed8bb760c9c"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9ffd500bd6ab56dd50062ce22a26ee03d20daece",
+      "file": "lib/hosting/deployment-mode.ts",
+      "bytes": 905,
+      "sha256": "7d73e42558ddd4cff112bd0d850c79f690538716289d958d7158fd91fed6730a"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bfeeb1e0a83f816748627e23a0f6f68ab57171c1",
+      "file": "lib/identity/handshake.ts",
+      "bytes": 7061,
+      "sha256": "2ae325bfed83920976441f47f6f19f7588329e7eeecd11b5e2a1f12e2f2148f4"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c37669b1278c0318669157cbebea4facfe3c821b",
+      "file": "lib/identity/passport.ts",
+      "bytes": 4202,
+      "sha256": "55756bf92f6b880d2abc07f009540638c1f85391de3b26f3b25dfeec2a222396"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0d35a829f503cc874e2ad9366ae1c0f638e20823",
+      "file": "lib/integrations/cybergents-adapter.ts",
+      "bytes": 6823,
+      "sha256": "da0e77a2daa37fb923d4b586af8ccefe1f81dcb26e75e850416a6744adadf9a8"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fdd181375d133c790e9532c440422ad1943eb80c",
+      "file": "lib/integrations/fencing-dispatch.ts",
+      "bytes": 3056,
+      "sha256": "e3e7b829050dcf2527e60709af8f414369595a86ee3f6519ebf5005267ffe860"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4bcaf9b704849411e27c78f21168dbbd2be0322f",
+      "file": "lib/integrations/fencing-protocol.ts",
+      "bytes": 5266,
+      "sha256": "e2f3883dfe8fa6e75bcf9603b4b5c0cea5744a5e044e0eb75a5d964bff102443"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "43627009229cd7ae3dfae49d81ace5347829d1e0",
+      "file": "lib/integrations/installation.ts",
+      "bytes": 4374,
+      "sha256": "08cd1ded400773f2eccae31b2c6c331947fdfab13bd5a16a579bd3c08318bf3c"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "436ac76ccaf85c456a02a8818a2c2db8b6351afa",
+      "file": "lib/integrations/iway-load-assignment.ts",
+      "bytes": 2699,
+      "sha256": "7edc44db77afe524d9a97948af00b8a74cb9d6118a1a9cdb2b6b0d069180045b"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3df1ec0454abe06b313d86697829c4a5c6abfba4",
+      "file": "lib/integrations/operations-protocol.ts",
+      "bytes": 8158,
+      "sha256": "200c60ae492603e165a6b39fb1c5a843ea1bb4704e004d8509f1a89f3a5a5a6b"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "597c799a356418994a2a022d48a5d8f682246124",
+      "file": "lib/integrations/recovery-dispatch.ts",
+      "bytes": 2164,
+      "sha256": "28c227edf07078bfb72b0c6878d2895f409327a217d7d93268cba3b7439f0175"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f39495278ae953930b4cf5568f5a5fb9b24ae355",
+      "file": "lib/keys.ts",
+      "bytes": 1975,
+      "sha256": "1a5ff4cb7d97d2ba9e7bba8605cea9860e0f0da610ae1dea2e9be4b9b52dd984"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cae6e752e583b7d24870204a513cfe793c005db0",
+      "file": "lib/nav.ts",
+      "bytes": 4425,
+      "sha256": "2b5ab59d82d13a608bc5cf3deb213cdc9cdac4aeb9cb877b99bc089f815090eb"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a36d39cf11c0ce8584a412ddd1ca3d0b72fd8bad",
+      "file": "lib/onboarding/domain.ts",
+      "bytes": 1350,
+      "sha256": "564d8f5f76602446f04d7afd538af2c4a181f39f5241265c019f2675e84c4ef9"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6f0eb531cd1ebf80d90e0c0b776ec1f2a1b130e9",
+      "file": "lib/onboarding/read.ts",
+      "bytes": 1404,
+      "sha256": "41528336d451e970f25204657e4253d44540f41710db860870083ebb8081235c"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f0bcba5a51224654a6dd662e76f97aaa8e21b71a",
+      "file": "lib/onboarding/schema.ts",
+      "bytes": 2172,
+      "sha256": "3aa697119116405822fc2a315acb68605c8603099f5e7f9b2c060b87ccda9951"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0d32ad01c7e7a16dc35834c510d139e660b7c7f1",
+      "file": "lib/onboarding/workflow.ts",
+      "bytes": 1600,
+      "sha256": "4614014b40e07e6ed5b68f80b98c07c01b31e40da4e68d5216bb1a4884fc75e2"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9046a6ae980910fb76cc69bb99109af17ac03bf8",
+      "file": "lib/personas.ts",
+      "bytes": 3029,
+      "sha256": "0377d37ca450d603960a1bd47e9b7325091cffb6526fb100e546dd9322e71d8d"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9583b9b88dbd17aea0d3960734d4dab20a775716",
+      "file": "lib/security/metadata.ts",
+      "bytes": 1693,
+      "sha256": "c6f045160840dca0f1c9228fb5b725cb951e014389505e377b0b74fe349ddfbd"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cb99c0c6c089755aa61881bbf09a9f5c9c73ebc8",
+      "file": "lib/security/supply-chain.ts",
+      "bytes": 5047,
+      "sha256": "3370f8cd3d51f02e744f38d0ad1e172d6a09b330b57cbdc4fcdff0305841d51a"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0d91628ac1a58a2f76dfb50e98459e3061efbd62",
+      "file": "lib/security/transport-deadline.ts",
+      "bytes": 2900,
+      "sha256": "190cef98effce0f53690dc7a7bab2d4a4e374dac58cb83c64c407f1e5342d49c"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5a5a0d633b6841c6d4015545de148787642f0302",
+      "file": "lib/server/admin.ts",
+      "bytes": 8269,
+      "sha256": "44bf526efb399b041b7d67df7e14e31adef7aecda21e403fec8c6fc70dcdd419"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "64abe7174cdec192c3dbdeeaf123ca9b3f225794",
+      "file": "lib/server/gateway.ts",
+      "bytes": 1502,
+      "sha256": "c2e0efa3aa997e9ea42b6fe0f64c42600b08d0597523f30a2e3e580b0bbd3552"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9431c821e2bbaa582dce16568fd83ff0e17f2d70",
+      "file": "lib/server/hash.ts",
+      "bytes": 399,
+      "sha256": "b5b1cbb9ed42fcbdccf5df00ad35af9d78b1a99b6066af09f39041433b21c4e1"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ce7e55c8ded37f3126d902f12f7a067621682679",
+      "file": "lib/server/http.ts",
+      "bytes": 1496,
+      "sha256": "a567a974e65e24b01a31d9e6a9f02c3a210c1e273c3f830b74e6fcbfac48cf2a"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6a6ffe01340aac42bb6cc8b8b449900eb41e8877",
+      "file": "lib/server/notification-delivery.ts",
+      "bytes": 2039,
+      "sha256": "aa623f7301332ac6ab5c2c32357b2ae300649d4b51d512879605e221bf338ec2"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e0d4050b19be22f0a4ef2bd349c255a8619fafe1",
+      "file": "lib/server/protected-rate-limit.ts",
+      "bytes": 1148,
+      "sha256": "8a8b05ce8c7c65c448631775333485fb3fe4ef5d6728e7fba5ce12f4fd25721f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2a77acb00ee4793e36d2d165e45ade1d478607ab",
+      "file": "lib/server/rate-limit.ts",
+      "bytes": 666,
+      "sha256": "84994b3a98602d6b5914b0459ad9c1f9e159b54854c83efad546415f1233141f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c668360a99f146e18b201f5aab82f0c626c0d6e0",
+      "file": "lib/supabase/admin.ts",
+      "bytes": 585,
+      "sha256": "66262e64bf9a98e6955334159dab27dd3c191ec09590ead03ad196ad3356a980"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "80997ef63fd276ad63370799b28ab89d409c40d9",
+      "file": "lib/supabase/client.ts",
+      "bytes": 380,
+      "sha256": "1ce03fad5f40f3a54d7604f0d63fff0d48c8a72cb0d512deb47c45f05e695462"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1accb2fdc75cc3536b5cfb2e72b3409d1407f441",
+      "file": "lib/supabase/server.ts",
+      "bytes": 828,
+      "sha256": "ad65e1b712c7f60c8eddc55df6efe6f1f3e345af8886dd213b0e28e68e88ddec"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2e3b5f33f67a2afe36077f0ed282ab8be82650f1",
+      "file": "lib/theme.ts",
+      "bytes": 471,
+      "sha256": "4d65101da2db03a668701e1f61febe0002f2444968428a345fc1f9d2de289e69"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "34e545238ca0906f82d8fd50b72295a2e8388394",
+      "file": "lib/workflows/agent-recovery.ts",
+      "bytes": 2806,
+      "sha256": "60a4f4b6f7c2020cc6373b5e50e09680f91e21c620fd8815e61cb7426b4da0d6"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "14decdc9bda1175bf3612e76fb29a3ad4db66cfe",
+      "file": "lib/workflows/approval-escalation.ts",
+      "bytes": 663,
+      "sha256": "8aec5dbf6149e4ef3a115a1aef2aadfaaee88f00d04371de9cf40fe86b2db57a"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3566d26757e559d1ee6ec0412c6131c33033cc1f",
+      "file": "lib/workflows/external-lifecycle.ts",
+      "bytes": 286,
+      "sha256": "f0fb16effc3e7ca5b066f73334c59cdde3193206477671b334a76b89f54cc410"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "15d33e19da68af22241b69f2d68ca732c13eb4a9",
+      "file": "lib/workflows/index.ts",
+      "bytes": 1385,
+      "sha256": "9ca080c639eece26ba26da612269c2b6ef21c7b0a42a0849b11a08b1398a5fea"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d24ccbcd03948270a30568b6dbd3c11cd95b974d",
+      "file": "lib/workflows/observation-freshness.ts",
+      "bytes": 284,
+      "sha256": "f87860a624ad3c7e08294a50b59516fd8e6a8a444ecc327310341631368b2055"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "239898f38a65f2788dcb41e6d6dbb0a5142ef090",
+      "file": "lib/workflows/rpc-deadline.ts",
+      "bytes": 1653,
+      "sha256": "6be5eeb84002950aa2d6b0a80a8808ffee7a0129dc57bccf613d6f6e5bcbf7da"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e70c4b55156658b80372ea0897cb3cfbb73e238a",
+      "file": "lib/workflows/runtime.ts",
+      "bytes": 8809,
+      "sha256": "eab3fdf435b91efce43fb1fef284977124e4204d9c76ec21d76ad336ef7f871c"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cf30e201a0d8578af4a2ab1bf0a1a8df6cebd2e3",
+      "file": "lib/workflows/security-operations.ts",
+      "bytes": 1626,
+      "sha256": "3ebc03c577dc416f8f7bd270172fbb813a1c874b2398abf7973f22fe71ca6143"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2e4834504e91f88c453873eba2fa5d78ff6dccac",
+      "file": "lib/workforce/data.ts",
+      "bytes": 4825,
+      "sha256": "7ce358e2ef2c837507a844f62d6a1403f529798724d5bc9a03fe32891ff34b35"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "22090458e385a619f21ac35231327ee355196d80",
+      "file": "lib/workforce/governance.ts",
+      "bytes": 3695,
+      "sha256": "81dad3cf4d7b0407ceb1b6935500f5b2d15eac78a0db752f820c2631d90040a0"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4f907a2be56e31d92dde6e206beb903ef53342fc",
+      "file": "lib/workforce/provider.ts",
+      "bytes": 9036,
+      "sha256": "4549211129ad4803026a3a201471bd7ccf745195354a26596d784a34fc51f3ad"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "670db07078e9f50c7c4ce0cea1052efb74427e62",
+      "file": "lib/workforce/responsibilities.ts",
+      "bytes": 2056,
+      "sha256": "152b7de7cf91f709c4b094d77fd6d03ace0a16bad864f6a6effe971970138de1"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8c2615b75765ab8b6b40a614023d884169725f33",
+      "file": "lib/workforce/workflow.ts",
+      "bytes": 1832,
+      "sha256": "c87b696d8602d65ce59f2f1d4cbee0c113827830c12c24adbcc87e6b962fdc91"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "99b6439a511673bba40eea651fee6c522b1ce140",
+      "file": "middleware.ts",
+      "bytes": 1938,
+      "sha256": "623b0df3ebb7e5dee3fceeb2b52c1810ceae57311f2176fdf4657521fee4185b"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8bd972c513c1fdddca4806d7f772b680c99f4c20",
+      "file": "package-lock.json",
+      "bytes": 269762,
+      "sha256": "4f19f08118ab6d6c5ae20abedecfd66f550ea5fdc4d4b883df8a12a0210b34d7"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b6a96b0bad72216c742ebbbaa5921d7398b0e1f5",
+      "file": "package.json",
+      "bytes": 2260,
+      "sha256": "839e2fe652a19ab265517578bd746a0e8c0c491c0e07659f68ceefe4de1a53e8"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8d8da70040cc179124d6b71bd7e31709a63c0287",
+      "file": "postcss.config.mjs",
+      "bytes": 90,
+      "sha256": "367fbca6f16a783112387d94ee7bb91ec72e3b36b6d61228f6247cda6ee46d47"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1ebacd32f67a2c2f8237935ddef4f0a2af157bf7",
+      "file": "public/photos/SOURCES.md",
+      "bytes": 1069,
+      "sha256": "fe27083b40956e3d2c95a729a97ff7fe846cdd5f98dd95e09c4a29cf6fcfd639"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0ea26a3e5bc9c722df8c95034350b83af8d7aa93",
+      "file": "public/photos/commerce.jpg",
+      "bytes": 149114,
+      "sha256": "8a2055f83efab587e60c8cfc1f2c69f94b9efd29184a0b301bd9ab7999f908d2"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "730d54433d304a27fdaf961460428039e07cc608",
+      "file": "public/photos/finance.jpg",
+      "bytes": 200197,
+      "sha256": "208f422d626322ed9c26ee8421c09ab424a0ae80a0a6b6b4bc16773296935b6a"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1b625c0613e8bc1e4ebb771e8fc441ee6afefe4e",
+      "file": "public/photos/health.jpg",
+      "bytes": 132612,
+      "sha256": "aac9db32f6e41a8c3a5f3db0b48689a76b1b7a6853bf7aba37f7297671c36e9c"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ee157a607b3d02df4e6c58160ccfecc346983948",
+      "file": "public/photos/hero.jpg",
+      "bytes": 212372,
+      "sha256": "61fe1f9616f98f1ebb040f2f028f079264a74fdf4fd523328d95cdfdc3d64ae1"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c528c91171cc21de10b9141e094b650a33cf5b5c",
+      "file": "public/photos/legal.jpg",
+      "bytes": 230746,
+      "sha256": "4359e6e5b36160b6b572338d19ad7b777fe2147125c827c722762e2392083457"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6f09230ee23e33340636745be3854afa52e35c43",
+      "file": "scripts/browser-build-provenance.d.mts",
+      "bytes": 828,
+      "sha256": "426f7b76986bcc99674cb4fd671200cc72cc56f9916319b715b9e912b969e5e3"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8a1813caa0a8d37761fd842599ce5fb4cf8b2ae1",
+      "file": "scripts/browser-build-provenance.mjs",
+      "bytes": 7613,
+      "sha256": "d3a51cfab5f8cf5a5c711b6cf11223dde0e36e85b1baae83e9eb53ea5fa3108f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "50623e62d7109cbccf33692449ca4083a8bd3f2b",
+      "file": "scripts/build-connector-sdk.mjs",
+      "bytes": 2272,
+      "sha256": "d69560c6e9fa6efa989eadcf34c8f44342ff7fee03fdd0f07c4dc85e69167b31"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a85c9d72f622def78250ba043e0fc8a0edd59b31",
+      "file": "scripts/check-kit.js",
+      "bytes": 905,
+      "sha256": "7daeb67fe474c3fcfa25be981288d342c65f268cc5bf916c5d5ba3e534fc69ed"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ba034d142778c1e6646acac4e4fc086c6313e722",
+      "file": "scripts/check-tokens.js",
+      "bytes": 582,
+      "sha256": "d1d86a0a1c0264295d2bf5a005e4dfb793ff90ae8677041bbd045a88e12fa8c6"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "95fa99cf1ea02832b7c399164da983cc3697f4e7",
+      "file": "scripts/create-api-key.mjs",
+      "bytes": 1604,
+      "sha256": "f13636bf430e80da463f51c66c6b210cd77d22953c950c5a56da070eeb666970"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4b1142ad29a999feb3854ff32219ab8d59a49f74",
+      "file": "scripts/db-harness.d.mts",
+      "bytes": 731,
+      "sha256": "5e21be2087242c9f02e2108840b6b5724d48138a44201b1b5c4a9207de63c2ef"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "edeea1f20a5fdd189c1ae5f61e58f85768b7e01a",
+      "file": "scripts/db-harness.mjs",
+      "bytes": 4857,
+      "sha256": "39cd214efe23b33e9e55c4263f46d04c563fd97fa0cd5ac9844f75ecf0def8bd"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c969b52241e08b04967f8ff0c6bb0c46a906f8a2",
+      "file": "scripts/finalize-rc1-case-evidence.mjs",
+      "bytes": 21228,
+      "sha256": "85b581885150ba08544e670953cfc8b6c7eef7c2c2596f8a4b562639e348992c"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7d3ecde8131093aa2cd31bb75f107ccf54256a99",
+      "file": "scripts/operating-assurance.d.mts",
+      "bytes": 2189,
+      "sha256": "b072716ee978ee186d911757092063cc654ea29739f3c421b60f21ea4fa1cb9c"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6182197e734404a6b95109697161201ac863c450",
+      "file": "scripts/operating-assurance.mjs",
+      "bytes": 21237,
+      "sha256": "3b4a4582a805fdae83eda1c4452c2eec16cfeecc4d6037898a47338ecb11dbc1"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c12f479c75569b2ee9d9434e895090cb9c767236",
+      "file": "scripts/restore-execution-claim-fixture.d.mts",
+      "bytes": 1240,
+      "sha256": "4d97acde841096377ae79d8d55f378ce519dba488dd2aa5652234efc05cd63cb"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9a4a6454dc909049deb86438adcea9a0bf60ad57",
+      "file": "scripts/restore-execution-claim-fixture.mjs",
+      "bytes": 9451,
+      "sha256": "5d44770353c5f1facc1514e88efa00943ac6df9e73438d735ed8d4f04257e762"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ec4498f9f6f7427969ed5f36dd2e810e201e10a8",
+      "file": "scripts/restore-scoped-authority-fixture.mjs",
+      "bytes": 16902,
+      "sha256": "1e38f8c09ac4f74d3a72d7eaf698a7ca438147afa67024891942187b4ff8e889"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5045eae35dce6bb75e03ffd8204eae3484c95e30",
+      "file": "scripts/summarize-verification.mjs",
+      "bytes": 3278,
+      "sha256": "f0bc9f373a1dc376e8e40da3cf7aa1ea814d128f9fdb3a9f18454fe4dffda3df"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1d5bfdfc4a7fb86b048011822f752f7e7ca294b0",
+      "file": "scripts/t28-preflight.mjs",
+      "bytes": 9001,
+      "sha256": "9ccfbc75f1fa52af1acb770c901d808144c6e71c814d9247bab1df734bfc96d8"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "16034044ef5d69e3252a2288870e755d7720965a",
+      "file": "scripts/verify-audit.mjs",
+      "bytes": 2107,
+      "sha256": "5ed60406d234f692b8f2b3e5b7bde2c0e8531c338b67ca87fe8b19d099391189"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "66d1bd9bef1a71bb78dbbca187346a758cd2c6c3",
+      "file": "scripts/verify-b51-public-browser.mjs",
+      "bytes": 12109,
+      "sha256": "4324796aece6b9a2830cff4d5ff15f1c543b85fd8464bf607d1f0da1539825c8"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "743886aafa448e2c942ffc882baeb9310beaa57c",
+      "file": "scripts/verify-backup-recovery.mjs",
+      "bytes": 22171,
+      "sha256": "4d7b6313255303c9c8941bf06d66b4d7a05da1c86fe979df55703cf30649403d"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2ee07dffd98274547a1d5b247b4b8e94798cbf56",
+      "file": "scripts/verify-direction-c-browser.mjs",
+      "bytes": 13652,
+      "sha256": "cf7f67025cfbd14a3fd1a3be28365eb0e9d9344a7e77cc76a7e46d022ec10e06"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b6581893c9f11d949e7bffe1b0f8c33956df0531",
+      "file": "scripts/verify-local-browser.mjs",
+      "bytes": 8035,
+      "sha256": "d6f1c2e77b9598d0776cbc9dadbc9dfe887e8b05dce56f31832029f934eac3b3"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "20c9ea584f66c76072a6958e1163b567d857a4e4",
+      "file": "scripts/verify-migrations.mjs",
+      "bytes": 14915,
+      "sha256": "1c90fd4c165e900ea3b7d4cfe1c5b7b20463747a19431fa0a5192509e7b9e394"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8ca72cbf5b526f1c79db6644824b91f063d4a432",
+      "file": "scripts/verify-postgres.mjs",
+      "bytes": 1086,
+      "sha256": "a2af28b919f977b8bda2e7ed60a9da468539fe556c68e74308c0e78fc9fea0bc"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b027e8cb13c87ffb64b8e47f8aa8f30677db6128",
+      "file": "scripts/verify-protected-preview.d.mts",
+      "bytes": 549,
+      "sha256": "31719265852d692216a6cd9e3073c5306bcbf44c1b41233f34eb765a1107bf1a"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b0f6c4fe09b4ae40828e7bbac34838eab4921d1c",
+      "file": "scripts/verify-protected-preview.mjs",
+      "bytes": 20338,
+      "sha256": "9396e2f91a5c70e4fb3291197bf50df9ddb7313807ed6a539ea1bebfe55e7618"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1462fea95dd0ef443403ced74391bfc733fd2eb2",
+      "file": "sdk/binding.mjs",
+      "bytes": 1087,
+      "sha256": "a728fc31e42de628bf434c26fb97024cbf820a539fd5f96d295c59d7081ad371"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c3d834078384e5ec16e65e1e1329ce438f31ab11",
+      "file": "sdk/cybergents-adapter.mjs",
+      "bytes": 6185,
+      "sha256": "593c85088cf0827972cce5949242257e9572c036ea5290a5c6bd841319764e4c"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7466572859c9613aa21d9622a8fef3db6f4f4114",
+      "file": "sdk/fencing-protocol.mjs",
+      "bytes": 5037,
+      "sha256": "173db167b7ec5c1304d73e1699ddef08f7fcd0afd5b061fb0ea977665787a896"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a85eea6967fcc35a45d1f3bb09d479679be60f05",
+      "file": "sdk/installation.mjs",
+      "bytes": 3954,
+      "sha256": "517346b038922e461f70cd252cb563bc02d0fad44e2c2875b20d430eb4cb76c3"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "640807a2ee0fa769946230e3c70ec4008f9cc4f7",
+      "file": "sdk/iway-load-assignment.mjs",
+      "bytes": 1904,
+      "sha256": "f6de9ba1e460bb0558bfe5495c4324d9dd00a66921068e781ecd28fdce12efc4"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a50319bfab1e251b881ce7294482a8a3f62c56f3",
+      "file": "sdk/operations-protocol.mjs",
+      "bytes": 7308,
+      "sha256": "069acf38d550afb2ae280cc17094a439c6cf9d726e2bcb67d1ae201be0b03875"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6eed8f079f647d66d87591bb8795e1cfc08832bd",
+      "file": "sdk/package.json",
+      "bytes": 296,
+      "sha256": "ff69f217a85e02403c0d9ea90a77afcb775fd89e17ae5d2692bdee5f832a6cbe"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e22ea406f11d2b6b0c39a696ac2fed2c5d378fa8",
+      "file": "sdk/source-manifest.json",
+      "bytes": 738,
+      "sha256": "14e07d3a96cca4958a982cb2b95fe9b53d9d30cfa1544296952cb96bb77e93d9"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "74a39b97af0d8009e0fa9c8fe2966bc4d7a03a6b",
+      "file": "supabase/migrations/20261204000659_core.sql",
+      "bytes": 40172,
+      "sha256": "b9424e4049ffdc73d5b50820f6beee3d837d372f4cfd14c64c9d2ab929502e5a"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d987bc3332e070390babd5c4976dfa385603c7ef",
+      "file": "supabase/migrations/20261204001255_hardening.sql",
+      "bytes": 4514,
+      "sha256": "51337d4d0f6dc4f1ea8c4b6ff0d14a11bd3e91efbe7fa30896d9a4b579267daa"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1c79848933dde3fa44dea6e40a747abe608a67c3",
+      "file": "supabase/migrations/20261204010307_admin_console.sql",
+      "bytes": 42317,
+      "sha256": "3200d22579321b7fe65b00097226d803919725b0a211c4dbcd782489832169cc"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ea2d2ffd1cde88bc862b7eb5dc76de99e19cb79d",
+      "file": "supabase/migrations/20261204010413_admin_fk_indexes.sql",
+      "bytes": 503,
+      "sha256": "eaf1d95572d4bc94bc1e3afbdf34aa0766dd60b4ef8ee0bb46dfd1525b26ea49"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8620a27b331fd541778b6d0e784275247af2cb23",
+      "file": "supabase/migrations/20261204013434_operational_reliability.sql",
+      "bytes": 19436,
+      "sha256": "fe9db0ddf1b77062d1c985983caee2e19a4066ad006443a4fb5658245ffa5156"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "151e69139ec315da8195d45b5551d006f3d96245",
+      "file": "supabase/migrations/20261204013443_rate_bucket_pruning.sql",
+      "bytes": 730,
+      "sha256": "5097e90095a82f51b6dfd4d12123e5eee183e677eafcd8ca3c1f40bb64c782f2"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a298df73eb8d4548635bd7e3c1c0b485ab5b73a0",
+      "file": "supabase/migrations/20261204030103_workflow_os.sql",
+      "bytes": 43506,
+      "sha256": "2c54a9d98804a58d3506c8b16fd6b2cc8efa477369c516cc0a67bcd271088c9f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "47714f622286a71da20770152c03cd6348bf6c58",
+      "file": "supabase/migrations/20261204111848_gateway_resume.sql",
+      "bytes": 12668,
+      "sha256": "5f82cba1a3ce9d06526c25cfcc73a7f207ab52ec6ba32f7778fd0120c8a05cb9"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "943a57bd107bb6bc7e084ce3857a7580f590341c",
+      "file": "supabase/migrations/20261214150000_discovery_lifecycle.sql",
+      "bytes": 8256,
+      "sha256": "7f4bddf6a86515219c4190e5f03bcae3dbbb1bd453a4d4ce39f0ecd9b1d3c337"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "85b3abd35e30d242650a4bb1634db19ee11ec36f",
+      "file": "supabase/migrations/20261214152000_security_passport.sql",
+      "bytes": 7779,
+      "sha256": "74e903769cabcc54c666dc81e6cafe06ece0ee32ba3440cf332fc934266b3d2c"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a78207c34e436a783e7e146b6e287353a4208c62",
+      "file": "supabase/migrations/20261214153000_vertical1_passports.sql",
+      "bytes": 3332,
+      "sha256": "7b69d064955c2ec0aa4206c0c09431f52653a4ee04e79f963f35f19a2c29282b"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "50943a2856080a660ea05392fc3300b1fd466694",
+      "file": "supabase/migrations/20261214154000_external_handshake.sql",
+      "bytes": 7855,
+      "sha256": "9ff283facf15bac796475b27e9260f95e3c1db782019462041dd0a165dae3ea1"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0e3b2c50644a201f044ba1e34722e05c804085aa",
+      "file": "supabase/migrations/20261214160000_w01_passport_discovery.sql",
+      "bytes": 23898,
+      "sha256": "9a788102aabe7fa73465803def11124ff789981899f844e4a859570cc9881619"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1ae18c0e5486ff3a73aee72ad3366fb6f75e058a",
+      "file": "supabase/migrations/20261214161000_handshake_hardening.sql",
+      "bytes": 16762,
+      "sha256": "644429833574b3d12d1d259512848234dd99139db4a6ffbc5f7b0bf759206ef1"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9ad457e4885da7e008c5232b76bd57f6455b53a7",
+      "file": "supabase/migrations/20261214162000_continuous_posture.sql",
+      "bytes": 26322,
+      "sha256": "b3d66aab5c1193c1c8f58cd2526f9617834d3ab6cd3b7b7044717245de735135"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "084a5b5096a54db4706c4b63c0e8750191111ae8",
+      "file": "supabase/migrations/20261214163000_execution_grants.sql",
+      "bytes": 11319,
+      "sha256": "044bd21c0d1e218dfeb84b31c9219a703b55776b7c272f4fe27aaa3308b5cc41"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "205fef897121476c490120d84a0834af73580621",
+      "file": "supabase/migrations/20261214163100_mfa_future_rejection.sql",
+      "bytes": 4483,
+      "sha256": "7648e08a06bd9f815d8f75cb25880589bb0da92a163955865d2e980834f6f879"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9e22937ffc63a844c081535b406a8c894a0396f0",
+      "file": "supabase/migrations/20261214163200_ingestion_rate_limits.sql",
+      "bytes": 2067,
+      "sha256": "29af11399fef8ef1281ae30d829d346647ef18b65a343c0965abf9589d6a4339"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7cc2370d80cb1d6843f1b4697c3ac8dda666ed48",
+      "file": "supabase/migrations/20261214165000_accountability_audits.sql",
+      "bytes": 10915,
+      "sha256": "3094c3e6274dfb8c05302675e67bc06b27913030e7d0c8e203848e5c8e24f319"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3eefda3b2c97bcbaa92f5e481ab0afc3384c6281",
+      "file": "supabase/migrations/20261214165100_governed_workforce.sql",
+      "bytes": 13412,
+      "sha256": "ada3c4382ebd575750df0d143b966be9a45df8b7a1536f09ce8f9abca561eced"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b95cc0fc74eacc0486a3df6ec862d94e7a719d56",
+      "file": "supabase/migrations/20261214165200_installation_commercial.sql",
+      "bytes": 20032,
+      "sha256": "b46ccb99737f66a5ab91d69e1410784b49014ace516ff3c8e9b0e5da976edc0b"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5c08a629ef4fbf12d097d93a25e497133d708488",
+      "file": "supabase/migrations/20261214165300_layered_authorization.sql",
+      "bytes": 31385,
+      "sha256": "381132885532174a50016e2dbb75380c0b29a6db6fa4041f44fcf0c6328801b3"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2291a8fcd53c69d3ee9217e9a2d31c306fb93b7f",
+      "file": "supabase/migrations/20261214165400_supply_chain_intelligence.sql",
+      "bytes": 26408,
+      "sha256": "54d7412d875a6ef9fc1157be084cba1c61e4d7596905951c9a9fc3214ef756f2"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f1748b441e8c2bc65e62518d6f1f4319892acdcb",
+      "file": "supabase/migrations/20261214170000_transaction_aggregation.sql",
+      "bytes": 16470,
+      "sha256": "ff3aa481012d6ae8ef2c9f5038a1674aa0b6f0841834ed5fea087cb07b111ee3"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "41f2c44b87b1080d82f44752800a632acea42a5a",
+      "file": "supabase/migrations/20261214171000_reported_receipts.sql",
+      "bytes": 5469,
+      "sha256": "46c6cec4ab22a8a89fdb1b35e9f021f19c5be139466c837c744c92ed8c755704"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e66c7076a276ced7fa3bf24ae0a045890eafedf6",
+      "file": "supabase/migrations/20261214172000_workflow_queue_fairness.sql",
+      "bytes": 4763,
+      "sha256": "d02f7553d0a03c6c322297d20f3d9272c926744bac5467b3e05a1cd2a7ee725d"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7b87d583eb75d6b285c327bcce3196f3ada52321",
+      "file": "supabase/migrations/20261214173000_scoped_consent.sql",
+      "bytes": 25058,
+      "sha256": "781f2f597498329557956bf35ce4289d3da4b33b59cc2b2b065a42969c29cc27"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cbdee1033f19fe1903a0eed1cd65546ed44e79f1",
+      "file": "supabase/migrations/20261214174000_connection_bound_keys.sql",
+      "bytes": 8731,
+      "sha256": "9f3194c33b5c576b36927ab8d9fb0d5cd349c62e4b53986211572e689761ea63"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1e5104c45840c8e3f1fa7f85a95485e8457c3243",
+      "file": "supabase/migrations/20261214175000_authenticated_telemetry_freshness.sql",
+      "bytes": 3769,
+      "sha256": "7ee3c78134fca479b636af438282c396d5f2b8a5957ddc1b90f1e94308ca94a3"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5d90220c7aa0da922cc01463aedfa2b0b20f3961",
+      "file": "supabase/migrations/20261214224341_originating_authority_binding.sql",
+      "bytes": 7873,
+      "sha256": "efcb59cc351cdf7048a4d24bde225234a2fe9e3242c4b8a74e4f18796a09a627"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a261961ac29c6353b9b1407dd4eb6c8f8d7ab9c7",
+      "file": "supabase/migrations/20261214225536_provider_dependency_reassessment.sql",
+      "bytes": 5733,
+      "sha256": "94aa8a0ea0355c71783c6b384a4f0e9a4bad22a4092b6a5b245192ded55c90f5"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d53a7882f13046bc0a1c9bb53f27570b3cf9f3f8",
+      "file": "supabase/migrations/20261214225620_governed_assignments.sql",
+      "bytes": 47617,
+      "sha256": "a6b7314ebe15742122f8db750989a461eacba30efe85e40a8257f2184b4a377c"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9795793c2b08b75108fd835de1ccf8e6fca0824d",
+      "file": "supabase/migrations/20261214230130_temporal_activity_views.sql",
+      "bytes": 3224,
+      "sha256": "7ddb9414703a939179ac996ef878dd6f1bb4ad6441de2ba5737dd16dee68f4bd"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1a0817787c8cbb54d43b870d76425de78efb1358",
+      "file": "supabase/migrations/20261214232218_independent_finality_attestations.sql",
+      "bytes": 15044,
+      "sha256": "10db5b473e7f7617ffc7bd6877a565ea66f0c68c4fae43d49f7acfd16a1b5d52"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a1c1c46b8c0e08386c033aa275197b2f02bc9273",
+      "file": "supabase/migrations/20261215002332_rc1_organization_review_invalidation.sql",
+      "bytes": 3496,
+      "sha256": "8a94b24bc7227bd97bbe200b1e09705c4eaa785e3d1359970931d4402df894b7"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c29aea3f7024789e3da04e1724d151788d2b7390",
+      "file": "supabase/migrations/20261215004015_rc1_audit_report_provenance.sql",
+      "bytes": 5589,
+      "sha256": "1d08f061812f86c8723acb94eb95f8499d9b605d82ae3701823a985c67de3f1c"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "138b4092f87c386f3b1491cf89dafe90d80df740",
+      "file": "supabase/migrations/20261215011629_rc1_incident_source_availability.sql",
+      "bytes": 3728,
+      "sha256": "2c9690dda5e2ba8d10f82f3e6aaae45ff8b049261b03d728fd44ac36d62bfb32"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7395f0621f0bd8a8a435afaae72a7823e9f35340",
+      "file": "supabase/migrations/20261215013319_rc1_coordinated_execution_fencing.sql",
+      "bytes": 46721,
+      "sha256": "45c9e6404cfb1f6e14036dce36874721a3f472eacd05d7e70e2f0b35cde12ee2"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b0661ba7903028634f02915002d53202147bc6e6",
+      "file": "supabase/migrations/20261215014729_rc1_activity_coverage_boundaries.sql",
+      "bytes": 3786,
+      "sha256": "97148be7d6ca547a3bb8800254be55e985274095488fca9e4998630b56792445"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cccddf3228e624a392333b92672bbb5462d41b15",
+      "file": "supabase/migrations/20261215015927_rc1_conflicting_outcome_evidence.sql",
+      "bytes": 11943,
+      "sha256": "600fe845e0812c00dd676dd0374af5535b8830ae7d812dfb83efaba380b86820"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6ea2a007cdf7258dbeefeceb2776ccbae7e5147b",
+      "file": "supabase/migrations/20261215031506_rc1_external_lifecycle_projection.sql",
+      "bytes": 17036,
+      "sha256": "9cc7a01fc3a44803bb8fcc85f4b5273eea2c6048263dbbf81581a798a1e5c643"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "29e2b74d0b732eb49123412bb02eb93a878b165e",
+      "file": "supabase/migrations/20261215031551_rc1_independent_observation_freshness.sql",
+      "bytes": 22619,
+      "sha256": "8637cf63ed5649c34b339e467c943eedec285447d5a82fe665e1adba4dae6504"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "024409140aa93097f3abc6cec98353229713a053",
+      "file": "supabase/migrations/20261215150350_os_runtime_operations.sql",
+      "bytes": 18859,
+      "sha256": "60c9312e842d789f8a8499c847d67af4a67fb5f1c98a6e12bd3cbac50ea7f8eb"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a2ee8365a1d241617dc2a834c5f68972664617ca",
+      "file": "supabase/migrations/20261215150443_os_security_orchestration.sql",
+      "bytes": 18704,
+      "sha256": "7be752166fdff4d0d5d0e3b69fd9c6d20a3d16ceab2e44ed35993f60986d62d2"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1b40d9268c558c004a8ddf78d67e2ee16444c79b",
+      "file": "supabase/migrations/20261215164841_b21_autonomous_onboarding.sql",
+      "bytes": 72392,
+      "sha256": "3c18942681793c07da73ad2aec9939d4dc119b830cc5e518d4b8ca4f80f6e611"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5cd3a4d295011c1c8627a5bc3cb98942c51ae3cc",
+      "file": "supabase/migrations/20261215164915_b26_governed_workforce_program.sql",
+      "bytes": 64239,
+      "sha256": "205fcdd9c32be96e3b2a258d641d61729ff6ed04e75431d828bcdbc8336b71aa"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5048d0b023c1bf25a99b142a68d8eadae5a34d89",
+      "file": "supabase/migrations/20261215165144_connector_lifecycle.sql",
+      "bytes": 47808,
+      "sha256": "be2488cce8df6371ea96812bf1d613ea1ff16c0e9a7d6ac517e504dfb3044ec6"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "459994ab5835297fa2a0f19bcf04d8fb282e3ae1",
+      "file": "supabase/migrations/20261215165310_b34_conformance_recovery.sql",
+      "bytes": 56859,
+      "sha256": "ef99f9ee3683e8199703d53f1663f5ce51efc3b50c2a3123032a4a0fa1bb58fc"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "14200fad5ab7c62dadb5b25836fa5ad4acae7d93",
+      "file": "supabase/migrations/20261215170130_b46_commercial_operations.sql",
+      "bytes": 39813,
+      "sha256": "99754ee2f970da10f5c6552ce0c0c604225cbdb14bf3ca12ed7f2a7a22532455"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "74e9a1a974367c7d53380cbb258ef59fc9f0d9f6",
+      "file": "supabase/migrations/20261215171852_connector_conformance_dispatch.sql",
+      "bytes": 11947,
+      "sha256": "98d2e1e8ce38f1b062a9fba2d12950cf6ff51bae4c6cb2dc786521d09858833d"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "51fcf19b31eab096d1de064657e194c3ddcd0237",
+      "file": "supabase/migrations/20261215175916_b50_owner_restore_quarantine.sql",
+      "bytes": 9671,
+      "sha256": "befa29d14492c96587bae24d68b926796c6fba4af07ec0782e9f9c23e3ed5abb"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f27bd779a1f92377116ce93ff3f0b2676a36aaa0",
+      "file": "supabase/migrations/20261216010233_b56_reviewed_provider_revocation.sql",
+      "bytes": 28353,
+      "sha256": "f3e7f99edc4fbbcf92f151efbcd42713d1b114f491d4af77920ef32815f7b036"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ba2be70d8e337170af44c6cbf929457f644af1e2",
+      "file": "supabase/migrations/20261216013859_b55_microsoft365_permission_inventory.sql",
+      "bytes": 12497,
+      "sha256": "4eef0227d9e683f6c78908e79b64cda2602fa5b042361976d65e327b8d29bc30"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "30f6b306232b5e17c7fef9669751890aa9ee453a",
+      "file": "supabase/migrations/20261216015412_b54_provider_reservation_deadline.sql",
+      "bytes": 2567,
+      "sha256": "7fcbef0393d9eee9780c8ac9e9633080204f4a67c1b3ada309997dbe1c8eb848"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2eadd46a68cc80c86770fcd3972f4580b5c0f04e",
+      "file": "supabase/migrations/20261218025721_b24_workflow_completion_receipts.sql",
+      "bytes": 1539,
+      "sha256": "e6a76ea645118a3914b62e56d517013b48f6dafabe722689dca9f559fcee45c4"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "11cf4e5713e16d4fc67894f0cce181d791267286",
+      "file": "supabase/migrations/20261218025725_b23_customer_lifecycle_stop.sql",
+      "bytes": 18074,
+      "sha256": "b730ad29c301d9f7e95e4f41b20247b3ff4988e4a12d3fd4bd6eb01fce09dd18"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a451b36e118a4885381cc98b96fb9b0122c18ff4",
+      "file": "supabase/staging/scheduler.sql",
+      "bytes": 3045,
+      "sha256": "18d10dbcb58fa00c9e0916d61dbe2a69d9e4bdf93e21bfd04d408b35c1750bfe"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fad15cd4ff96180ffacf67960102801179674b24",
+      "file": "tailwind.config.ts",
+      "bytes": 1729,
+      "sha256": "0c0c27c200325f112e0d737f4333a80c2a538737f62b75232783d610c4001007"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c18495766273bd9e0b1eb154af8a234cb27b10c8",
+      "file": "tests/advisory-blocked-recovery.e2e.test.ts",
+      "bytes": 9262,
+      "sha256": "d534998f42d0f6877b8849fdacc3bd3544db87ab47d246e73461c765657899c1"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7072343c96183601e32cf34656745ce11ed185f6",
+      "file": "tests/advisory-quota-concurrency.e2e.test.ts",
+      "bytes": 5820,
+      "sha256": "6ac4743852270a2d83c0edab50e63893e802f6be9e2a3c468ae301f322384e41"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c3672456151d9e6b95d902b60217d1ce357ed80c",
+      "file": "tests/agent-remediation-validation.e2e.test.ts",
+      "bytes": 13735,
+      "sha256": "0889bbea3eeaec7a4e4a119f25a0071cea010a6e97f424b0f7b401614d9a2fbc"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4b258fdb88a931db5e7b21b78519a3bd6ab5d83f",
+      "file": "tests/approval-freshness.test.ts",
+      "bytes": 1431,
+      "sha256": "38d4c785826d7becccacd7e9e1cbf89f7aa2a2279bd0a325189654c8394fb873"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3a4e69d2fa25885ccbc2fe30d830b16a8dd82578",
+      "file": "tests/audit-classifications.test.ts",
+      "bytes": 560,
+      "sha256": "99b76ccd33043e3646618d488d79ce6415830df52e97e8fd3062689a27920d5e"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e340f9c8d8f617807a1a34d912c5681bce1d0263",
+      "file": "tests/audit-package.test.ts",
+      "bytes": 11328,
+      "sha256": "94e5f27cd9cfc3cd5c426b33c76fbec56560d4969ec712e296de3a4f82ed27e3"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d86c9e5ac1eb6d9825dcc580c5173603d3b0c6e4",
+      "file": "tests/audit-route.test.ts",
+      "bytes": 9733,
+      "sha256": "a79832dda1f85a7c6e5009eaf96481fce63ff00a07d6c283065532e970fcb306"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1362816990d6255214752a528ba977ce19421c11",
+      "file": "tests/audit-share-rate.e2e.test.ts",
+      "bytes": 3372,
+      "sha256": "d66e3fb6b5a566c004b1ef6059a4cb74a597ddc33cbdac307934d8c526d6daa2"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "71a206909ea37336b849d4c4e6b7e2973f617d59",
+      "file": "tests/audit-storage-regression.test.ts",
+      "bytes": 10897,
+      "sha256": "184b0f7654c8331d90104dd1a8be11d9bfc31bce0e98b0c4b8a76679c80918d6"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "da1e6855b16a7abf350719a4c6ea8fd846d55781",
+      "file": "tests/auth-callback.test.ts",
+      "bytes": 1879,
+      "sha256": "cf7c1660ead6603e4e01797f51257d9d2393870a4e16fe9f96a97147700b9f12"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "968693b68393a3e7405b882c88d659b969e12749",
+      "file": "tests/automation-operations.test.ts",
+      "bytes": 14600,
+      "sha256": "26b8713bda437c697cbe2261263ecb9ba51e20c9c82d265535902ecfa87b5bff"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1a4ccd02c67b25e47d709ecd4ca486eeada4f075",
+      "file": "tests/b21-b50-conformance-phase.ts",
+      "bytes": 25740,
+      "sha256": "2bf409ee4d5fb460b30cff137e4f6a6d5824fedb2c02ea1c618a24ea2f18df41"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "eccb560a994d9069c98ee66f3965700018ca431b",
+      "file": "tests/b21-b50-external-phase.ts",
+      "bytes": 4996,
+      "sha256": "e67f5c482f862d0e8f930b2ad1c6d7f0691650b887eff76b27a50916cefdf757"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "dfd50c02d8730bbff5d4a3b515dab47edd48b82a",
+      "file": "tests/b21-b50-native-copy-probes.ts",
+      "bytes": 17091,
+      "sha256": "b02f07ae8661857370429ff2071f44476b352ce9da26d931898f08fca8f5600f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b6c4ff96039fe33f8398c3772ae5dff496626211",
+      "file": "tests/b21-b50-recovery-phase.ts",
+      "bytes": 7960,
+      "sha256": "b02ea610517d65f021c0f997088de43c20c374ae741d443e8920843d4169c33c"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0cd1ae593584dffd2e68e24007bea40b9af2c34d",
+      "file": "tests/b21-b50-service.e2e.test.ts",
+      "bytes": 65201,
+      "sha256": "d9dda1498097795153c44d955e6239c37a2215ab7c96934d2f21f7b029574151"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "88ef943e6c92a9c527a4e252947e1a3a794f6b30",
+      "file": "tests/browser-build-provenance.test.ts",
+      "bytes": 3413,
+      "sha256": "5a7ccdbc91dfa4e56187acf871365f75d769f5fdbe3a32c6790cc8b9b16827fe"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9db72dcf785372265ae0f669300836efe523404f",
+      "file": "tests/commercial-billing-route.test.ts",
+      "bytes": 4512,
+      "sha256": "65e84224e744dc18861eb163cdb1d331eb34e9beccadabfb219d4f21ff2971b0"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8e1c1fd1710ef8f228e3c6fa9208063089af401a",
+      "file": "tests/commercial-operations.e2e.test.ts",
+      "bytes": 12857,
+      "sha256": "b319db47a2321528e4481b8a16d9515ea55f81c190015f6216e87317a19c2e57"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "555e2cfa23ca115faf429c4c627a27ca7f97faaa",
+      "file": "tests/commercial.e2e.test.ts",
+      "bytes": 9288,
+      "sha256": "0b3a0dfc47cff1a9022f38784112d229488090a7b2945223747a35c955cf1f54"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5803953946057bc17c4b825acb258d5210b8e966",
+      "file": "tests/connection-scope.e2e.test.ts",
+      "bytes": 13953,
+      "sha256": "599292490be76cdfe5946068ba921a0280b5241e496dec7f089e7d0fa2fecbe7"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d9b8ea996a443deecbef476a1732473ec66c3f57",
+      "file": "tests/connector-conformance.e2e.test.ts",
+      "bytes": 9677,
+      "sha256": "8b5fcaa72b76262f8ecac4b27168c2ce8267d439066f2beaef60dbb88305a450"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d78e208aa9035bec058636f5502837789d4d0530",
+      "file": "tests/connector-conformance.test.ts",
+      "bytes": 5582,
+      "sha256": "cab5b6859d9bfdede1c59b81fa138b1eab1addc140a3a69a885d6cff62e24469"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a2507eb25ef32596d75dc08bf8375a7ca008c984",
+      "file": "tests/connector-current-authority.e2e.test.ts",
+      "bytes": 7700,
+      "sha256": "1f4fc376c109f2e449ed978fe206d956e45544f3c06b7559a2b8d131a9542bd1"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a421419dbc77acf8ae0b28b7954c44633fef52a3",
+      "file": "tests/connector-resolver-deadline.test.ts",
+      "bytes": 2140,
+      "sha256": "2e4392338585ede42629b9a1355c5d049808e42ce52be2a5b2cda13165135851"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9cdbbd91796caef1bb5cb2ad81283fd0ef146430",
+      "file": "tests/connectors.e2e.test.ts",
+      "bytes": 14753,
+      "sha256": "45ae7c59c421723e689b22be16b0d7cf6a49795552bd02c93c5aad0925c8b463"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6dd3525b3db375b2a003f177a6a51e18739c7a0b",
+      "file": "tests/connectors.test.ts",
+      "bytes": 7453,
+      "sha256": "b7607128c469cec019914d73b6096fc56930215bf30b3b4cc6ddd8b7391ff6ac"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "702199c6f6f112f4d8c2cd953cdf3bc5ecebcfe3",
+      "file": "tests/customer-lifecycle.e2e.test.ts",
+      "bytes": 22624,
+      "sha256": "0f635c4f20d998c4792e596035fd51fec2daafff06dcb4a6a5b1b27bd684a154"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9b302a7dd996b1dd7f3bc2727134a385bc7276ed",
+      "file": "tests/deployment-mode.test.ts",
+      "bytes": 7009,
+      "sha256": "0969c8cafba2d2067e98ef0632ebcf40d583bbff3c2d3fa3be23863244eca285"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3028dba39adba2623d66dd5667e95119a998febd",
+      "file": "tests/emergency-review-worker.e2e.test.ts",
+      "bytes": 7515,
+      "sha256": "7c9ffd0b82a03c3e05b6164f3b997e39a518014e416590358de52032c67c824e"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8ac450f67dc4fffbbe98b5748437139cbda421f6",
+      "file": "tests/engine.test.ts",
+      "bytes": 9178,
+      "sha256": "f9b624913d02350b2caa3ad98f001178e2799c3eef78825c1be9f8de3a6a7136"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8d0980de1e8fcb92c766704c20bbde8140e13ec7",
+      "file": "tests/escalation.e2e.test.ts",
+      "bytes": 22189,
+      "sha256": "3ba94a8eca14569b5904d144e49c5f8a0a99282e01396e248f9f0ee899a8058f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "697399609883673b887c1039e82199b4210f8b7e",
+      "file": "tests/execution-contract.test.ts",
+      "bytes": 1041,
+      "sha256": "70c4cc8a5806cd20ddde60e3ae61fcc51f61e840099b46449b6147571370d33f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "50a737017f46df1b05a6cb3059a2a3805f8d6b78",
+      "file": "tests/external-lifecycle.e2e.test.ts",
+      "bytes": 20772,
+      "sha256": "3e3f7a5a9690b17e06487ccd3e9a98c6ce88706c9efb975d5a8a2d67bf1f4901"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c862ef1b480e5629433b272abd7047dbcfe0096c",
+      "file": "tests/fencing-protocol.test.ts",
+      "bytes": 5974,
+      "sha256": "d7c608b9985eb08a615bed217a98246498d64cae24547167d3524834cb9b67fa"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e3a71c704063414acf186eb108f10cf7c84e4972",
+      "file": "tests/fixtures/connector-providers.json",
+      "bytes": 860,
+      "sha256": "a5b64f602d3d9ad65f8c6eab5a47446d0893fc760e2fc341a0dc691347615fc4"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0d5c5535fd6382178ea7b9453d1878d6d8c583da",
+      "file": "tests/fixtures/lodash-ghsa-35jh-r3h4-6jhm.json",
+      "bytes": 643,
+      "sha256": "257d85be378937aea9038eb9088780529ef1384804bc73ca03c2a3e008a6cdb7"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a2f9900982e59447194cba63bf221ae4fffbb8a2",
+      "file": "tests/governance-fixture.ts",
+      "bytes": 1827,
+      "sha256": "5a36e06e987d3dfd0a14353638e6863dcde76d507f7d8b312f2f7e4734430967"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "155f8155741618bf5734fd88648bd88fb4a45c03",
+      "file": "tests/governance-ingress.test.ts",
+      "bytes": 3493,
+      "sha256": "516f7f4208d398d59db003d54fa5c670a6ca5fd5ca18b76a680f754b6d8bb44f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8ea0d8107f57be7634cd746061669ebf23c41db6",
+      "file": "tests/governed-assignments.e2e.test.ts",
+      "bytes": 24157,
+      "sha256": "b1f7f203216d234e160600db1de53e152f665a12b5c7842f2bca440603378876"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5a53a3cd84d11570257e663bbc4376e9d973a689",
+      "file": "tests/handshake-db.e2e.test.ts",
+      "bytes": 8679,
+      "sha256": "445d9877e0ab0188dbd86d812d4024ec281ec1da4ef900fe644dbcf0b3cd2c16"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bc3734a247f038e3b881bc0be9c36a1a16e47da0",
+      "file": "tests/handshake-fetch.test.ts",
+      "bytes": 4310,
+      "sha256": "5e033fd7077827212e7ccf61aff5c6074eb20513177f081c8fd793d970dafab8"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4af2285f0547cd193213e4aba9c3df5b8a722ec7",
+      "file": "tests/handshake-route.e2e.test.ts",
+      "bytes": 7754,
+      "sha256": "4129e29ac42e9fc0e9725e8b576622ef4610f13fab498063c2bf70ff4d2708b7"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b90841e602c63e51bd466746b731f48a395076a1",
+      "file": "tests/handshake.test.ts",
+      "bytes": 6138,
+      "sha256": "550195f0090a58977501a23f019e2dc7ffc0e72c04724aa66fae593d655b6833"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1a2492145d21e936fffe8eb79f63402d78998586",
+      "file": "tests/helpers/rc1-boundary-fixture.ts",
+      "bytes": 17111,
+      "sha256": "46fdc871d9f437cb8655680d916d45a992c9a3d13db67eb2cfa150a56872a24d"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f5c43f211c346647edaa6d8815b52c30d5dd57d5",
+      "file": "tests/installation-billing.test.ts",
+      "bytes": 3834,
+      "sha256": "dced6a0738e6075d5bb0493e479fa93fb08b88007bc765232b7b6d5e9c8309dd"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "91abbe50bb608eba9add5ed019add1f90dba805f",
+      "file": "tests/integration-adapter.test.ts",
+      "bytes": 13893,
+      "sha256": "9bfb0baf84ec09ffc57d602a0492c2f5278b521179f31ecf5350d41a074ef89d"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0d2c5dfd8316769d752582e7b34809e04eedc93f",
+      "file": "tests/iway-enforcement.e2e.test.ts",
+      "bytes": 67223,
+      "sha256": "9803232866f7ea1a4404bc4234c324451af322f1968902ea979ee832b0fcca10"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fd0cdee36dea89c1d36121ae3f76ed55e0de70c1",
+      "file": "tests/layered-authorization.e2e.test.ts",
+      "bytes": 15069,
+      "sha256": "f200f796dc0fb1cb662f19e6c2d7694412c5d1d9ef859f8f4c53e48b5264b27c"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "35356b41470d39b3ad17f965bbbcb3c32a140f7e",
+      "file": "tests/metadata-security.test.ts",
+      "bytes": 1053,
+      "sha256": "2dba3e1fd566886ad2f89999f19aa1aad2bc23cb599de5349e00788610134539"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b0d68a8b2f85fc8e760f417df80fabd5628c6836",
+      "file": "tests/microsoft365-permissions.e2e.test.ts",
+      "bytes": 12244,
+      "sha256": "83bc024237325698af2609eff2681d138cda6f992fa46cc6442027b77f157bf5"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "14752d4a6dc6bd5423d950984f2c51fd24192a01",
+      "file": "tests/microsoft365-permissions.test.ts",
+      "bytes": 10257,
+      "sha256": "a0f5f47c59287790c37303d442aca8ab914d46ca979013dbfb541007fb8f3eb5"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "79a2937b9e39ac1ec91172782b19cfc352fa4991",
+      "file": "tests/observation-freshness.e2e.test.ts",
+      "bytes": 27088,
+      "sha256": "d9de6feaea275493817c9dc8d17dad3c6857a1409c768bc7341e2a26fbe85ca2"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d64023f557e955fb1ded4dea81effd8a524ebae6",
+      "file": "tests/onboarding.e2e.test.ts",
+      "bytes": 18277,
+      "sha256": "ca823369ee28d5cf75af7bfd42660a7671ab539d16c449f9a5e0e955fd066d6a"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6929c92c75d06b9deaec0f7f52830682c7787249",
+      "file": "tests/operating-assurance.test.ts",
+      "bytes": 13418,
+      "sha256": "3d1737fb5e01242d39dfb5c5d729b5468f960010364e54711e57679945895696"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "326c7377a539ff3f57aed30415cfda3ea63d462e",
+      "file": "tests/organization-assurance-regression.test.ts",
+      "bytes": 10226,
+      "sha256": "113a43364764feef6e0be7d72722ba5700edb611afa9318e35dbcde6b3363535"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b3366d864e7af232b171d9355f478a48424b7f3f",
+      "file": "tests/passport-discovery.test.ts",
+      "bytes": 11373,
+      "sha256": "109dda142f317e5a6eb3ef58914baa2d670755490a1af425318006662f1322db"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ed45400e59f4df8740f7ca4a84869b82298431fd",
+      "file": "tests/performance.e2e.test.ts",
+      "bytes": 8424,
+      "sha256": "b97da38beae08e89e9ec1735a0edbeeb1432ce217ea7e8f71cf173873380a9fd"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5c38b9c35a2430f95680b1061b52e631255474d2",
+      "file": "tests/persona-authorization.e2e.test.ts",
+      "bytes": 3018,
+      "sha256": "288379f22b91bd59a998780e0071d76ddf50940c9ef59a7d03b1bfee1284ebc3"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "eee9b7876a246a05c85f28dedf59a22ee5d0223c",
+      "file": "tests/personas.test.ts",
+      "bytes": 1279,
+      "sha256": "a1ee386e76742f7db4c9d229b9a3c767c864c841cabc5819c96a0716fd2bfbcc"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6156cf2cee3a65741088b4092354a288e4438f37",
+      "file": "tests/postgres-concurrency.test.ts",
+      "bytes": 7729,
+      "sha256": "b6e4f104fa36e4cbc8201d959f9b069f4120e50b0b1a657a684dd7bc1f9c9d83"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a4a2e45c25b54e77e53baa144857e1b99c292db8",
+      "file": "tests/protected-preview-verifier.test.ts",
+      "bytes": 4410,
+      "sha256": "830bdba81bc4c6896434eb0dcef71a89595d83e9c15abd89c605a57a44be1a9c"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2edb8326f9f752dae1cb4879f76b34780bbd5b9d",
+      "file": "tests/provider-actions-route.test.ts",
+      "bytes": 2344,
+      "sha256": "34214e62d7a2ef1a43c6bd4ec8565bcee6c47562cf74e9876183f60382900792"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "11fb9e0cd456bb1859c041c06df30e57bf3a3e18",
+      "file": "tests/provider-revocation.e2e.test.ts",
+      "bytes": 14939,
+      "sha256": "1ba474de59b43c02835c38e8caba73b322733857ffac661b3a5f6a56159d8007"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4da04d26e16a97e8148cdf9b56a23de2d9291283",
+      "file": "tests/provider-revocation.test.ts",
+      "bytes": 11814,
+      "sha256": "9bb08eb1f9222803b4547247ab9c38c4bc58429edc8b9858f9617f5cbddd4eaf"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0010f8039264d3d4a6859cdd0c2817f2380c0782",
+      "file": "tests/rc1-browser.ts",
+      "bytes": 16587,
+      "sha256": "cce70a8ff6c9eb3f2bccda7238539d21e106151977f4345c265fd18a00b6e8a5"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5284771f210e8b27eb3564c8d96ffd8e6713e292",
+      "file": "tests/rc1-capture.ts",
+      "bytes": 1703,
+      "sha256": "9886a6b0014e5ab61d7e283fa5cc5ac3bb97b5f76d6d2609aa23adc30e3f3933"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c46dbc73106fb4511108bc3b73364304b5527dc7",
+      "file": "tests/rc1-coordinated-fencing-sql.e2e.test.ts",
+      "bytes": 26928,
+      "sha256": "fd2c9eef814ea6c9d93f42acbf5e4188eeb6074dbe8da52b36399bf6f5f7e07f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2d9e3931b4f71cd039ad8dc84ae7211812bebceb",
+      "file": "tests/rc1-original-sql-cases.e2e.test.ts",
+      "bytes": 28420,
+      "sha256": "edd5d496e79f01482b227f04c69d54fe30b681fb58e89c2ea45f724c030d578f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ad48a7255d7cfe83c60f60bb96d817906c594444",
+      "file": "tests/rc1-remaining-authority-cases.e2e.test.ts",
+      "bytes": 47611,
+      "sha256": "652862d44e1d3b086e553d207e877a2fe51c7983dd02d40ceb88699521452ca2"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6c14c49db7d3bfbcda62de5a44a0abe6d7216200",
+      "file": "tests/rc1-remaining-boundary-cases.e2e.test.ts",
+      "bytes": 32190,
+      "sha256": "e93fae56e39dc83a77d82ac2d8f5e110d2029f7392eedfb2b7e01238eac63548"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e3137014d37327e1198bde1e6fe8da080ff468ed",
+      "file": "tests/rc1-remaining-observation-cases.e2e.test.ts",
+      "bytes": 34751,
+      "sha256": "664340c0b47ad57363f43784026053b48e571db5d875b22efcafed5d28405dd2"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "eed49e7715b2b45fb87311e13ecde89992b76357",
+      "file": "tests/reconciled-golden.e2e.test.ts",
+      "bytes": 12452,
+      "sha256": "ce6e5f2012acc16b9768d67357cdfa9de787e4e6443a4c29ec0263102e24c99f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "58bf26940a41fb57d64fc62cdba0ffbba012dfc1",
+      "file": "tests/recovery-protocol.test.ts",
+      "bytes": 5437,
+      "sha256": "a891467584d2ea4054c3fc21034c2e2507d547b3425662738f124f790f6cec08"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bc6f7573ba719a6fffc0dc81166717152044139b",
+      "file": "tests/reference-fencing.test.ts",
+      "bytes": 5275,
+      "sha256": "8c303d15575e59ac8b2dd923b9614e906da2840651ca00e85ebe6bde9e2b738e"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b1625c25759a08b8ecac518f03613940ce9fe268",
+      "file": "tests/reference-governance.test.ts",
+      "bytes": 5138,
+      "sha256": "c5895c5299c072608dfc8b7c900f3408e8e04e749e139d207963ad82a660bbe9"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2a3a48f16519ae2e2bff8836bcaac8b6374a1d75",
+      "file": "tests/reliability-deadline.test.ts",
+      "bytes": 5128,
+      "sha256": "97e8371b367ac26f996ea922f838a6e5b3589dbd0b5faaf2d0eeb67093ed1ca5"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7b69f81124ec16d71b9746e738e8cfc715f451a7",
+      "file": "tests/reliability.test.ts",
+      "bytes": 14429,
+      "sha256": "120a49091fd9b7eeeb692b4d00eb43c9f13fbcc16a79e3c9ab5faf753dd0c5a2"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "56c0ce8017eaf881eebcadd6de8b416769377818",
+      "file": "tests/reported-outcome-label.test.ts",
+      "bytes": 975,
+      "sha256": "31ef06fe2aeb3d8b10e3b12a6c9757bcf7c786b47da4746a516d421ac6671877"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6afa78d42afc1ce60da42c480b5cc93ce0f7ef90",
+      "file": "tests/restore-quarantine.e2e.test.ts",
+      "bytes": 12399,
+      "sha256": "4b9a5142d0a79408fea2b868f8a654b4163c7e26da0166c9e9468027b84c3cbf"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0d008f2870a67c73e5b07dbe22f54fa9c22e14d5",
+      "file": "tests/reviewed-recovery.e2e.test.ts",
+      "bytes": 23368,
+      "sha256": "3b61654ce9e5204aea7f29a166dcf056f1e07e901c385774e93e9f8605b90a2a"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ec4c7f8c1578d03d591c948c55bdb2d7e3aaaf12",
+      "file": "tests/runtime-operations.e2e.test.ts",
+      "bytes": 8414,
+      "sha256": "535901679936e3060aa0160017cae4ddc275d8a8039be8b29c57bac385e97def"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7ba7ffc1a990c1d9c12da35082401b79712a062f",
+      "file": "tests/runtime-process-recovery.e2e.test.ts",
+      "bytes": 6669,
+      "sha256": "6f58133fd8042e3f59204cacdcd5079955cd0b61c275db36ac87e49dc7d02078"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "58a608c18b8dac4714449c1fccfa0d5750e29e77",
+      "file": "tests/runtime-rpc-deadline.test.ts",
+      "bytes": 3811,
+      "sha256": "81cff14468c4b71917e8ab358cc0618a8040622bbfecbb607ea26c25ffb34f8d"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0c2c1fe4a486b0061bd24fd545a92ac1c118cabd",
+      "file": "tests/runtime-worker.test.ts",
+      "bytes": 7185,
+      "sha256": "ce90489edab572c9090bd83a1753ba61aa38706e4c1a18ec298ed871bd3ff803"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "adee3dffafff3998050719dc423a1ab302d2e560",
+      "file": "tests/scoped-consent.e2e.test.ts",
+      "bytes": 12292,
+      "sha256": "c3b4123a100e7f9b46e829dc3c5279840f8742139d923e1cd4f83d7efaf7b071"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1c39431a51c1c0bf0d0a4cd13d089d4fafae00d8",
+      "file": "tests/scoped-supabase-fixture.ts",
+      "bytes": 3886,
+      "sha256": "faf28c29440509eb2bead31c503c0017ce26d6a55db84bd32c73d140d79b6d5b"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2e14db6fcadc6dea0b4b20ac99bf453584c0226a",
+      "file": "tests/security-operations.e2e.test.ts",
+      "bytes": 10212,
+      "sha256": "95e20d73b0734ace12430875418ffe9c949772899d4a3b99889bc6c3ba6141d8"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f8442f1641cec7333844bd9057d9999fabca14ab",
+      "file": "tests/security-orchestration.e2e.test.ts",
+      "bytes": 8805,
+      "sha256": "c8fec553451894462c317e965335d9f87655ae451307bc8b55aa1bc21dad7e36"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4a1ee1595ce17373f8c7d8c050aecc4e2f11e806",
+      "file": "tests/supply-chain.e2e.test.ts",
+      "bytes": 11084,
+      "sha256": "cd2e53801fe93d3ac93fbd5567a45eaa4019a2722a8f286d80621c03cc615060"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c1b1a2386d0ed2bfbc39a094becbd6d8ad089427",
+      "file": "tests/supply-chain.test.ts",
+      "bytes": 2644,
+      "sha256": "22ad5aa1d9826bdbdd97c8786e046066fc6d4ab382a2b82e321d22d14fdb98b5"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "eaadcd921a1fc447a14f5ff4702d58758fb74127",
+      "file": "tests/temporal-activity.e2e.test.ts",
+      "bytes": 4331,
+      "sha256": "e2974b879a0f6bac69f0a176d4d072abb4d2b1392e34f3d8b247284e9108ed6b"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "da1839830c2a34702bc7432eb14c31f57c59fb42",
+      "file": "tests/three-os-service.e2e.test.ts",
+      "bytes": 44471,
+      "sha256": "6f0cebbf8ed6d3bd3f1530c9cdf591c6d9d7c0cabf88366295c0e6548a8c2cee"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "28c3c9457f6de4bd3a723dc6efefa614aa28ab80",
+      "file": "tests/transaction-aggregation.e2e.test.ts",
+      "bytes": 13690,
+      "sha256": "1e588f806707a118cc2b7e489289b579efde68e4621d66049f307038fe07f45a"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "49ac0c6ed038f97531a4dba8ef0cfd39b2a7c06b",
+      "file": "tests/transport-deadlines.test.ts",
+      "bytes": 5986,
+      "sha256": "d9510413e7fe5573a3e2c2644f4e2c38872b5706db9e4c42ddecdee1784d5ad7"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7d6895d93188d69596d2a191d6be26f75187dd61",
+      "file": "tests/workflow-completion-receipts.e2e.test.ts",
+      "bytes": 8057,
+      "sha256": "61f76fb29d66a31acdd2d00599bcf9860b92fb93f6fa1d1b75607869244ed2dc"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "50dbf7531e13ffdfadcb800ddaae7f5baca1c379",
+      "file": "tests/workflow-fairness.e2e.test.ts",
+      "bytes": 7804,
+      "sha256": "dc735863a668b51e83f10ce578007e000e1269918de6160365b42628a526bc8f"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2c55b1551e76fd9bd8e86272f293767846998c70",
+      "file": "tests/workflow.e2e.test.ts",
+      "bytes": 31504,
+      "sha256": "e4a6e9599691d85417d0cca654c70b7f083c2b3650377c7084350e761bff1356"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "78f9b20ad0e31d78d8f324ae0be6c5c508e38572",
+      "file": "tests/workforce-connector-boundaries.test.ts",
+      "bytes": 8782,
+      "sha256": "b414179c451fffc61037a7eec40e8f58ff09a1ac72f3daacb6b0ed66b26e9e4e"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7a2ce314ca95c1799d8530adf030e9844c1a0f19",
+      "file": "tests/workforce-deadline.test.ts",
+      "bytes": 1285,
+      "sha256": "8d73b35239d69e95bed4f01c8427b0cbea3941cddff11dc6777576a26a1a1b24"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "14eb648355a44bebb15a683f4d984a59a4bad336",
+      "file": "tests/workforce-program.e2e.test.ts",
+      "bytes": 18235,
+      "sha256": "0a7e44d4499bea7a76dfa54848557b10ff895003e0681491fe64b47e7d45399b"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6ed91b859f1ae32a0c81581e477f18cca394c2cb",
+      "file": "tests/workforce-provider.test.ts",
+      "bytes": 15441,
+      "sha256": "d818e00b651863334be5b619cbe2ca040e843040f0a46276de42a71bf39582b4"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a5e344d60252cc1f432dca3b7fa22afa8b516493",
+      "file": "tests/workforce.e2e.test.ts",
+      "bytes": 5599,
+      "sha256": "acba2193358736c3d55987b09f3f2ce378a2602652e68ad412eb208095d29178"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5080709aba96af17a7686e1ba9498460b85688ad",
+      "file": "tests/workforce.test.ts",
+      "bytes": 2590,
+      "sha256": "98d273e32b8e6b6611af3f370bd466bfcf78351ec0c35bb1ce38a57b7d55e0a8"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ad19d43e262b473aa7e66be7e661a88aaeb82149",
+      "file": "tsconfig.json",
+      "bytes": 614,
+      "sha256": "1b9816be6690f3043078109d5e7f12430a5ebe46fdf66be355d2653671b9831e"
+    },
+    {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "22e56956226054c02da99c1956d5e9f9f439e6a4",
+      "file": "vercel.json",
+      "bytes": 138,
+      "sha256": "c1763892b663d7df4b2749e3260106bbb7b0bf53f9c4461351d4cefbd15de5f9"
+    }
+  ]
+}

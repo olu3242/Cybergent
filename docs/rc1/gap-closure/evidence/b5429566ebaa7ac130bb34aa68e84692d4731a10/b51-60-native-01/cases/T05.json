@@ -1,0 +1,189 @@
+{
+  "caseId": "T05",
+  "description": "Known registry ID, mismatched authenticated workload credential",
+  "recordedAt": "2026-12-18T23:31:48.294Z",
+  "environment": "isolated loopback PostgreSQL plus actual I-WAY SQLite/HTTP; synthetic records only",
+  "backend": "real PostgreSQL",
+  "sourceRevision": "b5429566ebaa7ac130bb34aa68e84692d4731a10",
+  "iwayRevision": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "actors": [
+    {
+      "id": "90000000-0000-4000-8000-000000000001",
+      "role": "synthetic owner/approver with fixture Auth/MFA claims"
+    },
+    {
+      "id": "90000000-0000-4000-8000-000000000002",
+      "role": "distinct synthetic security reviewer with fixture Auth/MFA claims"
+    }
+  ],
+  "prerequisites": [
+    "actual I-WAY session/CSRF",
+    "reviewed workload/deployment",
+    "authorized immutable assignment/run",
+    "current authenticated telemetry/posture",
+    "synthetic-only consent applicability explicitly reviewed"
+  ],
+  "steps": [
+    "Register current deployment/assignment and actual source telemetry",
+    "Install an unrecognized credential reference for that known ID",
+    "Submit actual HTTP assignment",
+    "Independently compare SQLite load, assignments, receipts and gateway attempts"
+  ],
+  "expected": "Denied; no downstream effect",
+  "actual": {
+    "agentId": "ced4c191-a233-4532-b1f7-c7414ef0de23",
+    "stableId": "RC1-T05-0bfb1c36",
+    "assignmentId": "b371a970-748b-4cec-8c01-8ec11d7e5f53",
+    "assignmentRevision": 1,
+    "assignmentRunId": "ff99af3d-9439-4b30-91d1-6fc33644cf0a",
+    "deploymentId": "dbabd3bc-224f-4288-a9f9-0d740233b190",
+    "httpStatus": 403,
+    "requestRef": "REQ-108",
+    "checks": [
+      {
+        "key": "identity",
+        "tone": "bad",
+        "label": "Agent identity",
+        "detail": "No verifiable credential presented",
+        "result": "Unverified"
+      },
+      {
+        "key": "organization",
+        "tone": "ok",
+        "label": "Organization link",
+        "detail": "Operator: Synthetic I-WAY verification",
+        "result": "Verified"
+      },
+      {
+        "key": "credential",
+        "tone": "bad",
+        "label": "Credential",
+        "detail": "Self-declared identifiers are not proof",
+        "result": "Not accepted"
+      },
+      {
+        "key": "delegation",
+        "tone": "ok",
+        "label": "Delegation",
+        "detail": "load.assign is inside the delegation",
+        "result": "In scope"
+      },
+      {
+        "key": "posture",
+        "tone": "ok",
+        "label": "Security posture",
+        "detail": "low_observed_risk · reported evidence · current",
+        "result": "low observed risk"
+      },
+      {
+        "key": "policy",
+        "tone": "bad",
+        "label": "Policy",
+        "detail": "Independent dispatch authorization · policy v2",
+        "result": "Review required"
+      }
+    ],
+    "before": {
+      "load": {
+        "reference": "ILL-95660a",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "769d5c5c-c714-4762-a80a-6a28eae2cb2e",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-18T23:31:48.051Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "4d431e28-3cc5-47a5-9a86-7c4b660593eb",
+        "tenantId": "94aee571-91a5-4721-b3f2-fb386d0c52b0",
+        "version": 2
+      },
+      "assignments": 0,
+      "receipts": 0
+    },
+    "after": {
+      "load": {
+        "reference": "ILL-95660a",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "769d5c5c-c714-4762-a80a-6a28eae2cb2e",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-18T23:31:48.051Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "4d431e28-3cc5-47a5-9a86-7c4b660593eb",
+        "tenantId": "94aee571-91a5-4721-b3f2-fb386d0c52b0",
+        "version": 2
+      },
+      "assignments": 0,
+      "receipts": 0
+    }
+  },
+  "localVerification": "LOCAL_PASS",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Supabase HTTP transport and human Auth/MFA are controlled fixtures; SQL, API-key authentication, gateway routes and SQLite effects are real.",
+    "Concurrent HTTP uses one test SQL transport pool; separate PostgreSQL concurrency regressions use eight independent sessions.",
+    "Local case verification does not establish hosted, external independent or human acceptance."
+  ]
+}

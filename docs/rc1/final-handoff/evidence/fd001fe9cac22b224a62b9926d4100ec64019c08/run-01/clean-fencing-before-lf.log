@@ -1,0 +1,54 @@
+
+ RUN  v5.1.2 C:/Cdev/Cybergents TBD/cybergents/.verification/final-handoff/clean-cybergents
+
+ ❯ tests/rc1-coordinated-fencing-sql.e2e.test.ts (9 tests | 9 skipped) 3487ms
+   ↓ Contract 3 SQL final admission and acknowledged containment (9)
+     ↓ consumes one final admission without a second claim or budget and refuses success before admission
+     ↓ refuses expired, malformed, wrong-epoch and revoked undispatched claims at final admission
+     ↓ keeps containment pending until exact held epoch proof is recorded and preserves other bindings
+     ↓ holds dispatch when the durable fence authority is unavailable while preserving existing unknown reconciliation
+     ↓ refuses rebinding across any unresolved attempt even after expiry and advances epochs only for safe binding changes
+     ↓ preserves decimal epochs above the JS safe-integer boundary and never wraps on overflow
+     ↓ quarantines actual pre-upgrade unconfirmed attempts without deleting completed receipt history
+     ↓ queues trusted manual suspension fencing after final admission without automatic response opt-in or false contained success
+     ↓ reopens actual predecessor contained-without-ack history as pending proof without rewriting old evidence or reviving expired authority
+ ✓ tests/fencing-protocol.test.ts (5 tests) 50ms
+ ❯ tests/iway-enforcement.e2e.test.ts (15 tests | 15 skipped) 3191ms
+   ↓ W04/W10 actual local I-WAY enforcement (requires the independent checkout) (4)
+     ↓ discovers an actual unregistered I-WAY workload through authenticated telemetry without granting it authority
+     ↓ enforces a second independent application's real SQLite mutation using the universal SDK
+     ↓ authenticates telemetry, holds for independent approvals, mutates once, persists a real receipt, and contains a subsequent threat
+     ↓ cryptographically verifies an unknown external identity, denies missing authority, then enforces signed delegated execution in I-WAY
+   ↓ RC03 original case-level controlled local execution (11)
+     ↓ T05 refuses a known agent with a mismatched workload credential and leaves actual state unchanged
+     ↓ T07 requires new review for materially modified approved payload and refuses reuse of its old digest
+     ↓ T12 fails closed with a visible dependency issue when the actual authorization HTTP service is unavailable
+     ↓ T13 reconciles a lost actual downstream HTTP response to one committed operation without re-execution
+     ↓ T19 admits one concurrent duplicate logical operation at the exact assignment budget edge
+     ↓ T21 rejects source-event conflicts and disallowed metadata without changing the durable observation
+     ↓ T26/T32 rejects an issued claim when authenticated downstream fencing wins before final admission
+     ↓ manual suspension fences a final-admitted operation before local consumption without automatic-quarantine opt-in
+     ↓ lost downstream acknowledgment leaves containment pending and recovers without another business execution
+     ↓ already committed operations reconcile after containment without duplicate execution
+     ↓ missing mandatory fencing configuration fails closed before final admission
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/iway-enforcement.e2e.test.ts [ tests/iway-enforcement.e2e.test.ts ]
+ FAIL  tests/rc1-coordinated-fencing-sql.e2e.test.ts [ tests/rc1-coordinated-fencing-sql.e2e.test.ts ]
+error: admission freshness extension marker missing
+ ❯ pe.Oe node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ❯ pe.tt node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ❯ pe.parse node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ❯ z.Ae node_modules/@electric-sql/pglite/src/pglite.ts:821:26
+ ❯ node_modules/@electric-sql/pglite/src/pglite.ts:772:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  5 passed | 24 skipped (29)
+   Start at  22:30:33
+   Duration  7.16s (tests 62%, import 21%, transform 17%)
+
+JSON report written to C:/Cdev/Cybergents TBD/cybergents/.verification/final-handoff/clean-fencing.json

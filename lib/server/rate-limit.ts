@@ -1,7 +1,7 @@
 import "server-only";
 
-// Token bucket per key, in memory. MVP-safe on a single instance; per-instance on serverless.
-// Future: move to Postgres (unlogged table) or Upstash for a global limit.
+// Local throttling for the anonymous early-access form.
+// Authenticated protected writes use the shared database limiter.
 const buckets = new Map<string, { tokens: number; at: number }>();
 
 export function rateLimit(key: string, capacity = 60, refillPerSec = 1): boolean {

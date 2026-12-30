@@ -1,0 +1,17 @@
+# W04 human and emergency authorization SOP
+
+Local synthetic PostgreSQL verification covers multi-person approval, scoped delegation, withdrawal, emergency review and cumulative admission. Hosted customer enforcement, actual notification delivery, independent human review and UAT remain separate gates. See [the implementation specification](CONTINUOUS_SECURITY_AND_AUTHORIZATION.md) for code/test traceability.
+
+Policies configure one to eight independent reviewer slots, financial/nonfinancial thresholds and mandatory roles. Before voting, an owner/security administrator with fresh MFA may strengthen an exact pending request with named reviewers, higher quorum or sequential order. Existing mandatory roles and deadlines cannot be reduced. Each vote binds to the canonical transaction. MFA validates each person; it does not replace independent quorum.
+
+Approval delegation requires a directly held role, exact action, a different member of the same tenant, and expiry within 24 hours. It can be bound to one request. Subdelegation cannot derive from delegated authority. Different people representing the same originating reviewer cannot supply two independent approvals. Current role/delegation authority is rechecked at the final execution claim.
+
+Withdrawal adds an immutable withdrawal record and preserves the original vote. Undispatched authorization becomes void. Already claimed actions remain in flight/unknown until their downstream outcomes are reconciled; withdrawal does not reverse a real business mutation.
+
+For emergency review, document validated necessity and exhaustion of normal procedures. Select at least two independent named authorized reviewers other than the requester. They must provide fresh MFA and explicit attestations. The exact transaction expires within 15 minutes and never after its original deadline. Immediate outbox notifications, attributable evidence and a mandatory independent post-incident review within 24 hours are recorded. The original requester cannot complete their own postreview. Overdue reviews are escalated by the existing Workflow OS.
+
+Emergency review cannot override a blocked decision, create execution delegation, waive security posture, alter an approved transaction, bypass deterministic controls or issue a reusable grant. Human narratives and attestations establish attribution; factual accuracy, legal liability and regulatory compliance are not automatically determined.
+
+Cumulative policies explicitly define tenant + originating represented delegated principal + action/resource + actual destination + rolling window. Related requests from different agents share amount, record-count or action-count exposure. Durable reservations and final claims use the same tenant admission lock. Duplicate idempotency keys count once; expired unexecuted reservations release capacity; unresolved dispatches remain reserved until reconciliation. Missing required measurements fail closed. A policy change or threshold crossing strengthens/refuses weaker pending authorization before execution.
+
+The existing Policies and Approval detail screens expose these controls. PostgreSQL tests include eight independent admission sessions: an action threshold of four allowed three initial reservations and required review for the other five. This is local concurrency evidence, not a production throughput objective or live customer-protection claim.

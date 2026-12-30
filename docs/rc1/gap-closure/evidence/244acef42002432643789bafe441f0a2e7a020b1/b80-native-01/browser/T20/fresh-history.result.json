@@ -1,0 +1,17 @@
+{
+  "name": "fresh-history",
+  "urlPath": "/fresh-history",
+  "startedAt": "2026-12-21T21:06:31.195Z",
+  "completedAt": "2026-12-21T21:06:33.141Z",
+  "durationMs": 1945.8773999999994,
+  "html": "docs/rc1/gap-closure/evidence/244acef42002432643789bafe441f0a2e7a020b1/b80-native-01/browser/T20/fresh-history.html",
+  "screenshot": "docs/rc1/gap-closure/evidence/244acef42002432643789bafe441f0a2e7a020b1/b80-native-01/browser/T20/fresh-history.png",
+  "sha256": "ca197400b7e9ea0c1592d59bcf4662f029722f26222452aa5ed468745fda5aa7",
+  "assertedText": [
+    "OBS-1d3a34d2-3ba9-4a31-aa60-92ad0007b9c0",
+    "Latest activity",
+    "Business run: waiting",
+    "Last authenticated source observation"
+  ],
+  "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+}

@@ -1,0 +1,207 @@
+{
+  "source": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "recordedAt": "2026-12-16T03:35:11.116Z",
+  "baseDirectory": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-local-01",
+  "selfExcluded": true,
+  "fileCount": 39,
+  "totalBytes": 4358456,
+  "hashEncoding": "Exact raw bytes; no normalization",
+  "artifacts": [
+    {
+      "file": "audit-cybergents.execution.json",
+      "bytes": 330,
+      "sha256": "ca8bbbcacb2607655d02b6b9e07035afa5dbdeaef0f689614106beee65640af1"
+    },
+    {
+      "file": "audit-cybergents.json",
+      "bytes": 387,
+      "sha256": "dfea81aef195af2f6add872c6d4bb324bdbbf2e4e5e39cfa237f4bc8824d87ff"
+    },
+    {
+      "file": "audit-iway.execution.json",
+      "bytes": 324,
+      "sha256": "60b2ff045615a52ea911bc763e9be51200be912b366d83b92eb35d99797bb6fc"
+    },
+    {
+      "file": "audit-iway.json",
+      "bytes": 382,
+      "sha256": "f7cae21a82432ed5a3c92fe3ceb617a2099ebf523ef396ed94b506b1a21a2c2f"
+    },
+    {
+      "file": "backup-recovery-report.json",
+      "bytes": 6525,
+      "sha256": "0dfef42ea3b0cdf203c927f273feabc36ed0ef97cfee3b0ef553d79454706145"
+    },
+    {
+      "file": "ci-regression-postgresql.json",
+      "bytes": 255752,
+      "sha256": "44e232f25236bd37da295c09fc19ad653656cefc2747b7a42d8623bad14c9adc"
+    },
+    {
+      "file": "ci-state.json",
+      "bytes": 3479,
+      "sha256": "d3abc2b5318f6fb02aa46fe12730c1eac8d4a662ffc4c7cc57040dbd356434a0"
+    },
+    {
+      "file": "ci-verification-summary.json",
+      "bytes": 2064,
+      "sha256": "8f94d07f597c061ed1a0028d1b4ee589a605885a3059886ef2016fc52b21028c"
+    },
+    {
+      "file": "ci.log",
+      "bytes": 602074,
+      "sha256": "0ae17c40cec60af3d73c944381b8e7c67e2c57c887b2714673cec511d061403e"
+    },
+    {
+      "file": "historical-integrity.json",
+      "bytes": 7074,
+      "sha256": "7a52897fc7c4c125fe043a7f4dfce0b76d116181523d15ae882b7c8ba10daa9b"
+    },
+    {
+      "file": "iway-sdk-source-manifest.json",
+      "bytes": 738,
+      "sha256": "14e07d3a96cca4958a982cb2b95fe9b53d9d30cfa1544296952cb96bb77e93d9"
+    },
+    {
+      "file": "iway-verify.execution.json",
+      "bytes": 452,
+      "sha256": "614a661f218cb384b3ec04d036f985b97e9850fd385b467f2ef060fbc5f2d115"
+    },
+    {
+      "file": "iway.log",
+      "bytes": 68238,
+      "sha256": "e0ba27d7298f7d2cbee51511c408ff2e2cc67bee4bc11ba4eae856b3366ba18b"
+    },
+    {
+      "file": "lint.execution.json",
+      "bytes": 435,
+      "sha256": "5e6f08481636c438c9238911a41149fb4e843f2a08bd705d52dc6f706a3173be"
+    },
+    {
+      "file": "lint.log",
+      "bytes": 41,
+      "sha256": "d1223270d23621c0ccb9868a1b33d30044dce08a922829aa0142b3816008c957"
+    },
+    {
+      "file": "local-postgresql.log",
+      "bytes": 32876,
+      "sha256": "3b0ea9e626dd10b1a0f3d3071e559c87804a27c3609cec4a2579e737119fd41f"
+    },
+    {
+      "file": "migration-inventory.json",
+      "bytes": 16398,
+      "sha256": "e5330fac1ebffe5a1dea2b23c1cd2dac41a5a94dfdf098005743e83f052714ad"
+    },
+    {
+      "file": "owned-postgresql-stop.json",
+      "bytes": 226,
+      "sha256": "d1927e4e6910942d06862628b744222da3ccfde6d3d7b88a1858c1adbb4ff133"
+    },
+    {
+      "file": "platform-starting-preflight.json",
+      "bytes": 3775,
+      "sha256": "1cdc347b357c4d69bcaef4047e61ee7ce27cc952d165ddaeda95ff1716746de9"
+    },
+    {
+      "file": "recovery.log",
+      "bytes": 6744,
+      "sha256": "eed2de951401ef2d16c48cc2c26a2c8fc7c81917843f8eeafdb773cb055d93ce"
+    },
+    {
+      "file": "regression-default.json",
+      "bytes": 255547,
+      "sha256": "77e2d3a31058bec8c54281173fc7f9c694887e71601327bae163a5f5494adabf"
+    },
+    {
+      "file": "regression-postgresql.json",
+      "bytes": 254480,
+      "sha256": "04b8f9e79701f4ffaa6b75774da89880d856fff38e5b57e337825369ff19ca13"
+    },
+    {
+      "file": "sdk-source-manifest.json",
+      "bytes": 738,
+      "sha256": "14e07d3a96cca4958a982cb2b95fe9b53d9d30cfa1544296952cb96bb77e93d9"
+    },
+    {
+      "file": "source-hashes.json",
+      "bytes": 110670,
+      "sha256": "71c7930234d4a2f0c12fb64032832cc6b088eb41999ae5a4074431719936bc22"
+    },
+    {
+      "file": "synthetic-recovery.dump",
+      "bytes": 1550431,
+      "sha256": "883c00ae22ab487c58ffae3067bb8f773f3570351a9776649a3139fc29afa400"
+    },
+    {
+      "file": "test-pg.execution.json",
+      "bytes": 457,
+      "sha256": "ed9df996d87b7696ac1dc6d53cb6a9a2d359426ce6c7309f9fb675d1881f575f"
+    },
+    {
+      "file": "test-recovery.execution.json",
+      "bytes": 469,
+      "sha256": "b19422bf55c7947d6e26d587f67ce6b83fafc5efbdd19c83a6f113ec273d6afb"
+    },
+    {
+      "file": "tooling-browser-ci-state.json",
+      "bytes": 3444,
+      "sha256": "1f5441683cbb2c083b34775f131bf4c7d8a7b51c7f1b50807f9e0b5a078dbe8b"
+    },
+    {
+      "file": "tooling-ci-state.json",
+      "bytes": 3479,
+      "sha256": "a67868959aa32d7c7d766dc6ec91ca4ee95d9503237ec4b58810ba48bf433204"
+    },
+    {
+      "file": "tooling-ci-verification-summary.json",
+      "bytes": 2064,
+      "sha256": "b7e566bfeb4fc8d8b85c9b9111ef3b0081ba3e34cc9c666ae0b46ef2c9238848"
+    },
+    {
+      "file": "tooling-ci.log",
+      "bytes": 602319,
+      "sha256": "cff643bfdbfcc991d35e7ea7ea961578a4a0a76b23f59b1b1fdc5f73ee0a9a7b"
+    },
+    {
+      "file": "tooling-regression-default.json",
+      "bytes": 259944,
+      "sha256": "f633d60d1f9cfecc353528845a13156e5d4f4e6712d06d0322053c8a4f380432"
+    },
+    {
+      "file": "tooling-regression-postgresql.json",
+      "bytes": 260072,
+      "sha256": "a52d562ac8e9cde44d4abf694ab540e2900e50c77ed40d2e5279b2a8301ca066"
+    },
+    {
+      "file": "vercel-build-events.json",
+      "bytes": 28863,
+      "sha256": "acb7dd0c790739e17869ccdcaad5d4d4dfe6bef26d408ab84ce3bb0ee3a1bd5e"
+    },
+    {
+      "file": "vercel-predeploy-and-create.json",
+      "bytes": 3628,
+      "sha256": "bbf8698a835fb91a639b7e070d94f327860951011920e78074e7f489ff034f7a"
+    },
+    {
+      "file": "vercel-ready-health.json",
+      "bytes": 3673,
+      "sha256": "aea33924b0c30d6b34318cff53807081adc8f0966ee0e09bee83b55e1e87b14a"
+    },
+    {
+      "file": "verification-input-transport.mjs",
+      "bytes": 2247,
+      "sha256": "ebc55fd47e6cd175b78010afbf701a28d59a5f3fef1baebab614afb079a46be8"
+    },
+    {
+      "file": "verification-scope.json",
+      "bytes": 3244,
+      "sha256": "b77854fa57bd3769d6dc01cc6df6b457486a8a632cad0aad9cf6b00e96d48088"
+    },
+    {
+      "file": "verification-tooling-source.json",
+      "bytes": 4373,
+      "sha256": "caf28598d282ec0450b839ef4fcc1f5cbbb4f78da6cec66a38f5edd55d69ce3a"
+    }
+  ]
+}

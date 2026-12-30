@@ -1,0 +1,150 @@
+{
+  "applicationSource": "807621f376164b2bf61c737dd5b3625edd43f321",
+  "localFullSuiteSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+  "nativeRestoreSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+  "captureSource": "807621f376164b2bf61c737dd5b3625edd43f321",
+  "sourceCiSource": "807621f376164b2bf61c737dd5b3625edd43f321",
+  "runtimeUiSqlFreeze": "4d2d349fbf62b600fde89d2bc00b69b9ba896895",
+  "helperOnlyDelta": [
+    "tests/rc1-browser.ts"
+  ],
+  "rawCopies": [
+    {
+      "file": "regression-default.json",
+      "copiedFrom": "docs/rc1/three-os/evidence/623df3dca4d277e55dd841f0bcb7ebdb270f72f7/run-01/regression-default.json",
+      "executionSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+      "bytes": 159360,
+      "sha256": "5becbec63de3cd9fe7f70a6c891e9aa8305867772bb544ea036eea60a1fabc13",
+      "scope": "Inherited raw local verification; execution source remains623df3d."
+    },
+    {
+      "file": "regression-postgresql.json",
+      "copiedFrom": "docs/rc1/three-os/evidence/623df3dca4d277e55dd841f0bcb7ebdb270f72f7/run-01/regression-postgresql.json",
+      "executionSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+      "bytes": 159404,
+      "sha256": "fb92df6c7babf3b3e5b59957463593976270d3018cf0c6957786bfd587b6dfd9",
+      "scope": "Inherited raw local verification; execution source remains623df3d."
+    },
+    {
+      "file": "local-verification.log",
+      "copiedFrom": "docs/rc1/three-os/evidence/623df3dca4d277e55dd841f0bcb7ebdb270f72f7/run-01/local-verification.log",
+      "executionSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+      "bytes": 27786,
+      "sha256": "4e33ed5b30cccf15f57b65c3b599171184a35cb7725c3ffce780b2fa365b9547",
+      "scope": "Inherited raw local verification; execution source remains623df3d."
+    },
+    {
+      "file": "postgresql-verification.log",
+      "copiedFrom": "docs/rc1/three-os/evidence/623df3dca4d277e55dd841f0bcb7ebdb270f72f7/run-01/postgresql-verification.log",
+      "executionSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+      "bytes": 28702,
+      "sha256": "4053b49007bf0ecae6d3ced1c78adcd147e8536143b97508de940b32b52bcdf6",
+      "scope": "Inherited raw local verification; execution source remains623df3d."
+    },
+    {
+      "file": "lint.log",
+      "copiedFrom": "docs/rc1/three-os/evidence/623df3dca4d277e55dd841f0bcb7ebdb270f72f7/run-01/lint.log",
+      "executionSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+      "bytes": 41,
+      "sha256": "d1223270d23621c0ccb9868a1b33d30044dce08a922829aa0142b3816008c957",
+      "scope": "Inherited raw local verification; execution source remains623df3d."
+    },
+    {
+      "file": "sdk-pair-verification.log",
+      "copiedFrom": "docs/rc1/three-os/evidence/623df3dca4d277e55dd841f0bcb7ebdb270f72f7/run-01/sdk-pair-verification.log",
+      "executionSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+      "bytes": 159,
+      "sha256": "9684ebc787051ba2b845cefe3f8f559f5513afaaf5c232dd88442da590070db1",
+      "scope": "Inherited raw local verification; execution source remains623df3d."
+    },
+    {
+      "file": "iway-verification.log",
+      "copiedFrom": "docs/rc1/three-os/evidence/623df3dca4d277e55dd841f0bcb7ebdb270f72f7/run-01/iway-verification.log",
+      "executionSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+      "bytes": 67533,
+      "sha256": "6bba0d39da6f8ac497b5f8ffe64bd7a089196d4cb26949db1c600bba52b90e08",
+      "scope": "Inherited raw local verification; execution source remains623df3d."
+    },
+    {
+      "file": "verification-summary.json",
+      "copiedFrom": "docs/rc1/three-os/evidence/623df3dca4d277e55dd841f0bcb7ebdb270f72f7/run-01/verification-summary.json",
+      "executionSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+      "bytes": 2062,
+      "sha256": "7993d0d5611574b6be20365394c236acc2d30d54bdd25fa98a231fc747e36b58",
+      "scope": "Inherited raw local verification; execution source remains623df3d."
+    },
+    {
+      "file": "backup-recovery-report.json",
+      "copiedFrom": "docs/rc1/three-os/evidence/623df3dca4d277e55dd841f0bcb7ebdb270f72f7/run-01/backup-recovery-report.json",
+      "executionSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+      "bytes": 3754,
+      "sha256": "079d99a452b1ab29eaffbc4eb5835818f021c19295aa576d1a58907eb268634e",
+      "scope": "Inherited raw local verification; execution source remains623df3d."
+    },
+    {
+      "file": "backup-recovery.log",
+      "copiedFrom": "docs/rc1/three-os/evidence/623df3dca4d277e55dd841f0bcb7ebdb270f72f7/run-01/backup-recovery.log",
+      "executionSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+      "bytes": 3906,
+      "sha256": "1eebc06ea79f8832629b77ef58aff60865dd3b146bc69e5fe2eed941f7a28528",
+      "scope": "Inherited raw local verification; execution source remains623df3d."
+    },
+    {
+      "file": "integrity-start.json",
+      "copiedFrom": "docs/rc1/three-os/evidence/623df3dca4d277e55dd841f0bcb7ebdb270f72f7/run-01/integrity-start.json",
+      "executionSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+      "bytes": 1125,
+      "sha256": "b164635dee0763a88baaeb81f3992985869fa899bca76d202fa0368523c09470",
+      "scope": "Inherited raw local verification; execution source remains623df3d."
+    },
+    {
+      "file": "working-copy-sql-normalization.json",
+      "copiedFrom": "docs/rc1/three-os/evidence/623df3dca4d277e55dd841f0bcb7ebdb270f72f7/run-01/working-copy-sql-normalization.json",
+      "executionSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+      "bytes": 507,
+      "sha256": "a154917f40900108bc856d4efbc739e5bbde51abb7a5d1d8712953cbd8bca021",
+      "scope": "Inherited raw local verification; execution source remains623df3d."
+    },
+    {
+      "file": "source-ci.json",
+      "copiedFrom": ".verification/three-os/source-ci-fonts.json",
+      "executionSource": "807621f376164b2bf61c737dd5b3625edd43f321",
+      "bytes": 5176,
+      "sha256": "cd072ee88a28ab2e1765d13d2ba3951d3bd39bd05f0180ea371d97c69d134f5d",
+      "scope": "Exact807 full coordinated CI; not a local browser or native-restore run."
+    },
+    {
+      "file": "source-ci-selected.log",
+      "copiedFrom": ".verification/three-os/source-ci-fonts-selected.log",
+      "executionSource": "807621f376164b2bf61c737dd5b3625edd43f321",
+      "bytes": 1306,
+      "sha256": "eb1eea9417043303fb8cdd95c8f44b851fea16946e975ab91cdbd73d8ed24066",
+      "scope": "Selected authoritative exact807 CI log lines."
+    },
+    {
+      "file": "diagnostics/source-ci-623.json",
+      "copiedFrom": "docs/rc1/three-os/evidence/623df3dca4d277e55dd841f0bcb7ebdb270f72f7/run-01/source-ci.json",
+      "executionSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+      "bytes": 4835,
+      "sha256": "3af2a27bc4d53a28f1c563af21220f6244e658e470bdb84767d0204b9cf3f23f",
+      "scope": "Historical623 CI, not807 CI."
+    },
+    {
+      "file": "diagnostics/source-ci-623-selected.log",
+      "copiedFrom": "docs/rc1/three-os/evidence/623df3dca4d277e55dd841f0bcb7ebdb270f72f7/run-01/source-ci-selected.log",
+      "executionSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+      "bytes": 1306,
+      "sha256": "1950ff96286f803ad08aad6fe218fb372974d681842c5715c6aee681627429c4",
+      "scope": "Historical623 CI log."
+    },
+    {
+      "file": "tooling/finalize-fonts.py",
+      "copiedFrom": "C:/Cdev/Cybergents TBD/cybergents/.verification/three-os/finalize-fonts.py",
+      "executionSource": "807621f376164b2bf61c737dd5b3625edd43f321",
+      "bytes": 25709,
+      "sha256": "46ba05506cd85c8881d5e7836bf454f3ac97faa7ce57f097b909858c8fe55dbf",
+      "scope": "Packaging adapter; no test or acceptance authority."
+    }
+  ],
+  "boundary": "Copies preserve exact bytes and actual execution source. Existing4d/623 evidence is never overwritten.807 browser capture and source CI are new observations. Original acceptance and all external gates are unchanged."
+}

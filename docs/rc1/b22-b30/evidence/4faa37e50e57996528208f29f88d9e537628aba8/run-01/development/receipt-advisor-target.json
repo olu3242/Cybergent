@@ -1,0 +1,11 @@
+{
+  "recordedAt": "2026-12-18T03:03:30.452Z",
+  "database": "cg_test_199dd8b59e804c58aeeb77896068d4cd",
+  "version": "18.3",
+  "receipt": {
+    "prosecdef": false,
+    "service_allowed": true,
+    "authenticated_allowed": false,
+    "anon_allowed": false
+  }
+}

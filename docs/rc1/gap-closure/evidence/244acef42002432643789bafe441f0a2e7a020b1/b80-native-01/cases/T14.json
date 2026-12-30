@@ -1,0 +1,601 @@
+{
+  "caseId": "T14",
+  "description": "Simulate unknown write outcome with no status or deduplication path",
+  "recordedAt": "2026-12-21T21:06:56.138Z",
+  "environment": "isolated migrated SQL plus actual local SQLite business fixture; synthetic records only; no I-WAY application path claimed",
+  "backend": "real PostgreSQL",
+  "sourceRevision": "244acef42002432643789bafe441f0a2e7a020b1",
+  "iwayRevision": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "actors": [
+    {
+      "id": "99100000-0000-4000-8000-000000000001",
+      "role": "synthetic workspace/accountable owner"
+    },
+    {
+      "id": "99100000-0000-4000-8000-000000000002",
+      "role": "synthetic originating approver/security role"
+    },
+    {
+      "id": "99100000-0000-4000-8000-000000000003",
+      "role": "distinct synthetic security approver"
+    },
+    {
+      "id": "99100000-0000-4000-8000-000000000004",
+      "role": "synthetic analyst delegated for exact review"
+    },
+    {
+      "id": "99100000-0000-4000-8000-000000000005",
+      "role": "synthetic consenting subject"
+    }
+  ],
+  "prerequisites": [
+    "Fresh fixture Auth/MFA claims for authorized user RPCs",
+    "Actual connection-bound key, registered business-agent credential/delegation and authenticated telemetry",
+    "Immutable reviewed deployment/assignment/run through existing public RPCs",
+    "Current assessment through existing Workflow OS",
+    "Original conditions evaluated against actual state; unmet predicates explicitly recorded"
+  ],
+  "steps": [
+    "Invoke actual universal adapter over actual SQL authorization transport",
+    "Atomically consume final admission and commit anonymous provider write, then lose return",
+    "Retry same logical request",
+    "Read unresolved request/run and actual operator activity"
+  ],
+  "expected": "Automatic retry withheld; operator gets unresolved case",
+  "actual": {
+    "first": {
+      "decision": {
+        "requestId": "a54cc04e-bde0-4d45-a3f2-023a47205466",
+        "ref": "REQ-113",
+        "bindingHash": "d852ebdb168a1136c2e4fa89e45d0f57cecfd86ca43b75aaef2b1dea69405bb8",
+        "outcome": "allowed",
+        "enforcement": "enforced",
+        "status": "decided",
+        "proceed": false
+      },
+      "receipt": null,
+      "confirmed": false,
+      "reported": true
+    },
+    "retry": {
+      "decision": {
+        "requestId": "a54cc04e-bde0-4d45-a3f2-023a47205466",
+        "ref": "REQ-113",
+        "bindingHash": "d852ebdb168a1136c2e4fa89e45d0f57cecfd86ca43b75aaef2b1dea69405bb8",
+        "outcome": "allowed",
+        "enforcement": "enforced",
+        "status": "decided",
+        "proceed": false
+      },
+      "receipt": null,
+      "confirmed": false,
+      "reported": false
+    },
+    "callbackCalls": 1,
+    "state": {
+      "status": "outcome_unknown",
+      "outcome_assurance": "unknown",
+      "run_status": "reconciling"
+    },
+    "transportTrace": [
+      {
+        "path": "/api/v1/decisions",
+        "result": {
+          "requestId": "a54cc04e-bde0-4d45-a3f2-023a47205466",
+          "ref": "REQ-113",
+          "bindingHash": "d852ebdb168a1136c2e4fa89e45d0f57cecfd86ca43b75aaef2b1dea69405bb8",
+          "outcome": "allowed",
+          "enforcement": "enforced",
+          "status": "decided",
+          "proceed": false
+        }
+      },
+      {
+        "path": "/api/v1/requests/REQ-113/resume",
+        "result": {
+          "epoch": "1",
+          "status": "dispatch_granted",
+          "proceed": true,
+          "contract": 3,
+          "attemptId": "ca720960-105c-4e48-b111-1a3aefba58f9",
+          "validUntil": "2026-12-21T15:07:26.090446-06:00"
+        }
+      },
+      {
+        "path": "/api/v1/requests/REQ-113/admit",
+        "result": {
+          "epoch": "1",
+          "status": "admission_granted",
+          "proceed": true,
+          "attemptId": "ca720960-105c-4e48-b111-1a3aefba58f9",
+          "validUntil": "2026-12-21T15:07:26.090446-06:00",
+          "admissionId": "b7ce9736-fbc7-4224-afbe-b4f09ec17703"
+        }
+      },
+      {
+        "path": "/api/v1/requests/REQ-113/outcome",
+        "result": {
+          "status": "outcome_unknown"
+        }
+      },
+      {
+        "path": "/api/v1/decisions",
+        "result": {
+          "requestId": "a54cc04e-bde0-4d45-a3f2-023a47205466",
+          "ref": "REQ-113",
+          "bindingHash": "d852ebdb168a1136c2e4fa89e45d0f57cecfd86ca43b75aaef2b1dea69405bb8",
+          "outcome": "allowed",
+          "enforcement": "enforced",
+          "status": "decided",
+          "proceed": false
+        }
+      },
+      {
+        "path": "/api/v1/requests/REQ-113/resume",
+        "result": {
+          "epoch": "1",
+          "status": "reconciliation_required",
+          "proceed": false,
+          "attemptId": "ca720960-105c-4e48-b111-1a3aefba58f9"
+        }
+      }
+    ],
+    "operatorActivity": [
+      {
+        "id": "449",
+        "at": "2026-12-21T21:06:56.117Z",
+        "type": "outcome.reported",
+        "summary": "REQ-113 outcome reported",
+        "outcome": "Unknown"
+      },
+      {
+        "id": "448",
+        "at": "2026-12-21T21:06:56.105Z",
+        "type": "execution.admitted",
+        "summary": "REQ-113 final admission consumed",
+        "outcome": "Approved"
+      },
+      {
+        "id": "447",
+        "at": "2026-12-21T21:06:56.084Z",
+        "type": "execution.claimed",
+        "summary": "REQ-113 dispatch claimed",
+        "outcome": "Approved"
+      },
+      {
+        "id": "446",
+        "at": "2026-12-21T21:06:56.024Z",
+        "type": "decision.made",
+        "summary": "Synthetic BUSINESS business specialist requested record.write",
+        "outcome": "Allowed"
+      },
+      {
+        "id": "445",
+        "at": "2026-12-21T21:06:56.007Z",
+        "type": "assignment.authorized",
+        "summary": "Named accountable owner authorized current assignment scope",
+        "outcome": null
+      },
+      {
+        "id": "444",
+        "at": "2026-12-21T21:06:56.002Z",
+        "type": "assignment.created",
+        "summary": "Scoped governance assignment created",
+        "outcome": null
+      },
+      {
+        "id": "443",
+        "at": "2026-12-21T21:06:55.999Z",
+        "type": "assignment.deployment.reviewed",
+        "summary": "Governed workload deployment reference reviewed",
+        "outcome": null
+      },
+      {
+        "id": "442",
+        "at": "2026-12-21T21:06:55.995Z",
+        "type": "consent.applicability.reviewed",
+        "summary": "Owner-reviewed consent applicability recorded",
+        "outcome": null
+      },
+      {
+        "id": "441",
+        "at": "2026-12-21T21:06:55.986Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · RC1-T14-BUSINESS completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "440",
+        "at": "2026-12-21T21:06:55.983Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · RC1-T14-BUSINESS completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "439",
+        "at": "2026-12-21T21:06:55.981Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · RC1-T14-BUSINESS completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "438",
+        "at": "2026-12-21T21:06:55.979Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · RC1-T14-BUSINESS completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "437",
+        "at": "2026-12-21T21:06:55.977Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · RC1-T14-BUSINESS completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "436",
+        "at": "2026-12-21T21:06:55.970Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-SENTINEL completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "435",
+        "at": "2026-12-21T21:06:55.964Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-VERITAS completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "434",
+        "at": "2026-12-21T21:06:55.958Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-TRACE completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "433",
+        "at": "2026-12-21T21:06:55.952Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-AUDITOR completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "432",
+        "at": "2026-12-21T21:06:55.946Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-GUARDIAN completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "431",
+        "at": "2026-12-21T21:06:55.941Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-ORACLE completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "430",
+        "at": "2026-12-21T21:06:55.938Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-ORACLE completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "429",
+        "at": "2026-12-21T21:06:55.934Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-AUDITOR completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "428",
+        "at": "2026-12-21T21:06:55.932Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-TRACE completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "426",
+        "at": "2026-12-21T21:06:55.917Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-GUARDIAN completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "424",
+        "at": "2026-12-21T21:06:55.911Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-VERITAS completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "423",
+        "at": "2026-12-21T21:06:55.908Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-SENTINEL completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "419",
+        "at": "2026-12-21T21:06:55.880Z",
+        "type": "workflow.started",
+        "summary": "Observation Freshness · RC1-T14-BUSINESS started",
+        "outcome": "running"
+      },
+      {
+        "id": "418",
+        "at": "2026-12-21T21:06:55.880Z",
+        "type": "agent.observation.fresh",
+        "summary": "RC1-T14-BUSINESS · authenticated observation fresh; business and human approval state unchanged",
+        "outcome": "fresh"
+      },
+      {
+        "id": "421",
+        "at": "2026-12-21T21:06:55.880Z",
+        "type": "agent.discovery",
+        "summary": "Agent reconciled from authenticated telemetry",
+        "outcome": "observed"
+      },
+      {
+        "id": "420",
+        "at": "2026-12-21T21:06:55.880Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · RC1-T14-BUSINESS started",
+        "outcome": "running"
+      },
+      {
+        "id": "417",
+        "at": "2026-12-21T21:06:55.880Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · RC1-T14-BUSINESS started",
+        "outcome": "running"
+      },
+      {
+        "id": "416",
+        "at": "2026-12-21T21:06:55.875Z",
+        "type": "admin.delegation.granted",
+        "summary": "Delegation granted · RC1-T14-BUSINESS · record.write",
+        "outcome": null
+      },
+      {
+        "id": "415",
+        "at": "2026-12-21T21:06:55.875Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · RC1-T14-BUSINESS started",
+        "outcome": "running"
+      },
+      {
+        "id": "413",
+        "at": "2026-12-21T21:06:55.869Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · RC1-T14-BUSINESS started",
+        "outcome": "running"
+      },
+      {
+        "id": "414",
+        "at": "2026-12-21T21:06:55.869Z",
+        "type": "admin.credential.registered",
+        "summary": "Credential registered · RC1-T14-BUSINESS",
+        "outcome": null
+      },
+      {
+        "id": "410",
+        "at": "2026-12-21T21:06:55.862Z",
+        "type": "agent.observation.missing",
+        "summary": "RC1-T14-BUSINESS · authenticated observation missing; business and human approval state unchanged",
+        "outcome": "missing"
+      },
+      {
+        "id": "412",
+        "at": "2026-12-21T21:06:55.862Z",
+        "type": "admin.agent.registered",
+        "summary": "Agent registered · RC1-T14-BUSINESS",
+        "outcome": null
+      },
+      {
+        "id": "411",
+        "at": "2026-12-21T21:06:55.862Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · RC1-T14-BUSINESS started",
+        "outcome": "running"
+      },
+      {
+        "id": "409",
+        "at": "2026-12-21T21:06:55.860Z",
+        "type": "admin.api_key.issued",
+        "summary": "Gateway credential issued with explicit connection scope",
+        "outcome": null
+      },
+      {
+        "id": "408",
+        "at": "2026-12-21T21:06:55.854Z",
+        "type": "admin.connection.created",
+        "summary": "Connection added · Synthetic T14 SQL boundary",
+        "outcome": null
+      },
+      {
+        "id": "407",
+        "at": "2026-12-21T21:06:55.850Z",
+        "type": "consent.applicability.reviewed",
+        "summary": "Owner-reviewed consent applicability recorded",
+        "outcome": null
+      },
+      {
+        "id": "399",
+        "at": "2026-12-21T21:06:55.818Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-ORACLE started",
+        "outcome": "running"
+      },
+      {
+        "id": "398",
+        "at": "2026-12-21T21:06:55.818Z",
+        "type": "agent.observation.source_unavailable",
+        "summary": "CYBERGENTS-ORACLE · authenticated observation source_unavailable; business and human approval state unchanged",
+        "outcome": "source_unavailable"
+      },
+      {
+        "id": "397",
+        "at": "2026-12-21T21:06:55.818Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-AUDITOR started",
+        "outcome": "running"
+      },
+      {
+        "id": "396",
+        "at": "2026-12-21T21:06:55.818Z",
+        "type": "agent.observation.source_unavailable",
+        "summary": "CYBERGENTS-AUDITOR · authenticated observation source_unavailable; business and human approval state unchanged",
+        "outcome": "source_unavailable"
+      },
+      {
+        "id": "395",
+        "at": "2026-12-21T21:06:55.818Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-TRACE started",
+        "outcome": "running"
+      },
+      {
+        "id": "394",
+        "at": "2026-12-21T21:06:55.818Z",
+        "type": "agent.observation.source_unavailable",
+        "summary": "CYBERGENTS-TRACE · authenticated observation source_unavailable; business and human approval state unchanged",
+        "outcome": "source_unavailable"
+      },
+      {
+        "id": "393",
+        "at": "2026-12-21T21:06:55.818Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-GUARDIAN started",
+        "outcome": "running"
+      },
+      {
+        "id": "392",
+        "at": "2026-12-21T21:06:55.818Z",
+        "type": "agent.observation.source_unavailable",
+        "summary": "CYBERGENTS-GUARDIAN · authenticated observation source_unavailable; business and human approval state unchanged",
+        "outcome": "source_unavailable"
+      },
+      {
+        "id": "391",
+        "at": "2026-12-21T21:06:55.818Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-VERITAS started",
+        "outcome": "running"
+      },
+      {
+        "id": "390",
+        "at": "2026-12-21T21:06:55.818Z",
+        "type": "agent.observation.source_unavailable",
+        "summary": "CYBERGENTS-VERITAS · authenticated observation source_unavailable; business and human approval state unchanged",
+        "outcome": "source_unavailable"
+      },
+      {
+        "id": "388",
+        "at": "2026-12-21T21:06:55.818Z",
+        "type": "agent.observation.source_unavailable",
+        "summary": "CYBERGENTS-SENTINEL · authenticated observation source_unavailable; business and human approval state unchanged",
+        "outcome": "source_unavailable"
+      },
+      {
+        "id": "389",
+        "at": "2026-12-21T21:06:55.818Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-SENTINEL started",
+        "outcome": "running"
+      },
+      {
+        "id": "406",
+        "at": "2026-12-21T21:06:55.818Z",
+        "type": "workspace.created",
+        "summary": "Workspace created with starter policy v1",
+        "outcome": null
+      },
+      {
+        "id": "405",
+        "at": "2026-12-21T21:06:55.818Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-SENTINEL started",
+        "outcome": "running"
+      },
+      {
+        "id": "404",
+        "at": "2026-12-21T21:06:55.818Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-VERITAS started",
+        "outcome": "running"
+      },
+      {
+        "id": "403",
+        "at": "2026-12-21T21:06:55.818Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-TRACE started",
+        "outcome": "running"
+      },
+      {
+        "id": "402",
+        "at": "2026-12-21T21:06:55.818Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-AUDITOR started",
+        "outcome": "running"
+      },
+      {
+        "id": "401",
+        "at": "2026-12-21T21:06:55.818Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-GUARDIAN started",
+        "outcome": "running"
+      },
+      {
+        "id": "400",
+        "at": "2026-12-21T21:06:55.818Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-ORACLE started",
+        "outcome": "running"
+      }
+    ],
+    "business": {
+      "records": [
+        {
+          "resource": "accounts",
+          "value": 10,
+          "version": 1
+        },
+        {
+          "resource": "record_1",
+          "value": 10,
+          "version": 1
+        },
+        {
+          "resource": "record_2",
+          "value": 99,
+          "version": 1
+        },
+        {
+          "resource": "records",
+          "value": 10,
+          "version": 1
+        }
+      ],
+      "receipts": [],
+      "deliveries": [],
+      "opaqueEffects": [
+        {
+          "id": 1,
+          "value": 1
+        }
+      ]
+    },
+    "providerContract": "Anonymous append only; no operation ID, receipt, status query, or provider deduplication endpoint. Observer-only SQLite inspection does not give the connector a recovery interface."
+  },
+  "localVerification": "LOCAL_PASS",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Auth/MFA identities are fixtures, not real human acceptance.",
+    "This case checks actual SQL authorization and local SQLite effects/read models; it does not claim an I-WAY or hosted business effect.",
+    "Expiration branches explicitly shift only isolated fixture deadlines and invoke the actual expiry checks; elapsed waiting time is not measured.",
+    "Capture follows observed-state assertions and records LOCAL_PASS, PARTIAL or UNMET; a passing characterization test is not original-case acceptance."
+  ]
+}

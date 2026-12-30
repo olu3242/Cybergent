@@ -1,0 +1,138 @@
+{
+  "measuredAt": "2026-12-21T20:55:08.644Z",
+  "environment": "isolated loopback PostgreSQL 18; synthetic data only",
+  "sourceDatabase": "cg_test_aae1608472894050ba5dcf9575348c1f",
+  "restoredDatabase": "cg_restore_101952d91d8e48b4ac7660fae0db1da3",
+  "backup": {
+    "format": "pg_dump custom, exported repeatable-read snapshot",
+    "bytes": 1605204,
+    "durationMs": 416.1470999999997,
+    "snapshotObservedAt": "2026-12-21T20:55:05.020Z",
+    "archiveSha256": "604b0348f516570087a1d54d55c1890a7dca218482e146d4ae770dec2a027f24"
+  },
+  "recovery": {
+    "measuredRecoveryToFencedReviewMs": 2911.1597,
+    "evidenceRowsRecovered": 68,
+    "hashChainAndRecomputedHashes": "passed",
+    "crossTenantRead": "denied",
+    "crossTenantEvidenceAccessLog": "denied",
+    "immutableEvidence": "passed",
+    "restoredAuthority": "fenced",
+    "assignmentStatus": "suspended",
+    "assignmentRunStatus": "reconciling",
+    "deploymentStatus": "revoked",
+    "assignmentAuthorizationGeneration": "3",
+    "oldCanonicalAssignmentIntentDeniedIndependentlyOfAgentHold": true,
+    "oldGatewayKeyDenied": true,
+    "originalArchivePreserved": true
+  },
+  "recoveryPoint": {
+    "probeCommitObservedAt": "2026-12-21T20:55:05.451Z",
+    "probeAbsentAfterRestore": true,
+    "observedSnapshotToProbeGapMs": 431,
+    "explanation": "Measured loss window for one deliberately post-snapshot commit. This is not a production RPO objective or a maximum loss guarantee."
+  },
+  "restoredFencing": {
+    "hold": true,
+    "archivedEpochAdvancedTo": "2",
+    "currentExternalEpoch": "not inferred from archive",
+    "automaticUnhold": false,
+    "quarantine": {
+      "summary": {
+        "cancelled_runs": 38,
+        "cancelled_steps": 39,
+        "automatic_resume": false,
+        "external_fencing": "NOT_VERIFIED; independent current downstream hold/readback required",
+        "historical_proofs": "preserved; not current authority",
+        "held_provider_tokens": 4096,
+        "remaining_old_leases": 0,
+        "remaining_active_keys": 0,
+        "held_provider_cost_micros": 100,
+        "unresolved_provider_calls": 1,
+        "remaining_provider_controls": 0,
+        "held_assignment_reservations": 1,
+        "remaining_active_credentials": 0,
+        "remaining_unconsumed_invites": 0,
+        "unconfirmed_execution_requests": 1,
+        "remaining_domain_authorizations": 0,
+        "reserved_provider_calls_held_uncertain": 1
+      },
+      "database_name": "cg_restore_101952d91d8e48b4ac7660fae0db1da3",
+      "quarantine_id": "8ef638ba-5a2b-49fc-93c2-d7d8a48dad8b",
+      "archive_sha256": "604b0348f516570087a1d54d55c1890a7dca218482e146d4ae770dec2a027f24"
+    },
+    "scopedQuarantine": {
+      "scopedGrantFamiliesInvalidated": 9,
+      "archivedUnconsumedLeasesDenied": 9,
+      "oldInvitationDenied": true,
+      "ownerOnlyInvocation": true,
+      "executionAmbiguity": {
+        "allocatedClaimBefore": {
+          "requestStatus": "decided",
+          "confirmed": null,
+          "protocol": 3,
+          "validUntil": "2026-12-21T14:55:34.850174-06:00"
+        },
+        "afterStatus": "outcome_unknown",
+        "unconfirmedAttemptBytesPreserved": true,
+        "unclaimedRequest": "voided",
+        "existingReportedOutcomeBytesPreserved": true,
+        "budgetRowsRetained": 2,
+        "reservedBudgetAfter": "unknown; never released",
+        "externalBusinessMutation": "NOT ASSERTED"
+      },
+      "providerRevocation": {
+        "pendingReviewExpired": true,
+        "issuedWriteIntentRetainedUncertain": true,
+        "immutableVotesAndObservationHistoryPreserved": true,
+        "transportInvoked": false,
+        "scope": "Incomplete restoration diagnostic fixtures only; no actual provider or human acceptance proof"
+      },
+      "microsoftPermissionInventory": {
+        "optionalGrantCleared": true,
+        "archivedLeaseDenied": true,
+        "immutableSyntheticObservationPreserved": true,
+        "providerTransportInvoked": false
+      },
+      "immutableProposalActivationHistoryPreserved": true,
+      "unresolvedProviderBudget": {
+        "status": "uncertain",
+        "heldTokens": 4096,
+        "heldCostMicros": 100,
+        "transportInvoked": false
+      },
+      "automaticResume": false
+    }
+  },
+  "operationalReceipts": {
+    "scope": "Actual service RPC tick, current lease attribution and SQL assessment before backup; synthetic Auth schema, no HTTP scheduler/provider/human acceptance claim",
+    "tickId": "9ba0b83b-3e58-4fdc-825e-6ec09eb1c976",
+    "workerId": "14e9e1cb-9ae4-4d90-991f-19aad91cb77d",
+    "tickStatus": "succeeded",
+    "tickRowsRecovered": 1,
+    "claimRowsRecovered": 1,
+    "tickSha256Before": "5c11da0c0f0e28e63476e8912b1d06bc6b65d2a36922f790d7b90472e1659780",
+    "tickSha256After": "5c11da0c0f0e28e63476e8912b1d06bc6b65d2a36922f790d7b90472e1659780",
+    "claimsSha256Before": "7b01d974292578510a51e76562aee2c3ff0e077dbf599ce405524de8f0344905",
+    "claimsSha256After": "7b01d974292578510a51e76562aee2c3ff0e077dbf599ce405524de8f0344905",
+    "storedLeaseSha256": "639946d1b2f49f1cd4a63181ab31a7c78e4553d39d92b57d6440862cb8a90dff",
+    "rawLeaseExcludedFromReceipt": true,
+    "privateAuthenticatedReads": "denied",
+    "privateServiceRoleDirectReads": "denied",
+    "immutableTickAndClaimReceipts": "passed",
+    "archivedWorkflowLeaseReplay": "fenced",
+    "archivedTickCannotAttributeNewClaims": true,
+    "receiptIdentifiersDoNotRestoreScopedAuthority": true,
+    "originalSyntheticEvidenceRowsPreserved": 50,
+    "additionalEngineEvidenceRows": 18
+  },
+  "limitations": [
+    "Single local run and tiny synthetic database; network, geographic failover and hosted key restoration not exercised.",
+    "External business systems and in-flight mutations require independent reconciliation and current authenticated downstream hold readback before activation.",
+    "Restoration stays fenced; owner review and fresh identities, credentials, delegation, posture and connector verification are required.",
+    "Restored operational receipts are immutable history, not current scheduler readiness, a worker credential or protected execution authority.",
+    "One already-consumed and all deliberately archived unconsumed fixture leases were denied after quarantine. This is not an external anti-rollback guarantee.",
+    "Scoped proposal/validation records are incomplete diagnostic fixtures, not actual human acceptance, provider billing or independent conformance.",
+    "No production service objectives are established by this rehearsal."
+  ]
+}

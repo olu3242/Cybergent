@@ -1,0 +1,93 @@
+{
+  "source": "4faa37e50e57996528208f29f88d9e537628aba8",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "recordedAt": "2026-12-18T03:45:35.530Z",
+  "baseDirectory": "docs/rc1/b22-b30/evidence/4faa37e50e57996528208f29f88d9e537628aba8/run-direction-c-50218355352-1",
+  "classification": "ACTUAL_SOURCE_BOUND_CI_BROWSER_AND_KEYBOARD_PASS",
+  "selfExcluded": true,
+  "fileCount": 14,
+  "totalBytes": 3087005,
+  "hashEncoding": "SHA256 of exact raw bytes; no text or newline normalization",
+  "historicalIntegrity": {
+    "historicalCommit": "43ac8edd4e22ccf6b557bc64f37c9aba25ea2bb8",
+    "checkedAt": "2026-12-18T03:45:35.435Z",
+    "canonicalInventories": 22,
+    "rawEntries": 810,
+    "rawBytes": 152950407,
+    "gitBlobsComparedIncludingInventories": 832,
+    "zeroMismatch": true
+  },
+  "artifacts": [
+    {
+      "file": "archive-provenance.json",
+      "bytes": 559,
+      "sha256": "469b18cafe95a3560c7820f3b61217f5ff5ce8471eee4bb1c6aaba31d9ac34b2"
+    },
+    {
+      "file": "build-receipt.json",
+      "bytes": 70802,
+      "sha256": "1c65f939851843fb5f5ad7a8e515407012dcd5af7445d2fdeb58c13af1df1c39"
+    },
+    {
+      "file": "landing-1440.png",
+      "bytes": 898777,
+      "sha256": "d82f756b1e6851cdbf0c34e8e3ee9f87c561fa15f601fca2d9eac1f249463920"
+    },
+    {
+      "file": "landing-390.png",
+      "bytes": 494653,
+      "sha256": "70e346744e0c28028cb20c9cb3c145f6c68c717caf867da1851b09a88f9462a4"
+    },
+    {
+      "file": "login-1440.png",
+      "bytes": 444272,
+      "sha256": "283198a42cf358868f24e81dd64fd7bff3219af6679ab6ace7b8b255f624fa1f"
+    },
+    {
+      "file": "login-390.png",
+      "bytes": 99430,
+      "sha256": "4b7feff18aac22c4769b4643b81a11cf8e9eb7d9f4275a8f0157f9961ec07cca"
+    },
+    {
+      "file": "next-runtime.log",
+      "bytes": 145,
+      "sha256": "b770cb37b7ae4538a22e5c8b1017abd3142ac0b5632c5ff81b4b7823ffba1ac0"
+    },
+    {
+      "file": "report.json",
+      "bytes": 14189,
+      "sha256": "805ed35f573b3309b5cac0513682dc6d28b64d8ba8d11f558509e87d3f535c9e"
+    },
+    {
+      "file": "w-demo-approvals-1440.png",
+      "bytes": 181671,
+      "sha256": "4bd5c87c89a1f39125ee1ed70f25a197f04e45e29c99530728b8a27143475092"
+    },
+    {
+      "file": "w-demo-approvals-390.png",
+      "bytes": 132455,
+      "sha256": "e981313f050ff9fe4d6482ddebc3d4d5a2863a6bf1b74b49163bfde1c29f29f0"
+    },
+    {
+      "file": "w-demo-evidence-1440.png",
+      "bytes": 214010,
+      "sha256": "85923ac10b50cd5162f82666b7c51dca564c36b2900890cf11b871d07e290bcb"
+    },
+    {
+      "file": "w-demo-evidence-390.png",
+      "bytes": 153520,
+      "sha256": "24d674f17a5de8e9b71d1d97898a93fa6da0aa7652262a940665e3fde0ea21a9"
+    },
+    {
+      "file": "w-demo-overview-1440.png",
+      "bytes": 215447,
+      "sha256": "3c5ae03574c8780f92e688cf953d09d3e00660c380e5931cc7d11b222264d491"
+    },
+    {
+      "file": "w-demo-overview-390.png",
+      "bytes": 167075,
+      "sha256": "667054a3273567f41d29f303768df128b106c343f68df0f13a205a04a9ea3e07"
+    }
+  ],
+  "limits": "Sealing proves recorded bytes and stated historical integrity only; source pins do not independently establish test execution, downstream outcome, hosted, human or security acceptance"
+}

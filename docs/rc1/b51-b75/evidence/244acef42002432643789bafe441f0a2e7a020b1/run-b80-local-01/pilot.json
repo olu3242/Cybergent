@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "classification": "synthetic rehearsal only",
+  "charterSha256": "585dbb93b9876f5693a8f573ecc2342dd568eb334d753b55cd4fdcb571c9c748",
+  "holds": [],
+  "service": {
+    "state": "MET",
+    "failed": [],
+    "missing": [],
+    "coverage": {
+      "numerator": 9,
+      "denominator": 10,
+      "basisPoints": 9000
+    },
+    "adjudication": {
+      "numerator": 6,
+      "denominator": 6,
+      "basisPoints": 10000
+    },
+    "customerMinutes": 85,
+    "supportMinutes": 35,
+    "serviceCostMicros": 40000000,
+    "auditMinutesSaved": 20
+  },
+  "research": {
+    "state": "BELOW_CRITERION",
+    "signal": "declined"
+  },
+  "externalEvidenceRequired": [
+    "hosted qualification",
+    "T28 human acceptance",
+    "T32 independent acceptance",
+    "independent security review",
+    "authorized outreach and pilot",
+    "customer consent and agreed terms",
+    "customer effort acceptance",
+    "attributable buyer evidence and owner review"
+  ],
+  "acceptance": {
+    "BV-11": "NOT RUN",
+    "BV-12": "NOT SATISFIED",
+    "externalPilot": "NO-GO",
+    "liveEnforcement": "NO-GO"
+  }
+}

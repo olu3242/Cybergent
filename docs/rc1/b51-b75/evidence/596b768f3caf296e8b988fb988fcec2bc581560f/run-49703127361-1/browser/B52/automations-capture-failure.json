@@ -1,0 +1,12 @@
+{
+  "status": "FAILED",
+  "name": "automations",
+  "phase": "mobile layout",
+  "reason": "Operational workspace has horizontal mobile overflow",
+  "artifact": "automations-capture-failure.json",
+  "recordedAt": "2026-12-16T02:39:32.257Z",
+  "durationMs": 4002.1081859999977,
+  "html": "automations.html",
+  "accessibilityFailure": null,
+  "completedPackage": false
+}

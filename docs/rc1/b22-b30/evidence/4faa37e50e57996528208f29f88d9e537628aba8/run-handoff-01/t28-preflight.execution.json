@@ -1,0 +1,12 @@
+{
+  "expectedExitCode": 2,
+  "finishedAt": "2026-12-18T04:09:32.5704298Z",
+  "source": "4faa37e50e57996528208f29f88d9e537628aba8",
+  "noServiceStarted": true,
+  "noHostedAccess": true,
+  "command": "node scripts/t28-preflight.mjs",
+  "expectedStatus": "BLOCKED",
+  "exitCode": 2,
+  "startedAt": "2026-12-18T04:09:31.4626927Z",
+  "noAuthAttempt": true
+}

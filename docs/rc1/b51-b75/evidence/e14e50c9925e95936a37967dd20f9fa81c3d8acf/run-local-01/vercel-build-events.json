@@ -1,0 +1,1110 @@
+{
+  "deploymentId": "dpl_BQM7PGkZnUG4N7Gyyw8TD3E694Db",
+  "source": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+  "events": [
+    {
+      "created": 1797389574299,
+      "date": 1797389574299,
+      "type": "stdout",
+      "text": "Running build in Washington, D.C., USA (East) – iad1",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389574300,
+      "date": 1797389574300,
+      "type": "stdout",
+      "text": "Build machine configuration: 2 cores, 8 GB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389574352,
+      "date": 1797389574352,
+      "type": "stdout",
+      "text": "Cloning github.com/olu3242/Cybergent (Branch: b01-consolidated, Commit: e14e50c)",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389579607,
+      "date": 1797389579607,
+      "type": "stdout",
+      "text": "Cloning completed: 5.254s",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389579693,
+      "date": 1797389579693,
+      "type": "stdout",
+      "text": "Restored build cache from previous deployment (GRSiFmFz7TqQQ7i3PJHNJYf2ht9K)",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389580247,
+      "date": 1797389580247,
+      "type": "stdout",
+      "text": "Running \"vercel build\"",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389580254,
+      "date": 1797389580254,
+      "type": "stderr",
+      "text": "Vercel CLI 69.2.0",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389580640,
+      "date": 1797389580640,
+      "type": "stderr",
+      "text": "Warning: Detected \"engines\": { \"node\": \">=20\" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version",
+      "level": "warning",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389580657,
+      "date": 1797389580657,
+      "type": "stdout",
+      "text": "Installing dependencies...",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389581137,
+      "date": 1797389581137,
+      "type": "stderr",
+      "text": "npm warn Unknown env config \"cache-dir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.",
+      "level": "warning",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389581540,
+      "date": 1797389581540,
+      "type": "stdout",
+      "text": "",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389581541,
+      "date": 1797389581541,
+      "type": "stdout",
+      "text": "up to date in 749ms",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389581541,
+      "date": 1797389581541,
+      "type": "stdout",
+      "text": "",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389581541,
+      "date": 1797389581541,
+      "type": "stdout",
+      "text": "165 packages are looking for funding",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389581541,
+      "date": 1797389581541,
+      "type": "stdout",
+      "text": "  run `npm fund` for details",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389581566,
+      "date": 1797389581566,
+      "type": "stdout",
+      "text": "Detected Next.js version: 15.5.29",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389581571,
+      "date": 1797389581571,
+      "type": "stdout",
+      "text": "Running \"npm run build\"",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389581676,
+      "date": 1797389581676,
+      "type": "stderr",
+      "text": "npm warn Unknown env config \"cache-dir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.",
+      "level": "warning",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389581691,
+      "date": 1797389581691,
+      "type": "stdout",
+      "text": "",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389581691,
+      "date": 1797389581691,
+      "type": "stdout",
+      "text": "> cybergents@0.2.0 build",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389581692,
+      "date": 1797389581692,
+      "type": "stdout",
+      "text": "> next build",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389581692,
+      "date": 1797389581692,
+      "type": "stdout",
+      "text": "",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389583120,
+      "date": 1797389583120,
+      "type": "stdout",
+      "text": "   ▲ Next.js 15.5.29",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389583120,
+      "date": 1797389583120,
+      "type": "stdout",
+      "text": "",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389583181,
+      "date": 1797389583181,
+      "type": "stdout",
+      "text": "   Creating an optimized production build ...",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389599267,
+      "date": 1797389599267,
+      "type": "stderr",
+      "text": "<w> [webpack.cache.PackFileCacheStrategy] Serializing big strings (116kiB) impacts deserialization performance (consider using Buffer instead and decode when needed)",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389599267,
+      "date": 1797389599267,
+      "type": "stderr",
+      "text": "<w> [webpack.cache.PackFileCacheStrategy] Serializing big strings (272kiB) impacts deserialization performance (consider using Buffer instead and decode when needed)",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389607109,
+      "date": 1797389607109,
+      "type": "stdout",
+      "text": " ✓ Compiled successfully in 20.6s",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389607115,
+      "date": 1797389607115,
+      "type": "stdout",
+      "text": "   Linting and checking validity of types ...",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389627523,
+      "date": 1797389627523,
+      "type": "stdout",
+      "text": "   Collecting page data ...",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389629799,
+      "date": 1797389629799,
+      "type": "stdout",
+      "text": "   Generating static pages (0/19) ...",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389630578,
+      "date": 1797389630578,
+      "type": "stdout",
+      "text": "   Generating static pages (4/19) \r",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389631019,
+      "date": 1797389631019,
+      "type": "stdout",
+      "text": "   Generating static pages (9/19) \r",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389631020,
+      "date": 1797389631020,
+      "type": "stdout",
+      "text": "   Generating static pages (14/19) \r",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389631020,
+      "date": 1797389631020,
+      "type": "stdout",
+      "text": " ✓ Generating static pages (19/19)",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389632405,
+      "date": 1797389632405,
+      "type": "stdout",
+      "text": "   Finalizing page optimization ...",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389632406,
+      "date": 1797389632406,
+      "type": "stdout",
+      "text": "   Collecting build traces ...",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639525,
+      "date": 1797389639525,
+      "type": "stdout",
+      "text": "",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639540,
+      "date": 1797389639540,
+      "type": "stdout",
+      "text": "Route (app)                                                    Size  First Load JS",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639541,
+      "date": 1797389639541,
+      "type": "stdout",
+      "text": "┌ ƒ /                                                       59.7 kB         173 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639541,
+      "date": 1797389639541,
+      "type": "stdout",
+      "text": "├ ƒ /_not-found                                               239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639541,
+      "date": 1797389639541,
+      "type": "stdout",
+      "text": "├ ƒ /.well-known/cybergents-passport-jwks.json                239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639542,
+      "date": 1797389639542,
+      "type": "stdout",
+      "text": "├ ƒ /api/early-access                                         239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639542,
+      "date": 1797389639542,
+      "type": "stdout",
+      "text": "├ ƒ /api/health                                               239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639542,
+      "date": 1797389639542,
+      "type": "stdout",
+      "text": "├ ƒ /api/internal/reliability                                 239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639542,
+      "date": 1797389639542,
+      "type": "stdout",
+      "text": "├ ƒ /api/v1/audit-shares/[token]                              239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639542,
+      "date": 1797389639542,
+      "type": "stdout",
+      "text": "├ ƒ /api/v1/billing/events                                    239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639542,
+      "date": 1797389639542,
+      "type": "stdout",
+      "text": "├ ƒ /api/v1/connections/[id]/check                            239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639542,
+      "date": 1797389639542,
+      "type": "stdout",
+      "text": "├ ƒ /api/v1/decisions                                         239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639542,
+      "date": 1797389639542,
+      "type": "stdout",
+      "text": "├ ƒ /api/v1/discovery/events                                  239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    "[27 items omitted]",
+    {
+      "created": 1797389639543,
+      "date": 1797389639543,
+      "type": "stdout",
+      "text": "├ ƒ /api/v1/workspaces/[slug]/security                        239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639546,
+      "date": 1797389639546,
+      "type": "stdout",
+      "text": "├ ƒ /api/v1/workspaces/[slug]/service                         239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639546,
+      "date": 1797389639546,
+      "type": "stdout",
+      "text": "├ ƒ /api/v1/workspaces/[slug]/specialists                     239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639546,
+      "date": 1797389639546,
+      "type": "stdout",
+      "text": "├ ƒ /api/v1/workspaces/[slug]/supply-chain                    239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639546,
+      "date": 1797389639546,
+      "type": "stdout",
+      "text": "├ ƒ /auth/callback                                            239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639546,
+      "date": 1797389639546,
+      "type": "stdout",
+      "text": "├ ƒ /auth/signout                                             239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639546,
+      "date": 1797389639546,
+      "type": "stdout",
+      "text": "├ ƒ /login                                                  1.35 kB         185 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639546,
+      "date": 1797389639546,
+      "type": "stdout",
+      "text": "├ ƒ /onboarding                                               168 B         106 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639546,
+      "date": 1797389639546,
+      "type": "stdout",
+      "text": "├ ƒ /onboarding/invitation                                  1.82 kB         115 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639546,
+      "date": 1797389639546,
+      "type": "stdout",
+      "text": "├ ƒ /w                                                        168 B         106 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639547,
+      "date": 1797389639547,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]                                            239 B         103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639547,
+      "date": 1797389639547,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/activity                                   183 B         122 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639547,
+      "date": 1797389639547,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/agents                                   4.14 kB         162 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639547,
+      "date": 1797389639547,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/agents/[agentId]                         9.56 kB         238 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639547,
+      "date": 1797389639547,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/approvals                                2.13 kB         124 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639547,
+      "date": 1797389639547,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/approvals/[ref]                          8.06 kB         202 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639547,
+      "date": 1797389639547,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/automations                              2.13 kB         129 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639547,
+      "date": 1797389639547,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/billing                                    186 B         131 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639547,
+      "date": 1797389639547,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/evidence                                 4.41 kB         127 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639547,
+      "date": 1797389639547,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/incidents                                8.05 kB         130 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/integrations                             9.91 kB         163 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/keys                                     6.68 kB         129 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/notifications                            2.13 kB         124 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/overview                                 2.13 kB         124 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/passports                                  138 B         126 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/people                                   2.13 kB         124 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/policies                                 11.5 kB         236 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/posture                                    137 B         126 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/settings                                   191 B         131 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/setup                                    5.17 kB         136 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/support                                    186 B         131 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "├ ƒ /w/[workspace]/verification                             4.75 kB         127 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "└ ƒ /w/[workspace]/workforce                                  182 B         127 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "+ First Load JS shared by all                                103 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "  ├ chunks/1255-b84741b894bb9354.js                         46.6 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "  ├ chunks/4bd1b696-f785427dddbba9fb.js                     54.2 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "  └ other shared chunks (total)                             1.93 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "ƒ Middleware                                                67.1 kB",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "ƒ  (Dynamic)  server-rendered on demand",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639548,
+      "date": 1797389639548,
+      "type": "stdout",
+      "text": "",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389639798,
+      "date": 1797389639798,
+      "type": "stdout",
+      "text": "Traced Next.js server files in: 75.732ms",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389640236,
+      "date": 1797389640236,
+      "type": "stdout",
+      "text": "Created all serverless functions in: 438.778ms",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389640352,
+      "date": 1797389640352,
+      "type": "stdout",
+      "text": "Collected static files (public/, static/, .next/static): 17.215ms",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389640443,
+      "date": 1797389640443,
+      "type": "stderr",
+      "text": "Build Completed in /vercel/output [60s]",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389640469,
+      "date": 1797389640469,
+      "type": "stdout",
+      "text": "Deploying outputs...",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389646906,
+      "date": 1797389646906,
+      "type": "stdout",
+      "text": "Deployment completed",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    },
+    {
+      "created": 1797389646909,
+      "date": 1797389646909,
+      "type": "stdout",
+      "text": "Creating build cache...",
+      "info": {
+        "type": "build",
+        "name": "bld_osp2paf3s",
+        "entrypoint": "."
+      }
+    }
+  ]
+}

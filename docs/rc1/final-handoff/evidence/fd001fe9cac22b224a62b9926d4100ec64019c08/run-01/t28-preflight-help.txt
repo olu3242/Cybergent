@@ -1,0 +1,5 @@
+Usage: node scripts/t28-preflight.mjs [--workspace=<Cybergents checkout>] [--iway=<I-WAY checkout>] [--auth-workdir=<existing local Auth directory>] [--auth-port=<loopback port>]
+Read-only: verify selected frozen source digests/SDK and probe loopback TCP listeners.
+Never loads .env files, prints secrets, starts infrastructure, signs in or verifies MFA.
+Exit 0: help; exit 2: prepared sandbox remains BLOCKED pending real Auth/people; exit 1: invalid input or source/tool failure.
+

@@ -1,0 +1,21 @@
+
+ RUN  v5.1.2 C:/Cdev/Cybergents TBD/cybergents
+
+ ✓ tests/workforce.e2e.test.ts (4 tests) 6905ms
+   ✓ W07 governed specialist database workflow (deterministic fallback) (4)
+     ✓ refuses unauthorized role and cross-tenant evidence requests 453ms
+     ✓ executes a durable evidence-attributed fallback and preserves the original forensic evidence 608ms
+     ✓ revoked specialist lifecycle fences queued work and prevents authority restoration under retired identities 512ms
+ ✓ tests/workforce-program.e2e.test.ts (9 tests) 8842ms
+   ✓ B26–B30/B35 governed workforce program; controlled providers only (9)
+     ✓ creates idempotent durable tasks on the existing queue and rejects evidence/scope expansion 687ms
+     ✓ automatically hands policy analysis to assurance under current expiring controls and creates review-only proposals 703ms
+     ✓ quarantines repeated suspicious output and opens a bounded provider circuit without granting recovery authority 824ms
+     ✓ returns finite authority no later than its exact lease/control and denies expired reservations without a call 307ms
+
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+   Start at  21:24:57
+   Duration  19.09s (tests 91%, import 8%, transform 1%)
+
+JSON report written to C:/Cdev/Cybergents TBD/cybergents/.verification/b22-b30/workforce-method-this-postgresql.json

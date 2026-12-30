@@ -1,0 +1,108 @@
+{
+  "observedAt": "2026-12-18T03:52:14.301Z",
+  "deployment": {
+    "id": "dpl_H9shXe6y1Nd9KFCAAB8ushTGnPze",
+    "name": "cybergents-staging",
+    "url": "cybergents-staging-6ev314x1q-eduradiusllc.vercel.app",
+    "state": "READY",
+    "readyState": "READY",
+    "target": null,
+    "meta": {
+      "githubCommitRef": "b01-consolidated",
+      "githubCommitSha": "4faa37e50e57996528208f29f88d9e537628aba8",
+      "githubCommitMessage": "fix: verify keyboard navigation through the default theme option",
+      "githubRepo": "Cybergent",
+      "githubOrg": "olu3242"
+    },
+    "alias": [
+      "cybergents-staging-git-b01-consolidated-eduradiusllc.vercel.app"
+    ]
+  },
+  "project": {
+    "id": "prj_wtRlB7v3EWRLMU8cOazlZuaaBh1X",
+    "name": "cybergents-staging",
+    "accountId": "team_zNHlJbJHa4YZFwN4p9lcHzEH",
+    "nodeVersion": "22.x",
+    "ssoProtection": {
+      "enabled": true,
+      "deploymentType": "all_except_custom_domains"
+    },
+    "actualRuntimeNode": null
+  },
+  "health": {
+    "ok": true,
+    "application": "available",
+    "mode": "protected_preview",
+    "gatewayApi": false,
+    "backend": {
+      "status": "disabled",
+      "verified": false
+    },
+    "hostedCertification": "UNVERIFIED",
+    "releaseDecision": "NO-GO",
+    "sourceRevision": "4faa37e50e57996528208f29f88d9e537628aba8",
+    "time": "2026-12-18T03:51:37.140Z"
+  },
+  "browserReportPath": "docs/rc1/b51-b75/evidence/4faa37e50e57996528208f29f88d9e537628aba8/run-sb22-hosted-01/hosted-preview/protected-preview-result.json",
+  "build": {
+    "eventCount": 101,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "stderr",
+        "text": "Warning: Detected \"engines\": { \"node\": \">=20\" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version"
+      },
+      {
+        "type": "stderr",
+        "text": "npm warn Unknown env config \"cache-dir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options."
+      },
+      {
+        "type": "stderr",
+        "text": "npm warn Unknown env config \"cache-dir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options."
+      }
+    ]
+  },
+  "productionAliases": [
+    {
+      "alias": "cybergents-staging.vercel.app",
+      "deploymentId": "dpl_DVePC4q6LrmaBSH2EEmAuxAbWft7",
+      "updatedAt": 1796353593618,
+      "unchanged": true
+    },
+    {
+      "alias": "cybergents-staging-eduradiusllc.vercel.app",
+      "deploymentId": "dpl_DVePC4q6LrmaBSH2EEmAuxAbWft7",
+      "updatedAt": 1796353593620,
+      "unchanged": true
+    }
+  ],
+  "runtimeObservation": {
+    "window": "15m",
+    "levels": [
+      "error",
+      "fatal"
+    ],
+    "groupedBy": "level",
+    "result": "## Runtime Log Counts\n\n**Project:** prj_wtRlB7v3EWRLMU8cOazlZuaaBh1X\n**Grouped by:** level\n**Showing:** Top 25 groups by log count; this may omit other groups.\n\n| level | count |\n|---|---|",
+    "limitation": "Bounded observation, not an availability or no-future-error guarantee"
+  },
+  "previewConfiguration": {
+    "flags": true,
+    "backendOverridesEmpty": true,
+    "scope": "b01-consolidated preview only",
+    "otherApplicationsReused": false,
+    "productionPromotion": false,
+    "protectionDisabled": false
+  },
+  "scope": "Protected application availability and negative backend-disabled probes only; hosted business/scheduler/Auth/provider/human certification not established",
+  "privateInputHandling": {
+    "nodeReplUnavailable": "helper start path missing",
+    "ptyUnavailable": "OS access denied",
+    "ownerOnlyTemporaryInputOutsideRepository": true,
+    "inheritanceDisabled": true,
+    "allowedUserRules": 1,
+    "removedBeforeBrowserStart": true,
+    "secretInCommandLine": false,
+    "plaintextInputWasTemporarilyOwnerOnly": true
+  }
+}

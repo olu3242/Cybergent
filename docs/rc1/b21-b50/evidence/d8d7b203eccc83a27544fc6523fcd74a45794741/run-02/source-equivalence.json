@@ -1,0 +1,20 @@
+{
+  "localSuiteSource": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+  "candidateSource": "d8d7b203eccc83a27544fc6523fcd74a45794741",
+  "runtimeFreeze": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+  "classification": "Reviewed test capture deadline only; actual local full suites/native restore were not rerun at the candidate",
+  "changedFiles": [
+    "tests/b21-b50-service.e2e.test.ts"
+  ],
+  "entireGitDeltaValidated": true,
+  "allOtherGitFilesByteIdentical": true,
+  "runtimeUiSqlSdkByteIdentical": true,
+  "fileModesUnchanged": true,
+  "beforeBlobSha256": "f885396addf06bd75a69df18b10a242704402b6b519d2ce9b429c4be5836f3d3",
+  "afterBlobSha256": "a7ccaf80a84d3aca110310e37aa0701e77fb3ae838719a0d393d28cf88f47fde",
+  "actualDiffSha256": "2b019a297fac418892314cd7fe33376a1f9700690f6365b51b76a8599dd2755a",
+  "noncaptureAllowanceMs": 120000,
+  "captureAllowanceMs": 300000,
+  "productionDeadlinesChanged": false,
+  "receiptAuthority": "Source-equivalence establishes reuse scope, not a new local execution, independent acceptance or release permission"
+}

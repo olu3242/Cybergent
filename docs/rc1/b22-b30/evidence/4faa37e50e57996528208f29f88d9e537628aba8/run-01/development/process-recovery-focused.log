@@ -1,0 +1,13 @@
+
+ RUN  v5.1.2 C:/Cdev/Cybergents TBD/cybergents
+
+ ✓ tests/runtime-process-recovery.e2e.test.ts (1 test) 5089ms
+   ✓ actual process termination and durable worker replacement (1)
+     ✓ retains a killed worker's claim, replaces its expired lease and rejects its delayed completion 412ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  21:04:08
+   Duration  5.57s (tests 97%, transform 2%, import 1%)
+
+JSON report written to C:/Cdev/Cybergents TBD/cybergents/.verification/b22-b30/process-recovery-focused.json

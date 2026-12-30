@@ -1,0 +1,66 @@
+{
+  "type": "source-paired-read-only-registry-advisory-snapshot",
+  "cybergentsSource": "d8d7b203eccc83a27544fc6523fcd74a45794741",
+  "iwaySource": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "baseEvidenceInventory": "../run-02/artifact-inventory.json",
+  "baseEvidenceInventorySha256": "e061d50b1030d700a589ef231b658b895ceb1113a15755cde6236e6aac70d80f",
+  "repositories": [
+    {
+      "repository": "cybergents",
+      "source": "d8d7b203eccc83a27544fc6523fcd74a45794741",
+      "unchangedPackageGraphSince": "ae83d0145a012f1e9c03dc5dd1576e2165212e70",
+      "lockSha256": "4f19f08118ab6d6c5ae20abedecfd66f550ea5fdc4d4b883df8a12a0210b34d7",
+      "startedAt": "2026-12-15T22:47:49.3562004Z",
+      "finishedAt": "2026-12-15T22:47:57.8608086Z",
+      "exitCode": 0,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependenciesAsReported": {
+        "prod": 49,
+        "dev": 423,
+        "optional": 88,
+        "peer": 35,
+        "peerOptional": 0,
+        "total": 508
+      }
+    },
+    {
+      "repository": "iway",
+      "source": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+      "unchangedPackageGraphSince": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+      "lockSha256": "2d267000bcdd0df61cd49da48cdfbc6aa188860bdd80d085f69f214bcbd4907d",
+      "startedAt": "2026-12-15T22:49:28.8094027Z",
+      "finishedAt": "2026-12-15T22:49:34.7946734Z",
+      "exitCode": 0,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependenciesAsReported": {
+        "prod": 14,
+        "dev": 5,
+        "optional": 1,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 19
+      }
+    }
+  ],
+  "limits": [
+    "Registry advisory snapshot at recorded times; zero reported advisories is not a security guarantee.",
+    "Dependency flags/categories overlap; do not sum them as unique packages.",
+    "Custom SDK, application code, SQL, hosted configuration and external independent review require their own evidence.",
+    "No npm audit fix, upgrade, hosted operation, paid activation or external reviewer communication occurred.",
+    "Browser evidence remains BLOCKED; this supplement does not close EXT-14 or accept any scenario."
+  ]
+}

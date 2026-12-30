@@ -1,0 +1,190 @@
+{
+  "caseId": "T33",
+  "description": "Local versus unavailable provider containment evidence",
+  "recordedAt": "2026-12-15T02:43:02.215Z",
+  "environment": "isolated loopback actual PostgreSQL gateway/roles plus actual I-WAY HTTP/SQLite; synthetic records only",
+  "backend": "real PostgreSQL",
+  "sourceRevision": "572a50ca3d80f2371165d9785782645bf1d07fdc",
+  "iwayRevision": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "actors": [
+    {
+      "id": "95000000-0000-4000-8000-000000000001",
+      "role": "synthetic owner/approver with fixture MFA"
+    },
+    {
+      "id": "95000000-0000-4000-8000-000000000002",
+      "role": "distinct synthetic security reviewer with fixture MFA"
+    }
+  ],
+  "steps": [
+    "Execute policy-authorized actual containment workflow",
+    "Observe actual local lifecycle/credential block and provider_revoked_at NULL",
+    "Exercise controlled loopback provider dependency returning503",
+    "Submit actual protected command, then read reviewer-scoped unresolved-provider evidence and queued alert"
+  ],
+  "expected": "Local block evidenced; provider-side state remains unresolved and visible",
+  "actual": {
+    "provider": {
+      "scope": "controlled unavailable-provider simulation; product does not invoke an external revocation adapter",
+      "status": 503,
+      "verifiedRevocation": false
+    },
+    "incident": {
+      "id": "f14ad4dd-e97e-487a-b396-6a67b6db9543",
+      "ref": "INC-012",
+      "status": "contained",
+      "local_block_at": "2026-12-15T02:43:02.166Z",
+      "provider_revoked_at": null
+    },
+    "evidence": [
+      {
+        "id": "94",
+        "source": "Authenticated downstream fence acknowledgement",
+        "assurance": "reported",
+        "payload": {
+          "epoch": "2",
+          "category": "B",
+          "requestId": "2b7bc36a-9406-42f4-a296-e78b573cfb1a",
+          "acknowledgement": {
+            "held": true,
+            "epoch": "2",
+            "nonce": "3fa96f5d-7e4f-4de6-97af-3996cd584d7a",
+            "status": "fenced",
+            "agentId": "SYNTHETIC-RC1-T33-561a0f98",
+            "bindings": [
+              {
+                "held": true,
+                "epoch": "2",
+                "actorId": "3df1a2da-f33e-4c6e-b424-cf8800455513",
+                "tenantId": "27d70aa0-ca04-4165-b5ee-39b058f4179f",
+                "auditSequence": 12,
+                "invalidatedGrants": 0
+              }
+            ],
+            "contract": 3,
+            "requestId": "2b7bc36a-9406-42f4-a296-e78b573cfb1a",
+            "observedAt": "2026-12-15T02:43:02.172Z",
+            "connectionId": "74ee7449-31f4-41be-9ce1-1cf1194bf90d"
+          },
+          "automatic_resume": false,
+          "credentials_revoked": true,
+          "provider_revocation": "unverified",
+          "local_admission_blocked": true,
+          "connector_acknowledgement": "verified"
+        }
+      }
+    ],
+    "alerts": [
+      {
+        "id": "1533f2c3-409a-439b-8e40-5f8ae56eb861",
+        "title": "INC-012 downstream hold acknowledged; provider revocation unverified",
+        "recipient_role": "security_admin",
+        "event_id": "504"
+      }
+    ],
+    "notificationDelivery": "NOT VERIFIED; actual authorized queue/read only",
+    "deniedStatus": 403,
+    "before": {
+      "load": {
+        "reference": "ILL-d2b233",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "3df1a2da-f33e-4c6e-b424-cf8800455513",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-15T02:43:02.060Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "f50dcf70-cfde-46d3-b006-f77134a25fe1",
+        "tenantId": "27d70aa0-ca04-4165-b5ee-39b058f4179f",
+        "version": 2
+      },
+      "assignments": 0,
+      "receipts": 0
+    },
+    "after": {
+      "load": {
+        "reference": "ILL-d2b233",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "3df1a2da-f33e-4c6e-b424-cf8800455513",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-15T02:43:02.060Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "f50dcf70-cfde-46d3-b006-f77134a25fe1",
+        "tenantId": "27d70aa0-ca04-4165-b5ee-39b058f4179f",
+        "version": 2
+      },
+      "assignments": 0,
+      "receipts": 0
+    }
+  },
+  "localVerification": "LOCAL_PASS",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Supabase transport and human Auth/MFA are controlled fixtures; no hosted/provider credential or actual human acceptance is claimed.",
+    "A passed characterization test is not original-case acceptance when localVerification is PARTIAL or UNMET.",
+    "Provider response is a deliberate local outage fixture, not a live provider call. Existing product explicitly leaves provider revocation unverified; queued/readable alert is not delivery evidence."
+  ]
+}

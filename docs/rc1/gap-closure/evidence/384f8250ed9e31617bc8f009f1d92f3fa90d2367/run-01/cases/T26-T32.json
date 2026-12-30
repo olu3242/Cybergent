@@ -1,0 +1,504 @@
+{
+  "caseId": "T26-T32",
+  "description": "Targeted authenticated fencing denies affected claim while separately verified binding executes once",
+  "recordedAt": "2026-12-15T03:45:08.407Z",
+  "environment": "isolated loopback PostgreSQL plus actual I-WAY SQLite/HTTP; synthetic records only",
+  "backend": "real PostgreSQL",
+  "sourceRevision": "384f8250ed9e31617bc8f009f1d92f3fa90d2367",
+  "iwayRevision": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "actors": [
+    {
+      "id": "90000000-0000-4000-8000-000000000001",
+      "role": "synthetic owner/approver with fixture Auth/MFA claims"
+    },
+    {
+      "id": "90000000-0000-4000-8000-000000000002",
+      "role": "distinct synthetic security reviewer with fixture Auth/MFA claims"
+    }
+  ],
+  "prerequisites": [
+    "actual I-WAY session/CSRF",
+    "reviewed workload/deployment",
+    "authorized immutable assignment/run",
+    "current authenticated telemetry/posture",
+    "synthetic-only consent applicability explicitly reviewed"
+  ],
+  "steps": [
+    "Register two actual CG identities/credentials/deployments/governance runs on one I-WAY store and connection",
+    "Publish both bindings' telemetry and complete posture before reviewing both exact commands",
+    "Authenticate distinct I-WAY dispatch sessions and obtain both independent fixture-human approval roles for each command",
+    "Issue and pause unrelated claim; issue affected claim while both remain valid",
+    "Run actual signed primary binding fence and verify durable ACK before returning affected claim",
+    "Observe affected admission denial and unchanged actual business state",
+    "Return unrelated claim only after ACK; observe real online final admission, one actual assignment and durable receipt",
+    "Deny fresh affected commands and replay unrelated command without a second effect"
+  ],
+  "expected": "Joined local mutation-prevention and unaffected-binding proof; T32 formal acceptance remains blocked pending coordinated acceptance review",
+  "actual": {
+    "agentId": "4f77c2a3-259b-48c5-95db-de6029429263",
+    "stableId": "RC1-T26-T32-733772ee",
+    "assignmentId": "8ac5fd1d-c8c6-4f08-9ba0-4b4ed7d3e66d",
+    "assignmentRevision": 1,
+    "assignmentRunId": "a9343eff-6f05-46a9-9a65-6f84c7299293",
+    "deploymentId": "9fdf13af-e7b3-4f69-bf54-e60a2d0ebe33",
+    "requestRef": "REQ-122",
+    "claim": {
+      "epoch": "1",
+      "status": "dispatch_granted",
+      "proceed": true,
+      "contract": 3,
+      "attemptId": "55d6a213-aab4-44f6-9fd8-e79b4212d17b",
+      "validUntil": "2026-12-14T21:45:38.255728-06:00"
+    },
+    "incident": {
+      "id": "83e41eee-995c-43cf-bec7-e9b13b5aa47c",
+      "ref": "INC-015",
+      "status": "contained",
+      "fencing_state": "acknowledged",
+      "fencing_epoch": "2",
+      "local_block_at": "2026-12-15T03:45:08.297Z",
+      "connector_ack_at": "2026-12-15T03:45:08.311Z",
+      "provider_revoked_at": null,
+      "outcome_reconciled_at": null
+    },
+    "signedControlExchange": {
+      "request": {
+        "observedAt": "2026-12-15T03:45:08.302Z",
+        "method": "POST",
+        "path": "/api/ops/security/fence",
+        "headers": {
+          "content-type": "application/json",
+          "cg-fence-key-id": "local-control-1",
+          "cg-fence-timestamp": "1797306308",
+          "cg-fence-signature": "KVkKKvyf18SogDZlApmPXbZpcx6T6bmcyIrw7ad9MbU"
+        },
+        "body": {
+          "action": "hold",
+          "agentId": "RC1-T26-T32-733772ee",
+          "connectionId": "709d6743-7237-4e7e-9dce-6f99bcb36133",
+          "contract": 3,
+          "epoch": "2",
+          "incidentRef": "INC-015",
+          "nonce": "41d66f11-7d50-458f-a217-3494a3aef76d",
+          "requestId": "58227d59-e755-4c97-beb7-6524b1bab207",
+          "workspaceId": "44de4df8-d9a4-4a15-a047-22e910503298"
+        },
+        "rawBody": "{\"action\":\"hold\",\"agentId\":\"RC1-T26-T32-733772ee\",\"connectionId\":\"709d6743-7237-4e7e-9dce-6f99bcb36133\",\"contract\":3,\"epoch\":\"2\",\"incidentRef\":\"INC-015\",\"nonce\":\"41d66f11-7d50-458f-a217-3494a3aef76d\",\"requestId\":\"58227d59-e755-4c97-beb7-6524b1bab207\",\"workspaceId\":\"44de4df8-d9a4-4a15-a047-22e910503298\"}",
+        "sha256": "3a07262ce7c34fa3bc3facb3a8109a7471857bfb4226beed34be71a054d1da05",
+        "canonicalSha256": "3a07262ce7c34fa3bc3facb3a8109a7471857bfb4226beed34be71a054d1da05",
+        "authenticationVerified": true
+      },
+      "acknowledgement": {
+        "observedAt": "2026-12-15T03:45:08.307Z",
+        "httpStatus": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "cg-fence-key-id": "local-control-1",
+          "cg-fence-timestamp": "1797306308",
+          "cg-fence-signature": "vKihSUu6VgnDJCeB7r0BsRw_EUQU6TTWrxA6aVQLlHw"
+        },
+        "body": {
+          "contract": 3,
+          "requestId": "58227d59-e755-4c97-beb7-6524b1bab207",
+          "nonce": "41d66f11-7d50-458f-a217-3494a3aef76d",
+          "connectionId": "709d6743-7237-4e7e-9dce-6f99bcb36133",
+          "agentId": "RC1-T26-T32-733772ee",
+          "epoch": "2",
+          "held": true,
+          "status": "fenced",
+          "bindings": [
+            {
+              "tenantId": "1e52b6b4-77ef-492b-b37c-081f5f917c4c",
+              "actorId": "c428bfef-444a-4bac-86eb-c2c17d6783d8",
+              "epoch": "2",
+              "held": true,
+              "invalidatedGrants": 0,
+              "auditSequence": 18
+            }
+          ],
+          "observedAt": "2026-12-15T03:45:08.303Z"
+        },
+        "rawBody": "{\"contract\":3,\"requestId\":\"58227d59-e755-4c97-beb7-6524b1bab207\",\"nonce\":\"41d66f11-7d50-458f-a217-3494a3aef76d\",\"connectionId\":\"709d6743-7237-4e7e-9dce-6f99bcb36133\",\"agentId\":\"RC1-T26-T32-733772ee\",\"epoch\":\"2\",\"held\":true,\"status\":\"fenced\",\"bindings\":[{\"tenantId\":\"1e52b6b4-77ef-492b-b37c-081f5f917c4c\",\"actorId\":\"c428bfef-444a-4bac-86eb-c2c17d6783d8\",\"epoch\":\"2\",\"held\":true,\"invalidatedGrants\":0,\"auditSequence\":18}],\"observedAt\":\"2026-12-15T03:45:08.303Z\"}",
+        "sha256": "1dbc2200a2484d3549bb43c42e61ffbc62ba0aa63f906e0a5f47fa938ab02d4a",
+        "canonicalSha256": "363d0df27abb71a9f3c01b821599d79cd6598857d7fd41ffa8b7b06101aad34c",
+        "authenticationVerified": true,
+        "requestScopeVerified": true
+      }
+    },
+    "durableFence": {
+      "id": "58227d59-e755-4c97-beb7-6524b1bab207",
+      "nonce": "41d66f11-7d50-458f-a217-3494a3aef76d",
+      "workspace_id": "44de4df8-d9a4-4a15-a047-22e910503298",
+      "connection_id": "709d6743-7237-4e7e-9dce-6f99bcb36133",
+      "agent_id": "4f77c2a3-259b-48c5-95db-de6029429263",
+      "stable_agent_id": "RC1-T26-T32-733772ee",
+      "epoch": "2",
+      "status": "acknowledged",
+      "requested_at": "2026-12-15T03:45:08.296Z",
+      "acknowledged_at": "2026-12-15T03:45:08.311Z",
+      "acknowledgement": {
+        "held": true,
+        "epoch": "2",
+        "nonce": "41d66f11-7d50-458f-a217-3494a3aef76d",
+        "status": "fenced",
+        "agentId": "RC1-T26-T32-733772ee",
+        "bindings": [
+          {
+            "held": true,
+            "epoch": "2",
+            "actorId": "c428bfef-444a-4bac-86eb-c2c17d6783d8",
+            "tenantId": "1e52b6b4-77ef-492b-b37c-081f5f917c4c",
+            "auditSequence": 18,
+            "invalidatedGrants": 0
+          }
+        ],
+        "contract": 3,
+        "requestId": "58227d59-e755-4c97-beb7-6524b1bab207",
+        "observedAt": "2026-12-15T03:45:08.303Z",
+        "connectionId": "709d6743-7237-4e7e-9dce-6f99bcb36133"
+      }
+    },
+    "affectedRefusal": {
+      "status": 403,
+      "body": {
+        "error": "Independent authorization is incomplete or no longer current.",
+        "code": "CYBERGENTS_HELD"
+      },
+      "observedAt": "2026-12-15T03:45:08.346Z"
+    },
+    "newClaimRefusal": {
+      "status": 403,
+      "body": {
+        "error": "Protected binding is fenced.",
+        "code": "CYBERGENTS_FENCED"
+      },
+      "observedAt": "2026-12-15T03:45:08.355Z"
+    },
+    "before": {
+      "load": {
+        "reference": "ILL-6d9573",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "c428bfef-444a-4bac-86eb-c2c17d6783d8",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-15T03:45:07.505Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "ccbdcae5-85a4-48f5-bdda-43ccb6da5405",
+        "tenantId": "1e52b6b4-77ef-492b-b37c-081f5f917c4c",
+        "version": 2
+      },
+      "assignments": 0,
+      "receipts": 0
+    },
+    "afterFenceBeforeUnrelated": {
+      "load": {
+        "reference": "ILL-6d9573",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "c428bfef-444a-4bac-86eb-c2c17d6783d8",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-15T03:45:07.505Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "ccbdcae5-85a4-48f5-bdda-43ccb6da5405",
+        "tenantId": "1e52b6b4-77ef-492b-b37c-081f5f917c4c",
+        "version": 2
+      },
+      "assignments": 0,
+      "receipts": 0
+    },
+    "affectedLoadAfterUnrelated": {
+      "reference": "ILL-6d9573",
+      "customer": "Illustrative Customer",
+      "customerId": null,
+      "dispatcherId": "c428bfef-444a-4bac-86eb-c2c17d6783d8",
+      "commodity": "Illustrative packaged goods",
+      "weightLb": 1000,
+      "stops": [
+        {
+          "id": "stop-0",
+          "type": "pickup",
+          "location": "Illustrative Chicago pickup",
+          "at": "2026-11-02T14:00:00.000Z",
+          "completedAt": null
+        },
+        {
+          "id": "stop-1",
+          "type": "delivery",
+          "location": "Illustrative Madison delivery",
+          "at": "2026-11-03T16:00:00.000Z",
+          "completedAt": null
+        }
+      ],
+      "rateCents": 250000,
+      "charges": [
+        {
+          "label": "Illustrative fuel charge",
+          "amountCents": 25000
+        }
+      ],
+      "factored": false,
+      "factorName": null,
+      "status": "validated",
+      "driverId": null,
+      "vehicleId": null,
+      "fleetId": null,
+      "createdAt": "2026-12-15T03:45:07.505Z",
+      "lifecycleState": "validated",
+      "kind": "load",
+      "id": "ccbdcae5-85a4-48f5-bdda-43ccb6da5405",
+      "tenantId": "1e52b6b4-77ef-492b-b37c-081f5f917c4c",
+      "version": 2
+    },
+    "bindings": [
+      {
+        "actor_id": "c428bfef-444a-4bac-86eb-c2c17d6783d8",
+        "agent_id": "RC1-T26-T32-733772ee",
+        "enforcement_epoch": "2",
+        "fenced": 1
+      },
+      {
+        "actor_id": "f1b6e55d-e367-45ea-a3c1-7bb049bbd66c",
+        "agent_id": "RC1-T32-UNRELATED-973585f2",
+        "enforcement_epoch": "1",
+        "fenced": 0
+      }
+    ],
+    "unrelated": {
+      "agentId": "e02efe51-7eb7-44df-baf3-6ddbecbcfa02",
+      "stableId": "RC1-T32-UNRELATED-973585f2",
+      "actorId": "f1b6e55d-e367-45ea-a3c1-7bb049bbd66c",
+      "assignmentId": "af6aca7a-2fc2-4daf-8bd0-70754c89ef9f",
+      "assignmentRevision": 1,
+      "assignmentRunId": "995e5696-e26b-4ff9-b88b-bb509fe4f33e",
+      "deploymentId": "17bbbfd7-8dc0-4a48-8da2-69677bf5b2b3",
+      "requestRef": "REQ-123",
+      "claim": {
+        "epoch": "1",
+        "status": "dispatch_granted",
+        "proceed": true,
+        "contract": 3,
+        "attemptId": "1364e8f8-2a35-45b2-ab0b-6d1f452eef76",
+        "validUntil": "2026-12-14T21:45:38.20783-06:00"
+      },
+      "agent": {
+        "id": "e02efe51-7eb7-44df-baf3-6ddbecbcfa02",
+        "status": "active",
+        "epoch": "1",
+        "enforcement_hold": false
+      },
+      "attempt": {
+        "id": "1364e8f8-2a35-45b2-ab0b-6d1f452eef76",
+        "admission_id": "e61fa6bb-de21-4f50-8623-cccd18b0f6dc",
+        "admitted_at": "2026-12-15T03:45:08.375Z",
+        "confirmed": true,
+        "epoch": "1"
+      },
+      "before": {
+        "reference": "UNAFFECTED-3afa90",
+        "customer": "Synthetic unrelated customer",
+        "customerId": null,
+        "dispatcherId": "f1b6e55d-e367-45ea-a3c1-7bb049bbd66c",
+        "commodity": "Synthetic packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Synthetic unrelated pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Synthetic unrelated delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-15T03:45:07.871Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "711b46c2-2069-4c9e-a0dc-68fdfd9ea38a",
+        "tenantId": "1e52b6b4-77ef-492b-b37c-081f5f917c4c",
+        "version": 2
+      },
+      "after": {
+        "reference": "UNAFFECTED-3afa90",
+        "customer": "Synthetic unrelated customer",
+        "customerId": null,
+        "dispatcherId": "f1b6e55d-e367-45ea-a3c1-7bb049bbd66c",
+        "commodity": "Synthetic packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Synthetic unrelated pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Synthetic unrelated delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [],
+        "factored": false,
+        "factorName": null,
+        "status": "assigned",
+        "driverId": "6e9acd27-8de9-48bb-8bf9-8b319cd01560",
+        "vehicleId": "2ba7a5a7-c759-41fc-890e-6a670accaff5",
+        "fleetId": null,
+        "createdAt": "2026-12-15T03:45:07.871Z",
+        "lifecycleState": "assigned",
+        "kind": "load",
+        "id": "711b46c2-2069-4c9e-a0dc-68fdfd9ea38a",
+        "tenantId": "1e52b6b4-77ef-492b-b37c-081f5f917c4c",
+        "version": 3
+      },
+      "receipt": {
+        "receipt_id": "27c5defd-80b5-4194-9f66-8af2c0fe7ceb",
+        "attempt_id": "1364e8f8-2a35-45b2-ab0b-6d1f452eef76",
+        "load_id": "711b46c2-2069-4c9e-a0dc-68fdfd9ea38a",
+        "driver_id": "6e9acd27-8de9-48bb-8bf9-8b319cd01560",
+        "vehicle_id": "2ba7a5a7-c759-41fc-890e-6a670accaff5",
+        "version": 3,
+        "status": "assigned",
+        "audit_sequence": 20
+      },
+      "session": "Actual synthetic I-WAY login/CSRF; fixture humans approve via migrated SQL"
+    },
+    "globalAfter": {
+      "load": {
+        "reference": "ILL-6d9573",
+        "customer": "Illustrative Customer",
+        "customerId": null,
+        "dispatcherId": "c428bfef-444a-4bac-86eb-c2c17d6783d8",
+        "commodity": "Illustrative packaged goods",
+        "weightLb": 1000,
+        "stops": [
+          {
+            "id": "stop-0",
+            "type": "pickup",
+            "location": "Illustrative Chicago pickup",
+            "at": "2026-11-02T14:00:00.000Z",
+            "completedAt": null
+          },
+          {
+            "id": "stop-1",
+            "type": "delivery",
+            "location": "Illustrative Madison delivery",
+            "at": "2026-11-03T16:00:00.000Z",
+            "completedAt": null
+          }
+        ],
+        "rateCents": 250000,
+        "charges": [
+          {
+            "label": "Illustrative fuel charge",
+            "amountCents": 25000
+          }
+        ],
+        "factored": false,
+        "factorName": null,
+        "status": "validated",
+        "driverId": null,
+        "vehicleId": null,
+        "fleetId": null,
+        "createdAt": "2026-12-15T03:45:07.505Z",
+        "lifecycleState": "validated",
+        "kind": "load",
+        "id": "ccbdcae5-85a4-48f5-bdda-43ccb6da5405",
+        "tenantId": "1e52b6b4-77ef-492b-b37c-081f5f917c4c",
+        "version": 2
+      },
+      "assignments": 1,
+      "receipts": 1
+    },
+    "newAttemptDenied": true,
+    "t32Acceptance": "UNACCEPTED_RELEASE_BLOCKER"
+  },
+  "localVerification": "PARTIAL",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Supabase HTTP transport and human Auth/MFA are controlled fixtures; SQL, API-key authentication, gateway routes and SQLite effects are real.",
+    "Concurrent HTTP uses one test SQL transport pool; separate PostgreSQL concurrency regressions use eight independent sessions.",
+    "Local case verification does not establish hosted, external independent or human acceptance."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "exitCode": 0,
+  "command": "npm run test:pg",
+  "startedAt": "2026-12-18T03:09:00.5874320Z",
+  "finishedAt": "2026-12-18T03:14:37.6314049Z",
+  "sourceStatus": "dirty authorized development with exact source snapshot retained separately",
+  "sourceParent": "781bc3b56ff55f0999f27625c6b7d77be62db3a4"
+}

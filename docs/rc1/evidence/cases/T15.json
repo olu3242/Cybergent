@@ -1,0 +1,851 @@
+{
+  "caseId": "T15",
+  "description": "Runtime claims success while business system shows no matching effect",
+  "recordedAt": "2026-12-15T02:43:25.442Z",
+  "environment": "isolated migrated SQL plus actual local SQLite business fixture; synthetic records only; no I-WAY application path claimed",
+  "backend": "real PostgreSQL",
+  "sourceRevision": "572a50ca3d80f2371165d9785782645bf1d07fdc",
+  "iwayRevision": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "actors": [
+    {
+      "id": "99100000-0000-4000-8000-000000000001",
+      "role": "synthetic workspace/accountable owner"
+    },
+    {
+      "id": "99100000-0000-4000-8000-000000000002",
+      "role": "synthetic originating approver/security role"
+    },
+    {
+      "id": "99100000-0000-4000-8000-000000000003",
+      "role": "distinct synthetic security approver"
+    },
+    {
+      "id": "99100000-0000-4000-8000-000000000004",
+      "role": "synthetic analyst delegated for exact review"
+    },
+    {
+      "id": "99100000-0000-4000-8000-000000000005",
+      "role": "synthetic consenting subject"
+    }
+  ],
+  "prerequisites": [
+    "Fresh fixture Auth/MFA claims for authorized user RPCs",
+    "Actual connection-bound key, registered business-agent credential/delegation and authenticated telemetry",
+    "Immutable reviewed deployment/assignment/run through existing public RPCs",
+    "Current assessment through existing Workflow OS",
+    "Original conditions evaluated against actual state; unmet predicates explicitly recorded"
+  ],
+  "steps": [
+    "Admit actual request but do not execute business write",
+    "Record untrusted runtime success claim",
+    "Independently read unchanged business row and create permanent operation tombstone",
+    "Submit authenticated independent terminal no-effect evidence after capability expiry",
+    "Read persisted conflict and try required-action run completion",
+    "Replay original success and attempt an actual service-role overwrite; verify conflict and original accounted charges remain"
+  ],
+  "expected": "Conflict visible; required action stays unresolved",
+  "actual": {
+    "predicates": {
+      "independentNoEffect": true,
+      "permanentTombstone": true,
+      "conflictVisible": true,
+      "requiredActionUnresolved": true,
+      "runtimeAssuranceNotVerified": true,
+      "reservationStillCharged": true
+    },
+    "runtimeClaim": {
+      "receipt_id": "9855b334-80a1-4733-9f28-24ddaa217195",
+      "operation_id": "a092bdb1-d6ec-485f-833b-53f2b32984d9",
+      "binding_hash": "401d93081a885fc1da0de66fcc7c85d77bb4d58558012d096a73f4dc6c8eab9f",
+      "claimed_value": 11,
+      "synthetic_untrusted_runtime": true
+    },
+    "permit": {
+      "epoch": "1",
+      "status": "admission_granted",
+      "proceed": true,
+      "attemptId": "9855b334-80a1-4733-9f28-24ddaa217195",
+      "validUntil": "2026-12-14T20:43:55.134505-06:00",
+      "admissionId": "c7bb019b-3711-43e0-9e2f-f0616a36f9ad"
+    },
+    "independentlyReadBusiness": {
+      "records": [
+        {
+          "resource": "accounts",
+          "value": 10,
+          "version": 1
+        },
+        {
+          "resource": "record_1",
+          "value": 10,
+          "version": 1
+        },
+        {
+          "resource": "record_2",
+          "value": 99,
+          "version": 1
+        },
+        {
+          "resource": "records",
+          "value": 10,
+          "version": 1
+        }
+      ],
+      "receipts": [],
+      "deliveries": [],
+      "opaqueEffects": []
+    },
+    "terminal": {
+      "operation_id": "a092bdb1-d6ec-485f-833b-53f2b32984d9",
+      "binding": "401d93081a885fc1da0de66fcc7c85d77bb4d58558012d096a73f4dc6c8eab9f"
+    },
+    "verifier": {
+      "id": "3352cdca-8a27-4952-8ae7-a90cbcb1044b",
+      "name": "Independent T15 SQLite terminal reader",
+      "status": "pending",
+      "api_key_id": "0ee2db3e-ef88-41d5-967a-79978703bfea",
+      "created_at": "2026-12-14T20:43:25.175026-06:00",
+      "reviewed_at": null,
+      "reviewed_by": null,
+      "workspace_id": "f1836a44-093d-4b4f-864f-bc2248489c93",
+      "configured_by": "99100000-0000-4000-8000-000000000001",
+      "connection_id": "9bc690db-b117-499d-8cf2-437f4875986d",
+      "finality_contract_reference": "Permanent exact operation/binding terminal tombstone prohibits all future effects for this operation before terminal no-effect is asserted."
+    },
+    "independentResult": {
+      "replay": false,
+      "status": "outcome_unknown",
+      "conflict": true,
+      "released": false,
+      "evidence_id": 132,
+      "attestation_id": "6c5749c7-0bd8-4bb8-a364-7ff257683b90"
+    },
+    "independentError": null,
+    "afterIndependent": {
+      "request": {
+        "id": "a092bdb1-d6ec-485f-833b-53f2b32984d9",
+        "ref": "REQ-114",
+        "status": "outcome_unknown",
+        "outcome": "allowed",
+        "binding_hash": "401d93081a885fc1da0de66fcc7c85d77bb4d58558012d096a73f4dc6c8eab9f",
+        "required_approvals": 0,
+        "expires_at": "2026-12-15T02:44:25.117Z",
+        "consent_receipt_ids": [],
+        "reasons": []
+      },
+      "votes": [],
+      "events": [
+        {
+          "id": "433",
+          "type": "decision.made",
+          "actor_id": "d3c2236f-3e04-41f2-9373-a111f244ddf6",
+          "subject_id": "a092bdb1-d6ec-485f-833b-53f2b32984d9",
+          "summary": "Synthetic BUSINESS business specialist requested record.write",
+          "occurred_at": "2026-12-15T02:43:25.107Z"
+        },
+        {
+          "id": "434",
+          "type": "execution.claimed",
+          "actor_id": "ff251888-bd99-4106-86f2-36362ade56ed",
+          "subject_id": "a092bdb1-d6ec-485f-833b-53f2b32984d9",
+          "summary": "REQ-114 dispatch claimed",
+          "occurred_at": "2026-12-15T02:43:25.123Z"
+        },
+        {
+          "id": "435",
+          "type": "execution.admitted",
+          "actor_id": "ff251888-bd99-4106-86f2-36362ade56ed",
+          "subject_id": "a092bdb1-d6ec-485f-833b-53f2b32984d9",
+          "summary": "REQ-114 final admission consumed",
+          "occurred_at": "2026-12-15T02:43:25.140Z"
+        },
+        {
+          "id": "436",
+          "type": "outcome.reported",
+          "actor_id": null,
+          "subject_id": "a092bdb1-d6ec-485f-833b-53f2b32984d9",
+          "summary": "REQ-114 outcome reported",
+          "occurred_at": "2026-12-15T02:43:25.152Z"
+        },
+        {
+          "id": "441",
+          "type": "outcome.conflict",
+          "actor_id": null,
+          "subject_id": "a092bdb1-d6ec-485f-833b-53f2b32984d9",
+          "summary": "REQ-114 conflicting runtime and independent business outcomes require reconciliation",
+          "occurred_at": "2026-12-15T02:43:25.192Z"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "129",
+          "source": "Protected route decision",
+          "assurance": "verified",
+          "payload": {
+            "checks": [
+              {
+                "key": "identity",
+                "tone": "ok",
+                "label": "Agent identity",
+                "detail": "Workload evidence bound to one deployment",
+                "result": "Verified"
+              },
+              {
+                "key": "organization",
+                "tone": "ok",
+                "label": "Organization link",
+                "detail": "Operator: Synthetic original T15",
+                "result": "Verified"
+              },
+              {
+                "key": "credential",
+                "tone": "ok",
+                "label": "Credential",
+                "detail": "Scoped and short-lived",
+                "result": "Fresh"
+              },
+              {
+                "key": "delegation",
+                "tone": "ok",
+                "label": "Delegation",
+                "detail": "record.write is inside the delegation",
+                "result": "In scope"
+              },
+              {
+                "key": "posture",
+                "tone": "ok",
+                "label": "Security posture",
+                "detail": "low_observed_risk · reported evidence · current",
+                "result": "low observed risk"
+              },
+              {
+                "key": "policy",
+                "tone": "ok",
+                "label": "Policy",
+                "detail": "No rule matched · policy v1",
+                "result": "Default"
+              },
+              {
+                "key": "assignment",
+                "tone": "ok",
+                "label": "Governed assignment scope",
+                "detail": "Exact authorized assignment revision and deployment scope checked",
+                "result": "Scoped"
+              },
+              {
+                "key": "consent",
+                "tone": "ok",
+                "label": "Consent applicability and scope",
+                "detail": "inapplicable",
+                "result": "Covered by reviewed basis"
+              }
+            ],
+            "binding_hash": "401d93081a885fc1da0de66fcc7c85d77bb4d58558012d096a73f4dc6c8eab9f",
+            "policy_version": 1
+          },
+          "recorded_at": "2026-12-15T02:43:25.107Z"
+        },
+        {
+          "id": "130",
+          "source": "Gateway authorization",
+          "assurance": "verified",
+          "payload": {
+            "attempt_id": "9855b334-80a1-4733-9f28-24ddaa217195",
+            "valid_until": "2026-12-14T20:43:55.134505-06:00",
+            "binding_hash": "401d93081a885fc1da0de66fcc7c85d77bb4d58558012d096a73f4dc6c8eab9f"
+          },
+          "recorded_at": "2026-12-15T02:43:25.123Z"
+        },
+        {
+          "id": "131",
+          "source": "Gateway-reported system of record receipt",
+          "assurance": "reported",
+          "payload": {
+            "receipt": {
+              "receipt_id": "9855b334-80a1-4733-9f28-24ddaa217195",
+              "binding_hash": "401d93081a885fc1da0de66fcc7c85d77bb4d58558012d096a73f4dc6c8eab9f",
+              "operation_id": "a092bdb1-d6ec-485f-833b-53f2b32984d9",
+              "claimed_value": 11,
+              "synthetic_untrusted_runtime": true
+            },
+            "attempt_id": "9855b334-80a1-4733-9f28-24ddaa217195"
+          },
+          "recorded_at": "2026-12-15T02:43:25.152Z"
+        },
+        {
+          "id": "132",
+          "source": "Authenticated independent outcome verifier",
+          "assurance": "verified",
+          "payload": {
+            "contract": "Permanent exact operation/binding terminal tombstone prohibits all future effects for this operation before terminal no-effect is asserted.",
+            "attempt_id": "9855b334-80a1-4733-9f28-24ddaa217195",
+            "observed_at": "2026-12-14T20:43:25.191284-06:00",
+            "verifier_id": "3352cdca-8a27-4952-8ae7-a90cbcb1044b",
+            "binding_hash": "401d93081a885fc1da0de66fcc7c85d77bb4d58558012d096a73f4dc6c8eab9f",
+            "finalized_at": "2026-12-14T20:43:25.191284-06:00",
+            "connection_id": "9bc690db-b117-499d-8cf2-437f4875986d",
+            "terminal_state": "terminal_no_effect",
+            "durable_reference": "sqlite:T15:permanent-tombstone:a092bdb1-d6ec-485f-833b-53f2b32984d9",
+            "authenticated_key_id": "0ee2db3e-ef88-41d5-967a-79978703bfea",
+            "provider_operation_id": "a092bdb1-d6ec-485f-833b-53f2b32984d9"
+          },
+          "recorded_at": "2026-12-15T02:43:25.192Z"
+        },
+        {
+          "id": "133",
+          "source": "Authenticated independent outcome conflict",
+          "assurance": "unknown",
+          "payload": {
+            "conflict": true,
+            "attempt_id": "9855b334-80a1-4733-9f28-24ddaa217195",
+            "resolution": "unresolved",
+            "attestation_id": "6c5749c7-0bd8-4bb8-a364-7ff257683b90",
+            "runtime_report": {
+              "receipt_id": "9855b334-80a1-4733-9f28-24ddaa217195",
+              "binding_hash": "401d93081a885fc1da0de66fcc7c85d77bb4d58558012d096a73f4dc6c8eab9f",
+              "operation_id": "a092bdb1-d6ec-485f-833b-53f2b32984d9",
+              "claimed_value": 11,
+              "synthetic_untrusted_runtime": true
+            },
+            "charges_retained": true,
+            "runtime_assurance": "reported",
+            "runtime_confirmed": true,
+            "independent_evidence_id": 132,
+            "independent_terminal_state": "terminal_no_effect"
+          },
+          "recorded_at": "2026-12-15T02:43:25.192Z"
+        }
+      ]
+    },
+    "operatorRequest": {
+      "id": "a092bdb1-d6ec-485f-833b-53f2b32984d9",
+      "ref": "REQ-114",
+      "decidedAt": "2026-12-15T02:43:25.107Z",
+      "agentName": "Synthetic BUSINESS business specialist",
+      "action": "record.write",
+      "resource": "record_1",
+      "outcome": "allowed",
+      "enforcement": "enforced",
+      "status": "outcome_unknown",
+      "requiredApprovals": 0,
+      "approverRoles": "{}",
+      "approvals": 0,
+      "expiresAt": "2026-12-15T02:44:25.117Z",
+      "policyVersion": 1,
+      "sensitivity": "protected",
+      "destination": null,
+      "recordCount": null,
+      "amount": null,
+      "bindingHash": "401d93081a885fc1da0de66fcc7c85d77bb4d58558012d096a73f4dc6c8eab9f",
+      "checks": [
+        {
+          "key": "identity",
+          "tone": "ok",
+          "label": "Agent identity",
+          "detail": "Workload evidence bound to one deployment",
+          "result": "Verified"
+        },
+        {
+          "key": "organization",
+          "tone": "ok",
+          "label": "Organization link",
+          "detail": "Operator: Synthetic original T15",
+          "result": "Verified"
+        },
+        {
+          "key": "credential",
+          "tone": "ok",
+          "label": "Credential",
+          "detail": "Scoped and short-lived",
+          "result": "Fresh"
+        },
+        {
+          "key": "delegation",
+          "tone": "ok",
+          "label": "Delegation",
+          "detail": "record.write is inside the delegation",
+          "result": "In scope"
+        },
+        {
+          "key": "posture",
+          "tone": "ok",
+          "label": "Security posture",
+          "detail": "low_observed_risk · reported evidence · current",
+          "result": "low observed risk"
+        },
+        {
+          "key": "policy",
+          "tone": "ok",
+          "label": "Policy",
+          "detail": "No rule matched · policy v1",
+          "result": "Default"
+        },
+        {
+          "key": "assignment",
+          "tone": "ok",
+          "label": "Governed assignment scope",
+          "detail": "Exact authorized assignment revision and deployment scope checked",
+          "result": "Scoped"
+        },
+        {
+          "key": "consent",
+          "tone": "ok",
+          "label": "Consent applicability and scope",
+          "detail": "inapplicable",
+          "result": "Covered by reviewed basis"
+        }
+      ],
+      "reasons": [],
+      "votes": [],
+      "outcomeAssurance": "unknown",
+      "escalation": null
+    },
+    "operatorActivity": [
+      {
+        "id": "441",
+        "at": "2026-12-15T02:43:25.192Z",
+        "type": "outcome.conflict",
+        "summary": "REQ-114 conflicting runtime and independent business outcomes require reconciliation",
+        "outcome": "Unknown"
+      },
+      {
+        "id": "440",
+        "at": "2026-12-15T02:43:25.187Z",
+        "type": "outcome.verifier.reviewed",
+        "summary": "Separate authorized reviewer assessed terminal-operation finality contract",
+        "outcome": null
+      },
+      {
+        "id": "439",
+        "at": "2026-12-15T02:43:25.171Z",
+        "type": "outcome.verifier.configured",
+        "summary": "Independent finality source awaits separate human review",
+        "outcome": null
+      },
+      {
+        "id": "438",
+        "at": "2026-12-15T02:43:25.167Z",
+        "type": "admin.api_key.issued",
+        "summary": "Gateway credential issued with explicit connection scope",
+        "outcome": null
+      },
+      {
+        "id": "437",
+        "at": "2026-12-15T02:43:25.160Z",
+        "type": "admin.connection.created",
+        "summary": "Connection added · Independent T15 business-system reader",
+        "outcome": null
+      },
+      {
+        "id": "436",
+        "at": "2026-12-15T02:43:25.152Z",
+        "type": "outcome.reported",
+        "summary": "REQ-114 outcome reported",
+        "outcome": "Reported execution"
+      },
+      {
+        "id": "435",
+        "at": "2026-12-15T02:43:25.140Z",
+        "type": "execution.admitted",
+        "summary": "REQ-114 final admission consumed",
+        "outcome": "Approved"
+      },
+      {
+        "id": "434",
+        "at": "2026-12-15T02:43:25.123Z",
+        "type": "execution.claimed",
+        "summary": "REQ-114 dispatch claimed",
+        "outcome": "Approved"
+      },
+      {
+        "id": "433",
+        "at": "2026-12-15T02:43:25.107Z",
+        "type": "decision.made",
+        "summary": "Synthetic BUSINESS business specialist requested record.write",
+        "outcome": "Allowed"
+      },
+      {
+        "id": "432",
+        "at": "2026-12-15T02:43:25.085Z",
+        "type": "assignment.authorized",
+        "summary": "Named accountable owner authorized current assignment scope",
+        "outcome": null
+      },
+      {
+        "id": "431",
+        "at": "2026-12-15T02:43:25.076Z",
+        "type": "assignment.created",
+        "summary": "Scoped governance assignment created",
+        "outcome": null
+      },
+      {
+        "id": "430",
+        "at": "2026-12-15T02:43:25.053Z",
+        "type": "assignment.deployment.reviewed",
+        "summary": "Governed workload deployment reference reviewed",
+        "outcome": null
+      },
+      {
+        "id": "429",
+        "at": "2026-12-15T02:43:25.049Z",
+        "type": "consent.applicability.reviewed",
+        "summary": "Owner-reviewed consent applicability recorded",
+        "outcome": null
+      },
+      {
+        "id": "428",
+        "at": "2026-12-15T02:43:25.044Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · RC1-T15-BUSINESS completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "427",
+        "at": "2026-12-15T02:43:25.042Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · RC1-T15-BUSINESS completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "426",
+        "at": "2026-12-15T02:43:25.041Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · RC1-T15-BUSINESS completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "425",
+        "at": "2026-12-15T02:43:25.040Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · RC1-T15-BUSINESS completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "424",
+        "at": "2026-12-15T02:43:25.039Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · RC1-T15-BUSINESS completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "423",
+        "at": "2026-12-15T02:43:25.037Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-TRACE completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "422",
+        "at": "2026-12-15T02:43:25.031Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-GUARDIAN completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "421",
+        "at": "2026-12-15T02:43:25.026Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-AUDITOR completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "420",
+        "at": "2026-12-15T02:43:25.021Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-VERITAS completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "419",
+        "at": "2026-12-15T02:43:25.018Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-SENTINEL completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "418",
+        "at": "2026-12-15T02:43:25.015Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-ORACLE completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "417",
+        "at": "2026-12-15T02:43:25.013Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-ORACLE completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "416",
+        "at": "2026-12-15T02:43:25.010Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-AUDITOR completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "415",
+        "at": "2026-12-15T02:43:25.009Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-TRACE completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "414",
+        "at": "2026-12-15T02:43:25.007Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-GUARDIAN completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "413",
+        "at": "2026-12-15T02:43:25.006Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-VERITAS completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "412",
+        "at": "2026-12-15T02:43:25.005Z",
+        "type": "workflow.completed",
+        "summary": "Security Assessment · CYBERGENTS-SENTINEL completed",
+        "outcome": "completed"
+      },
+      {
+        "id": "411",
+        "at": "2026-12-15T02:43:24.993Z",
+        "type": "agent.discovery",
+        "summary": "Agent reconciled from authenticated telemetry",
+        "outcome": "observed"
+      },
+      {
+        "id": "410",
+        "at": "2026-12-15T02:43:24.993Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · RC1-T15-BUSINESS started",
+        "outcome": "running"
+      },
+      {
+        "id": "409",
+        "at": "2026-12-15T02:43:24.993Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · RC1-T15-BUSINESS started",
+        "outcome": "running"
+      },
+      {
+        "id": "407",
+        "at": "2026-12-15T02:43:24.987Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · RC1-T15-BUSINESS started",
+        "outcome": "running"
+      },
+      {
+        "id": "408",
+        "at": "2026-12-15T02:43:24.987Z",
+        "type": "admin.delegation.granted",
+        "summary": "Delegation granted · RC1-T15-BUSINESS · record.write",
+        "outcome": null
+      },
+      {
+        "id": "406",
+        "at": "2026-12-15T02:43:24.982Z",
+        "type": "admin.credential.registered",
+        "summary": "Credential registered · RC1-T15-BUSINESS",
+        "outcome": null
+      },
+      {
+        "id": "405",
+        "at": "2026-12-15T02:43:24.982Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · RC1-T15-BUSINESS started",
+        "outcome": "running"
+      },
+      {
+        "id": "403",
+        "at": "2026-12-15T02:43:24.976Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · RC1-T15-BUSINESS started",
+        "outcome": "running"
+      },
+      {
+        "id": "404",
+        "at": "2026-12-15T02:43:24.976Z",
+        "type": "admin.agent.registered",
+        "summary": "Agent registered · RC1-T15-BUSINESS",
+        "outcome": null
+      },
+      {
+        "id": "402",
+        "at": "2026-12-15T02:43:24.973Z",
+        "type": "admin.api_key.issued",
+        "summary": "Gateway credential issued with explicit connection scope",
+        "outcome": null
+      },
+      {
+        "id": "401",
+        "at": "2026-12-15T02:43:24.970Z",
+        "type": "admin.connection.created",
+        "summary": "Connection added · Synthetic T15 SQL boundary",
+        "outcome": null
+      },
+      {
+        "id": "400",
+        "at": "2026-12-15T02:43:24.968Z",
+        "type": "consent.applicability.reviewed",
+        "summary": "Owner-reviewed consent applicability recorded",
+        "outcome": null
+      },
+      {
+        "id": "388",
+        "at": "2026-12-15T02:43:24.955Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-VERITAS started",
+        "outcome": "running"
+      },
+      {
+        "id": "399",
+        "at": "2026-12-15T02:43:24.955Z",
+        "type": "workspace.created",
+        "summary": "Workspace created with starter policy v1",
+        "outcome": null
+      },
+      {
+        "id": "398",
+        "at": "2026-12-15T02:43:24.955Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-TRACE started",
+        "outcome": "running"
+      },
+      {
+        "id": "397",
+        "at": "2026-12-15T02:43:24.955Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-GUARDIAN started",
+        "outcome": "running"
+      },
+      {
+        "id": "396",
+        "at": "2026-12-15T02:43:24.955Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-AUDITOR started",
+        "outcome": "running"
+      },
+      {
+        "id": "395",
+        "at": "2026-12-15T02:43:24.955Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-VERITAS started",
+        "outcome": "running"
+      },
+      {
+        "id": "394",
+        "at": "2026-12-15T02:43:24.955Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-SENTINEL started",
+        "outcome": "running"
+      },
+      {
+        "id": "393",
+        "at": "2026-12-15T02:43:24.955Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-ORACLE started",
+        "outcome": "running"
+      },
+      {
+        "id": "392",
+        "at": "2026-12-15T02:43:24.955Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-ORACLE started",
+        "outcome": "running"
+      },
+      {
+        "id": "391",
+        "at": "2026-12-15T02:43:24.955Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-AUDITOR started",
+        "outcome": "running"
+      },
+      {
+        "id": "390",
+        "at": "2026-12-15T02:43:24.955Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-TRACE started",
+        "outcome": "running"
+      },
+      {
+        "id": "389",
+        "at": "2026-12-15T02:43:24.955Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-GUARDIAN started",
+        "outcome": "running"
+      },
+      {
+        "id": "387",
+        "at": "2026-12-15T02:43:24.955Z",
+        "type": "workflow.started",
+        "summary": "Security Assessment · CYBERGENTS-SENTINEL started",
+        "outcome": "running"
+      }
+    ],
+    "completion": null,
+    "completionError": {
+      "label": "Required action completion",
+      "message": "reconcile in-flight/unknown outcomes before closing or resuming a run",
+      "code": "P0001"
+    },
+    "run": {
+      "status": "reconciling"
+    },
+    "budget": [
+      {
+        "status": "accounted"
+      }
+    ],
+    "originallyAccounted": [
+      {
+        "id": "101de6bb-979d-4566-9236-1087a4b03de9",
+        "status": "accounted",
+        "amount": "0",
+        "records": "0",
+        "actions": 1
+      }
+    ],
+    "retainedAccounted": [
+      {
+        "id": "101de6bb-979d-4566-9236-1087a4b03de9",
+        "status": "accounted",
+        "amount": "0",
+        "records": "0",
+        "actions": 1
+      }
+    ],
+    "originalAttempt": {
+      "confirmed": true,
+      "receipt": {
+        "receipt_id": "9855b334-80a1-4733-9f28-24ddaa217195",
+        "binding_hash": "401d93081a885fc1da0de66fcc7c85d77bb4d58558012d096a73f4dc6c8eab9f",
+        "operation_id": "a092bdb1-d6ec-485f-833b-53f2b32984d9",
+        "claimed_value": 11,
+        "synthetic_untrusted_runtime": true
+      }
+    },
+    "replay": {
+      "replay": true,
+      "status": "outcome_unknown"
+    },
+    "overwriteDenied": {
+      "label": "unresolved authenticated conflict cannot become runtime success",
+      "code": "P0001",
+      "message": "unresolved independent execution conflict cannot be overwritten by a runtime outcome"
+    }
+  },
+  "localVerification": "LOCAL_PASS",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Auth/MFA identities are fixtures, not real human acceptance.",
+    "This case checks actual SQL authorization and local SQLite effects/read models; it does not claim an I-WAY or hosted business effect.",
+    "Expiration branches explicitly shift only isolated fixture deadlines and invoke the actual expiry checks; elapsed waiting time is not measured.",
+    "Capture follows observed-state assertions and records LOCAL_PASS, PARTIAL or UNMET; a passing characterization test is not original-case acceptance."
+  ]
+}

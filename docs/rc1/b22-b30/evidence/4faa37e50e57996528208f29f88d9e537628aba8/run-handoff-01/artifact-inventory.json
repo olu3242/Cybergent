@@ -1,0 +1,58 @@
+{
+  "source": "4faa37e50e57996528208f29f88d9e537628aba8",
+  "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "recordedAt": "2026-12-18T04:18:22.457Z",
+  "baseDirectory": "docs/rc1/b22-b30/evidence/4faa37e50e57996528208f29f88d9e537628aba8/run-handoff-01",
+  "classification": "FINAL_DOCUMENTATION_EVIDENCE_HANDOFF_NOT_NEW_APPLICATION_EXECUTION",
+  "selfExcluded": true,
+  "fileCount": 7,
+  "totalBytes": 533362,
+  "hashEncoding": "SHA256 of exact raw bytes; no text or newline normalization",
+  "historicalIntegrity": {
+    "historicalCommit": "43ac8edd4e22ccf6b557bc64f37c9aba25ea2bb8",
+    "checkedAt": "2026-12-18T04:18:22.391Z",
+    "canonicalInventories": 22,
+    "rawEntries": 810,
+    "rawBytes": 152950407,
+    "gitBlobsComparedIncludingInventories": 832,
+    "zeroMismatch": true
+  },
+  "artifacts": [
+    {
+      "file": "evidence-index.snapshot.md",
+      "bytes": 9868,
+      "sha256": "b9a6bb04c5d6a170bfd8b8cb924d3ed4d790016580720c6f8883596021fa2554"
+    },
+    {
+      "file": "metadata-validation.json",
+      "bytes": 2208,
+      "sha256": "c1efa2275cad042f92fbd7ad631fa83fa567ec53a947d743fdecd605022ecbc4"
+    },
+    {
+      "file": "normative-inventories.json",
+      "bytes": 1069,
+      "sha256": "4cd41401356860508ea5754e6468d951fe6343629a4f28b218517189d3155aae"
+    },
+    {
+      "file": "release-manifest.snapshot.json",
+      "bytes": 514906,
+      "sha256": "821b21a5bf26f6adb9e7a80c333e5a0b30769206a8e74382a6d5b32c129f0662"
+    },
+    {
+      "file": "secret-scan-ending.json",
+      "bytes": 417,
+      "sha256": "90dd2323083a38e72793e7c248700ee182fd1712adf14cee2dcaefcdee30d4b7"
+    },
+    {
+      "file": "t28-preflight.execution.json",
+      "bytes": 365,
+      "sha256": "b8bb2024755b862e364636b3edd896e357b56153d6622052fc0df3e1a8939d7c"
+    },
+    {
+      "file": "t28-preflight.json",
+      "bytes": 4529,
+      "sha256": "81823172ff7862e83562b8a68a7444025b3e3243f0752afce66167a3878f0f30"
+    }
+  ],
+  "limits": "Sealing proves recorded bytes and stated historical integrity only; source pins do not independently establish test execution, downstream outcome, hosted, human or security acceptance"
+}

@@ -1,0 +1,516 @@
+
+> cybergents@0.2.0 verify
+> npm run verify:baseline && npm run verify:sdk && npm run typecheck && npm run test && npm run test:db && npm run build
+
+
+> cybergents@0.2.0 verify:baseline
+> node scripts/check-kit.js && node scripts/check-tokens.js
+
+OK: R01-R18 all have tests (37 original case rows; execution evidence is recorded in kit/Evidence_Log.csv)
+OK: 14 tokens in sync
+
+> cybergents@0.2.0 verify:sdk
+> node scripts/build-connector-sdk.mjs --check
+
+Connector SDK matches its authoritative source.
+
+> cybergents@0.2.0 typecheck
+> tsc --noEmit
+
+
+> cybergents@0.2.0 test
+> vitest run --reporter=default --reporter=json --outputFile=.verification/regression-default.json
+
+
+ RUN  v5.1.2 C:/Cdev/Cybergents TBD/cybergents
+
+stderr | tests/iway-enforcement.e2e.test.ts > W04/W10 actual local I-WAY enforcement (requires the independent checkout) > authenticates telemetry, holds for independent approvals, mutates once, persists a real receipt, and contains a subsequent threat
+controlled HTTP /api/v1/requests/REQ-103/outcome 503 {"error":"controlled delivery outage"}
+
+stderr | tests/iway-enforcement.e2e.test.ts > RC03 original case-level controlled local execution > T12 fails closed with a visible dependency issue when the actual authorization HTTP service is unavailable
+controlled HTTP /api/v1/decisions 503 {"error":"controlled authorization dependency unavailable"}
+
+ ✓ tests/observation-freshness.e2e.test.ts (7 tests) 28595ms
+   ✓ RC1 independent authenticated observation freshness (7)
+     ✓ keeps a real governed run waiting as authenticated heartbeat becomes stale and recovers 2816ms
+     ✓ rejects unauthenticated and wrong-connection heartbeats and ignores old/replayed activity 870ms
+     ✓ restricts new claims and an outstanding final admission when mandatory freshness expires 829ms
+     ✓ protects configuration, source clock and read models with MFA and tenant authorization 1229ms
+     ✓ fences stale worker leases and keeps connector failure separate from business state 987ms
+     ✓ durably activates a first tolerated future heartbeat before scheduling its stale transition 964ms
+     ✓ rolls back observation state and history if the worker lease expires during evaluation 1742ms
+stderr | tests/iway-enforcement.e2e.test.ts > RC03 original case-level controlled local execution > T21 rejects source-event conflicts and disallowed metadata without changing the durable observation
+controlled HTTP /api/v1/discovery/events 409 {"error":"discovery idempotency key reused with different content","code":"CONFLICT"}
+
+stderr | tests/iway-enforcement.e2e.test.ts > RC03 original case-level controlled local execution > T21 rejects source-event conflicts and disallowed metadata without changing the durable observation
+controlled HTTP /api/v1/discovery/events 422 {"error":"Invalid discovery event","issues":[{"code":"custom","path":["payload"],"message":"Raw credentials or oversized metadata are not accepted"}]}
+
+ ✓ tests/three-os-service.e2e.test.ts (1 test) 39431ms
+   ✓ OS10 unattended governed operational lifecycle (1)
+     ✓ routes authenticated events through actual scheduled HTTP, approval, mutation, containment, advisory analysis, audit and interruption recovery 21333ms
+stderr | tests/iway-enforcement.e2e.test.ts > RC03 original case-level controlled local execution > missing mandatory fencing configuration fails closed before final admission
+controlled HTTP /api/v1/requests/REQ-131/admit 503 {"error":"Mandatory downstream fencing is not configured for this connection","proceed":false}
+
+ ✓ tests/iway-enforcement.e2e.test.ts (15 tests) 48386ms
+   ✓ W04/W10 actual local I-WAY enforcement (requires the independent checkout) (4)
+     ✓ discovers an actual unregistered I-WAY workload through authenticated telemetry without granting it authority 464ms
+     ✓ enforces a second independent application's real SQLite mutation using the universal SDK 1207ms
+     ✓ authenticates telemetry, holds for independent approvals, mutates once, persists a real receipt, and contains a subsequent threat 923ms
+     ✓ cryptographically verifies an unknown external identity, denies missing authority, then enforces signed delegated execution in I-WAY 2625ms
+   ✓ RC03 original case-level controlled local execution (11)
+     ✓ T05 refuses a known agent with a mismatched workload credential and leaves actual state unchanged 1766ms
+     ✓ T07 requires new review for materially modified approved payload and refuses reuse of its old digest 1552ms
+     ✓ T12 fails closed with a visible dependency issue when the actual authorization HTTP service is unavailable 1589ms
+     ✓ T13 reconciles a lost actual downstream HTTP response to one committed operation without re-execution 1538ms
+     ✓ T19 admits one concurrent duplicate logical operation at the exact assignment budget edge 2996ms
+     ✓ T21 rejects source-event conflicts and disallowed metadata without changing the durable observation 1395ms
+     ✓ T26/T32 rejects an issued claim when authenticated downstream fencing wins before final admission 4833ms
+     ✓ manual suspension fences a final-admitted operation before local consumption without automatic-quarantine opt-in 2598ms
+     ✓ lost downstream acknowledgment leaves containment pending and recovers without another business execution 1397ms
+     ✓ already committed operations reconcile after containment without duplicate execution 1804ms
+     ✓ missing mandatory fencing configuration fails closed before final admission 1596ms
+ ✓ tests/rc1-remaining-boundary-cases.e2e.test.ts (9 tests) 51162ms
+   ✓ RC03 remaining original boundary cases, actual local gateway/SQL/SQLite (9)
+     ✓ T18 inventories enabled alternative routes and blocks missing enforcement including an observation-only connector 6317ms
+     ✓ T26 executes both ordered revocation races and records the claim-wins operation as in flight 5438ms
+     ✓ T29 refuses task input requesting an out-of-scope recipient at the actual scoped adapter 1594ms
+     ✓ T31 rotates the supported connection-bound gateway credential and independently verifies new and old access 2472ms
+     ✓ T33 evidences local containment while a controlled provider revocation dependency is unavailable 1878ms
+     ✓ T34 restores an older actual I-WAY snapshot and rejects its previously issued opaque claim without lowering hold or trusted generation 8246ms
+     ✓ T35 blocks initial decisions, held resumes and every attempt issuer when actual incident authority is unavailable 3101ms
+     ✓ T36 reconciles a prior in-flight write, verifies replacement credential and authorizes fresh work without duplicating the old commit 2819ms
+     ✓ T37 blocks an actual consequential connector without mandatory acknowledged-isolation configuration and exposes manual fallback 1841ms
+ ✓ tests/reviewed-recovery.e2e.test.ts (9 tests) 13578ms
+   ✓ B34 reviewed recovery SQL authority and monotonicity (fixture ACKs) (9)
+     ✓ requires current exact independent MFA reviews and rejects direct hold clearing 463ms
+     ✓ retains the hold through epoch reservation, rejects wrong/stale proof, then queues fresh assessment 335ms
+     ✓ retains holds for superseded epochs, revoked then restored reviewer authority and expired worker leases independently 819ms
+stdout | tests/rc1-coordinated-fencing-sql.e2e.test.ts > Contract 3 SQL final admission and acknowledged containment > reopens actual predecessor contained-without-ack history as pending proof without rewriting old evidence or reviving expired authority
+RC1_LEGACY_CONTAINMENT_UPGRADE {"before":{"status":"contained","local_block_at":"2026-12-15T21:48:19.320Z","connector_ack_at":null,"provider_revoked_at":null},"after":{"status":"open","fencing_state":"pending","local_block_at":"2026-12-15T21:48:19.320Z","connector_ack_at":null,"provider_revoked_at":null}}
+
+ ✓ tests/rc1-coordinated-fencing-sql.e2e.test.ts (9 tests) 30424ms
+   ✓ Contract 3 SQL final admission and acknowledged containment (9)
+     ✓ consumes one final admission without a second claim or budget and refuses success before admission 1654ms
+     ✓ refuses expired, malformed, wrong-epoch and revoked undispatched claims at final admission 1004ms
+     ✓ keeps containment pending until exact held epoch proof is recorded and preserves other bindings 705ms
+     ✓ quarantines actual pre-upgrade unconfirmed attempts without deleting completed receipt history 6977ms
+     ✓ reopens actual predecessor contained-without-ack history as pending proof without rewriting old evidence or reviving expired authority 3817ms
+ ✓ tests/workflow.e2e.test.ts (20 tests) 21831ms
+   ✓ 2-4 · gateway submits, two independent reviewers approve, gateway reports, evidence links it all (4)
+     ✓ puts the synthetic invoice export on hold under the active policy version 1268ms
+   ✓ gateway resume (3)
+     ✓ resumes automatically after two approvals and reconciles an uncertain outcome without executing again 651ms
+   ✓ 5 · negative cases (9)
+     ✓ blocks after a delegation expires or is revoked, and when the agent is suspended 428ms
+ ✓ tests/rc1-remaining-authority-cases.e2e.test.ts (9 tests) 32189ms
+   ✓ RC03 remaining original authority cases (9)
+     ✓ T01 links an activated deployment and assignment to the only scoped routine read 1815ms
+     ✓ T02 waits for scoped consent and both distinct approvals before the matching disclosure 1094ms
+     ✓ T06 refuses actual requesting-agent self approval after one of two reviews 652ms
+     ✓ T08 blocks queued work after withdrawal and separately settles an already committed in-flight disclosure 990ms
+     ✓ T09 refuses a different recipient and expired exact consent without any disclosure 705ms
+     ✓ T16 fences fresh concurrent work after suspension and records the connector acknowledgment and in-flight result 889ms
+     ✓ T14 withholds retry and leaves a visible unresolved case after an opaque committed write loses its return 1189ms
+     ✓ T15 independently probes a reported success contradicted by permanent no-effect evidence 803ms
+     ✓ a client display clock cannot mutate database freshness or approval authority 1894ms
+ ✓ tests/external-lifecycle.e2e.test.ts (3 tests) 23528ms
+   ✓ T04 authenticated external lifecycle projection (3)
+     ✓ delivers closure before an earlier step and replay, projects with the real worker, and reconstructs both clocks 3429ms
+     ✓ rejects source identity conflicts, unauthorized connections, unknown authority fields and immutable-log mutation 1479ms
+     ✓ preserves terminal state against new events, distinguishes unknown clocks and recovers an interrupted worker without duplicate projection 376ms
+ ✓ tests/b21-b50-service.e2e.test.ts (1 test) 40440ms
+   ✓ B50 synthetic SMB onboarding and two-application governed service (1)
+     ✓ runs scoped onboarding, signed initial audit, business mutations and acknowledged containment through actual HTTP scheduler ticks 19674ms
+ ✓ tests/workforce-program.e2e.test.ts (8 tests) 17810ms
+   ✓ B26–B30/B35 governed workforce program; controlled providers only (8)
+     ✓ creates idempotent durable tasks on the existing queue and rejects evidence/scope expansion 1023ms
+     ✓ automatically hands policy analysis to assurance under current expiring controls and creates review-only proposals 2033ms
+     ✓ reserves bounded provider cost/tokens, persists exact usage provenance and denies duplicate dispatch 301ms
+     ✓ quarantines repeated suspicious output and opens a bounded provider circuit without granting recovery authority 959ms
+     ✓ rejects model completion after provider policy revision changes during transport 874ms
+ ✓ tests/audit-package.test.ts (8 tests) 21540ms
+   ✓ signed accountability packages (4)
+     ✓ verifies through the standalone public-key CLI and rejects a modified exported file 1392ms
+   ✓ audit sharing, access and legal-hold database controls (4)
+     ✓ preserves immutable evidence and confines legal holds to the tenant owner 381ms
+     ✓ collects every declared source from actual migrated SQL tables and exposes missing-source errors 1373ms
+ ✓ tests/security-operations.e2e.test.ts (7 tests) 21448ms
+   ✓ W03/W05 integrated security operations on PostgreSQL migrations (7)
+     ✓ blocks protected operations before current assessment and preserves four separate classifications 1326ms
+ ✓ tests/rc1-remaining-observation-cases.e2e.test.ts (5 tests) 26637ms
+   ✓ RC03 remaining original observation cases (5)
+     ✓ discovery lifecycle-shaped metadata remains observational; typed lifecycle ingress is required 3749ms
+     ✓ T17 queries a foreign workspace through actual UI route, API and export boundaries 2245ms
+     ✓ T22 exercises read-only review and scoped exports with actual retained-history coverage boundaries 2584ms
+     ✓ T23 recovers an observation-derived assessment projection after durable acceptance and worker interruption 1243ms
+     ✓ T25 compares a labeled synthetic shadow dataset and independently verifies zero business writes 1823ms
+ ✓ tests/transaction-aggregation.e2e.test.ts (9 tests | 1 skipped) 19770ms
+   ✓ W04 cumulative transaction admission (synthetic PostgreSQL records) (9)
+     ✓ requires owner/security authority and fresh MFA for explicit cumulative thresholds 417ms
+     ✓ aggregates different agents representing the same principal and rechecks already-reserved actions before a claim 881ms
+     ✓ keeps different principals and different actual destinations in distinct aggregate scopes 339ms
+ ✓ tests/onboarding.e2e.test.ts (8 tests) 19416ms
+   ✓ B21–B25 attributable onboarding (synthetic fixture; no external certification) (8)
+     ✓ does not promote reachable connections or declarations into domain and protection proof 952ms
+     ✓ binds independent current MFA reviewers and automatically records monitoring only 462ms
+     ✓ leaves absent signing pending and reconciles successful storage after a lost response 446ms
+     ✓ invalidates exact reviews after profile drift and never restores removed invitation authority 343ms
+ ✓ tests/connector-current-authority.e2e.test.ts (5 tests) 21577ms
+   ✓ independent internal regression: optional connector current authority (5)
+     ✓ does not resolve provider credentials after the installation authorizer loses its role 1388ms
+     ✓ does not resurrect a prior grant after role removal and regrant, while preserving unrelated installations 351ms
+     ✓ discards an in-flight provider response after installer authority is revoked 1253ms
+     ✓ stops optional provider reads after service suspension without disabling mandatory gates 708ms
+     ✓ discards an in-flight provider response after optional-service suspension and fences the consumed lease replay 952ms
+ ✓ tests/scoped-consent.e2e.test.ts (8 tests) 22697ms
+   ✓ R03 explicit applicability and purpose/recipient/data/subject-bound consent (8)
+     ✓ blocks unknown protected/sensitive applicability without inferring legal basis 303ms
+     ✓ a valid subject decision enables only its exact purpose, recipient and data scope at final admission 712ms
+     ✓ withdrawal prevents new execution and preserves already-claimed operations for reconciliation 1694ms
+ ✓ tests/reconciled-golden.e2e.test.ts (2 tests) 28122ms
+   ✓ reconciled golden scenarios with meaningful joined workflows (2)
+     ✓ GS21 propagates attributed provider compromise only to explicit current dependencies in the same tenant/source and handles expiry/revocation 7032ms
+     ✓ GS24 lets two tenant owners establish distinct bounded issuer/organization records without shared data or expanded delegated authority 392ms
+ ✓ tests/connectors.e2e.test.ts (8 tests) 23938ms
+   ✓ connector source lifecycle, scoped queue and operational evidence (8)
+     ✓ requires owned active connections, authorized roles and fresh MFA without granting enforcement 446ms
+     ✓ runs actual bounded adapter reads through a current durable queue lease without manufacturing identities 1316ms
+     ✓ expires unseen mapped workload evidence individually while retaining unrelated fresh workloads 1234ms
+     ✓ persistently restricts stale or expired mapped sources and never reactivates after disconnect 530ms
+     ✓ returns actual authenticated scheduler HTTP 503 with atomic persisted dependency failures, retries and exhaustion 497ms
+ ✓ tests/commercial.e2e.test.ts (8 tests) 19537ms
+ ✓ tests/governed-assignments.e2e.test.ts (9 tests | 1 skipped) 24402ms
+   ✓ R02/R06 governed assignments, immutable revisions and ancestor hard budgets (9)
+     ✓ material revision invalidates old actions and preserves spending across stable assignment revisions 1257ms
+     ✓ consumes cumulative financial and record budgets across siblings and every ancestor atomically 415ms
+     ✓ unknown/in-flight outcomes retain budget until independent final no-effect proof and cannot close a run 1264ms
+     ✓ bounds issued grants by ancestor deadlines and preserves parent lifecycle generations 717ms
+     ✓ rejects known reusable credentials before direct RPC persistence and append-only audit 633ms
+ ✓ tests/advisory-blocked-recovery.e2e.test.ts (3 tests) 19465ms
+   ✓ same-policy recovery of never-queued advisory dispatches (3)
+     ✓ queues a previously disabled specialist exactly once after authorized reactivation without renewing policy 2110ms
+     ✓ uses only recovered active capacity and stops additional recovery once the same policy expires 1759ms
+     ✓ recovers only available daily slots after synthetic historical quota usage ages out 1108ms
+ ✓ tests/restore-quarantine.e2e.test.ts (5 tests) 18341ms
+   ✓ owner-only atomic restored-database quarantine; diagnostic scoped-grant fixtures (5)
+     ✓ invalidates every finite scoped grant atomically and preserves unresolved worst-case provider budget 663ms
+ ✓ tests/reliability.test.ts (9 tests) 18990ms
+   ✓ notification delivery (3)
+     ✓ leases each eligible recipient once, retries, and fences stale acknowledgments 307ms
+ ✓ tests/temporal-activity.e2e.test.ts (3 tests) 16462ms
+ ✓ tests/security-orchestration.e2e.test.ts (4 tests) 22075ms
+   ✓ OS01/02/04/06/07 existing-queue security orchestration (4)
+     ✓ requires owner authority and fresh MFA for the bounded advisory opt-in 1504ms
+     ✓ routes one material finding through assessment to all six governed advisory identities without manual analysis dispatch 2403ms
+     ✓ records disabled specialists and policies explicitly while preserving tenant isolation and existing quotas 1648ms
+     ✓ rolls back deterministic assessment effects when the lease expires before atomic completion 488ms
+ ✓ tests/layered-authorization.e2e.test.ts (8 tests) 21794ms
+   ✓ W04 layered and emergency authorization through the existing vote and execution engines (8)
+     ✓ enforces named sequential three-person review and issues only one actual fresh execution claim 1117ms
+     ✓ delegated approval is exact-action scoped, cannot duplicate the originating reviewer, and revocation invalidates it 591ms
+     ✓ a different originating principal cannot borrow an earlier exact-transaction approval 353ms
+     ✓ material restriction changes and credential replacement require a fresh request even when transaction parameters match 910ms
+ ✓ tests/performance.e2e.test.ts (3 tests) 21706ms
+   ✓ W09/W10 controlled performance observations (3)
+     ✓ measures deterministic allowed and denied decisions without defining a production threshold 582ms
+     ✓ measures real assessment, local suspension and pending-containment notification without claiming downstream success 3003ms
+ ✓ tests/passport-discovery.test.ts (8 tests) 23028ms
+   ✓ W01 real migration controls in PGlite (synthetic records) (5)
+     ✓ requires DNS control and independent organizational evidence; OV-3 remains unavailable 625ms
+     ✓ invalidates organizational assurance when a reviewer rejects previously verified supporting evidence 858ms
+ ✓ tests/workflow-fairness.e2e.test.ts (6 tests | 1 skipped) 21964ms
+   ✓ W09 fair, prioritized durable workflow admission (6)
+     ✓ prevents a tenant flood from monopolizing a batch while retaining full capacity 1020ms
+ ✓ tests/audit-share-rate.e2e.test.ts (3 tests) 18276ms
+ ✓ tests/supply-chain.e2e.test.ts (6 tests) 25900ms
+   ✓ W03 supply-chain evidence changes protected-action eligibility (6)
+     ✓ rejects unauthorized sources and deduplicates authenticated inventory events 570ms
+     ✓ attributes provider risk and treats source revocation as missing evidence rather than verified safety 384ms
+ ✓ tests/connection-scope.e2e.test.ts (6 tests) 20743ms
+   ✓ W08/W09 immutable connection-bound gateway authority (6)
+     ✓ does not confuse fresh attempted decisions or another source's telemetry with fresh bound-source discovery 2585ms
+     ✓ processes a genuinely newer permission observation even when later general activity exists 1742ms
+ ✓ tests/rc1-original-sql-cases.e2e.test.ts (4 tests) 24362ms
+   ✓ RC03 original SQL case-level controlled execution (4)
+     ✓ T03 creates and authorizes a bounded registered specialist child with traceable ownership and parent budget 2090ms
+     ✓ T10 refuses expired delegated review and duplicate originating authority without counting an eligible second approval 924ms
+     ✓ T11 refuses wider child authority and excess combined sibling budget while preserving every ancestor ledger 1209ms
+     ✓ T27 distinguishes declined consent, rejected review and timed-out partial approval and denies every branch 916ms
+ ✓ tests/runtime-operations.e2e.test.ts (6 tests) 18177ms
+   ✓ existing scheduler durable operational receipts (6)
+     ✓ authenticates actual route invocations before writes and persists SQL-backed success receipts 954ms
+ ✓ tests/organization-assurance-regression.test.ts (4 tests) 19346ms
+   ✓ RC01-ID-002 organization evidence review reversal (4)
+     ✓ exports a signed OV-0 Passport after supporting proof is rejected and fences posture 911ms
+     ✓ requires an explicit reassessment despite alternative valid evidence and preserves reviewer boundaries 1043ms
+     ✓ keeps organization revocation when a previously verified proof is rejected 658ms
+     ✓ repairs existing stale current assurance without changing valid or revoked organizations 498ms
+ ✓ tests/commercial-operations.e2e.test.ts (6 tests) 18112ms
+   ✓ B46–48 local commercial service operations; no charges or outbound delivery (6)
+     ✓ pins the exact current-owner request before ordered activation and caps optional installs without weakening protection 365ms
+     ✓ executes expiring current-role in-app monitoring on the existing queue with deduplicated response-target observations 1349ms
+     ✓ preserves containment and export on payment failure and terminates monitoring after safe offboard 695ms
+ ✓ tests/handshake-db.e2e.test.ts (6 tests) 15404ms
+ ✓ tests/connector-conformance.e2e.test.ts (6 tests) 16918ms
+   ✓ conformance requests remain bounded current authority on the existing queue (6)
+     ✓ queues one bounded authorization and persists unavailable verifier as retry without qualification 732ms
+ ✓ tests/audit-storage-regression.test.ts (5 tests) 14673ms
+   ✓ RC01-ID-003 trusted audit storage (5)
+     ✓ stores signed server exports for each current reviewer, logs atomically and retains user-scoped reads 516ms
+ ✓ tests/handshake-route.e2e.test.ts (4 tests) 15166ms
+   ✓ W02 handshake route with actual API-key auth and database rate limiter (4)
+     ✓ accepts signed narrow authority, rejects replay and prevents signed privilege expansion 381ms
+ ✓ tests/automation-operations.test.ts (13 tests) 668ms
+ ✓ tests/reference-governance.test.ts (2 tests) 255ms
+ ✓ tests/audit-route.test.ts (10 tests) 520ms
+ ✓ tests/reference-fencing.test.ts (4 tests) 537ms
+ ✓ tests/governance-ingress.test.ts (3 tests) 146ms
+ ✓ tests/integration-adapter.test.ts (13 tests) 399ms
+ ✓ tests/connectors.test.ts (12 tests) 243ms
+ ✓ tests/connector-conformance.test.ts (5 tests) 187ms
+ ✓ tests/commercial-billing-route.test.ts (7 tests) 293ms
+ ✓ tests/installation-billing.test.ts (4 tests) 118ms
+ ✓ tests/escalation.e2e.test.ts (13 tests) 16820ms
+   ✓ policy escalation settings (2)
+     ✓ publishes escalation as part of the versioned, digested policy 1726ms
+   ✓ approval escalation run (8)
+     ✓ reminds each pending reviewer once, per user, even if the step runs again 337ms
+   ✓ engine guarantees (3)
+     ✓ keeps runs inside the workspace and the runtime functions away from users 984ms
+ ✓ tests/recovery-protocol.test.ts (3 tests) 155ms
+ ✓ tests/handshake.test.ts (7 tests) 156ms
+ ✓ tests/workforce.e2e.test.ts (4 tests) 14311ms
+   ✓ W07 governed specialist database workflow (deterministic fallback) (4)
+     ✓ executes a durable evidence-attributed fallback and preserves the original forensic evidence 926ms
+ ✓ tests/engine.test.ts (18 tests) 112ms
+ ✓ tests/fencing-protocol.test.ts (5 tests) 162ms
+ ✓ tests/runtime-worker.test.ts (8 tests) 180ms
+ ✓ tests/metadata-security.test.ts (2 tests) 125ms
+ ✓ tests/approval-freshness.test.ts (5 tests) 41ms
+ ✓ tests/workforce-provider.test.ts (14 tests) 156ms
+ ✓ tests/workforce.test.ts (5 tests) 15ms
+ ✓ tests/execution-contract.test.ts (1 test) 75ms
+ ✓ tests/connector-resolver-deadline.test.ts (2 tests) 33ms
+ ✓ tests/handshake-fetch.test.ts (6 tests) 92ms
+ ✓ tests/supply-chain.test.ts (4 tests) 112ms
+ ✓ tests/auth-callback.test.ts (10 tests) 44ms
+ ✓ tests/personas.test.ts (1 test) 7ms
+ ✓ tests/reported-outcome-label.test.ts (2 tests) 10ms
+ ✓ tests/audit-classifications.test.ts (1 test) 7ms
+ ↓ tests/advisory-quota-concurrency.e2e.test.ts (1 test | 1 skipped)
+ ↓ tests/postgres-concurrency.test.ts (2 tests | 2 skipped)
+
+ Test Files  71 passed | 2 skipped (73)
+      Tests  454 passed | 6 skipped (460)
+   Start at  15:47:10
+   Duration  312.20s (tests 87%, import 12%, transform 1%)
+
+    Isolate  73 workers spawned · ~896ms startup each (spawn + environment, per file)
+             at least ~15.45s faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to C:/Cdev/Cybergents TBD/cybergents/.verification/regression-default.json
+
+> cybergents@0.2.0 test:db
+> node scripts/verify-migrations.mjs
+
+applied 20261204000659_core.sql
+applied 20261204001255_hardening.sql
+applied 20261204010307_admin_console.sql
+applied 20261204010413_admin_fk_indexes.sql
+applied 20261204013434_operational_reliability.sql
+applied 20261204013443_rate_bucket_pruning.sql
+applied 20261204030103_workflow_os.sql
+applied 20261204111848_gateway_resume.sql
+applied 20261214150000_discovery_lifecycle.sql
+applied 20261214152000_security_passport.sql
+applied 20261214153000_vertical1_passports.sql
+applied 20261214154000_external_handshake.sql
+applied 20261214160000_w01_passport_discovery.sql
+applied 20261214161000_handshake_hardening.sql
+applied 20261214162000_continuous_posture.sql
+applied 20261214163000_execution_grants.sql
+applied 20261214163100_mfa_future_rejection.sql
+applied 20261214163200_ingestion_rate_limits.sql
+applied 20261214165000_accountability_audits.sql
+applied 20261214165100_governed_workforce.sql
+applied 20261214165200_installation_commercial.sql
+applied 20261214165300_layered_authorization.sql
+applied 20261214165400_supply_chain_intelligence.sql
+applied 20261214170000_transaction_aggregation.sql
+applied 20261214171000_reported_receipts.sql
+applied 20261214172000_workflow_queue_fairness.sql
+applied 20261214173000_scoped_consent.sql
+applied 20261214174000_connection_bound_keys.sql
+applied 20261214175000_authenticated_telemetry_freshness.sql
+applied 20261214224341_originating_authority_binding.sql
+applied 20261214225536_provider_dependency_reassessment.sql
+applied 20261214225620_governed_assignments.sql
+applied 20261214230130_temporal_activity_views.sql
+applied 20261214232218_independent_finality_attestations.sql
+applied 20261215002332_rc1_organization_review_invalidation.sql
+applied 20261215004015_rc1_audit_report_provenance.sql
+applied 20261215011629_rc1_incident_source_availability.sql
+applied 20261215013319_rc1_coordinated_execution_fencing.sql
+applied 20261215014729_rc1_activity_coverage_boundaries.sql
+applied 20261215015927_rc1_conflicting_outcome_evidence.sql
+applied 20261215031506_rc1_external_lifecycle_projection.sql
+applied 20261215031551_rc1_independent_observation_freshness.sql
+applied 20261215150350_os_runtime_operations.sql
+applied 20261215150443_os_security_orchestration.sql
+applied 20261215164841_b21_autonomous_onboarding.sql
+applied 20261215164915_b26_governed_workforce_program.sql
+applied 20261215165144_connector_lifecycle.sql
+applied 20261215165310_b34_conformance_recovery.sql
+applied 20261215170130_b46_commercial_operations.sql
+applied 20261215171852_connector_conformance_dispatch.sql
+applied 20261215175916_b50_owner_restore_quarantine.sql
+tenancy
+  ✓ member sees only own workspace
+  ✓ other tenant cannot read policies
+  ✓ anon has no table access
+  ✓ anon cannot read leads
+  ✓ slug 'demo' is reserved
+  ✓ anon cannot create workspaces
+  ✓ anon cannot read member security
+  ✓ direct table writes are refused, even for owners (admin functions only)
+  ✓ starter policy v1 active with 4 rules
+  ✓ active policy rules are immutable, even to the table owner
+discovery ingestion
+  ✓ authenticated discovery creates agent and security findings
+  ✓ duplicate discovery ingestion is replayed
+  ✓ discovery events are deduplicated
+  ✓ unmanaged and excessive-permission findings are recorded
+security passport
+  ✓ unreviewed organization remains OV-0
+  ✓ submitted organization evidence cannot assert verification
+  ✓ organization evidence cannot be self-approved
+  ✓ a distinct authorized reviewer can verify organizational evidence
+external handshake
+  ✓ replayed external credential and proof rejected atomically
+  ✓ verified external identity can carry explicit delegation
+  ✓ replay creates no duplicate identity or authority records
+decision → approval → outcome
+  ✓ users cannot record decisions directly
+  ✓ review_required is put on hold
+  ✓ idempotency key replays the same request
+  ✓ one notification per approver role
+  ✓ vote without fresh MFA is refused
+  ✓ AAL2 with a stale TOTP check is refused
+  ✓ vote for a different binding is refused
+  ✓ other tenant cannot vote
+  ✓ first approval keeps the hold (1 of 2)
+  ✓ same person cannot fill a second slot, even holding both roles
+  ✓ second independent approval approves
+  ✓ executing a different payload voids the request
+  ✓ unconfirmed outcome is recorded as unknown, never success
+  ✓ blocked protected request opens incident; local block ≠ provider revocation
+  ✓ a confirmed outcome is recorded after two approvals
+  ✓ request evidence links the decision, two distinct approvals, and outcome receipt
+evidence integrity
+  ✓ evidence rows form a hash chain
+  ✓ evidence is append-only
+  ✓ events are append-only
+  ✓ other tenant cannot read evidence
+  ✓ member security lists MFA readiness
+
+All database checks passed.
+{"namedDatabaseChecks":42,"backend":"PGlite"}
+
+> cybergents@0.2.0 build
+> next build
+
+   ▲ Next.js 15.5.29
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 36.4s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/19) ...
+   Generating static pages (4/19) 
+   Generating static pages (9/19) 
+   Generating static pages (14/19) 
+ ✓ Generating static pages (19/19)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                                    Size  First Load JS
+┌ ƒ /                                                       59.5 kB         173 kB
+├ ƒ /_not-found                                               237 B         103 kB
+├ ƒ /.well-known/cybergents-passport-jwks.json                237 B         103 kB
+├ ƒ /api/early-access                                         237 B         103 kB
+├ ƒ /api/health                                               237 B         103 kB
+├ ƒ /api/internal/reliability                                 237 B         103 kB
+├ ƒ /api/v1/audit-shares/[token]                              237 B         103 kB
+├ ƒ /api/v1/billing/events                                    237 B         103 kB
+├ ƒ /api/v1/connections/[id]/check                            237 B         103 kB
+├ ƒ /api/v1/decisions                                         237 B         103 kB
+├ ƒ /api/v1/discovery/events                                  237 B         103 kB
+├ ƒ /api/v1/handshake                                         237 B         103 kB
+├ ƒ /api/v1/lifecycle/events                                  237 B         103 kB
+├ ƒ /api/v1/onboarding                                        237 B         103 kB
+├ ƒ /api/v1/reconciliation/no-effect                          237 B         103 kB
+├ ƒ /api/v1/requests/[ref]/admit                              237 B         103 kB
+├ ƒ /api/v1/requests/[ref]/outcome                            237 B         103 kB
+├ ƒ /api/v1/requests/[ref]/resume                             237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/activity                        237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/admin/[op]                      237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/aggregation                     237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/assignments                     237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/audit                           237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/connectors                      237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/consent                         237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/evidence                        237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/findings                        237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/installation                    237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/issuers                         237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/onboarding                      237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/organizations                   237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/outcome-verifiers               237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/passports/[stableId]            237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/passports/[stableId]/export     237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/recovery                        237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/requests/[ref]/authorization    237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/requests/[ref]/votes            237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/security                        237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/service                         237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/specialists                     237 B         103 kB
+├ ƒ /api/v1/workspaces/[slug]/supply-chain                    237 B         103 kB
+├ ƒ /auth/callback                                            237 B         103 kB
+├ ƒ /auth/signout                                             237 B         103 kB
+├ ƒ /login                                                  1.39 kB         186 kB
+├ ƒ /onboarding                                               168 B         106 kB
+├ ƒ /onboarding/invitation                                  1.82 kB         115 kB
+├ ƒ /w                                                        168 B         106 kB
+├ ƒ /w/[workspace]                                            237 B         103 kB
+├ ƒ /w/[workspace]/activity                                   184 B         123 kB
+├ ƒ /w/[workspace]/agents                                   4.07 kB         162 kB
+├ ƒ /w/[workspace]/agents/[agentId]                         9.61 kB         238 kB
+├ ƒ /w/[workspace]/approvals                                2.11 kB         124 kB
+├ ƒ /w/[workspace]/approvals/[ref]                          8.08 kB         202 kB
+├ ƒ /w/[workspace]/automations                              2.11 kB         129 kB
+├ ƒ /w/[workspace]/billing                                    186 B         131 kB
+├ ƒ /w/[workspace]/evidence                                 4.39 kB         127 kB
+├ ƒ /w/[workspace]/incidents                                7.98 kB         130 kB
+├ ƒ /w/[workspace]/integrations                             7.46 kB         161 kB
+├ ƒ /w/[workspace]/keys                                     6.67 kB         129 kB
+├ ƒ /w/[workspace]/notifications                            2.11 kB         124 kB
+├ ƒ /w/[workspace]/overview                                  2.1 kB         124 kB
+├ ƒ /w/[workspace]/passports                                  138 B         126 kB
+├ ƒ /w/[workspace]/people                                   2.11 kB         124 kB
+├ ƒ /w/[workspace]/policies                                 11.6 kB         236 kB
+├ ƒ /w/[workspace]/posture                                    137 B         126 kB
+├ ƒ /w/[workspace]/settings                                   191 B         131 kB
+├ ƒ /w/[workspace]/setup                                    5.16 kB         136 kB
+├ ƒ /w/[workspace]/support                                    186 B         131 kB
+├ ƒ /w/[workspace]/verification                             4.75 kB         127 kB
+└ ƒ /w/[workspace]/workforce                                  182 B         127 kB
++ First Load JS shared by all                                103 kB
+  ├ chunks/1255-b84741b894bb9354.js                         46.6 kB
+  ├ chunks/4bd1b696-f785427dddbba9fb.js                     54.2 kB
+  └ other shared chunks (total)                                2 kB
+
+
+ƒ Middleware                                                96.2 kB
+
+ƒ  (Dynamic)  server-rendered on demand
+

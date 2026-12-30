@@ -1,0 +1,71 @@
+{
+  "measuredAt": "2026-12-15T16:02:27.604Z",
+  "environment": "isolated loopback PostgreSQL 18; synthetic data only",
+  "sourceDatabase": "cg_test_665544dd79f64367a2f5a53086e9027b",
+  "restoredDatabase": "cg_restore_0686e8933fc74275bab7d34ea2f2c67f",
+  "backup": {
+    "format": "pg_dump custom, exported repeatable-read snapshot",
+    "bytes": 992142,
+    "durationMs": 988.8635000000004,
+    "snapshotObservedAt": "2026-12-15T16:02:22.136Z",
+    "archiveSha256": "2f4fc36e5ed86ab6195858a64279f9ec644d4fe41c575ec5a06710c338c08521"
+  },
+  "recovery": {
+    "measuredRecoveryToFencedReviewMs": 2969.547600000001,
+    "evidenceRowsRecovered": 50,
+    "hashChainAndRecomputedHashes": "passed",
+    "crossTenantRead": "denied",
+    "crossTenantEvidenceAccessLog": "denied",
+    "immutableEvidence": "passed",
+    "restoredAuthority": "fenced",
+    "assignmentStatus": "suspended",
+    "assignmentRunStatus": "reconciling",
+    "deploymentStatus": "revoked",
+    "assignmentAuthorizationGeneration": "3",
+    "oldCanonicalAssignmentIntentDeniedIndependentlyOfAgentHold": true,
+    "oldGatewayKeyDenied": true,
+    "originalArchivePreserved": true
+  },
+  "recoveryPoint": {
+    "probeCommitObservedAt": "2026-12-15T16:02:23.152Z",
+    "probeAbsentAfterRestore": true,
+    "observedSnapshotToProbeGapMs": 1016,
+    "explanation": "Measured loss window for one deliberately post-snapshot commit. This is not a production RPO objective or a maximum loss guarantee."
+  },
+  "restoredFencing": {
+    "hold": true,
+    "archivedEpochAdvancedTo": "2",
+    "currentExternalEpoch": "not inferred from archive",
+    "automaticUnhold": false
+  },
+  "operationalReceipts": {
+    "scope": "Actual service RPC tick, current lease attribution and SQL assessment before backup; synthetic Auth schema, no HTTP scheduler/provider/human acceptance claim",
+    "tickId": "4f899efa-b5e0-40a1-96d8-555e0c91566a",
+    "workerId": "45fb771f-529c-44cf-bc14-bb677433946f",
+    "tickStatus": "succeeded",
+    "tickRowsRecovered": 1,
+    "claimRowsRecovered": 1,
+    "tickSha256Before": "0565c393f334f9a9114883989db5fcda3b272b33774cb712658a0003787abbe9",
+    "tickSha256After": "0565c393f334f9a9114883989db5fcda3b272b33774cb712658a0003787abbe9",
+    "claimsSha256Before": "83e619d3d9c904eabac824695e14aa8fb386ad77ebea88abbbe389da09c72516",
+    "claimsSha256After": "83e619d3d9c904eabac824695e14aa8fb386ad77ebea88abbbe389da09c72516",
+    "storedLeaseSha256": "f13332feaeea47183478e996f17fbab466c19763ae22bb8a7568f1580c0d9794",
+    "rawLeaseExcludedFromReceipt": true,
+    "privateAuthenticatedReads": "denied",
+    "privateServiceRoleDirectReads": "denied",
+    "immutableTickAndClaimReceipts": "passed",
+    "archivedWorkflowLeaseReplay": "fenced",
+    "archivedTickCannotAttributeNewClaims": true,
+    "receiptIdentifiersDoNotRestoreScopedAuthority": true,
+    "originalSyntheticEvidenceRowsPreserved": 50,
+    "additionalEngineEvidenceRows": 0
+  },
+  "limitations": [
+    "Single local run and tiny synthetic database; network, geographic failover and hosted key restoration not exercised.",
+    "External business systems and in-flight mutations require independent reconciliation and current authenticated downstream hold readback before activation.",
+    "Restoration stays fenced; owner review and fresh identities, credentials, delegation, posture and connector verification are required.",
+    "Restored operational receipts are immutable history, not current scheduler readiness, a worker credential or protected execution authority.",
+    "The workflow lease was consumed before backup; the rehearsal does not claim that every kind of unconsumed restored workflow lease is globally invalidated.",
+    "No production service objectives are established by this rehearsal."
+  ]
+}

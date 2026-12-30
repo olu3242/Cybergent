@@ -1,0 +1,142 @@
+{
+  "format": "cybergents-t28-read-only-preflight",
+  "version": 1,
+  "recordedAt": "2026-12-16T03:45:36.995Z",
+  "status": "BLOCKED",
+  "t28": "NOT RUN",
+  "executionBoundary": {
+    "readOnly": true,
+    "servicesStarted": false,
+    "infrastructureCreated": false,
+    "secretFilesRead": false,
+    "authAttempted": false,
+    "mfaAttempted": false,
+    "hostedAccessed": false
+  },
+  "source": {
+    "expectedCybergentsImplementation": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+    "observedCybergentsHead": "23a27e9901580d629ee40ab1354feaee58429a4a",
+    "expectedImplementationIsAncestor": true,
+    "headIsFrozenImplementation": false,
+    "expectedIwayImplementation": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+    "observedIwayHead": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+    "manifestRawSha256": "533b975ab0672bb393d1631893f655d5b39ba54e0a38d11df9d90a71d7f32fc0",
+    "reviewedSourceEntries": 401,
+    "matchingFrozenSourceEntries": 401,
+    "matchingReviewedEntriesIncludingExplicitPackaging": 401,
+    "explicitNonRuntimePackagingOverrides": [],
+    "migrationEntries": 54,
+    "matchingMigrationEntries": 54,
+    "sdkCheck": "PASS",
+    "sdkVersion": "0.4.0",
+    "wireVersion": 3,
+    "limitation": "Digest match covers enumerated manifest sources; a metadata descendant is not relabeled as the frozen implementation or automatically covered by prior CI."
+  },
+  "runtime": {
+    "node": "v24.16.0",
+    "platform": "win32"
+  },
+  "environment": [
+    {
+      "name": "NEXT_PUBLIC_SITE_URL",
+      "presentInCurrentProcess": false,
+      "valuesPrinted": false
+    },
+    {
+      "name": "NEXT_PUBLIC_SUPABASE_URL",
+      "presentInCurrentProcess": false,
+      "valuesPrinted": false
+    },
+    {
+      "name": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      "presentInCurrentProcess": false,
+      "valuesPrinted": false
+    },
+    {
+      "name": "SUPABASE_SERVICE_ROLE_KEY",
+      "presentInCurrentProcess": false,
+      "valuesPrinted": false
+    },
+    {
+      "name": "CG_HASH_PEPPER",
+      "presentInCurrentProcess": false,
+      "valuesPrinted": false
+    },
+    {
+      "name": "CG_PASSPORT_SIGNING_KEYS",
+      "presentInCurrentProcess": false,
+      "valuesPrinted": false
+    },
+    {
+      "name": "CG_RELIABILITY_SECRET",
+      "presentInCurrentProcess": false,
+      "valuesPrinted": false
+    },
+    {
+      "name": "CG_FENCING_CONNECTORS",
+      "presentInCurrentProcess": false,
+      "valuesPrinted": false
+    }
+  ],
+  "localAuth": {
+    "configurationPresent": false,
+    "conventionalLoopbackProbes": [
+      {
+        "host": "127.0.0.1",
+        "port": 3000,
+        "listening": false,
+        "meaning": "No listener observed"
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 4180,
+        "listening": false,
+        "meaning": "No listener observed"
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 54321,
+        "listening": false,
+        "meaning": "No listener observed"
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 54322,
+        "listening": false,
+        "meaning": "No listener observed"
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 54323,
+        "listening": false,
+        "meaning": "No listener observed"
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 54324,
+        "listening": false,
+        "meaning": "No listener observed"
+      },
+      {
+        "host": "127.0.0.1",
+        "port": 55439,
+        "listening": false,
+        "meaning": "No listener observed"
+      }
+    ],
+    "availability": "NO_APPROVED_LOCAL_PROVIDER_DEMONSTRATED",
+    "actualLocalProviderVerification": "NOT RUN",
+    "hostedProviderVerification": "BLOCKED",
+    "actualHumanUat": "NOT RUN"
+  },
+  "ownerActions": [
+    "Select and authorize an already available isolated local Auth/PostgREST/TOTP/mail environment; provide its reviewed origins, directory and private access channel.",
+    "Appoint actual business owner, operator and distinct approvers; independently enroll authenticators and execute the signed runbooks.",
+    "Complete the 15-item Auth/MFA assurance matrix and retain attributable real-provider/human evidence before T28 acceptance."
+  ],
+  "limitations": [
+    "TCP listeners and source hashes do not verify service identity, actual login, MFA, tenant isolation, business mutation or human acceptance.",
+    "No .env file is loaded. Current-process variable presence does not prove usable or correctly scoped credentials.",
+    "This tool never clears an acceptance or release gate."
+  ]
+}

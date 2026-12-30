@@ -6,10 +6,12 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { createSampleRepo } from "./sample";
 import { createSupabaseRepo } from "./supabase-repo";
 import type { WorkspaceRepo } from "./repo";
+import { deploymentMode } from "@/lib/hosting/deployment-mode";
 
 /** Resolve the repo for a workspace slug. "demo" is always sample data; anything else is live and RLS-scoped. */
 export const getRepo = cache(async (slug: string): Promise<WorkspaceRepo> => {
   if (slug === DEMO_SLUG) return createSampleRepo();
+  if (deploymentMode().restricted) redirect(`/login?state=preview-backend-disabled&next=/w/${encodeURIComponent(slug)}`);
   const db = await supabaseServer();
   if (!db) notFound();
   const { data: { user } } = await db.auth.getUser();

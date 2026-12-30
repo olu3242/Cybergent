@@ -1,0 +1,55 @@
+
+ RUN  v5.1.2 C:/Cdev/Cybergents TBD/cybergents/.verification/final-handoff/clean-cybergents-lf
+
+stderr | tests/iway-enforcement.e2e.test.ts > W04/W10 actual local I-WAY enforcement (requires the independent checkout) > authenticates telemetry, holds for independent approvals, mutates once, persists a real receipt, and contains a subsequent threat
+controlled HTTP /api/v1/requests/REQ-103/outcome 503 {"error":"controlled delivery outage"}
+
+stderr | tests/iway-enforcement.e2e.test.ts > RC03 original case-level controlled local execution > T12 fails closed with a visible dependency issue when the actual authorization HTTP service is unavailable
+controlled HTTP /api/v1/decisions 503 {"error":"controlled authorization dependency unavailable"}
+
+stderr | tests/iway-enforcement.e2e.test.ts > RC03 original case-level controlled local execution > T21 rejects source-event conflicts and disallowed metadata without changing the durable observation
+controlled HTTP /api/v1/discovery/events 409 {"error":"discovery idempotency key reused with different content","code":"CONFLICT"}
+
+stderr | tests/iway-enforcement.e2e.test.ts > RC03 original case-level controlled local execution > T21 rejects source-event conflicts and disallowed metadata without changing the durable observation
+controlled HTTP /api/v1/discovery/events 422 {"error":"Invalid discovery event","issues":[{"code":"custom","path":["payload"],"message":"Raw credentials or oversized metadata are not accepted"}]}
+
+stdout | tests/rc1-coordinated-fencing-sql.e2e.test.ts > Contract 3 SQL final admission and acknowledged containment > reopens actual predecessor contained-without-ack history as pending proof without rewriting old evidence or reviving expired authority
+RC1_LEGACY_CONTAINMENT_UPGRADE {"before":{"status":"contained","local_block_at":"2026-12-15T04:38:10.097Z","connector_ack_at":null,"provider_revoked_at":null},"after":{"status":"open","fencing_state":"pending","local_block_at":"2026-12-15T04:38:10.097Z","connector_ack_at":null,"provider_revoked_at":null}}
+
+ ✓ tests/rc1-coordinated-fencing-sql.e2e.test.ts (9 tests) 11410ms
+   ✓ Contract 3 SQL final admission and acknowledged containment (9)
+     ✓ consumes one final admission without a second claim or budget and refuses success before admission 970ms
+     ✓ refuses expired, malformed, wrong-epoch and revoked undispatched claims at final admission 1082ms
+     ✓ keeps containment pending until exact held epoch proof is recorded and preserves other bindings 1129ms
+     ✓ holds dispatch when the durable fence authority is unavailable while preserving existing unknown reconciliation 568ms
+     ✓ refuses rebinding across any unresolved attempt even after expiry and advances epochs only for safe binding changes 824ms
+     ✓ quarantines actual pre-upgrade unconfirmed attempts without deleting completed receipt history 1680ms
+     ✓ queues trusted manual suspension fencing after final admission without automatic response opt-in or false contained success 595ms
+     ✓ reopens actual predecessor contained-without-ack history as pending proof without rewriting old evidence or reviving expired authority 1955ms
+ ✓ tests/fencing-protocol.test.ts (5 tests) 48ms
+stderr | tests/iway-enforcement.e2e.test.ts > RC03 original case-level controlled local execution > missing mandatory fencing configuration fails closed before final admission
+controlled HTTP /api/v1/requests/REQ-131/admit 503 {"error":"Mandatory downstream fencing is not configured for this connection","proceed":false}
+
+ ✓ tests/iway-enforcement.e2e.test.ts (15 tests) 13596ms
+   ✓ W04/W10 actual local I-WAY enforcement (requires the independent checkout) (4)
+     ✓ authenticates telemetry, holds for independent approvals, mutates once, persists a real receipt, and contains a subsequent threat 351ms
+     ✓ cryptographically verifies an unknown external identity, denies missing authority, then enforces signed delegated execution in I-WAY 620ms
+   ✓ RC03 original case-level controlled local execution (11)
+     ✓ T05 refuses a known agent with a mismatched workload credential and leaves actual state unchanged 523ms
+     ✓ T07 requires new review for materially modified approved payload and refuses reuse of its old digest 572ms
+     ✓ T12 fails closed with a visible dependency issue when the actual authorization HTTP service is unavailable 527ms
+     ✓ T13 reconciles a lost actual downstream HTTP response to one committed operation without re-execution 626ms
+     ✓ T19 admits one concurrent duplicate logical operation at the exact assignment budget edge 737ms
+     ✓ T21 rejects source-event conflicts and disallowed metadata without changing the durable observation 635ms
+     ✓ T26/T32 rejects an issued claim when authenticated downstream fencing wins before final admission 1321ms
+     ✓ manual suspension fences a final-admitted operation before local consumption without automatic-quarantine opt-in 593ms
+     ✓ lost downstream acknowledgment leaves containment pending and recovers without another business execution 703ms
+     ✓ already committed operations reconcile after containment without duplicate execution 818ms
+     ✓ missing mandatory fencing configuration fails closed before final admission 759ms
+
+ Test Files  3 passed (3)
+      Tests  29 passed (29)
+   Start at  22:37:58
+   Duration  15.35s (tests 94%, import 5%, transform 2%)
+
+JSON report written to C:/Cdev/Cybergents TBD/cybergents/.verification/final-handoff/clean-fencing-postgresql.json

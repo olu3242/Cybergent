@@ -1,0 +1,180 @@
+{
+  "sourceHead": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+  "pinnedIway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "runId": 49655402676,
+  "url": "https://github.com/olu3242/Cybergent/actions/runs/49655402676",
+  "conclusion": "success",
+  "job": {
+    "id": 152939259749,
+    "name": "verify",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 49655402676,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Initialize containers",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Fetch pinned I-WAY integration",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Run npm ci",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Run npm run verify",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Run npm ci",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Run node -e \"require('node:fs').accessSync('../iway-integration/server/operations-cybergents.mjs')\"",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Run npm run lint",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Run npm run verify",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Run npm run test:pg",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Run npm run verify:report",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Post Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 26
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 27
+      },
+      {
+        "name": "Stop containers",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 28
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 29
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 16933298842,
+      "name": "local-verification-results",
+      "size_in_bytes": 59699,
+      "url": "https://api.github.com/repos/olu3242/Cybergent/actions/artifacts/16933298842",
+      "archive_download_url": "https://api.github.com/repos/olu3242/Cybergent/actions/artifacts/16933298842/zip",
+      "expired": false,
+      "created_at": "2026-12-15T21:52:04Z",
+      "expires_at": "2027-03-15T21:46:40Z",
+      "updated_at": "2026-12-15T21:52:04Z",
+      "digest": "sha256:c71d83f26558738132b9fd1da049b6860c35aaf97a0591b1f92a080f6113a84c",
+      "workflow_run": {
+        "id": 49655402676,
+        "repository_id": 1482695928,
+        "head_repository_id": 1482695928,
+        "head_branch": "b01-consolidated",
+        "head_sha": "ce0514cd685142fd5b4d085c3f8f6109bf07db25"
+      }
+    }
+  ],
+  "default": {
+    "total": 460,
+    "passed": 454,
+    "failed": 0,
+    "skipped": 6
+  },
+  "postgresql": {
+    "total": 460,
+    "passed": 460,
+    "failed": 0,
+    "skipped": 0
+  },
+  "migrations": 51,
+  "namedDatabaseChecks": 42,
+  "executionCheckout": {
+    "commit": "c31a14f8f2d7598f78538e180c9dd9ab195cda1b",
+    "kind": "pull_request_merge",
+    "tree": "f272f6e9156ecf00ac50c593f679643edd980b7a",
+    "sourceTree": "f272f6e9156ecf00ac50c593f679643edd980b7a",
+    "treeEquivalent": true,
+    "parents": [
+      "a6ca14f7730633bbfa665bd15ae6e5d19c6eea2c",
+      "ce0514cd685142fd5b4d085c3f8f6109bf07db25"
+    ]
+  },
+  "rawMetadata": "ce0514c-ci-response.json",
+  "rawJobLog": "ce0514c-ci-job.log",
+  "assurance": "GitHub service metadata and decoded job transcript; merge commit fetched locally and full Git trees compared, no external independent certification or artifact ZIP download",
+  "iway": {
+    "total": 807,
+    "passed": 807,
+    "failed": 0,
+    "skipped": 0
+  }
+}

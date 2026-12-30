@@ -1,0 +1,52 @@
+{
+  "name": "onboarding-unavailable",
+  "path": "/onboarding",
+  "status": 200,
+  "text": "protected preview",
+  "observedStatus": 200,
+  "fonts": [
+    {
+      "family": "Instrument Sans Variable",
+      "loaded": true
+    },
+    {
+      "family": "Bricolage Grotesque Variable",
+      "loaded": true
+    }
+  ],
+  "hydrationInteraction": null,
+  "observations": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "reveals": {
+        "observed": 0,
+        "settled": 0
+      },
+      "horizontalOverflow": false,
+      "axeViolations": 0,
+      "axePasses": 17,
+      "axeIncomplete": 1,
+      "screenshot": "onboarding-unavailable.png",
+      "sha256": "8c4db5683fc430f86c193fe042fe3e05dd0cdad94ee5fda69f357463cbbebae5"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "reveals": {
+        "observed": 0,
+        "settled": 0
+      },
+      "horizontalOverflow": false,
+      "axeViolations": 0,
+      "axePasses": 17,
+      "axeIncomplete": 1,
+      "screenshot": "onboarding-unavailable-mobile.png",
+      "sha256": "fe61d07fc793c432cd7832a8393efe148e0a90fab6dfbb94e21bb4f4dc0d6e3b"
+    }
+  ]
+}

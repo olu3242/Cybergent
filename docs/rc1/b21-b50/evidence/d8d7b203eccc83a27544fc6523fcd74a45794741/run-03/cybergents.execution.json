@@ -1,0 +1,11 @@
+{
+  "command": "npm audit --json (read-only; no fix)",
+  "cybergentsSha": "d8d7b203eccc83a27544fc6523fcd74a45794741",
+  "iwaySha": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "startedAt": "2026-12-15T22:47:49.3562004Z",
+  "finishedAt": "2026-12-15T22:47:57.8608086Z",
+  "exitCode": 0,
+  "packageLockSha256": "4f19f08118ab6d6c5ae20abedecfd66f550ea5fdc4d4b883df8a12a0210b34d7",
+  "stdout": ".verification/b21-b50/dependency-audit-current.json",
+  "stderr": ".verification/b21-b50/dependency-audit-current.stderr.log"
+}

@@ -1,0 +1,45 @@
+{
+  "recordedAt": "2026-12-15T04:38:47.720261Z",
+  "startingEvidenceCommit": "fd001fe9cac22b224a62b9926d4100ec64019c08",
+  "priorCandidate": "e30e6114a66a3c6f88adffa13e4e43a504911042",
+  "candidate": "e5e46ecbd239a9e6c14eda6f25802e31aca24a4f",
+  "iway": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "checkout": "Fresh local clone --no-hardlinks --no-checkout; pinned detach with explicit core.autocrlf=true; no shared node_modules; npm ci in both exact repositories",
+  "before": {
+    "sqlFilesWithCRLF": 42,
+    "migrationBootstrap": "FAIL admission freshness extension marker missing",
+    "passedProtocolTests": 5,
+    "databaseTestsSkippedAfterSuiteSetupFailure": 24,
+    "failedSuites": 2,
+    "evidence": "clean-fencing-before-lf.json"
+  },
+  "after": {
+    "sqlFiles": 42,
+    "sqlFilesWithCRLF": 0,
+    "sqlBlobsChanged": 0,
+    "sdk": "0.3.0 source/vendor PASS; wire3 preserved",
+    "pglite": {
+      "success": true,
+      "numPassedTests": 29,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    },
+    "postgresql": {
+      "success": true,
+      "numPassedTests": 29,
+      "numFailedTests": 0,
+      "numPendingTests": 0
+    },
+    "namedDatabaseChecksPerBackend": 42,
+    "migrationCountPerBackend": 42
+  },
+  "tests": [
+    "tests/fencing-protocol.test.ts",
+    "tests/rc1-coordinated-fencing-sql.e2e.test.ts",
+    "tests/iway-enforcement.e2e.test.ts"
+  ],
+  "counting": "29 unique focused tests, repeated across backends and overlapping baseline320; never summed as58new tests",
+  "environment": "Synthetic data; actual gateway handlers and local I-WAY SQLite/HTTP. Supabase Auth/MFA/provider transport controlled fixtures. No hosted, independent reviewer or actual human acceptance inferred.",
+  "t32": "PARTIAL/UNACCEPTED",
+  "t28": "NOT RUN"
+}

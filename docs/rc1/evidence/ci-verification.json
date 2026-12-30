@@ -1,0 +1,74 @@
+{
+  "observedAt": "2026-12-15T02:48:42.967Z",
+  "implementationSource": "572a50ca3d80f2371165d9785782645bf1d07fdc",
+  "pinnedIway": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "repository": "olu3242/Cybergent",
+  "runId": 49448869162,
+  "jobId": 152217017551,
+  "url": "https://github.com/olu3242/Cybergent/actions/runs/49448869162",
+  "conclusion": "success",
+  "checkout": {
+    "ref": "refs/pull/2/merge",
+    "mergeCommit": "2cdb7a3b154434e0370d1eadd38772622a6f4c1e",
+    "sourceHead": "572a50ca3d80f2371165d9785782645bf1d07fdc",
+    "base": "a6ca14f7730633bbfa665bd15ae6e5d19c6eea2c"
+  },
+  "results": {
+    "iway": {
+      "passed": 801,
+      "failed": 0,
+      "skipped": 0
+    },
+    "default": {
+      "passed": 305,
+      "failed": 0,
+      "skipped": 5
+    },
+    "postgresql": {
+      "passed": 310,
+      "failed": 0,
+      "skipped": 0
+    },
+    "migrations": 40,
+    "namedDatabaseChecksEachBackend": 42,
+    "lint": "passed",
+    "typecheck": "passed",
+    "build": "passed",
+    "sdkProvenance": "passed"
+  },
+  "artifact": {
+    "id": 16835633637,
+    "name": "local-verification-results",
+    "size_in_bytes": 40834,
+    "url": "https://api.github.com/repos/olu3242/Cybergent/actions/artifacts/16835633637",
+    "archive_download_url": "https://api.github.com/repos/olu3242/Cybergent/actions/artifacts/16835633637/zip",
+    "expired": false,
+    "created_at": "2026-12-15T02:44:25Z",
+    "expires_at": "2027-03-15T02:41:40Z",
+    "updated_at": "2026-12-15T02:44:25Z",
+    "digest": "sha256:7691092937435603b6924b8e185a26ddf83d8ad521fa496051be5bffd1929ad8",
+    "workflow_run": {
+      "id": 49448869162,
+      "repository_id": 1482695928,
+      "head_repository_id": 1482695928,
+      "head_branch": "b01-consolidated",
+      "head_sha": "572a50ca3d80f2371165d9785782645bf1d07fdc"
+    },
+    "uploadedFiles": 5
+  },
+  "logEvidence": [
+    "2026-12-15T02:41:58.2494364Z HEAD is now at 2cdb7a3 Merge 572a50ca3d80f2371165d9785782645bf1d07fdc into a6ca14f7730633bbfa665bd15ae6e5d19c6eea2c",
+    "2026-12-15T02:41:58.9965512Z HEAD is now at 92a93a6 fix: fence governed executions with final admission",
+    "2026-12-15T02:42:38.9356488Z ℹ tests 801",
+    "2026-12-15T02:42:38.9356737Z ℹ pass 801",
+    "2026-12-15T02:43:33.7235358Z       Tests  305 passed | 5 skipped (310)",
+    "2026-12-15T02:43:35.4551419Z {\"namedDatabaseChecks\":42,\"backend\":\"PGlite\"}",
+    "2026-12-15T02:44:09.0788479Z {\"namedDatabaseChecks\":42,\"backend\":\"PostgreSQL\"}",
+    "2026-12-15T02:44:24.4971852Z       Tests  310 passed (310)",
+    "2026-12-15T02:44:24.7430495Z With the provided path, there will be 5 files uploaded"
+  ],
+  "limitations": [
+    "CI executes isolated synthetic PostgreSQL/SQLite workflows with fixture Auth/MFA and provider transports.",
+    "CI success does not accept T32, perform hosted business testing, establish independent external review, human UAT or production authorization."
+  ]
+}

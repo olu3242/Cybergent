@@ -1,0 +1,112 @@
+{
+  "observedAt": "2026-12-18T02:48:44.197Z",
+  "sourceStartingLocal": "43ac8edd4e22ccf6b557bc64f37c9aba25ea2bb8",
+  "sourceReconciled": "781bc3b56ff55f0999f27625c6b7d77be62db3a4",
+  "backend": {
+    "accounts": [
+      {
+        "accountLabel": "Supabase",
+        "observedProjects": 2,
+        "historicalCybergentsRefVisible": false,
+        "approvedReplacementIdentified": false
+      },
+      {
+        "accountLabel": "OLU",
+        "observedProjects": 2,
+        "historicalCybergentsRefVisible": false,
+        "approvedReplacementIdentified": false
+      },
+      {
+        "accountLabel": "RelayGrid",
+        "observedProjects": 2,
+        "historicalCybergentsRefVisible": false,
+        "approvedReplacementIdentified": false
+      },
+      {
+        "accountLabel": "AssuraPay",
+        "observedProjects": 1,
+        "historicalCybergentsRefVisible": false,
+        "approvedReplacementIdentified": false
+      }
+    ],
+    "approval": "No dedicated Cybergents replacement selected; historical ref inaccessible; standing owner decision retains BLOCKED",
+    "otherApplicationsUntouched": true,
+    "projectsCreated": false,
+    "hostedMigrationsApplied": false
+  },
+  "vercel": {
+    "project": "prj_wtRlB7v3EWRLMU8cOazlZuaaBh1X",
+    "name": "cybergents-staging",
+    "team": "team_zNHlJbJHa4YZFwN4p9lcHzEH",
+    "ssoProtection": {
+      "enabled": true,
+      "deploymentType": "all_except_custom_domains"
+    },
+    "configuredNode": "22.x",
+    "actualRuntimeNode": null,
+    "latestDeployment": {
+      "id": "dpl_E4KiGJYXjNMEH7b2hSPmheqKXMdc",
+      "url": "cybergents-staging-6sz7vxt4c-eduradiusllc.vercel.app",
+      "createdAt": 1797561430692,
+      "readyState": "READY",
+      "target": null
+    },
+    "environmentMetadata": [
+      {
+        "key": "NEXT_PUBLIC_CG_DEPLOYMENT_MODE",
+        "id": "lKhvpKplOFHCg7H7",
+        "gitBranch": "b01-consolidated",
+        "target": [
+          "preview"
+        ],
+        "type": "plain"
+      },
+      {
+        "key": "NEXT_PUBLIC_SUPABASE_URL",
+        "id": "ebFLtmuE8DdBGRoh",
+        "gitBranch": "b01-consolidated",
+        "target": [
+          "preview"
+        ],
+        "type": "plain"
+      },
+      {
+        "key": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+        "id": "PoKHSTDdTz1oVURu",
+        "gitBranch": "b01-consolidated",
+        "target": [
+          "preview"
+        ],
+        "type": "plain"
+      },
+      {
+        "key": "CG_DEPLOYMENT_MODE",
+        "id": "ftiM48vttaursQ4l",
+        "gitBranch": "b01-consolidated",
+        "target": [
+          "preview"
+        ],
+        "type": "plain"
+      }
+    ],
+    "environmentValuesPrinted": false
+  },
+  "prs": [
+    {
+      "repository": "olu3242/Cybergent",
+      "head": "781bc3b56ff55f0999f27625c6b7d77be62db3a4",
+      "base": "main",
+      "baseSha": "a6ca14f7730633bbfa665bd15ae6e5d19c6eea2c",
+      "draft": true,
+      "merged": false
+    },
+    {
+      "repository": "olu3242/I-WAY",
+      "head": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+      "base": "ui-opt-001-010",
+      "baseSha": "1bb110c7a8caf8301702ce403b3ca430394e1389",
+      "draft": true,
+      "merged": false
+    }
+  ]
+}

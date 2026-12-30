@@ -9,7 +9,7 @@ export function PageHeader({ k, mode, title, intro, actions }: { k: ScreenKey; m
   return (
     <>
       <PersonaBanner />
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="cg-page-heading flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="mb-3 flex items-center gap-3">
             <span className="eyebrow">{s.group}</span>

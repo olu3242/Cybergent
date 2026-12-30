@@ -1,0 +1,393 @@
+{
+  "caseId": "T26",
+  "description": "Both final-check versus credential-revocation orderings",
+  "recordedAt": "2026-12-15T03:48:48.461Z",
+  "environment": "isolated loopback actual PostgreSQL gateway/roles plus actual I-WAY HTTP/SQLite; synthetic records only",
+  "backend": "real PostgreSQL",
+  "sourceRevision": "e30e6114a66a3c6f88adffa13e4e43a504911042",
+  "iwayRevision": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "actors": [
+    {
+      "id": "95000000-0000-4000-8000-000000000001",
+      "role": "synthetic owner/approver with fixture MFA"
+    },
+    {
+      "id": "95000000-0000-4000-8000-000000000002",
+      "role": "distinct synthetic security reviewer with fixture MFA"
+    }
+  ],
+  "steps": [
+    "Commit revocation before final resume/admit, then observe refusal and zero business effect",
+    "For independent binding, consume actual final-admission permit then revoke credential before returning it",
+    "Record unconfirmed attempt and reserved in-flight budget",
+    "Observe one actual downstream commit and reconcile matching attempt receipt"
+  ],
+  "expected": "If revocation wins, new action denied; otherwise action tracked as in flight",
+  "actual": {
+    "revocationWins": {
+      "revokedAt": "2026-12-14T21:48:46.710005-06:00",
+      "observedOrder": [
+        "credential revocation committed",
+        "final resume requested"
+      ],
+      "checkObservedAt": 1797306526713,
+      "httpStatus": 403,
+      "before": {
+        "load": {
+          "reference": "ILL-52ab4e",
+          "customer": "Illustrative Customer",
+          "customerId": null,
+          "dispatcherId": "8f36c059-bdf0-40b2-b28f-cc5fb2166e18",
+          "commodity": "Illustrative packaged goods",
+          "weightLb": 1000,
+          "stops": [
+            {
+              "id": "stop-0",
+              "type": "pickup",
+              "location": "Illustrative Chicago pickup",
+              "at": "2026-11-02T14:00:00.000Z",
+              "completedAt": null
+            },
+            {
+              "id": "stop-1",
+              "type": "delivery",
+              "location": "Illustrative Madison delivery",
+              "at": "2026-11-03T16:00:00.000Z",
+              "completedAt": null
+            }
+          ],
+          "rateCents": 250000,
+          "charges": [
+            {
+              "label": "Illustrative fuel charge",
+              "amountCents": 25000
+            }
+          ],
+          "factored": false,
+          "factorName": null,
+          "status": "validated",
+          "driverId": null,
+          "vehicleId": null,
+          "fleetId": null,
+          "createdAt": "2026-12-15T03:48:46.437Z",
+          "lifecycleState": "validated",
+          "kind": "load",
+          "id": "c1c6be82-79cb-4a1b-8c02-a3fcc80f85b0",
+          "tenantId": "e4deb470-5fcc-406d-8f99-1f76e1c55e63",
+          "version": 2
+        },
+        "assignments": 0,
+        "receipts": 0
+      },
+      "after": {
+        "load": {
+          "reference": "ILL-52ab4e",
+          "customer": "Illustrative Customer",
+          "customerId": null,
+          "dispatcherId": "8f36c059-bdf0-40b2-b28f-cc5fb2166e18",
+          "commodity": "Illustrative packaged goods",
+          "weightLb": 1000,
+          "stops": [
+            {
+              "id": "stop-0",
+              "type": "pickup",
+              "location": "Illustrative Chicago pickup",
+              "at": "2026-11-02T14:00:00.000Z",
+              "completedAt": null
+            },
+            {
+              "id": "stop-1",
+              "type": "delivery",
+              "location": "Illustrative Madison delivery",
+              "at": "2026-11-03T16:00:00.000Z",
+              "completedAt": null
+            }
+          ],
+          "rateCents": 250000,
+          "charges": [
+            {
+              "label": "Illustrative fuel charge",
+              "amountCents": 25000
+            }
+          ],
+          "factored": false,
+          "factorName": null,
+          "status": "validated",
+          "driverId": null,
+          "vehicleId": null,
+          "fleetId": null,
+          "createdAt": "2026-12-15T03:48:46.437Z",
+          "lifecycleState": "validated",
+          "kind": "load",
+          "id": "c1c6be82-79cb-4a1b-8c02-a3fcc80f85b0",
+          "tenantId": "e4deb470-5fcc-406d-8f99-1f76e1c55e63",
+          "version": 2
+        },
+        "assignments": 0,
+        "receipts": 0
+      },
+      "trail": {
+        "request": {
+          "id": "a970d514-ab77-48db-8f5f-2908e502ba82",
+          "ref": "REQ-103",
+          "status": "approved",
+          "outcome": "review_required",
+          "binding_hash": "f9581942b984b17f8dbed24cfd4ee02413a467e79a512b91af6a1ecee082d3a3",
+          "reasons": [
+            "Policy rule \"Synthetic scoped assignment\" requires review."
+          ],
+          "assignment_id": "b03e27ff-ce85-4fb3-91ad-d82fad7a4964",
+          "assignment_run_id": "e889850c-6866-457b-83ef-48585de6e021"
+        },
+        "attempts": [],
+        "budget": []
+      }
+    },
+    "admissionWins": {
+      "inFlight": {
+        "permit": {
+          "epoch": "1",
+          "status": "admission_granted",
+          "proceed": true,
+          "attemptId": "d9dbb6ce-13b1-4848-b2fc-1f525b8bcdbf",
+          "validUntil": "2026-12-14T21:49:18.312544-06:00",
+          "admissionId": "71a7f573-1b8b-40bd-9066-504a218b0266"
+        },
+        "order": [
+          "final online admission consumed one permit",
+          "revocation committed before final admission response returned to I-WAY"
+        ],
+        "trace": {
+          "request": {
+            "id": "b433a1a9-237b-4b6a-a72a-1dbeb165083e",
+            "ref": "REQ-105",
+            "status": "approved",
+            "outcome": "review_required",
+            "binding_hash": "79e34cb2a7156f8336966a7b7d2409dd0ac5980334ff696e5cbf3507cfdac30c",
+            "reasons": [
+              "Policy rule \"Synthetic scoped assignment\" requires review."
+            ],
+            "assignment_id": "014b0158-7645-4f3d-b4ed-9d724bb86fe1",
+            "assignment_run_id": "a1bd7579-2da0-44a5-8fe5-90ae2c651d08"
+          },
+          "attempts": [
+            {
+              "id": "d9dbb6ce-13b1-4848-b2fc-1f525b8bcdbf",
+              "valid_until": "2026-12-15T03:49:18.312Z",
+              "confirmed": null,
+              "receipt": null
+            }
+          ],
+          "budget": [
+            {
+              "request_id": "b433a1a9-237b-4b6a-a72a-1dbeb165083e",
+              "attempt_id": "d9dbb6ce-13b1-4848-b2fc-1f525b8bcdbf",
+              "status": "reserved",
+              "actions": 1,
+              "records": "1"
+            }
+          ]
+        },
+        "independentBusinessBefore": {
+          "load": {
+            "reference": "ILL-eb42e6",
+            "customer": "Illustrative Customer",
+            "customerId": null,
+            "dispatcherId": "599a96e4-335d-43d6-9652-bdf45e230839",
+            "commodity": "Illustrative packaged goods",
+            "weightLb": 1000,
+            "stops": [
+              {
+                "id": "stop-0",
+                "type": "pickup",
+                "location": "Illustrative Chicago pickup",
+                "at": "2026-11-02T14:00:00.000Z",
+                "completedAt": null
+              },
+              {
+                "id": "stop-1",
+                "type": "delivery",
+                "location": "Illustrative Madison delivery",
+                "at": "2026-11-03T16:00:00.000Z",
+                "completedAt": null
+              }
+            ],
+            "rateCents": 250000,
+            "charges": [
+              {
+                "label": "Illustrative fuel charge",
+                "amountCents": 25000
+              }
+            ],
+            "factored": false,
+            "factorName": null,
+            "status": "validated",
+            "driverId": null,
+            "vehicleId": null,
+            "fleetId": null,
+            "createdAt": "2026-12-15T03:48:47.838Z",
+            "lifecycleState": "validated",
+            "kind": "load",
+            "id": "8adbf72b-09d0-4f89-b07b-e78e8dc6bfb6",
+            "tenantId": "c1ac652a-c63b-44c8-b445-e41e0fddd109",
+            "version": 2
+          },
+          "assignments": 0,
+          "receipts": 0
+        }
+      },
+      "initial": {
+        "load": {
+          "reference": "ILL-eb42e6",
+          "customer": "Illustrative Customer",
+          "customerId": null,
+          "dispatcherId": "599a96e4-335d-43d6-9652-bdf45e230839",
+          "commodity": "Illustrative packaged goods",
+          "weightLb": 1000,
+          "stops": [
+            {
+              "id": "stop-0",
+              "type": "pickup",
+              "location": "Illustrative Chicago pickup",
+              "at": "2026-11-02T14:00:00.000Z",
+              "completedAt": null
+            },
+            {
+              "id": "stop-1",
+              "type": "delivery",
+              "location": "Illustrative Madison delivery",
+              "at": "2026-11-03T16:00:00.000Z",
+              "completedAt": null
+            }
+          ],
+          "rateCents": 250000,
+          "charges": [
+            {
+              "label": "Illustrative fuel charge",
+              "amountCents": 25000
+            }
+          ],
+          "factored": false,
+          "factorName": null,
+          "status": "validated",
+          "driverId": null,
+          "vehicleId": null,
+          "fleetId": null,
+          "createdAt": "2026-12-15T03:48:47.838Z",
+          "lifecycleState": "validated",
+          "kind": "load",
+          "id": "8adbf72b-09d0-4f89-b07b-e78e8dc6bfb6",
+          "tenantId": "c1ac652a-c63b-44c8-b445-e41e0fddd109",
+          "version": 2
+        },
+        "assignments": 0,
+        "receipts": 0
+      },
+      "receipt": {
+        "receipt_id": "9c1bd257-e292-4bfc-892b-68f301e7531a",
+        "attempt_id": "d9dbb6ce-13b1-4848-b2fc-1f525b8bcdbf",
+        "load_id": "8adbf72b-09d0-4f89-b07b-e78e8dc6bfb6",
+        "driver_id": "1ccc1bc5-f79a-460f-9466-0218103377d8",
+        "vehicle_id": "4db045ed-0dc6-4878-90f6-41fd411fb8b2",
+        "version": 3,
+        "status": "assigned",
+        "audit_sequence": 13
+      },
+      "after": {
+        "load": {
+          "reference": "ILL-eb42e6",
+          "customer": "Illustrative Customer",
+          "customerId": null,
+          "dispatcherId": "599a96e4-335d-43d6-9652-bdf45e230839",
+          "commodity": "Illustrative packaged goods",
+          "weightLb": 1000,
+          "stops": [
+            {
+              "id": "stop-0",
+              "type": "pickup",
+              "location": "Illustrative Chicago pickup",
+              "at": "2026-11-02T14:00:00.000Z",
+              "completedAt": null
+            },
+            {
+              "id": "stop-1",
+              "type": "delivery",
+              "location": "Illustrative Madison delivery",
+              "at": "2026-11-03T16:00:00.000Z",
+              "completedAt": null
+            }
+          ],
+          "rateCents": 250000,
+          "charges": [
+            {
+              "label": "Illustrative fuel charge",
+              "amountCents": 25000
+            }
+          ],
+          "factored": false,
+          "factorName": null,
+          "status": "assigned",
+          "driverId": "1ccc1bc5-f79a-460f-9466-0218103377d8",
+          "vehicleId": "4db045ed-0dc6-4878-90f6-41fd411fb8b2",
+          "fleetId": null,
+          "createdAt": "2026-12-15T03:48:47.838Z",
+          "lifecycleState": "assigned",
+          "kind": "load",
+          "id": "8adbf72b-09d0-4f89-b07b-e78e8dc6bfb6",
+          "tenantId": "c1ac652a-c63b-44c8-b445-e41e0fddd109",
+          "version": 3
+        },
+        "assignments": 1,
+        "receipts": 1
+      },
+      "trail": {
+        "request": {
+          "id": "b433a1a9-237b-4b6a-a72a-1dbeb165083e",
+          "ref": "REQ-105",
+          "status": "executed",
+          "outcome": "review_required",
+          "binding_hash": "79e34cb2a7156f8336966a7b7d2409dd0ac5980334ff696e5cbf3507cfdac30c",
+          "reasons": [
+            "Policy rule \"Synthetic scoped assignment\" requires review."
+          ],
+          "assignment_id": "014b0158-7645-4f3d-b4ed-9d724bb86fe1",
+          "assignment_run_id": "a1bd7579-2da0-44a5-8fe5-90ae2c651d08"
+        },
+        "attempts": [
+          {
+            "id": "d9dbb6ce-13b1-4848-b2fc-1f525b8bcdbf",
+            "valid_until": "2026-12-15T03:49:18.312Z",
+            "confirmed": true,
+            "receipt": {
+              "status": "assigned",
+              "load_id": "8adbf72b-09d0-4f89-b07b-e78e8dc6bfb6",
+              "version": 3,
+              "driver_id": "1ccc1bc5-f79a-460f-9466-0218103377d8",
+              "attempt_id": "d9dbb6ce-13b1-4848-b2fc-1f525b8bcdbf",
+              "receipt_id": "9c1bd257-e292-4bfc-892b-68f301e7531a",
+              "vehicle_id": "4db045ed-0dc6-4878-90f6-41fd411fb8b2",
+              "audit_sequence": 13
+            }
+          }
+        ],
+        "budget": [
+          {
+            "request_id": "b433a1a9-237b-4b6a-a72a-1dbeb165083e",
+            "attempt_id": "d9dbb6ce-13b1-4848-b2fc-1f525b8bcdbf",
+            "status": "accounted",
+            "actions": 1,
+            "records": "1"
+          }
+        ]
+      }
+    }
+  },
+  "localVerification": "LOCAL_PASS",
+  "hosted": "NOT RUN",
+  "humanUat": "NOT RUN",
+  "limitations": [
+    "Supabase transport and human Auth/MFA are controlled fixtures; no hosted/provider credential or actual human acceptance is claimed.",
+    "A passed characterization test is not original-case acceptance when localVerification is PARTIAL or UNMET.",
+    "The final online admit is the current authorization point. A separate acknowledged local fence transaction can still win downstream admission; T32 requires its own actual proof."
+  ]
+}

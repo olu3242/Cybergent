@@ -33,7 +33,7 @@ export default async function Overview({ params }: P) {
               return (
                 <li key={c.id}>
                   <div className="flex items-center justify-between gap-2 text-sm"><span className="font-medium">{c.name}</span><StatusChip label={{ enforced: "Enforced", verified: "Verified", monitor_only: "Monitor only", none: "Unknown" }[c.coverage]} /></div>
-                  <div className="mt-2 flex gap-1" aria-hidden="true">{[0, 1, 2, 3].map((i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i < caps ? "bg-accent" : "bg-white/10"}`} />)}</div>
+                  <div className="mt-2 flex gap-1" aria-hidden="true">{[0, 1, 2, 3].map((i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i < caps ? "bg-accent" : "bg-ink/10"}`} />)}</div>
                 </li>
               );
             })}

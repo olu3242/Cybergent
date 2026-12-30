@@ -1,0 +1,738 @@
+{
+  "recordedAt": "2026-12-18T03:55:29.328Z",
+  "source": {
+    "startingLocal": "43ac8edd4e22ccf6b557bc64f37c9aba25ea2bb8",
+    "reconciled": "781bc3b56ff55f0999f27625c6b7d77be62db3a4",
+    "implementation": "b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a",
+    "application": "4faa37e50e57996528208f29f88d9e537628aba8",
+    "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+    "deltaFromImplementation": [
+      "scripts/verify-direction-c-browser.mjs"
+    ],
+    "localDefaultActualSource": "b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a"
+  },
+  "ci": {
+    "main": 50218355361,
+    "browser": 50218355352,
+    "conclusion": "SUCCESS",
+    "runs": [
+      {
+        "backend": "PGlite",
+        "reporter": ".verification/regression-default.json",
+        "success": true,
+        "passed": 617,
+        "failed": 0,
+        "skipped": 8,
+        "groups": {
+          "databaseAndWorkflowIntegration": {
+            "passed": 337,
+            "failed": 0,
+            "skipped": 8
+          },
+          "unit": {
+            "passed": 230,
+            "failed": 0,
+            "skipped": 0
+          },
+          "crossApplication": {
+            "passed": 18,
+            "failed": 0,
+            "skipped": 0
+          },
+          "performance": {
+            "passed": 3,
+            "failed": 0,
+            "skipped": 0
+          },
+          "controlledAiEvaluation": {
+            "passed": 29,
+            "failed": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "backend": "real local PostgreSQL18",
+        "reporter": ".verification/regression-postgresql.json",
+        "success": true,
+        "passed": 625,
+        "failed": 0,
+        "skipped": 0,
+        "groups": {
+          "databaseAndWorkflowIntegration": {
+            "passed": 345,
+            "failed": 0,
+            "skipped": 0
+          },
+          "unit": {
+            "passed": 230,
+            "failed": 0,
+            "skipped": 0
+          },
+          "crossApplication": {
+            "passed": 18,
+            "failed": 0,
+            "skipped": 0
+          },
+          "performance": {
+            "passed": 3,
+            "failed": 0,
+            "skipped": 0
+          },
+          "controlledAiEvaluation": {
+            "passed": 29,
+            "failed": 0,
+            "skipped": 0
+          }
+        }
+      }
+    ]
+  },
+  "localNative": {
+    "source": "4faa37e50e57996528208f29f88d9e537628aba8",
+    "passed": 625,
+    "failed": 0,
+    "skipped": 0
+  },
+  "localDefault": {
+    "source": "b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a",
+    "passed": 617,
+    "failed": 0,
+    "skipped": 8,
+    "limit": "Actual earlier-source invocation; only later keyboard verifier changed; not relabeled as4fa"
+  },
+  "migrations": 56,
+  "namedDbChecks": 42,
+  "iway": {
+    "passed": 807,
+    "failed": 0,
+    "source": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1"
+  },
+  "scoped": {
+    "views": 18,
+    "scans": 36,
+    "axeIncomplete": 23,
+    "axeViolations": 0,
+    "overflow": false
+  },
+  "public": {
+    "views": 4,
+    "scans": 8,
+    "axeIncomplete": 2,
+    "axeViolations": 0,
+    "overflow": false
+  },
+  "direction": {
+    "source": "4faa37e50e57996528208f29f88d9e537628aba8",
+    "complete": true,
+    "views": 27,
+    "scans": 54,
+    "personas": 8,
+    "keyboard": {
+      "nativeSelectorChanged": true,
+      "tabMovedFocus": true
+    },
+    "axeViolations": 0,
+    "axeIncomplete": null,
+    "axeIncompleteLimit": "Not recorded by this producer; not converted to zero",
+    "cleanup": {
+      "ownedBrowserPid": 5236,
+      "ownedBrowserExitObserved": true,
+      "browserExit": {
+        "code": 0,
+        "signal": null
+      },
+      "ownedNextPid": 5220,
+      "ownedNextExitObserved": true,
+      "nextExit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    "buildProvenance": {
+      "receipt": ".verification/direction-c/builds/build-50218355352-1.json",
+      "receiptSha256": "1c65f939851843fb5f5ad7a8e515407012dcd5af7445d2fdeb58c13af1df1c39",
+      "buildId": "j5ubCviEPBDqphRiZx2Fv",
+      "buildDigest": "da551066d50c70b332d9d819fd555a0487cd64faf88e7989473db0d9146c8805",
+      "sourceInputDigest": "798de2fe6cd95bcffe491b246c7e9d5d728a39b6a57d481f32badc8f9d9f495f",
+      "assurance": "Successful build wrapper and current byte hashes; not independent bundle or hosted attestation"
+    }
+  },
+  "hosted": {
+    "source": "4faa37e50e57996528208f29f88d9e537628aba8",
+    "views": 5,
+    "scans": 10,
+    "axeIncomplete": 5,
+    "axeViolations": 0,
+    "overflow": false,
+    "complete": true,
+    "actualVerifierSource": "4faa37e50e57996528208f29f88d9e537628aba8",
+    "protection": {
+      "anonymousHttpStatus": 302,
+      "barrierObserved": true,
+      "barrierKind": "vercel_sso_redirect",
+      "redirectOrigin": "https://vercel.com",
+      "redirectPath": "/sso-api",
+      "targetOrigin": "https://cybergents-staging-6ev314x1q-eduradiusllc.vercel.app",
+      "sharedHttpStatus": 200
+    },
+    "readiness": {
+      "status": 200,
+      "application": "available",
+      "mode": "protected_preview",
+      "backend": {
+        "status": "disabled",
+        "verified": false
+      },
+      "gatewayApi": false,
+      "releaseDecision": "NO-GO",
+      "sourceRevision": "4faa37e50e57996528208f29f88d9e537628aba8"
+    },
+    "unauthorizedWorkspace": {
+      "requestedPath": "/w/b51-unauthorized/overview",
+      "finalPath": "/login",
+      "redirectObserved": true,
+      "applicationAuthentication": false
+    },
+    "disabledMutations": [
+      {
+        "path": "/api/internal/reliability",
+        "status": 503,
+        "code": "PREVIEW_BACKEND_DISABLED"
+      },
+      {
+        "path": "/api/v1/decisions",
+        "status": 503,
+        "code": "PREVIEW_BACKEND_DISABLED"
+      }
+    ],
+    "cleanup": {
+      "ownedBrowserPid": 40472,
+      "browserExitObserved": true
+    }
+  },
+  "restore": {
+    "source": "4faa37e50e57996528208f29f88d9e537628aba8",
+    "format": "pg_dump custom, exported repeatable-read snapshot",
+    "bytes": 1570508,
+    "durationMs": 1050.0671000000002,
+    "snapshotObservedAt": "2026-12-18T03:36:46.287Z",
+    "archiveSha256": "f39b6f8f9ad1725fac1a198e8d98fe6e560cd2c4dffe1d7b72447ceb963d44ed",
+    "measuredRecoveryToFencedReviewMs": 4854.8695,
+    "evidenceRowsRecovered": 68,
+    "hashChainAndRecomputedHashes": "passed",
+    "crossTenantRead": "denied",
+    "crossTenantEvidenceAccessLog": "denied",
+    "immutableEvidence": "passed",
+    "restoredAuthority": "fenced",
+    "assignmentStatus": "suspended",
+    "assignmentRunStatus": "reconciling",
+    "deploymentStatus": "revoked",
+    "assignmentAuthorizationGeneration": "3",
+    "oldCanonicalAssignmentIntentDeniedIndependentlyOfAgentHold": true,
+    "oldGatewayKeyDenied": true,
+    "originalArchivePreserved": true,
+    "scoped": {
+      "scopedGrantFamiliesInvalidated": 9,
+      "archivedUnconsumedLeasesDenied": 9,
+      "oldInvitationDenied": true,
+      "ownerOnlyInvocation": true,
+      "executionAmbiguity": {
+        "allocatedClaimBefore": {
+          "requestStatus": "decided",
+          "confirmed": null,
+          "protocol": 3,
+          "validUntil": "2026-12-17T21:37:15.932907-06:00"
+        },
+        "afterStatus": "outcome_unknown",
+        "unconfirmedAttemptBytesPreserved": true,
+        "unclaimedRequest": "voided",
+        "existingReportedOutcomeBytesPreserved": true,
+        "budgetRowsRetained": 2,
+        "reservedBudgetAfter": "unknown; never released",
+        "externalBusinessMutation": "NOT ASSERTED"
+      },
+      "providerRevocation": {
+        "pendingReviewExpired": true,
+        "issuedWriteIntentRetainedUncertain": true,
+        "immutableVotesAndObservationHistoryPreserved": true,
+        "transportInvoked": false,
+        "scope": "Incomplete restoration diagnostic fixtures only; no actual provider or human acceptance proof"
+      },
+      "microsoftPermissionInventory": {
+        "optionalGrantCleared": true,
+        "archivedLeaseDenied": true,
+        "immutableSyntheticObservationPreserved": true,
+        "providerTransportInvoked": false
+      },
+      "immutableProposalActivationHistoryPreserved": true,
+      "unresolvedProviderBudget": {
+        "status": "uncertain",
+        "heldTokens": 4096,
+        "heldCostMicros": 100,
+        "transportInvoked": false
+      },
+      "automaticResume": false
+    },
+    "limitation": "Tiny local synthetic physical rehearsal; no hosted RTO/RPO or external anti-rollback guarantee"
+  },
+  "deployment": {
+    "observedAt": "2026-12-18T03:52:14.301Z",
+    "deployment": {
+      "id": "dpl_H9shXe6y1Nd9KFCAAB8ushTGnPze",
+      "name": "cybergents-staging",
+      "url": "cybergents-staging-6ev314x1q-eduradiusllc.vercel.app",
+      "state": "READY",
+      "readyState": "READY",
+      "target": null,
+      "meta": {
+        "githubCommitRef": "b01-consolidated",
+        "githubCommitSha": "4faa37e50e57996528208f29f88d9e537628aba8",
+        "githubCommitMessage": "fix: verify keyboard navigation through the default theme option",
+        "githubRepo": "Cybergent",
+        "githubOrg": "olu3242"
+      },
+      "alias": [
+        "cybergents-staging-git-b01-consolidated-eduradiusllc.vercel.app"
+      ]
+    },
+    "project": {
+      "id": "prj_wtRlB7v3EWRLMU8cOazlZuaaBh1X",
+      "name": "cybergents-staging",
+      "accountId": "team_zNHlJbJHa4YZFwN4p9lcHzEH",
+      "nodeVersion": "22.x",
+      "ssoProtection": {
+        "enabled": true,
+        "deploymentType": "all_except_custom_domains"
+      },
+      "actualRuntimeNode": null
+    },
+    "health": {
+      "ok": true,
+      "application": "available",
+      "mode": "protected_preview",
+      "gatewayApi": false,
+      "backend": {
+        "status": "disabled",
+        "verified": false
+      },
+      "hostedCertification": "UNVERIFIED",
+      "releaseDecision": "NO-GO",
+      "sourceRevision": "4faa37e50e57996528208f29f88d9e537628aba8",
+      "time": "2026-12-18T03:51:37.140Z"
+    },
+    "browserReportPath": "docs/rc1/b51-b75/evidence/4faa37e50e57996528208f29f88d9e537628aba8/run-sb22-hosted-01/hosted-preview/protected-preview-result.json",
+    "build": {
+      "eventCount": 101,
+      "errors": [],
+      "warnings": [
+        {
+          "type": "stderr",
+          "text": "Warning: Detected \"engines\": { \"node\": \">=20\" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version"
+        },
+        {
+          "type": "stderr",
+          "text": "npm warn Unknown env config \"cache-dir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options."
+        },
+        {
+          "type": "stderr",
+          "text": "npm warn Unknown env config \"cache-dir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options."
+        }
+      ]
+    },
+    "productionAliases": [
+      {
+        "alias": "cybergents-staging.vercel.app",
+        "deploymentId": "dpl_DVePC4q6LrmaBSH2EEmAuxAbWft7",
+        "updatedAt": 1796353593618,
+        "unchanged": true
+      },
+      {
+        "alias": "cybergents-staging-eduradiusllc.vercel.app",
+        "deploymentId": "dpl_DVePC4q6LrmaBSH2EEmAuxAbWft7",
+        "updatedAt": 1796353593620,
+        "unchanged": true
+      }
+    ],
+    "runtimeObservation": {
+      "window": "15m",
+      "levels": [
+        "error",
+        "fatal"
+      ],
+      "groupedBy": "level",
+      "result": "## Runtime Log Counts\n\n**Project:** prj_wtRlB7v3EWRLMU8cOazlZuaaBh1X\n**Grouped by:** level\n**Showing:** Top 25 groups by log count; this may omit other groups.\n\n| level | count |\n|---|---|",
+      "limitation": "Bounded observation, not an availability or no-future-error guarantee"
+    },
+    "previewConfiguration": {
+      "flags": true,
+      "backendOverridesEmpty": true,
+      "scope": "b01-consolidated preview only",
+      "otherApplicationsReused": false,
+      "productionPromotion": false,
+      "protectionDisabled": false
+    },
+    "scope": "Protected application availability and negative backend-disabled probes only; hosted business/scheduler/Auth/provider/human certification not established",
+    "privateInputHandling": {
+      "nodeReplUnavailable": "helper start path missing",
+      "ptyUnavailable": "OS access denied",
+      "ownerOnlyTemporaryInputOutsideRepository": true,
+      "inheritanceDisabled": true,
+      "allowedUserRules": 1,
+      "removedBeforeBrowserStart": true,
+      "secretInCommandLine": false,
+      "plaintextInputWasTemporarilyOwnerOnly": true
+    }
+  },
+  "operating": {
+    "version": 1,
+    "generatedAt": "2026-12-18T03:53:39.794Z",
+    "analysisTool": {
+      "workingHead": "4faa37e50e57996528208f29f88d9e537628aba8",
+      "file": "scripts/operating-assurance.mjs",
+      "sha256": "3b4a4582a805fdae83eda1c4452c2eec16cfeecc4d6037898a47338ecb11dbc1",
+      "committedAtHead": true
+    },
+    "inputs": [
+      {
+        "kind": "golden",
+        "file": "docs/rc1/b51-b75/evidence/4faa37e50e57996528208f29f88d9e537628aba8/run-50218355352-1/synthetic-smb-service.json",
+        "bytes": 224191,
+        "sha256": "2f058b3bee1822789ed671b31b13c5f960e50e382352849af49af6d204c6e81d"
+      },
+      {
+        "kind": "restore",
+        "file": ".verification/b22-b30/4faa37e50e57996528208f29f88d9e537628aba8-run-01/backup-recovery-report.json",
+        "bytes": 6517,
+        "sha256": "46cb6bb5240e8d70462e0d7751613881d1d817410820bd184af7ef53e3e18368"
+      },
+      {
+        "kind": "assumptions",
+        "file": "docs/rc1/b51-b75/OPERATING_ASSUMPTIONS.example.json",
+        "bytes": 1790,
+        "sha256": "a28d78115173b9c0303ba3df9fcb2b78502180314329281055510d8e8f4a0f6e"
+      }
+    ],
+    "observations": {
+      "sourceRevision": "4faa37e50e57996528208f29f88d9e537628aba8",
+      "iwayRevision": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+      "backend": "PostgreSQL",
+      "recordedAt": "2026-12-18T03:38:22.224Z",
+      "metrics": {
+        "scheduler": {
+          "httpRequests": 35,
+          "authenticatedReceipts": 34,
+          "statusCounts": {
+            "200": 33,
+            "401": 1,
+            "503": 1
+          },
+          "httpLatencyMs": {
+            "recorded": true,
+            "inputRecorded": true,
+            "inputRows": 34,
+            "eligible": 34,
+            "excludedMissing": 0,
+            "excludedRescheduled": 0,
+            "exclusionReasons": {},
+            "n": 34,
+            "min": 6.281222000000525,
+            "median": 30.91882600000008,
+            "p95": 94.86320499999965,
+            "max": 115.26975200000015,
+            "mean": 38.33082544117642
+          },
+          "knownCompletionReceipts": 34,
+          "acknowledgedRuntimeCompletions": 93,
+          "observationWindowMs": 2276.8305569999998,
+          "observedRuntimeCompletionsPerSecond": 40.846254331081525,
+          "meaning": "Existing runtime acknowledgments, including rescheduling semantics; not business transactions or capacity. Denominator is the explicitly recorded monotonic journey duration, including fixture-human waits/faults."
+        },
+        "decisionHttpMs": {
+          "recorded": true,
+          "inputRecorded": true,
+          "inputRows": 14,
+          "eligible": 14,
+          "excludedMissing": 0,
+          "excludedRescheduled": 0,
+          "exclusionReasons": {},
+          "n": 14,
+          "min": 5.216640000000552,
+          "median": 7.913232999999764,
+          "p95": 57.858102000000144,
+          "max": 57.858102000000144,
+          "mean": 12.518232928571381
+        },
+        "excludedDeliberateDecisionBarriers": 0,
+        "queueLagMs": {
+          "recorded": true,
+          "inputRecorded": true,
+          "inputRows": 94,
+          "eligible": 92,
+          "excludedMissing": 0,
+          "excludedRescheduled": 2,
+          "exclusionReasons": {
+            "rescheduled_current_due_after_prior_claim": 2
+          },
+          "n": 92,
+          "min": 8.097,
+          "median": 109.34,
+          "p95": 893.808,
+          "max": 1053.472,
+          "mean": 226.70202173913043
+        },
+        "claimExecutionMs": {
+          "recorded": true,
+          "inputRecorded": true,
+          "inputRows": 94,
+          "eligible": 92,
+          "excludedMissing": 2,
+          "excludedRescheduled": 0,
+          "exclusionReasons": {
+            "missing_value_and_timestamp": 2
+          },
+          "n": 92,
+          "min": 0.897,
+          "median": 17.677500000000002,
+          "p95": 53.477,
+          "max": 65.315,
+          "mean": 20.815956521739135
+        },
+        "containmentAckMs": {
+          "recorded": true,
+          "inputRecorded": true,
+          "inputRows": 2,
+          "eligible": 1,
+          "excludedMissing": 1,
+          "excludedRescheduled": 0,
+          "exclusionReasons": {
+            "missing_value_and_timestamp": 1
+          },
+          "n": 1,
+          "min": 13.415,
+          "median": 13.415,
+          "p95": 13.415,
+          "max": 13.415,
+          "mean": 13.415
+        },
+        "notificationQueueToFixtureAcceptanceMs": {
+          "recorded": true,
+          "inputRecorded": true,
+          "inputRows": 6,
+          "eligible": 6,
+          "excludedMissing": 0,
+          "excludedRescheduled": 0,
+          "exclusionReasons": {},
+          "n": 6,
+          "min": 19,
+          "median": 32.5,
+          "p95": 78,
+          "max": 78,
+          "mean": 40.666666666666664
+        },
+        "lifecycleElapsedMs": {
+          "recordedJourney": 2277,
+          "onboardingToMonitoring": 1289,
+          "onboardingToReviewedProtection": 2989,
+          "onboardingToSignedAudit": 2958
+        },
+        "finalQueue": {
+          "queue_depth": 7,
+          "due": 0,
+          "scheduled": 7,
+          "leased": 0,
+          "expired_leases": 0,
+          "retries": 0,
+          "dead_letters": 0,
+          "approval_waiting": 0
+        },
+        "scheduledHarnessDelayMs": null,
+        "tenantFootprint": {
+          "observedAt": "2026-12-18T03:38:22.224Z",
+          "tables": [
+            {
+              "table": "agents",
+              "rows": 10,
+              "logicalJsonBytes": 12542
+            },
+            {
+              "table": "events",
+              "rows": 337,
+              "logicalJsonBytes": 250693
+            },
+            {
+              "table": "evidence",
+              "rows": 98,
+              "logicalJsonBytes": 145184
+            },
+            {
+              "table": "workflow_runs",
+              "rows": 95,
+              "logicalJsonBytes": 65844
+            },
+            {
+              "table": "workflow_steps",
+              "rows": 111,
+              "logicalJsonBytes": 62699
+            }
+          ],
+          "completeTables": true,
+          "totalLogicalJsonBytes": 536962,
+          "scope": "Actual supplied workspace-filtered logical JSON representation for five named tables; excludes indexes, shared pages, TOAST allocation, Auth and cloud-billed storage. No monthly growth or cost is inferred."
+        },
+        "providerChargedCost": null,
+        "customerEffortMinutes": null
+      },
+      "restore": {
+        "sourceRevision": "4faa37e50e57996528208f29f88d9e537628aba8",
+        "environment": "reported isolated loopback receipt",
+        "measuredAt": "2026-12-18T03:36:52.742Z",
+        "archiveBytes": 1570508,
+        "archiveSha256": "f39b6f8f9ad1725fac1a198e8d98fe6e560cd2c4dffe1d7b72447ceb963d44ed",
+        "backupMs": 1050.0671000000002,
+        "restoreToFencedReviewMs": 4854.8695,
+        "evidenceRowsRecovered": 68,
+        "scope": "Single synthetic local archive/restore and quarantine observation; no production RTO/RPO or hosted failover claim"
+      },
+      "productionCapacity": "UNVERIFIED; no multiplication or extrapolation from local observations",
+      "commercialCosts": "UNMEASURED; no provider bill, infrastructure invoice or customer support-time evidence supplied",
+      "assurance": "Derived from supplied records; this tool does not independently authenticate HTTP, signatures or business effects. Source-qualified test and receipt verification remain separate."
+    },
+    "economics": {
+      "version": 1,
+      "currency": "USD",
+      "classification": "calculation over declared inputs; actual commercial validation unverified",
+      "completeInputs": false,
+      "missingInputs": [
+        "revenuePerTenantMicros",
+        "activeTenants",
+        "fixedMonthlyCosts[0]",
+        "variableCosts.infrastructure.monthlyQuantity",
+        "variableCosts.infrastructure.unitCostMicros",
+        "variableCosts.storage.monthlyQuantity",
+        "variableCosts.storage.unitCostMicros",
+        "variableCosts.ai.monthlyQuantity",
+        "variableCosts.ai.unitCostMicros",
+        "variableCosts.scheduling.monthlyQuantity",
+        "variableCosts.scheduling.unitCostMicros",
+        "variableCosts.connector.monthlyQuantity",
+        "variableCosts.connector.unitCostMicros",
+        "variableCosts.notification.monthlyQuantity",
+        "variableCosts.notification.unitCostMicros",
+        "variableCosts.support.monthlyQuantity",
+        "variableCosts.support.unitCostMicros"
+      ],
+      "sourceBasis": "Basis labels and opaque references are supplied by the operator; invoices/contracts are not independently authenticated by this tool.",
+      "fixedCosts": [
+        {
+          "basis": "unavailable",
+          "sourceRef": "assumption:platform-overhead-not-supplied",
+          "valueMicros": null
+        }
+      ],
+      "variableCosts": [
+        {
+          "category": "infrastructure",
+          "unit": "tenant_month",
+          "monthlyQuantity": null,
+          "unitCostMicros": null,
+          "basis": "unavailable",
+          "sourceRef": "assumption:infrastructure-invoice-not-supplied",
+          "monthlyCostMicros": null
+        },
+        {
+          "category": "storage",
+          "unit": "GiB_month",
+          "monthlyQuantity": null,
+          "unitCostMicros": null,
+          "basis": "unavailable",
+          "sourceRef": "assumption:storage-usage-and-rate-not-supplied",
+          "monthlyCostMicros": null
+        },
+        {
+          "category": "ai",
+          "unit": "approved_token_unit",
+          "monthlyQuantity": null,
+          "unitCostMicros": null,
+          "basis": "unavailable",
+          "sourceRef": "assumption:live-provider-usage-and-rate-not-supplied",
+          "monthlyCostMicros": null
+        },
+        {
+          "category": "scheduling",
+          "unit": "invocation",
+          "monthlyQuantity": null,
+          "unitCostMicros": null,
+          "basis": "unavailable",
+          "sourceRef": "assumption:hosted-invocation-meter-not-supplied",
+          "monthlyCostMicros": null
+        },
+        {
+          "category": "connector",
+          "unit": "provider_request",
+          "monthlyQuantity": null,
+          "unitCostMicros": null,
+          "basis": "unavailable",
+          "sourceRef": "assumption:connector-bill-not-supplied",
+          "monthlyCostMicros": null
+        },
+        {
+          "category": "notification",
+          "unit": "accepted_notice",
+          "monthlyQuantity": null,
+          "unitCostMicros": null,
+          "basis": "unavailable",
+          "sourceRef": "assumption:notification-bill-not-supplied",
+          "monthlyCostMicros": null
+        },
+        {
+          "category": "support",
+          "unit": "staff_minute",
+          "monthlyQuantity": null,
+          "unitCostMicros": null,
+          "basis": "unavailable",
+          "sourceRef": "assumption:support-time-and-rate-not-supplied",
+          "monthlyCostMicros": null
+        }
+      ],
+      "monthlyRevenuePerTenantMicros": null,
+      "activeTenants": null,
+      "fixedMonthlyCostMicros": null,
+      "variableMonthlyCostPerTenantMicros": null,
+      "contributionPerTenantMicros": null,
+      "contributionMarginPercent": null,
+      "allocatedMonthlyCostPerTenantMicros": null,
+      "breakEvenTenants": null,
+      "breakEvenUnavailableReason": "required cost/revenue inputs unavailable",
+      "monthlyOperatingProfitMicros": null,
+      "rounding": "Each variable line and fixed-cost allocation rounds upward to whole currency micros. Percentages are approximate to six decimal places.",
+      "effects": "None: no price publication, entitlement, invoice, payment, consent, execution or release authority is created."
+    },
+    "acceptance": {
+      "hosted": "NOT INFERRED",
+      "human": "NOT INFERRED",
+      "independentSecurity": "NOT INFERRED",
+      "pilot": "NO-GO",
+      "liveEnforcement": "NO-GO",
+      "production": "NO-GO"
+    }
+  },
+  "history": {
+    "inventories": 22,
+    "rawEntries": 810,
+    "zeroMismatch": true
+  },
+  "limits": {
+    "hostedBackend": "BLOCKED",
+    "T28": "NOT RUN",
+    "T32": "PARTIAL/UNACCEPTED",
+    "T24": "deferred NOT RUN",
+    "T30": "deferred NOT RUN",
+    "actualAI": "UNVERIFIED",
+    "independentSecurity": "NOT RUN",
+    "customerWtp": "NOT RUN",
+    "pilot": "NO-GO",
+    "liveEnforcement": "NO-GO",
+    "production": "NO-GO"
+  }
+}

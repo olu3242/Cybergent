@@ -1,0 +1,68 @@
+{
+  "applicationSource": "807621f376164b2bf61c737dd5b3625edd43f321",
+  "captureSource": "807621f376164b2bf61c737dd5b3625edd43f321",
+  "sourceCiSource": "807621f376164b2bf61c737dd5b3625edd43f321",
+  "runtimeUiSqlFreeze": "4d2d349fbf62b600fde89d2bc00b69b9ba896895",
+  "iwaySource": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "localFullSuiteSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+  "nativeRestoreSource": "623df3dca4d277e55dd841f0bcb7ebdb270f72f7",
+  "default": {
+    "passed": 353,
+    "skipped": 6,
+    "failed": 0
+  },
+  "postgresql": {
+    "passed": 359,
+    "skipped": 0,
+    "failed": 0
+  },
+  "migrations": 44,
+  "namedDatabaseChecks": 42,
+  "iway": {
+    "passed": 801,
+    "failed": 0
+  },
+  "focusedCapture": {
+    "source": "807621f376164b2bf61c737dd5b3625edd43f321",
+    "passed": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "browser": {
+    "views": 5,
+    "screenshots": 10,
+    "axeViolations": 0,
+    "axeViewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "desktopAxeObservations": 5,
+    "mobileAxeObservations": 0,
+    "mobileViewport": {
+      "width": 390,
+      "height": 844
+    },
+    "horizontalMobileOverflow": false,
+    "loadedFontFamilies": [
+      "Bricolage Grotesque Variable",
+      "Instrument Sans Variable"
+    ],
+    "fontLoadsVerifiedInEveryView": true,
+    "transport": "Actual SQL-backed SSR components, production CSS and bundled fonts; real Chromium; fixture Auth, no hydration or human UAT."
+  },
+  "sourceCi": "https://github.com/olu3242/Cybergent/actions/runs/49586895087",
+  "sourceDeltaFromLocalFullSuite": [
+    "tests/rc1-browser.ts"
+  ],
+  "helperOnlyDelta": "807 changes only tests/rc1-browser.ts to serve bundled font assets and assert font loading.623 changed browser context setup. Runtime/UI/SQL/SDK remain identical to4d2d349.",
+  "overlap": "359 unique PostgreSQL tests; default/PG/focused/capture/CI repeats overlap. One integrated flagship plus separately indexed component regressions; actual customer/onboarding acceptance NOT RUN. Original37 scenario dispositions unchanged.",
+  "sourceFormat": "Final suites used44SQL files byte-identical to frozen Git blobs. Earlier overlapping CRLF-working-copy runs are retained as diagnostics; committed SQL did not change.",
+  "nativeRestore": "Actual new disconnected loopback target;50 evidence rows plus tick/lease history preserved; authority quarantined. Consumed lease tested; not a claim that every possible unconsumed workflow lease is globally invalidated.",
+  "ciLimits": "Full exact807 coordinated CI is separately observed. Complete local suites/native restore were executed at623, not rerun at807. Browser/axe/font capture is actual local807. No independent review/human/hosted inference.",
+  "t32": "UNACCEPTED/release blocker",
+  "t28": "NOT RUN",
+  "t24t30": "Approved deferrals; NOT RUN",
+  "hosted": "BLOCKED",
+  "live": "NO-GO",
+  "production": "NO-GO"
+}

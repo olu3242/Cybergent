@@ -1,0 +1,167 @@
+{
+  "recordedAt": "2026-12-16T03:46:01.647Z",
+  "classification": "Internal ending integrity and packaging check, not independent cybersecurity review",
+  "source": {
+    "startingHandoff": "2fb2cc626cadf228e674d81ff5d0e480b018d8ef",
+    "deployedApplication": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+    "verificationTooling": "23a27e9901580d629ee40ab1354feaee58429a4a",
+    "iway": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+    "applicationRuntimeByteIdentical": true,
+    "exactLaterToolingPaths": [
+      "scripts/operating-assurance.d.mts",
+      "scripts/operating-assurance.mjs",
+      "scripts/summarize-verification.mjs",
+      "scripts/verify-protected-preview.d.mts",
+      "scripts/verify-protected-preview.mjs",
+      "tests/operating-assurance.test.ts",
+      "tests/protected-preview-verifier.test.ts"
+    ],
+    "finalWorkingChanges": [
+      "docs/B01-B20_IMPLEMENTATION_REGISTER.md",
+      "docs/REQUIREMENTS_TRACEABILITY.csv",
+      "docs/rc1/EXTERNAL_BLOCKERS.md",
+      "docs/rc1/RC01_FINDINGS_REGISTER.csv",
+      "docs/rc1/RC04_RELEASE_MANIFEST.json",
+      "docs/rc1/RC09_INDEPENDENT_REVIEW_HANDOFF.md",
+      "docs/rc1/RC10_EVIDENCE_INDEX.md",
+      "docs/rc1/b51-b75/OPERATING_MEASUREMENTS_AND_ECONOMICS.md"
+    ]
+  },
+  "integrity": {
+    "canonicalInventories": 21,
+    "rawEntries": 804,
+    "totalBytes": 152536598,
+    "zeroMismatch": true,
+    "verified": [
+      {
+        "inventory": "docs/rc1/evidence/artifact-inventory.json",
+        "sha256": "9f4644e68e8b597be22dbc7595f532d8174d5219647eff7d6f70272e2be13062",
+        "entries": 70
+      },
+      {
+        "inventory": "docs/rc1/gap-closure/evidence/e30e6114a66a3c6f88adffa13e4e43a504911042/run-01/artifact-inventory.json",
+        "sha256": "d19bad858df6e4763c8270f9e8a7b0f5275a9e5b9528aba8a19f385894e17222",
+        "entries": 181
+      },
+      {
+        "inventory": "docs/rc1/final-handoff/evidence/fd001fe9cac22b224a62b9926d4100ec64019c08/run-01/artifact-inventory.json",
+        "sha256": "c57e652727e90ea11db5e058d51e9688d36c79af0b84bc806b5af41cbadb7211",
+        "entries": 26
+      },
+      {
+        "inventory": "docs/rc1/three-os/evidence/807621f376164b2bf61c737dd5b3625edd43f321/run-01/artifact-inventory.json",
+        "sha256": "7eb56b7d7618a6bdfc27b626c0176241fd9060bd766aea0059adc889ed3fa7e7",
+        "entries": 95
+      },
+      {
+        "inventory": "docs/rc1/b21-b50/evidence/ce0514cd685142fd5b4d085c3f8f6109bf07db25/run-01/artifact-inventory.json",
+        "sha256": "023d8afaf1755398adbf74a26dbe7b6d83af63df5ca3355d1eb7ee81f0cadf48",
+        "entries": 9
+      },
+      {
+        "inventory": "docs/rc1/b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-01/artifact-inventory.json",
+        "sha256": "6636b69b4f4983f835a240cff7e3023b42859c76594f54dc6aeb376b505bde46",
+        "entries": 4
+      },
+      {
+        "inventory": "docs/rc1/b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-02/artifact-inventory.json",
+        "sha256": "e061d50b1030d700a589ef231b658b895ceb1113a15755cde6236e6aac70d80f",
+        "entries": 54
+      },
+      {
+        "inventory": "docs/rc1/b21-b50/evidence/d8d7b203eccc83a27544fc6523fcd74a45794741/run-03/artifact-inventory.json",
+        "sha256": "cee3a8a30a745550c54676e2ea7b068e98aca4b5341350c0eb52591e572ab14d",
+        "entries": 8
+      },
+      {
+        "inventory": "docs/rc1/b51-b75/evidence/17fe63b95fd22abe9520031cc0410122a3579f4e/run-49700306474-1/artifact-inventory.json",
+        "sha256": "888c0636d26d1e0923de112140eb751059e6f8aedde83be6b51b50c384f83db7",
+        "entries": 25
+      },
+      {
+        "inventory": "docs/rc1/b51-b75/evidence/2fb2cc626cadf228e674d81ff5d0e480b018d8ef/run-development-dirty-dto-01/artifact-inventory.json",
+        "sha256": "090449beeb1ed1385178ea17358307498c8cac1dfabcf2ea576099346c7dcb98",
+        "entries": 1
+      },
+      {
+        "inventory": "docs/rc1/b51-b75/evidence/4fa9ca4788fd1df1629185fb8fa0a846e47f015d/run-49701895744-1/artifact-inventory.json",
+        "sha256": "aa7588110322ea073eb036821310d12ccff39c7a9c1f1ea9c554104e132fb196",
+        "entries": 52
+      },
+      {
+        "inventory": "docs/rc1/b51-b75/evidence/4fa9ca4788fd1df1629185fb8fa0a846e47f015d/run-local-recovery-01/artifact-inventory.json",
+        "sha256": "e6b4367d26ad251fbb15bf51d36f8ba352458d0676fcfdd0ceb812ae253cdf1a",
+        "entries": 4
+      },
+      {
+        "inventory": "docs/rc1/b51-b75/evidence/596b768f3caf296e8b988fb988fcec2bc581560f/run-49703127361-1/artifact-inventory.json",
+        "sha256": "dc3b9c2e5caf8d0b72435a37c9a2b8c8c95a635acdffddcf4b9a74491a4ed68e",
+        "entries": 95
+      },
+      {
+        "inventory": "docs/rc1/b51-b75/evidence/9dc9725057d4a7dc31eea53bdf999efde12c3dfb/run-49698240032-1/artifact-inventory.json",
+        "sha256": "c392ec5110a31c1a9cca3381e4680742695dfe8adf8159c2bf7f42965c54f6d6",
+        "entries": 21
+      },
+      {
+        "inventory": "docs/rc1/b51-b75/evidence/9dc9725057d4a7dc31eea53bdf999efde12c3dfb/run-local-verify-01/artifact-inventory.json",
+        "sha256": "0fb0eef5de9cae55b4f0e78a4cd8185dfe41b8683ead6d99d18e6a19abc38a05",
+        "entries": 3
+      },
+      {
+        "inventory": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-49704392627-1/artifact-inventory.json",
+        "sha256": "f428bccdd014cc0266c55f452588c4797d1294d5a4f691aebb595d38baec5dc2",
+        "entries": 95
+      },
+      {
+        "inventory": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-hosted-01/artifact-inventory.json",
+        "sha256": "585007ce56946aa770c8ab5833d100888b3448d1177a58530244a79944d83989",
+        "entries": 4
+      },
+      {
+        "inventory": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-hosted-02/artifact-inventory.json",
+        "sha256": "2aee03f4cfe87f3eff7c9dc19e2a7887523a7fb3703aa43d64a1aabdcecf23ae",
+        "entries": 16
+      },
+      {
+        "inventory": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-operating-01/artifact-inventory.json",
+        "sha256": "0ceff88de70c56aab36e2b035c991cdfddf287321df354d5a2dee6c4c1acaa28",
+        "entries": 1
+      },
+      {
+        "inventory": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-operating-02/artifact-inventory.json",
+        "sha256": "511071b16fe9a069bdbebc4761bf022230afb7433c77475cbed68f4b9d7f23ec",
+        "entries": 1
+      },
+      {
+        "inventory": "docs/rc1/b51-b75/evidence/e14e50c9925e95936a37967dd20f9fa81c3d8acf/run-local-01/artifact-inventory.json",
+        "sha256": "aad9b2048da9b4393ec213b33be875d2b0a02b3c662785ef6c97a65dea4464cc",
+        "entries": 39
+      }
+    ],
+    "nestedDuplicateInventoriesExcluded": true
+  },
+  "preflight": {
+    "status": "BLOCKED",
+    "exitCode": 2,
+    "matchedSource": 401,
+    "matchedMigrations": 54,
+    "T28": "NOT RUN"
+  },
+  "economics": {
+    "missingInputs": 17,
+    "contributionMargin": null,
+    "breakEven": null
+  },
+  "links": {
+    "existingEndingLocalTargets": 50
+  },
+  "temporaryAccessHandling": {
+    "archivedTextFilesScanned": 734,
+    "exactTemporaryUrlAndQuerySecretMatches": 0,
+    "temporaryCiphertextAndPublicKeyRemoved": true,
+    "inMemoryAccessInputCleared": true,
+    "plaintextAccessFileCreated": false
+  },
+  "limitations": "CI/local/browser/test repetitions overlap. Actual human/provider/hosted backend and independent customer/security acceptance remain absent; T32 unaccepted, production NO-GO."
+}

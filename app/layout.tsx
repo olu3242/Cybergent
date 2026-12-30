@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: "Cybergents" },
 };
 
-export const viewport: Viewport = { themeColor: "#05080F", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#0C192E", colorScheme: "light" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const key = (await cookies()).get(PERSONA_COOKIE)?.value ?? null;

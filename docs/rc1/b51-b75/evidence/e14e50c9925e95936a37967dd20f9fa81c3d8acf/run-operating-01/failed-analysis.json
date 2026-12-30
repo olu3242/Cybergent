@@ -1,0 +1,10 @@
+{
+  "applicationSource": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+  "toolWorkingHeadAtInvocation": "67d4a3aee93eb64b4b96a7b1930cfe52a08b70cb",
+  "commandExitCode": 1,
+  "exactExecutionTimestampRecorded": false,
+  "outcome": "No successful result file produced",
+  "diagnosis": "The original analyzer rejected two legitimate rescheduled-step queue values and missing completion/ACK observations. The raw golden and restore files remain unchanged; the corrected tool records explicit eligible/excluded sample counts and keeps unknown values unmeasured.",
+  "rawGolden": "../run-49704392627-1/synthetic-smb-service.json",
+  "toolCorrectionTests": "tests/operating-assurance.test.ts"
+}

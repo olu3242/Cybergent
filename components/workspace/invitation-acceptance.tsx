@@ -1,0 +1,9 @@
+"use client";
+import { useEffect, useState } from "react";
+import { Button, ButtonLink } from "@/components/ui/button";
+
+export function InvitationAcceptance() {
+  const [token, setToken] = useState(""), [message, setMessage] = useState(""), [busy, setBusy] = useState(false);
+  useEffect(() => { const value = window.location.hash.slice(1); if (/^[a-f0-9]{64}$/.test(value)) { setToken(value); window.history.replaceState(null, "", window.location.pathname); } }, []);
+  return <div className="mt-6 space-y-4"><p className="text-sm text-ink-muted">The invitation token is read from the link fragment and removed from the address bar. If your sign-in session needs renewing, sign in separately and reopen the original invitation.</p><div className="flex flex-wrap gap-3"><Button disabled={!token || busy} onClick={async () => { setBusy(true); setMessage(""); try { const response = await fetch("/api/v1/onboarding", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ operation: "accept_invitation", token }) }); const body = await response.json(); if (!response.ok) throw new Error(body.error ?? "Invitation refused"); setToken(""); setMessage("Invitation accepted. Open your workspace from the workspace list."); } catch (e) { setMessage(e instanceof Error ? e.message : "The response was interrupted. Reopen the invitation to check its state."); } finally { setBusy(false); } }}>Accept invitation</Button><ButtonLink href="/login" target="_blank" rel="noopener noreferrer">Sign in separately</ButtonLink><ButtonLink href="/w">Workspaces</ButtonLink></div>{message && <p role="status" className="text-sm">{message}</p>}{!token && !message && <p role="status" className="text-sm text-ink-muted">Open the complete invitation link to load its one-time token.</p>}</div>;
+}

@@ -1,0 +1,53 @@
+{
+  "name": "onboarding-unavailable",
+  "path": "/onboarding",
+  "status": 200,
+  "text": "protected preview",
+  "observedStatus": 200,
+  "url": "https://cybergents-staging-9el6lkwtl-eduradiusllc.vercel.app/onboarding",
+  "fonts": [
+    {
+      "family": "Instrument Sans Variable",
+      "loaded": true
+    },
+    {
+      "family": "Bricolage Grotesque Variable",
+      "loaded": true
+    }
+  ],
+  "observations": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1050
+      },
+      "reveals": {
+        "observed": 0,
+        "settled": 0
+      },
+      "horizontalOverflow": false,
+      "axeViolations": 0,
+      "axePasses": 17,
+      "axeIncomplete": 1,
+      "screenshot": "onboarding-unavailable.png",
+      "sha256": "9d1e24b07b974970c15d784144f2e250fb9344adb265868491b4fc497cab35c5"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "reveals": {
+        "observed": 0,
+        "settled": 0
+      },
+      "horizontalOverflow": false,
+      "axeViolations": 0,
+      "axePasses": 17,
+      "axeIncomplete": 1,
+      "screenshot": "onboarding-unavailable-mobile.png",
+      "sha256": "f6591a6eaf9ba4dabf54ec637ecb6c2f4de0378e8c6388c2bddc50f40511d42e"
+    }
+  ],
+  "pageErrors": []
+}

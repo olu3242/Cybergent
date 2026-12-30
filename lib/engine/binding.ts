@@ -10,7 +10,7 @@ export function canonical(value: unknown): string {
 
 /** SHA-256 of the exact action an approval covers. Edge-safe (Web Crypto). */
 export async function bindingHash(agentId: string, p: ActionProposal): Promise<string> {
-  const body = canonical({ agentId, action: p.action, resource: p.resource, destination: p.destination ?? null, amount: p.amount ?? null, recordCount: p.recordCount ?? null, params: p.params ?? {} });
+  const body = canonical({ agentId, action: p.action, resource: p.resource, sensitivity: p.sensitivity, destination: p.destination ?? null, amount: p.amount ?? null, recordCount: p.recordCount ?? null, params: p.params ?? {} });
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(body));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }

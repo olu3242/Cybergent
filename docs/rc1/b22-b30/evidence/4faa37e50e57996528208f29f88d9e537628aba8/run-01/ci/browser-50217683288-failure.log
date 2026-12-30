@@ -1,0 +1,64 @@
+browser	Direction C responsive workspace and accessibility regression	﻿2026-12-18T03:33:00.4639455Z ##[group]Run node scripts/verify-direction-c-browser.mjs
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:00.4639756Z ^[[36;1mnode scripts/verify-direction-c-browser.mjs^[[0m
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:00.4671214Z shell: /usr/bin/bash -e {0}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:00.4671367Z env:
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:00.4671529Z   CG_EXPECTED_SOURCE: b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:00.4671901Z   CG_REQUIRE_CLEAN_SOURCE: 1
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:00.4672128Z   CG_DIRECTION_C_BUILD_RECEIPT: .verification/direction-c/builds/build-50217683288-1.json
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:00.4672366Z ##[endgroup]
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:03.0998156Z {"path":"/","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:03.8979710Z {"path":"/","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:04.4672905Z {"path":"/login","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:04.7643490Z {"path":"/login","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:05.1217470Z {"path":"/onboarding","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:05.4199639Z {"path":"/onboarding","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:05.7746232Z {"path":"/onboarding/invitation","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:06.0727201Z {"path":"/onboarding/invitation","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:06.4157413Z {"path":"/direction-c-missing","width":1440,"status":404,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:06.6885925Z {"path":"/direction-c-missing","width":390,"status":404,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:07.4623495Z {"path":"/w/demo/overview","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:07.9981724Z {"path":"/w/demo/overview","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:08.6513291Z {"path":"/w/demo/setup","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:09.0862626Z {"path":"/w/demo/setup","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:09.8349358Z {"path":"/w/demo/agents","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:10.3568944Z {"path":"/w/demo/agents","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:10.9464173Z {"path":"/w/demo/verification","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:11.3372315Z {"path":"/w/demo/verification","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:11.8374717Z {"path":"/w/demo/passports","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:12.1865630Z {"path":"/w/demo/passports","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:12.6925491Z {"path":"/w/demo/posture","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:13.0391268Z {"path":"/w/demo/posture","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:13.7394747Z {"path":"/w/demo/policies","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:14.2407523Z {"path":"/w/demo/policies","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:14.9220096Z {"path":"/w/demo/approvals","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:15.4399902Z {"path":"/w/demo/approvals","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:16.3447343Z {"path":"/w/demo/automations","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:17.1672211Z {"path":"/w/demo/automations","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:17.7091952Z {"path":"/w/demo/workforce","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:18.0034804Z {"path":"/w/demo/workforce","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:18.5619965Z {"path":"/w/demo/activity","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:18.9831672Z {"path":"/w/demo/activity","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:19.5999578Z {"path":"/w/demo/incidents","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:20.0312504Z {"path":"/w/demo/incidents","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:20.6118076Z {"path":"/w/demo/notifications","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:21.0003488Z {"path":"/w/demo/notifications","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:21.6966097Z {"path":"/w/demo/evidence","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:22.2415356Z {"path":"/w/demo/evidence","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:22.8474581Z {"path":"/w/demo/integrations","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:23.3029725Z {"path":"/w/demo/integrations","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:23.8305645Z {"path":"/w/demo/keys","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:24.2069211Z {"path":"/w/demo/keys","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:24.7539006Z {"path":"/w/demo/people","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:25.1532085Z {"path":"/w/demo/people","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:25.6424662Z {"path":"/w/demo/billing","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:25.9578146Z {"path":"/w/demo/billing","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:26.4549232Z {"path":"/w/demo/support","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:26.7765089Z {"path":"/w/demo/support","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:27.3148294Z {"path":"/w/demo/settings","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:27.7191508Z {"path":"/w/demo/settings","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:28.2617924Z {"path":"/w/demo/agents/AGT-104","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:28.6541944Z {"path":"/w/demo/agents/AGT-104","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:29.3432521Z {"path":"/w/demo/approvals/REQ-104","width":1440,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:29.8531067Z {"path":"/w/demo/approvals/REQ-104","width":390,"status":200,"overflow":false,"violations":[]}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:40.2748262Z {"output":".verification/direction-c/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-1797564780764-7aa03f30-4460-44e4-ab71-20a59e31f53e","complete":false,"checks":54,"failures":1}
+browser	Direction C responsive workspace and accessibility regression	2026-12-18T03:33:40.3078281Z ##[error]Process completed with exit code 1.

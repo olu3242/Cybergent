@@ -1,0 +1,110 @@
+{
+  "candidate": "244acef42002432643789bafe441f0a2e7a020b1",
+  "baseline": {
+    "source": "2254da5afb23963766fa0d0cf52857a335abb77c",
+    "candidateMatchesObservedPreview": false,
+    "observedAt": "2026-12-21T20:47:55.420Z",
+    "application": "available",
+    "backend": {
+      "status": "configured_unverified",
+      "verified": false
+    },
+    "previewPages": 4,
+    "historicalDatabase": {
+      "observedAt": "2026-12-20T16:16:02Z",
+      "versions": 66,
+      "sameCountAndLastVersion": true,
+      "workerTicks": 0,
+      "dueSteps": 52,
+      "claimRecords": 0
+    },
+    "hostedCertification": "UNVERIFIED",
+    "releaseDecision": "NO-GO"
+  },
+  "localMigrations": 66,
+  "migrationTreeUnchanged": true,
+  "kit": {
+    "activeRequirements": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R16",
+      "R17",
+      "R18",
+      "R19",
+      "R20",
+      "R21",
+      "R23",
+      "R24",
+      "R25"
+    ],
+    "originalCases": 37,
+    "historicalReceiptReferences": 135,
+    "statuses": {
+      "LOCAL_PASS": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T25",
+        "T26",
+        "T27",
+        "T29",
+        "T31",
+        "T33",
+        "T34",
+        "T35",
+        "T36",
+        "T37"
+      ],
+      "NOT RUN": [
+        "T24",
+        "T28",
+        "T30"
+      ],
+      "PARTIAL": [
+        "T32"
+      ]
+    }
+  },
+  "pending": [
+    "Candidate Preview deployment and matching health receipt",
+    "Current staging ledger, backup recovery and rollback rehearsal",
+    "Authenticated workspace, recurring application ticks and downstream readback",
+    "Provider configuration, notification delivery and metered commercial operation",
+    "Manual accessibility checks, response and support sign-off",
+    "Human Auth/MFA acceptance, independent security review and release decision"
+  ],
+  "scope": "Offline historical comparison only. SQL cron runs do not count as application ticks. No acceptance or activation is granted."
+}

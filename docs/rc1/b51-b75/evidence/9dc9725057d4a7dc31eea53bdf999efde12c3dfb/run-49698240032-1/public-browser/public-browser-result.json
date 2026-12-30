@@ -1,0 +1,23 @@
+{
+  "sourceRevision": "9dc9725057d4a7dc31eea53bdf999efde12c3dfb",
+  "sourceDirty": false,
+  "startedAt": "2026-12-16T02:06:01.573Z",
+  "mode": "protected_preview",
+  "transport": "actual hydrated loopback Next production server; backend disabled; no actual Auth/MFA",
+  "views": [],
+  "readiness": null,
+  "complete": false,
+  "limitations": [
+    "Public pages and labeled client-side demonstration interaction only.",
+    "No sign-in submission, actual human/provider identity, workspace access or hosted enforcement is established.",
+    "Readiness is reported separately from application HTTP availability."
+  ],
+  "failure": "[{\"id\":\"color-contrast\",\"nodes\":[[\"#status > .container > div:nth-child(1) > .eyebrow.mb-3.gap-2\"],[\"#faq > .container > div:nth-child(1) > .eyebrow.mb-3.gap-2\"],[\".gap-10 > div:nth-child(1) > .eyebrow.mb-3.gap-2\"]]},{\"id\":\"list\",\"nodes\":[[\"#lifecycle > .container > .mt-10 > ol\"],[\"#containment > .container > .mt-10 > ol\"]]},{\"id\":\"listitem\",\"nodes\":[[\"#lifecycle > .container > .mt-10 > ol > div:nth-child(1) > .pl-16\"],[\"#lifecycle > .container > .mt-10 > ol > div:nth-child(2) > .pl-16\"],[\"div:nth-child(3) > .border-ok\\\\/50.shadow-\\\\[0_0_0_1px_rgba\\\\(92\\\\,214\\\\,155\\\\,0\\\\.2\\\\)\\\\].pl-16\"],[\"#lifecycle > .container > .mt-10 > ol > div:nth-child(4) > .pl-16\"],[\"div:nth-child(5) > .pl-16\"],[\"div:nth-child(6) > .border-ok\\\\/50.shadow-\\\\[0_0_0_1px_rgba\\\\(92\\\\,214\\\\,155\\\\,0\\\\.2\\\\)\\\\].pl-16\"],[\"div:nth-child(7) > .pl-16\"],[\"div:nth-child(8) > .pl-16\"],[\"#containment > .container > .mt-10 > ol > div:nth-child(1) > .pl-16\"],[\"#containment > .container > .mt-10 > ol > div:nth-child(2) > .pl-16\"],[\"#containment > .container > .mt-10 > ol > div:nth-child(3) > .pl-16\"],[\"#containment > .container > .mt-10 > ol > div:nth-child(4) > .pl-16\"]]}]\n\n3 !== 0\n",
+  "cleanup": {
+    "browserPid": 4748,
+    "browserExitObserved": true,
+    "nextPid": 4732,
+    "nextExitObserved": true
+  },
+  "completedAt": "2026-12-16T02:06:04.776Z"
+}

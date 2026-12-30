@@ -1,0 +1,97 @@
+{
+  "recordedAt": "2026-12-15T02:50:48.700Z",
+  "implementationSource": "572a50ca3d80f2371165d9785782645bf1d07fdc",
+  "iwaySource": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+  "fullDefault": {
+    "passed": 305,
+    "failed": 0,
+    "skipped": 5,
+    "total": 310
+  },
+  "fullPostgresql": {
+    "passed": 310,
+    "failed": 0,
+    "skipped": 0,
+    "total": 310
+  },
+  "migrations": 40,
+  "namedDatabaseChecksEachBackend": 42,
+  "typecheck": "passed",
+  "lint": "passed",
+  "productionBuild": "passed; no deployment",
+  "sdkSourceAndVendorParity": "passed",
+  "testOnlyStrengthening": "The existing T26/T32 case was strengthened after the complete local regression; focused fifteen-case runs passed on both backends, the source-paired capture passed42/42, and coordinated CI reran the full final committed source.",
+  "sourcePairedCapture": {
+    "passed": 42,
+    "failed": 0,
+    "reporter": "rc1-case-capture-postgresql.json"
+  },
+  "originalCases": {
+    "mode": "APPLIED",
+    "sourceRevision": "572a50ca3d80f2371165d9785782645bf1d07fdc",
+    "iwayRevision": "92a93a6c03c53384b2cdce429be16c1decacbcc3",
+    "originalCaseCount": 37,
+    "receiptFileCount": 34,
+    "originalIdsWithReceipts": 34,
+    "localStatusCounts": {
+      "LOCAL_PASS": 31,
+      "PARTIAL": 1,
+      "UNMET": 2,
+      "NOT RUN": 3
+    },
+    "unexecutedOriginalIds": [
+      "T24",
+      "T28",
+      "T30"
+    ],
+    "applicabilityPending": [
+      "T24",
+      "T30"
+    ],
+    "actualHumansPending": [
+      "T28"
+    ],
+    "t32Acceptance": "UNACCEPTED",
+    "newEvidenceLogRows": 34,
+    "externalAcceptance": "NOT RUN / PENDING",
+    "files": [
+      "kit/Test_Matrix.csv",
+      "kit/Evidence_Log.csv",
+      "docs/rc1/RC03_T_CASE_ACCEPTANCE.md"
+    ]
+  },
+  "browser": {
+    "checks": 6,
+    "passed": 6,
+    "scans": 5,
+    "violations": 0,
+    "incompleteRuleObservations": 4,
+    "pageErrors": [],
+    "sourceScope": "Actual built sample Cybergents UI plus actual local I-WAY synthetic persistence; no hosted Auth/UAT"
+  },
+  "recovery": {
+    "evidenceRows": 50,
+    "integrity": "passed",
+    "oldAuthority": "held/revoked; archived epoch does not establish current external epoch",
+    "measuredRecoveryToFencedReviewMs": 6049.1371,
+    "scope": "tiny isolated snapshot; excludes setup/cleanup; no productionRTO/RPO"
+  },
+  "signedAudit": {
+    "file": "workflow/integrated-audit.json",
+    "publicKeys": "workflow/trusted-public-jwks.json",
+    "standaloneCli": "passed",
+    "pdf": "workflow/integrated-audit.pdf",
+    "pdfPages": 2,
+    "visualInspection": "first and last pages inspected; readable and no clipping"
+  },
+  "advisoryCheck": {
+    "knownVulnerabilities": 0,
+    "report": "rc1-npm-audit.json"
+  },
+  "limitations": [
+    "Backend/focused/capture runs overlap and are not added as unique coverage.",
+    "Local Auth/MFA and identity/model/provider transports are controlled fixtures.",
+    "Original T32 remains UNACCEPTED/release-blocking; T04/T20 UNMET; T24/T30 applicability and T28 actual human reproduction remain pending.",
+    "Hosted testing/live/production are NO-GO; no independent external security assessment or customer WTP is claimed."
+  ]
+}

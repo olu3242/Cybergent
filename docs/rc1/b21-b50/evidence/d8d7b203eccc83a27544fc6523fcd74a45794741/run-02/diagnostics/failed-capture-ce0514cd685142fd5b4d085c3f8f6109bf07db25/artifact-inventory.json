@@ -1,0 +1,55 @@
+{
+  "source": "ce0514cd685142fd5b4d085c3f8f6109bf07db25",
+  "iwaySource": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "status": "FAILED; overall capture test timeout",
+  "baseDirectory": "docs/rc1/b21-b50/evidence/ce0514cd685142fd5b4d085c3f8f6109bf07db25/run-01",
+  "selfExcluded": true,
+  "fileCount": 9,
+  "artifacts": [
+    {
+      "file": "browser/B49/integrations.html",
+      "bytes": 49147,
+      "sha256": "aac3b49529819b96fc2f36a4ce074f38c0a5f23b2c1f4e4112178b174fcc3b7a"
+    },
+    {
+      "file": "browser/B49/integrations.png",
+      "bytes": 194447,
+      "sha256": "aef1f25eaef4de48ccc55160374b3f165cd5f292b7070e0203baa51710a90770"
+    },
+    {
+      "file": "browser/B49/onboarding-mobile.png",
+      "bytes": 666707,
+      "sha256": "47c88964b81fe8797b82d3a67fb38db3c5d92e7677f320ac6898edee825b89a0"
+    },
+    {
+      "file": "browser/B49/onboarding.html",
+      "bytes": 75822,
+      "sha256": "22d4cff5ef9a90e48fbe3504298fd879a0cea396a87b339a48c0481f1835b4cb"
+    },
+    {
+      "file": "browser/B49/onboarding.png",
+      "bytes": 659189,
+      "sha256": "577b7e05705803fd1f457257144e466b70b8f3b7b5391043e4bd028ee7f17dfc"
+    },
+    {
+      "file": "raw/golden-browser-failed.execution.json",
+      "bytes": 570,
+      "sha256": "992a4a7f7f85004acecda185a50f7cec3ba114a48d9414b323be667a923c3da3"
+    },
+    {
+      "file": "raw/golden-browser-failed.log",
+      "bytes": 1192,
+      "sha256": "4758076ffb85d4c32f63d74ac90159d2457f0edc46e1144e92988215dfcc55c9"
+    },
+    {
+      "file": "raw/golden-browser-failed.vitest.json",
+      "bytes": 2514,
+      "sha256": "981edc6df223cd39a08dd230f3237dc380e7c3afe1f16ec5dda54b78e5265522"
+    },
+    {
+      "file": "README.md",
+      "bytes": 800,
+      "sha256": "9e561db6637d7d8486d637edc5515f44e67b114545a3251fa7378327079ba55f"
+    }
+  ]
+}

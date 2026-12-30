@@ -1,0 +1,1476 @@
+{
+  "status": "LOCAL_PASS",
+  "complete": true,
+  "recordedAt": "2026-12-18T03:32:52.792Z",
+  "sourceRevision": "b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a",
+  "iwayRevision": "9e5b44d4773c8cc8d347018cb82ff783a5ba12a1",
+  "businessArtifact": "synthetic-smb-service.json",
+  "businessArtifactSha256": "c79cafcf5db926c02482f89233b7e264ebfd7768834318c806f2f312ac849790",
+  "browser": [
+    {
+      "name": "onboarding-monitoring",
+      "urlPath": "/onboarding-monitoring",
+      "startedAt": "2026-12-18T03:32:15.842Z",
+      "completedAt": "2026-12-18T03:32:17.810Z",
+      "durationMs": 1967.5412330000017,
+      "html": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/onboarding-monitoring.html",
+      "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/onboarding-monitoring.png",
+      "sha256": "25fa6024b5ca2f5e5cd5a700a3209f95057b6880ad81d76d026921e7cda9040e",
+      "assertedText": [
+        "Resumable organization setup",
+        "Monitoring ready"
+      ],
+      "desktopAccessibility": {
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "horizontalOverflow": false,
+        "axeViolations": 0,
+        "axePasses": 29,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "responsive": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "horizontalOverflow": false,
+        "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/onboarding-monitoring-mobile.png",
+        "sha256": "428954c14dc55215ed867ebf894850c045c71d7d59353291f8adfd5f934e944b",
+        "axeViolations": 0,
+        "axePasses": 28,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "fontsLoaded": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "fontAssets": [
+        {
+          "url": "/_next/static/media/bricolage-grotesque-vietnamese-wght-normal.96a5d80f.woff2",
+          "sha256": "33ae5254fa09938c5abef5f1acaf848c0303aa21e3eb5632edb7d434deb3f572"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-ext-wght-normal.232ded7b.woff2",
+          "sha256": "e808f16b56f84dc7933e498cc8a41d4a5cd853adc6eef154584baa5de1008b15"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-wght-normal.3e340e57.woff2",
+          "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-ext-wght-normal.7db92424.woff2",
+          "sha256": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-wght-normal.ae05c57c.woff2",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ],
+      "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+    },
+    {
+      "name": "onboarding",
+      "urlPath": "/onboarding",
+      "startedAt": "2026-12-18T03:32:17.816Z",
+      "completedAt": "2026-12-18T03:32:19.576Z",
+      "durationMs": 1759.8876580000015,
+      "html": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/onboarding.html",
+      "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/onboarding.png",
+      "sha256": "00e77b4f7f014f6a3bba4d0ec42d4cea006d017af732b430eb9943d271c9d3ef",
+      "assertedText": [
+        "Resumable organization setup",
+        "Protection verified locally"
+      ],
+      "desktopAccessibility": {
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "horizontalOverflow": false,
+        "axeViolations": 0,
+        "axePasses": 29,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "responsive": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "horizontalOverflow": false,
+        "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/onboarding-mobile.png",
+        "sha256": "76bf977fe367569436c3e68b1dad28225e8146b8a9d0adc754b590d178001a7a",
+        "axeViolations": 0,
+        "axePasses": 28,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "fontsLoaded": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "fontAssets": [
+        {
+          "url": "/_next/static/media/bricolage-grotesque-vietnamese-wght-normal.96a5d80f.woff2",
+          "sha256": "33ae5254fa09938c5abef5f1acaf848c0303aa21e3eb5632edb7d434deb3f572"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-ext-wght-normal.232ded7b.woff2",
+          "sha256": "e808f16b56f84dc7933e498cc8a41d4a5cd853adc6eef154584baa5de1008b15"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-wght-normal.3e340e57.woff2",
+          "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-ext-wght-normal.7db92424.woff2",
+          "sha256": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-wght-normal.ae05c57c.woff2",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ],
+      "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+    },
+    {
+      "name": "integrations",
+      "urlPath": "/integrations",
+      "startedAt": "2026-12-18T03:32:19.583Z",
+      "completedAt": "2026-12-18T03:32:21.024Z",
+      "durationMs": 1441.125075,
+      "html": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/integrations.html",
+      "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/integrations.png",
+      "sha256": "98eca0953fdd582dbbf0404e81cdf62970db6472d3f659c90dafc00a7453d6c3",
+      "assertedText": [
+        "Integrations and coverage",
+        "Synthetic shared I-WAY boundary"
+      ],
+      "desktopAccessibility": {
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "horizontalOverflow": false,
+        "axeViolations": 0,
+        "axePasses": 28,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "responsive": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "horizontalOverflow": false,
+        "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/integrations-mobile.png",
+        "sha256": "bd69d5ac58f66fd69bca456c6725f009d09cfdbeeead6f7051dbf39e0ef79c0e",
+        "axeViolations": 0,
+        "axePasses": 28,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "fontsLoaded": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "fontAssets": [
+        {
+          "url": "/_next/static/media/bricolage-grotesque-vietnamese-wght-normal.96a5d80f.woff2",
+          "sha256": "33ae5254fa09938c5abef5f1acaf848c0303aa21e3eb5632edb7d434deb3f572"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-ext-wght-normal.232ded7b.woff2",
+          "sha256": "e808f16b56f84dc7933e498cc8a41d4a5cd853adc6eef154584baa5de1008b15"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-wght-normal.3e340e57.woff2",
+          "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-ext-wght-normal.7db92424.woff2",
+          "sha256": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-wght-normal.ae05c57c.woff2",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ],
+      "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+    },
+    {
+      "name": "workforce",
+      "urlPath": "/workforce",
+      "startedAt": "2026-12-18T03:32:21.031Z",
+      "completedAt": "2026-12-18T03:32:22.403Z",
+      "durationMs": 1371.8585050000002,
+      "html": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/workforce.html",
+      "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/workforce.png",
+      "sha256": "b5bffdcddb58de8a88a05153652d2f345b83ed6c0927d540ea3698b784d0674e",
+      "assertedText": [
+        "Security workforce",
+        "persistent identities"
+      ],
+      "desktopAccessibility": {
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "horizontalOverflow": false,
+        "axeViolations": 0,
+        "axePasses": 28,
+        "axeIncomplete": 0,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "responsive": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "horizontalOverflow": false,
+        "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/workforce-mobile.png",
+        "sha256": "47977f20af256e0362db119b9937e0bf8468cccac569c8e9acbc23a72811fb31",
+        "axeViolations": 0,
+        "axePasses": 26,
+        "axeIncomplete": 0,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "fontsLoaded": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "fontAssets": [
+        {
+          "url": "/_next/static/media/bricolage-grotesque-vietnamese-wght-normal.96a5d80f.woff2",
+          "sha256": "33ae5254fa09938c5abef5f1acaf848c0303aa21e3eb5632edb7d434deb3f572"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-ext-wght-normal.232ded7b.woff2",
+          "sha256": "e808f16b56f84dc7933e498cc8a41d4a5cd853adc6eef154584baa5de1008b15"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-wght-normal.3e340e57.woff2",
+          "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-ext-wght-normal.7db92424.woff2",
+          "sha256": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-wght-normal.ae05c57c.woff2",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ],
+      "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+    },
+    {
+      "name": "billing",
+      "urlPath": "/billing",
+      "startedAt": "2026-12-18T03:32:22.409Z",
+      "completedAt": "2026-12-18T03:32:23.442Z",
+      "durationMs": 1033.720917999999,
+      "html": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/billing.html",
+      "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/billing.png",
+      "sha256": "614c941c36bb3decaf2ce450f8cfede3e55ce472979bc4851b80d10d2b3af8bd",
+      "assertedText": [
+        "Billing and entitlements",
+        "Versioned unpriced configurations"
+      ],
+      "desktopAccessibility": {
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "horizontalOverflow": false,
+        "axeViolations": 0,
+        "axePasses": 24,
+        "axeIncomplete": 0,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "responsive": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "horizontalOverflow": false,
+        "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/billing-mobile.png",
+        "sha256": "d21802056de7d65371ba9722cb9ef3ce5aefbd636437ddedf7fda69529d84ac5",
+        "axeViolations": 0,
+        "axePasses": 21,
+        "axeIncomplete": 0,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "fontsLoaded": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "fontAssets": [
+        {
+          "url": "/_next/static/media/bricolage-grotesque-vietnamese-wght-normal.96a5d80f.woff2",
+          "sha256": "33ae5254fa09938c5abef5f1acaf848c0303aa21e3eb5632edb7d434deb3f572"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-ext-wght-normal.232ded7b.woff2",
+          "sha256": "e808f16b56f84dc7933e498cc8a41d4a5cd853adc6eef154584baa5de1008b15"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-wght-normal.3e340e57.woff2",
+          "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-ext-wght-normal.7db92424.woff2",
+          "sha256": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-wght-normal.ae05c57c.woff2",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ],
+      "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+    },
+    {
+      "name": "support",
+      "urlPath": "/support",
+      "startedAt": "2026-12-18T03:32:23.448Z",
+      "completedAt": "2026-12-18T03:32:24.472Z",
+      "durationMs": 1023.916033999998,
+      "html": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/support.html",
+      "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/support.png",
+      "sha256": "d4b1fdaa2a71d61cb6bbff3404cf2836caa09e86e2cd0e32e1296a71645530b4",
+      "assertedText": [
+        "Support",
+        "support"
+      ],
+      "desktopAccessibility": {
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "horizontalOverflow": false,
+        "axeViolations": 0,
+        "axePasses": 27,
+        "axeIncomplete": 0,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "responsive": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "horizontalOverflow": false,
+        "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/support-mobile.png",
+        "sha256": "fc6a996c094c2fe22fd425cbbe005e028f35a75c1b1a55b140c89ccf6e447e55",
+        "axeViolations": 0,
+        "axePasses": 26,
+        "axeIncomplete": 0,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "fontsLoaded": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "fontAssets": [
+        {
+          "url": "/_next/static/media/bricolage-grotesque-vietnamese-wght-normal.96a5d80f.woff2",
+          "sha256": "33ae5254fa09938c5abef5f1acaf848c0303aa21e3eb5632edb7d434deb3f572"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-ext-wght-normal.232ded7b.woff2",
+          "sha256": "e808f16b56f84dc7933e498cc8a41d4a5cd853adc6eef154584baa5de1008b15"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-wght-normal.3e340e57.woff2",
+          "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-ext-wght-normal.7db92424.woff2",
+          "sha256": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-wght-normal.ae05c57c.woff2",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ],
+      "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+    },
+    {
+      "name": "settings",
+      "urlPath": "/settings",
+      "startedAt": "2026-12-18T03:32:24.477Z",
+      "completedAt": "2026-12-18T03:32:25.889Z",
+      "durationMs": 1411.9288669999987,
+      "html": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/settings.html",
+      "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/settings.png",
+      "sha256": "6d92d27b69b55917475f0ba458e4fdde5566cc0ae0a4379cf33aecbcaa20f713",
+      "assertedText": [
+        "Workspace settings",
+        "Installation diagnostics"
+      ],
+      "desktopAccessibility": {
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "horizontalOverflow": false,
+        "axeViolations": 0,
+        "axePasses": 28,
+        "axeIncomplete": 0,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "responsive": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "horizontalOverflow": false,
+        "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/settings-mobile.png",
+        "sha256": "3c69b85393bb9794a2618a58a8a401dc7239be0823dfd5bcafa8f54e41de16a2",
+        "axeViolations": 0,
+        "axePasses": 27,
+        "axeIncomplete": 0,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "fontsLoaded": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "fontAssets": [
+        {
+          "url": "/_next/static/media/bricolage-grotesque-vietnamese-wght-normal.96a5d80f.woff2",
+          "sha256": "33ae5254fa09938c5abef5f1acaf848c0303aa21e3eb5632edb7d434deb3f572"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-ext-wght-normal.232ded7b.woff2",
+          "sha256": "e808f16b56f84dc7933e498cc8a41d4a5cd853adc6eef154584baa5de1008b15"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-wght-normal.3e340e57.woff2",
+          "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-ext-wght-normal.7db92424.woff2",
+          "sha256": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-wght-normal.ae05c57c.woff2",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ],
+      "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+    },
+    {
+      "name": "passports",
+      "urlPath": "/passports",
+      "startedAt": "2026-12-18T03:32:25.896Z",
+      "completedAt": "2026-12-18T03:32:26.886Z",
+      "durationMs": 990.3547089999993,
+      "html": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/passports.html",
+      "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/passports.png",
+      "sha256": "229c7e526bd027d7cd3c5eb2709ad23bb53db38a3ae4ce9a7bed2b3449c38d9d",
+      "assertedText": [
+        "B21-B50-AFFECTED",
+        "Registered workloads"
+      ],
+      "desktopAccessibility": {
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "horizontalOverflow": false,
+        "axeViolations": 0,
+        "axePasses": 22,
+        "axeIncomplete": 0,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "responsive": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "horizontalOverflow": false,
+        "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/passports-mobile.png",
+        "sha256": "2b737b3c3746bcb23c2996d1727ddc7616b5dd3da2b60f456e9f5afd4c017aac",
+        "axeViolations": 0,
+        "axePasses": 19,
+        "axeIncomplete": 0,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "fontsLoaded": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "fontAssets": [
+        {
+          "url": "/_next/static/media/bricolage-grotesque-vietnamese-wght-normal.96a5d80f.woff2",
+          "sha256": "33ae5254fa09938c5abef5f1acaf848c0303aa21e3eb5632edb7d434deb3f572"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-ext-wght-normal.232ded7b.woff2",
+          "sha256": "e808f16b56f84dc7933e498cc8a41d4a5cd853adc6eef154584baa5de1008b15"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-wght-normal.3e340e57.woff2",
+          "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-ext-wght-normal.7db92424.woff2",
+          "sha256": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-wght-normal.ae05c57c.woff2",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ],
+      "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+    },
+    {
+      "name": "posture",
+      "urlPath": "/posture",
+      "startedAt": "2026-12-18T03:32:26.891Z",
+      "completedAt": "2026-12-18T03:32:27.886Z",
+      "durationMs": 994.981659000001,
+      "html": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/posture.html",
+      "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/posture.png",
+      "sha256": "2ec1c9c27c7de9d787710b4b3e9b1df2d4d086f5481a7ee6f305fb8cb01cdc5d",
+      "assertedText": [
+        "B21-B50-AFFECTED",
+        "Registered workloads"
+      ],
+      "desktopAccessibility": {
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "horizontalOverflow": false,
+        "axeViolations": 0,
+        "axePasses": 22,
+        "axeIncomplete": 0,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "responsive": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "horizontalOverflow": false,
+        "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/posture-mobile.png",
+        "sha256": "2041f2020eff48726dad3287a083b1979ecd6a9f621418cea4a1aa165f366928",
+        "axeViolations": 0,
+        "axePasses": 19,
+        "axeIncomplete": 0,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "fontsLoaded": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "fontAssets": [
+        {
+          "url": "/_next/static/media/bricolage-grotesque-vietnamese-wght-normal.96a5d80f.woff2",
+          "sha256": "33ae5254fa09938c5abef5f1acaf848c0303aa21e3eb5632edb7d434deb3f572"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-ext-wght-normal.232ded7b.woff2",
+          "sha256": "e808f16b56f84dc7933e498cc8a41d4a5cd853adc6eef154584baa5de1008b15"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-wght-normal.3e340e57.woff2",
+          "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-ext-wght-normal.7db92424.woff2",
+          "sha256": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-wght-normal.ae05c57c.woff2",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ],
+      "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+    },
+    {
+      "name": "overview",
+      "urlPath": "/overview",
+      "startedAt": "2026-12-18T03:32:27.892Z",
+      "completedAt": "2026-12-18T03:32:29.340Z",
+      "durationMs": 1448.150743000002,
+      "html": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/overview.html",
+      "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/overview.png",
+      "sha256": "fd546f8174531272ecb038245e2fede7257aa1d2f379833a17b0ee82c717dfe7",
+      "assertedText": [
+        "Security overview",
+        "Coverage"
+      ],
+      "desktopAccessibility": {
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "horizontalOverflow": false,
+        "axeViolations": 0,
+        "axePasses": 27,
+        "axeIncomplete": 2,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "responsive": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "horizontalOverflow": false,
+        "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/overview-mobile.png",
+        "sha256": "edb3b9bb0e35faa53f00454a1561f6a43fe063cfbc8f2879d2f17525aca423cb",
+        "axeViolations": 0,
+        "axePasses": 25,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "fontsLoaded": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "fontAssets": [
+        {
+          "url": "/_next/static/media/bricolage-grotesque-vietnamese-wght-normal.96a5d80f.woff2",
+          "sha256": "33ae5254fa09938c5abef5f1acaf848c0303aa21e3eb5632edb7d434deb3f572"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-ext-wght-normal.232ded7b.woff2",
+          "sha256": "e808f16b56f84dc7933e498cc8a41d4a5cd853adc6eef154584baa5de1008b15"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-wght-normal.3e340e57.woff2",
+          "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-ext-wght-normal.7db92424.woff2",
+          "sha256": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-wght-normal.ae05c57c.woff2",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ],
+      "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+    },
+    {
+      "name": "registry",
+      "urlPath": "/registry",
+      "startedAt": "2026-12-18T03:32:29.350Z",
+      "completedAt": "2026-12-18T03:32:31.598Z",
+      "durationMs": 2247.253829999998,
+      "html": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/registry.html",
+      "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/registry.png",
+      "sha256": "1887dd13b79f03afb1bab92f266591efff22fda5c33c6f9f96809d2f1de03a9e",
+      "assertedText": [
+        "Agent registry",
+        "B21-B50-AFFECTED"
+      ],
+      "desktopAccessibility": {
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "horizontalOverflow": false,
+        "axeViolations": 0,
+        "axePasses": 30,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "responsive": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "horizontalOverflow": false,
+        "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/registry-mobile.png",
+        "sha256": "440cee05128f22a5f846fe75dbfbff624aa6db8e9a1c394ed75eadacf88aecf9",
+        "axeViolations": 0,
+        "axePasses": 28,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "fontsLoaded": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "fontAssets": [
+        {
+          "url": "/_next/static/media/bricolage-grotesque-vietnamese-wght-normal.96a5d80f.woff2",
+          "sha256": "33ae5254fa09938c5abef5f1acaf848c0303aa21e3eb5632edb7d434deb3f572"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-ext-wght-normal.232ded7b.woff2",
+          "sha256": "e808f16b56f84dc7933e498cc8a41d4a5cd853adc6eef154584baa5de1008b15"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-wght-normal.3e340e57.woff2",
+          "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-ext-wght-normal.7db92424.woff2",
+          "sha256": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-wght-normal.ae05c57c.woff2",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ],
+      "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+    },
+    {
+      "name": "policies",
+      "urlPath": "/policies",
+      "startedAt": "2026-12-18T03:32:31.603Z",
+      "completedAt": "2026-12-18T03:32:32.793Z",
+      "durationMs": 1189.8140829999975,
+      "html": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/policies.html",
+      "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/policies.png",
+      "sha256": "98f3f61e0254ec320d9aae6a015ba422c5aab446289cec41f8ed84ba5b12ceac",
+      "assertedText": [
+        "Policies and guardrails",
+        "Governed synthetic operations"
+      ],
+      "desktopAccessibility": {
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "horizontalOverflow": false,
+        "axeViolations": 0,
+        "axePasses": 31,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "responsive": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "horizontalOverflow": false,
+        "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/policies-mobile.png",
+        "sha256": "2377ae8d9f9ff3ac0ca545efd095533f3524d25deb19ce7b37a05e098b51f7eb",
+        "axeViolations": 0,
+        "axePasses": 29,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "fontsLoaded": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "fontAssets": [
+        {
+          "url": "/_next/static/media/bricolage-grotesque-vietnamese-wght-normal.96a5d80f.woff2",
+          "sha256": "33ae5254fa09938c5abef5f1acaf848c0303aa21e3eb5632edb7d434deb3f572"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-ext-wght-normal.232ded7b.woff2",
+          "sha256": "e808f16b56f84dc7933e498cc8a41d4a5cd853adc6eef154584baa5de1008b15"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-wght-normal.3e340e57.woff2",
+          "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-ext-wght-normal.7db92424.woff2",
+          "sha256": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-wght-normal.ae05c57c.woff2",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ],
+      "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+    },
+    {
+      "name": "approvals",
+      "urlPath": "/approvals",
+      "startedAt": "2026-12-18T03:32:32.800Z",
+      "completedAt": "2026-12-18T03:32:34.146Z",
+      "durationMs": 1346.3426150000014,
+      "html": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/approvals.html",
+      "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/approvals.png",
+      "sha256": "4e1cda3d364ef701422af6010831859d451c5f616a5d1c6e42b49565a52754cf",
+      "assertedText": [
+        "Approval inbox",
+        "Completed, expired, and automatic decisions"
+      ],
+      "desktopAccessibility": {
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "horizontalOverflow": false,
+        "axeViolations": 0,
+        "axePasses": 25,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "responsive": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "horizontalOverflow": false,
+        "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/approvals-mobile.png",
+        "sha256": "9ebedf9385d0e7db6f528ded670bf6cb97d8cee441ebcd868e6f50523cb3751c",
+        "axeViolations": 0,
+        "axePasses": 23,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "fontsLoaded": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "fontAssets": [
+        {
+          "url": "/_next/static/media/bricolage-grotesque-vietnamese-wght-normal.96a5d80f.woff2",
+          "sha256": "33ae5254fa09938c5abef5f1acaf848c0303aa21e3eb5632edb7d434deb3f572"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-ext-wght-normal.232ded7b.woff2",
+          "sha256": "e808f16b56f84dc7933e498cc8a41d4a5cd853adc6eef154584baa5de1008b15"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-wght-normal.3e340e57.woff2",
+          "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-ext-wght-normal.7db92424.woff2",
+          "sha256": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-wght-normal.ae05c57c.woff2",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ],
+      "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+    },
+    {
+      "name": "activity",
+      "urlPath": "/activity",
+      "startedAt": "2026-12-18T03:32:34.152Z",
+      "completedAt": "2026-12-18T03:32:38.597Z",
+      "durationMs": 4445.179731999997,
+      "html": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/activity.html",
+      "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/activity.png",
+      "sha256": "667ee0fa19956eda7b756ccc14789efac6940cc5ba999f61544bb60720d51752",
+      "assertedText": [
+        "Activity timeline",
+        "Latest activity"
+      ],
+      "desktopAccessibility": {
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "horizontalOverflow": false,
+        "axeViolations": 0,
+        "axePasses": 29,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "responsive": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "horizontalOverflow": false,
+        "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/activity-mobile.png",
+        "sha256": "2a0744c36da79c39f15745fcd4001a8e8f87e229d5b0bd3877c89acc32282cdc",
+        "axeViolations": 0,
+        "axePasses": 27,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "fontsLoaded": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "fontAssets": [
+        {
+          "url": "/_next/static/media/bricolage-grotesque-vietnamese-wght-normal.96a5d80f.woff2",
+          "sha256": "33ae5254fa09938c5abef5f1acaf848c0303aa21e3eb5632edb7d434deb3f572"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-ext-wght-normal.232ded7b.woff2",
+          "sha256": "e808f16b56f84dc7933e498cc8a41d4a5cd853adc6eef154584baa5de1008b15"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-wght-normal.3e340e57.woff2",
+          "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-ext-wght-normal.7db92424.woff2",
+          "sha256": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-wght-normal.ae05c57c.woff2",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ],
+      "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+    },
+    {
+      "name": "incidents",
+      "urlPath": "/incidents",
+      "startedAt": "2026-12-18T03:32:38.639Z",
+      "completedAt": "2026-12-18T03:32:40.064Z",
+      "durationMs": 1425.1185809999952,
+      "html": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/incidents.html",
+      "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/incidents.png",
+      "sha256": "ac6e5920cecee472fffa17c1803a5c4bef7b96829aae11c92b15427ae1b97703",
+      "assertedText": [
+        "Incidents and containment",
+        "Four facts are tracked separately"
+      ],
+      "desktopAccessibility": {
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "horizontalOverflow": false,
+        "axeViolations": 0,
+        "axePasses": 30,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "responsive": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "horizontalOverflow": false,
+        "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/incidents-mobile.png",
+        "sha256": "4164131913d73a139d4616edc8817de9e7616c1bb1ccd1908e003446441b02d3",
+        "axeViolations": 0,
+        "axePasses": 28,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "fontsLoaded": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "fontAssets": [
+        {
+          "url": "/_next/static/media/bricolage-grotesque-vietnamese-wght-normal.96a5d80f.woff2",
+          "sha256": "33ae5254fa09938c5abef5f1acaf848c0303aa21e3eb5632edb7d434deb3f572"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-ext-wght-normal.232ded7b.woff2",
+          "sha256": "e808f16b56f84dc7933e498cc8a41d4a5cd853adc6eef154584baa5de1008b15"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-wght-normal.3e340e57.woff2",
+          "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-ext-wght-normal.7db92424.woff2",
+          "sha256": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-wght-normal.ae05c57c.woff2",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ],
+      "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+    },
+    {
+      "name": "automations",
+      "urlPath": "/automations",
+      "startedAt": "2026-12-18T03:32:40.070Z",
+      "completedAt": "2026-12-18T03:32:45.417Z",
+      "durationMs": 5346.334862000003,
+      "html": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/automations.html",
+      "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/automations.png",
+      "sha256": "68474dd179e8dd22936a6a37f7b517dfad8ec11b8daedf25b744aa86cc61e658",
+      "assertedText": [
+        "Automations",
+        "Runtime and scheduler"
+      ],
+      "desktopAccessibility": {
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "horizontalOverflow": false,
+        "axeViolations": 0,
+        "axePasses": 33,
+        "axeIncomplete": 0,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "responsive": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "horizontalOverflow": false,
+        "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/automations-mobile.png",
+        "sha256": "894bd02bb3a077995331c19c0b24e32cda8dfe3f43531a979b17860914d56302",
+        "axeViolations": 0,
+        "axePasses": 31,
+        "axeIncomplete": 0,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "fontsLoaded": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "fontAssets": [
+        {
+          "url": "/_next/static/media/bricolage-grotesque-vietnamese-wght-normal.96a5d80f.woff2",
+          "sha256": "33ae5254fa09938c5abef5f1acaf848c0303aa21e3eb5632edb7d434deb3f572"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-ext-wght-normal.232ded7b.woff2",
+          "sha256": "e808f16b56f84dc7933e498cc8a41d4a5cd853adc6eef154584baa5de1008b15"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-wght-normal.3e340e57.woff2",
+          "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-ext-wght-normal.7db92424.woff2",
+          "sha256": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-wght-normal.ae05c57c.woff2",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ],
+      "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+    },
+    {
+      "name": "audit",
+      "urlPath": "/audit",
+      "startedAt": "2026-12-18T03:32:45.424Z",
+      "completedAt": "2026-12-18T03:32:49.495Z",
+      "durationMs": 4071.451764999998,
+      "html": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/audit.html",
+      "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/audit.png",
+      "sha256": "ba1b887b3af855f962f744e5b1f112a21a66a8124b9b353320278af21a3b52f3",
+      "assertedText": [
+        "Audit and evidence",
+        "Evidence register"
+      ],
+      "desktopAccessibility": {
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "horizontalOverflow": false,
+        "axeViolations": 0,
+        "axePasses": 26,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "responsive": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "horizontalOverflow": false,
+        "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/audit-mobile.png",
+        "sha256": "491af4079b124139bc68e3c96e6a942675ae3091c575d73a1727656f30799e5b",
+        "axeViolations": 0,
+        "axePasses": 24,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "fontsLoaded": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "fontAssets": [
+        {
+          "url": "/_next/static/media/bricolage-grotesque-vietnamese-wght-normal.96a5d80f.woff2",
+          "sha256": "33ae5254fa09938c5abef5f1acaf848c0303aa21e3eb5632edb7d434deb3f572"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-ext-wght-normal.232ded7b.woff2",
+          "sha256": "e808f16b56f84dc7933e498cc8a41d4a5cd853adc6eef154584baa5de1008b15"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-wght-normal.3e340e57.woff2",
+          "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-ext-wght-normal.7db92424.woff2",
+          "sha256": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-wght-normal.ae05c57c.woff2",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ],
+      "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+    },
+    {
+      "name": "activity-invalid-cutoff",
+      "urlPath": "/activity-invalid-cutoff",
+      "startedAt": "2026-12-18T03:32:49.502Z",
+      "completedAt": "2026-12-18T03:32:52.755Z",
+      "durationMs": 3252.413354999997,
+      "html": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/activity-invalid-cutoff.html",
+      "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/activity-invalid-cutoff.png",
+      "sha256": "a6543305f243aab351b29f0fefe7e3ef6e45d4ecdf3d919d32b12b45f4efd12b",
+      "assertedText": [
+        "Enter valid ISO 8601 cutoff timestamps"
+      ],
+      "desktopAccessibility": {
+        "viewport": {
+          "width": 1440,
+          "height": 1050
+        },
+        "horizontalOverflow": false,
+        "axeViolations": 0,
+        "axePasses": 29,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "responsive": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "horizontalOverflow": false,
+        "screenshot": "docs/rc1/b51-b75/evidence/b0c4a0efb2c11a4a99e11653d3809e79fcfb9c6a/run-50217683288-1/browser/B52/activity-invalid-cutoff-mobile.png",
+        "sha256": "59cdac636377a0162a35e752a528bb757715a4ab14829ae470b3be4ff91ea99d",
+        "axeViolations": 0,
+        "axePasses": 27,
+        "axeIncomplete": 1,
+        "tags": [
+          "wcag2a",
+          "wcag2aa",
+          "wcag21a",
+          "wcag21aa"
+        ]
+      },
+      "fontsLoaded": [
+        {
+          "family": "Instrument Sans Variable",
+          "loaded": true
+        },
+        {
+          "family": "Bricolage Grotesque Variable",
+          "loaded": true
+        }
+      ],
+      "fontAssets": [
+        {
+          "url": "/_next/static/media/bricolage-grotesque-vietnamese-wght-normal.96a5d80f.woff2",
+          "sha256": "33ae5254fa09938c5abef5f1acaf848c0303aa21e3eb5632edb7d434deb3f572"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-ext-wght-normal.232ded7b.woff2",
+          "sha256": "e808f16b56f84dc7933e498cc8a41d4a5cd853adc6eef154584baa5de1008b15"
+        },
+        {
+          "url": "/_next/static/media/bricolage-grotesque-latin-wght-normal.3e340e57.woff2",
+          "sha256": "a97804dc9fbe5fc972a08018c5eda4dab7ef2346f64c57e61419d05e6de4ea1c"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-ext-wght-normal.7db92424.woff2",
+          "sha256": "c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2"
+        },
+        {
+          "url": "/_next/static/media/instrument-sans-latin-wght-normal.ae05c57c.woff2",
+          "sha256": "2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971"
+        }
+      ],
+      "transport": "real Chromium, actual SSR application components, SQL/RLS readers, synthetic Auth fixture; no client hydration or human acceptance"
+    }
+  ],
+  "limitations": [
+    "Actual workspace layout/navigation and scoped SQL/RLS-backed SSR content; fixture Auth/MFA, no client hydration or actual human login.",
+    "Sixteen workspace surfaces plus monitoring checkpoint and an actual invalid-cutoff error state. Public hydrated pages are checked separately.",
+    "Desktop/mobile axe checks and fonts/overflow do not establish human UAT, T32 acceptance or hosted protection."
+  ],
+  "t32": "UNACCEPTED",
+  "hosted": "BLOCKED",
+  "production": "NO-GO"
+}

@@ -1,0 +1,6 @@
+{
+  "helpExit": 0,
+  "invalidArgumentExit": 1,
+  "invalidPortExit": 1,
+  "actualPreflightExit": 1
+}

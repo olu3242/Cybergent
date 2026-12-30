@@ -1,0 +1,24 @@
+
+ RUN  v5.1.2 C:/Cdev/Cybergents TBD/cybergents
+
+ ❯ tests/b21-b50-service.e2e.test.ts (1 test | 1 failed) 128889ms
+   ❯ B50 synthetic SMB onboarding and two-application governed service (1)
+     × runs scoped onboarding, signed initial audit, business mutations and acknowledged containment through actual HTTP scheduler ticks 120104ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/b21-b50-service.e2e.test.ts > B50 synthetic SMB onboarding and two-application governed service > runs scoped onboarding, signed initial audit, business mutations and acknowledged containment through actual HTTP scheduler ticks
+TestTimeoutError: Test timed out in 120000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/b21-b50-service.e2e.test.ts:210:2
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  16:13:11
+   Duration  138.91s (tests 93%, import 5%, transform 1%)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+JSON report written to C:/Cdev/Cybergents TBD/cybergents/.verification/b21-b50-golden-final.json

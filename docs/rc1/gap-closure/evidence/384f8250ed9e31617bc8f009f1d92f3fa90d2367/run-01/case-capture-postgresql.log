@@ -1,0 +1,102 @@
+
+ RUN  v5.1.2 C:/Cdev/Cybergents TBD/cybergents
+
+stderr | tests/iway-enforcement.e2e.test.ts > W04/W10 actual local I-WAY enforcement (requires the independent checkout) > authenticates telemetry, holds for independent approvals, mutates once, persists a real receipt, and contains a subsequent threat
+controlled HTTP /api/v1/requests/REQ-103/outcome 503 {"error":"controlled delivery outage"}
+
+stderr | tests/iway-enforcement.e2e.test.ts > RC03 original case-level controlled local execution > T12 fails closed with a visible dependency issue when the actual authorization HTTP service is unavailable
+controlled HTTP /api/v1/decisions 503 {"error":"controlled authorization dependency unavailable"}
+
+stderr | tests/iway-enforcement.e2e.test.ts > RC03 original case-level controlled local execution > T21 rejects source-event conflicts and disallowed metadata without changing the durable observation
+controlled HTTP /api/v1/discovery/events 409 {"error":"discovery idempotency key reused with different content","code":"CONFLICT"}
+
+stderr | tests/iway-enforcement.e2e.test.ts > RC03 original case-level controlled local execution > T21 rejects source-event conflicts and disallowed metadata without changing the durable observation
+controlled HTTP /api/v1/discovery/events 422 {"error":"Invalid discovery event","issues":[{"code":"custom","path":["payload"],"message":"Raw credentials or oversized metadata are not accepted"}]}
+
+stderr | tests/iway-enforcement.e2e.test.ts > RC03 original case-level controlled local execution > missing mandatory fencing configuration fails closed before final admission
+controlled HTTP /api/v1/requests/REQ-131/admit 503 {"error":"Mandatory downstream fencing is not configured for this connection","proceed":false}
+
+ ✓ tests/iway-enforcement.e2e.test.ts (15 tests) 20492ms
+   ✓ W04/W10 actual local I-WAY enforcement (requires the independent checkout) (4)
+     ✓ authenticates telemetry, holds for independent approvals, mutates once, persists a real receipt, and contains a subsequent threat 328ms
+     ✓ cryptographically verifies an unknown external identity, denies missing authority, then enforces signed delegated execution in I-WAY 724ms
+   ✓ RC03 original case-level controlled local execution (11)
+     ✓ T05 refuses a known agent with a mismatched workload credential and leaves actual state unchanged 808ms
+     ✓ T07 requires new review for materially modified approved payload and refuses reuse of its old digest 929ms
+     ✓ T12 fails closed with a visible dependency issue when the actual authorization HTTP service is unavailable 1119ms
+     ✓ T13 reconciles a lost actual downstream HTTP response to one committed operation without re-execution 1371ms
+     ✓ T19 admits one concurrent duplicate logical operation at the exact assignment budget edge 1319ms
+     ✓ T21 rejects source-event conflicts and disallowed metadata without changing the durable observation 1194ms
+     ✓ T26/T32 rejects an issued claim when authenticated downstream fencing wins before final admission 1491ms
+     ✓ manual suspension fences a final-admitted operation before local consumption without automatic-quarantine opt-in 690ms
+     ✓ lost downstream acknowledgment leaves containment pending and recovers without another business execution 683ms
+     ✓ already committed operations reconcile after containment without duplicate execution 788ms
+     ✓ missing mandatory fencing configuration fails closed before final admission 741ms
+ ✓ tests/rc1-remaining-boundary-cases.e2e.test.ts (9 tests) 22152ms
+   ✓ RC03 remaining original boundary cases, actual local gateway/SQL/SQLite (9)
+     ✓ T18 inventories enabled alternative routes and blocks missing enforcement including an observation-only connector 1828ms
+     ✓ T26 executes both ordered revocation races and records the claim-wins operation as in flight 2258ms
+     ✓ T29 refuses task input requesting an out-of-scope recipient at the actual scoped adapter 1461ms
+     ✓ T31 rotates the supported connection-bound gateway credential and independently verifies new and old access 1444ms
+     ✓ T33 evidences local containment while a controlled provider revocation dependency is unavailable 1229ms
+     ✓ T34 restores an older actual I-WAY snapshot and rejects its previously issued opaque claim without lowering hold or trusted generation 2474ms
+     ✓ T35 blocks initial decisions, held resumes and every attempt issuer when actual incident authority is unavailable 1291ms
+     ✓ T36 reconciles a prior in-flight write, verifies replacement credential and authorizes fresh work without duplicating the old commit 1909ms
+     ✓ T37 blocks an actual consequential connector without mandatory acknowledged-isolation configuration and exposes manual fallback 1135ms
+ ✓ tests/rc1-remaining-authority-cases.e2e.test.ts (9 tests) 12655ms
+   ✓ RC03 remaining original authority cases (9)
+     ✓ T01 links an activated deployment and assignment to the only scoped routine read 1188ms
+     ✓ T02 waits for scoped consent and both distinct approvals before the matching disclosure 1351ms
+     ✓ T06 refuses actual requesting-agent self approval after one of two reviews 1026ms
+     ✓ T08 blocks queued work after withdrawal and separately settles an already committed in-flight disclosure 3089ms
+     ✓ T09 refuses a different recipient and expired exact consent without any disclosure 410ms
+     ✓ T15 independently probes a reported success contradicted by permanent no-effect evidence 357ms
+     ✓ a client display clock cannot mutate database freshness or approval authority 531ms
+ ❯ tests/observation-freshness.e2e.test.ts (7 tests | 1 failed) 14061ms
+   ❯ RC1 independent authenticated observation freshness (7)
+     × keeps a real governed run waiting as authenticated heartbeat becomes stale and recovers 7207ms
+     ✓ rejects unauthenticated and wrong-connection heartbeats and ignores old/replayed activity 675ms
+     ✓ restricts new claims and an outstanding final admission when mandatory freshness expires 401ms
+     ✓ protects configuration, source clock and read models with MFA and tenant authorization 614ms
+     ✓ fences stale worker leases and keeps connector failure separate from business state 368ms
+     ✓ durably activates a first tolerated future heartbeat before scheduling its stale transition 223ms
+     ✓ rolls back observation state and history if the worker lease expires during evaluation 1182ms
+ ✓ tests/rc1-original-sql-cases.e2e.test.ts (4 tests) 7348ms
+   ✓ RC03 original SQL case-level controlled execution (4)
+     ✓ T03 creates and authorizes a bounded registered specialist child with traceable ownership and parent budget 694ms
+     ✓ T10 refuses expired delegated review and duplicate originating authority without counting an eligible second approval 1080ms
+     ✓ T11 refuses wider child authority and excess combined sibling budget while preserving every ancestor ledger 1244ms
+     ✓ T27 distinguishes declined consent, rejected review and timed-out partial approval and denies every branch 1392ms
+ ✓ tests/external-lifecycle.e2e.test.ts (3 tests) 9734ms
+   ✓ T04 authenticated external lifecycle projection (3)
+     ✓ delivers closure before an earlier step and replay, projects with the real worker, and reconstructs both clocks 5494ms
+     ✓ rejects source identity conflicts, unauthorized connections, unknown authority fields and immutable-log mutation 1229ms
+ ✓ tests/rc1-remaining-observation-cases.e2e.test.ts (5 tests) 4618ms
+   ✓ RC03 remaining original observation cases (5)
+     ✓ discovery lifecycle-shaped metadata remains observational; typed lifecycle ingress is required 344ms
+     ✓ T22 exercises read-only review and scoped exports with actual retained-history coverage boundaries 620ms
+     ✓ T23 recovers an observation-derived assessment projection after durable acceptance and worker interruption 407ms
+     ✓ T25 compares a labeled synthetic shadow dataset and independently verifies zero business writes 861ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/observation-freshness.e2e.test.ts > RC1 independent authenticated observation freshness > keeps a real governed run waiting as authenticated heartbeat becomes stale and recovers
+Error: Actual browser did not render Last authenticated source observation (UTC)
+ ❯ Module.captureActualBrowser tests/rc1-browser.ts:33:106
+     31|   for(const item of pages){
+     32|    const response=await page.goto(`${base}/${encodeURIComponent(item.n…
+     33|    for(const text of item.requiredText)if(!(await page.locator("main")…
+       |                                                                                                          ^
+     34|    const htmlPath=resolve(directory,item.name+".html"),pngPath=resolve…
+     35|    await writeFile(htmlPath,document(item.html),{flag:"wx"});
+ ❯ tests/observation-freshness.e2e.test.ts:119:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 51 passed (52)
+   Start at  21:44:49
+   Duration  55.55s (tests 88%, import 11%, transform 1%)
+
+JSON report written to C:/Cdev/Cybergents TBD/cybergents/docs/rc1/gap-closure/evidence/384f8250ed9e31617bc8f009f1d92f3fa90d2367/run-01/case-capture-postgresql.json

@@ -1,0 +1,21 @@
+
+> cybergents@0.2.0 verify
+> npm run verify:baseline && npm run verify:sdk && npm run typecheck && npm run test && npm run test:db && npm run build
+
+
+> cybergents@0.2.0 verify:baseline
+> node scripts/check-kit.js && node scripts/check-tokens.js
+
+OK: R01-R18 all have tests (37 original case rows; execution evidence is recorded in kit/Evidence_Log.csv)
+OK: 14 tokens in sync
+
+> cybergents@0.2.0 verify:sdk
+> node scripts/build-connector-sdk.mjs --check
+
+Connector SDK matches its authoritative source.
+
+> cybergents@0.2.0 typecheck
+> tsc --noEmit
+
+tests/membership-authority.e2e.test.ts(22,7): error TS2322: Type 'Record<string, any> | undefined' is not assignable to type '{ insert: boolean; update: boolean; delete: boolean; }'.
+  Type 'undefined' is not assignable to type '{ insert: boolean; update: boolean; delete: boolean; }'.

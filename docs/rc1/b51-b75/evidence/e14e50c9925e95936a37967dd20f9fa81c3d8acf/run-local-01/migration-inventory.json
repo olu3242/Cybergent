@@ -1,0 +1,438 @@
+{
+  "source": "e14e50c9925e95936a37967dd20f9fa81c3d8acf",
+  "count": 54,
+  "files": [
+    {
+      "file": "supabase/migrations/20261204000659_core.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "74a39b97af0d8009e0fa9c8fe2966bc4d7a03a6b",
+      "bytes": 40172,
+      "sha256": "b9424e4049ffdc73d5b50820f6beee3d837d372f4cfd14c64c9d2ab929502e5a"
+    },
+    {
+      "file": "supabase/migrations/20261204001255_hardening.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d987bc3332e070390babd5c4976dfa385603c7ef",
+      "bytes": 4514,
+      "sha256": "51337d4d0f6dc4f1ea8c4b6ff0d14a11bd3e91efbe7fa30896d9a4b579267daa"
+    },
+    {
+      "file": "supabase/migrations/20261204010307_admin_console.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1c79848933dde3fa44dea6e40a747abe608a67c3",
+      "bytes": 42317,
+      "sha256": "3200d22579321b7fe65b00097226d803919725b0a211c4dbcd782489832169cc"
+    },
+    {
+      "file": "supabase/migrations/20261204010413_admin_fk_indexes.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ea2d2ffd1cde88bc862b7eb5dc76de99e19cb79d",
+      "bytes": 503,
+      "sha256": "eaf1d95572d4bc94bc1e3afbdf34aa0766dd60b4ef8ee0bb46dfd1525b26ea49"
+    },
+    {
+      "file": "supabase/migrations/20261204013434_operational_reliability.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8620a27b331fd541778b6d0e784275247af2cb23",
+      "bytes": 19436,
+      "sha256": "fe9db0ddf1b77062d1c985983caee2e19a4066ad006443a4fb5658245ffa5156"
+    },
+    {
+      "file": "supabase/migrations/20261204013443_rate_bucket_pruning.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "151e69139ec315da8195d45b5551d006f3d96245",
+      "bytes": 730,
+      "sha256": "5097e90095a82f51b6dfd4d12123e5eee183e677eafcd8ca3c1f40bb64c782f2"
+    },
+    {
+      "file": "supabase/migrations/20261204030103_workflow_os.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a298df73eb8d4548635bd7e3c1c0b485ab5b73a0",
+      "bytes": 43506,
+      "sha256": "2c54a9d98804a58d3506c8b16fd6b2cc8efa477369c516cc0a67bcd271088c9f"
+    },
+    {
+      "file": "supabase/migrations/20261204111848_gateway_resume.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "47714f622286a71da20770152c03cd6348bf6c58",
+      "bytes": 12668,
+      "sha256": "5f82cba1a3ce9d06526c25cfcc73a7f207ab52ec6ba32f7778fd0120c8a05cb9"
+    },
+    {
+      "file": "supabase/migrations/20261214150000_discovery_lifecycle.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "943a57bd107bb6bc7e084ce3857a7580f590341c",
+      "bytes": 8256,
+      "sha256": "7f4bddf6a86515219c4190e5f03bcae3dbbb1bd453a4d4ce39f0ecd9b1d3c337"
+    },
+    {
+      "file": "supabase/migrations/20261214152000_security_passport.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "85b3abd35e30d242650a4bb1634db19ee11ec36f",
+      "bytes": 7779,
+      "sha256": "74e903769cabcc54c666dc81e6cafe06ece0ee32ba3440cf332fc934266b3d2c"
+    },
+    {
+      "file": "supabase/migrations/20261214153000_vertical1_passports.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a78207c34e436a783e7e146b6e287353a4208c62",
+      "bytes": 3332,
+      "sha256": "7b69d064955c2ec0aa4206c0c09431f52653a4ee04e79f963f35f19a2c29282b"
+    },
+    {
+      "file": "supabase/migrations/20261214154000_external_handshake.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "50943a2856080a660ea05392fc3300b1fd466694",
+      "bytes": 7855,
+      "sha256": "9ff283facf15bac796475b27e9260f95e3c1db782019462041dd0a165dae3ea1"
+    },
+    {
+      "file": "supabase/migrations/20261214160000_w01_passport_discovery.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0e3b2c50644a201f044ba1e34722e05c804085aa",
+      "bytes": 23898,
+      "sha256": "9a788102aabe7fa73465803def11124ff789981899f844e4a859570cc9881619"
+    },
+    {
+      "file": "supabase/migrations/20261214161000_handshake_hardening.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1ae18c0e5486ff3a73aee72ad3366fb6f75e058a",
+      "bytes": 16762,
+      "sha256": "644429833574b3d12d1d259512848234dd99139db4a6ffbc5f7b0bf759206ef1"
+    },
+    {
+      "file": "supabase/migrations/20261214162000_continuous_posture.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9ad457e4885da7e008c5232b76bd57f6455b53a7",
+      "bytes": 26322,
+      "sha256": "b3d66aab5c1193c1c8f58cd2526f9617834d3ab6cd3b7b7044717245de735135"
+    },
+    {
+      "file": "supabase/migrations/20261214163000_execution_grants.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "084a5b5096a54db4706c4b63c0e8750191111ae8",
+      "bytes": 11319,
+      "sha256": "044bd21c0d1e218dfeb84b31c9219a703b55776b7c272f4fe27aaa3308b5cc41"
+    },
+    {
+      "file": "supabase/migrations/20261214163100_mfa_future_rejection.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "205fef897121476c490120d84a0834af73580621",
+      "bytes": 4483,
+      "sha256": "7648e08a06bd9f815d8f75cb25880589bb0da92a163955865d2e980834f6f879"
+    },
+    {
+      "file": "supabase/migrations/20261214163200_ingestion_rate_limits.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9e22937ffc63a844c081535b406a8c894a0396f0",
+      "bytes": 2067,
+      "sha256": "29af11399fef8ef1281ae30d829d346647ef18b65a343c0965abf9589d6a4339"
+    },
+    {
+      "file": "supabase/migrations/20261214165000_accountability_audits.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7cc2370d80cb1d6843f1b4697c3ac8dda666ed48",
+      "bytes": 10915,
+      "sha256": "3094c3e6274dfb8c05302675e67bc06b27913030e7d0c8e203848e5c8e24f319"
+    },
+    {
+      "file": "supabase/migrations/20261214165100_governed_workforce.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3eefda3b2c97bcbaa92f5e481ab0afc3384c6281",
+      "bytes": 13412,
+      "sha256": "ada3c4382ebd575750df0d143b966be9a45df8b7a1536f09ce8f9abca561eced"
+    },
+    {
+      "file": "supabase/migrations/20261214165200_installation_commercial.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b95cc0fc74eacc0486a3df6ec862d94e7a719d56",
+      "bytes": 20032,
+      "sha256": "b46ccb99737f66a5ab91d69e1410784b49014ace516ff3c8e9b0e5da976edc0b"
+    },
+    {
+      "file": "supabase/migrations/20261214165300_layered_authorization.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5c08a629ef4fbf12d097d93a25e497133d708488",
+      "bytes": 31385,
+      "sha256": "381132885532174a50016e2dbb75380c0b29a6db6fa4041f44fcf0c6328801b3"
+    },
+    {
+      "file": "supabase/migrations/20261214165400_supply_chain_intelligence.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2291a8fcd53c69d3ee9217e9a2d31c306fb93b7f",
+      "bytes": 26408,
+      "sha256": "54d7412d875a6ef9fc1157be084cba1c61e4d7596905951c9a9fc3214ef756f2"
+    },
+    {
+      "file": "supabase/migrations/20261214170000_transaction_aggregation.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f1748b441e8c2bc65e62518d6f1f4319892acdcb",
+      "bytes": 16470,
+      "sha256": "ff3aa481012d6ae8ef2c9f5038a1674aa0b6f0841834ed5fea087cb07b111ee3"
+    },
+    {
+      "file": "supabase/migrations/20261214171000_reported_receipts.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "41f2c44b87b1080d82f44752800a632acea42a5a",
+      "bytes": 5469,
+      "sha256": "46c6cec4ab22a8a89fdb1b35e9f021f19c5be139466c837c744c92ed8c755704"
+    },
+    {
+      "file": "supabase/migrations/20261214172000_workflow_queue_fairness.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e66c7076a276ced7fa3bf24ae0a045890eafedf6",
+      "bytes": 4763,
+      "sha256": "d02f7553d0a03c6c322297d20f3d9272c926744bac5467b3e05a1cd2a7ee725d"
+    },
+    {
+      "file": "supabase/migrations/20261214173000_scoped_consent.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7b87d583eb75d6b285c327bcce3196f3ada52321",
+      "bytes": 25058,
+      "sha256": "781f2f597498329557956bf35ce4289d3da4b33b59cc2b2b065a42969c29cc27"
+    },
+    {
+      "file": "supabase/migrations/20261214174000_connection_bound_keys.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cbdee1033f19fe1903a0eed1cd65546ed44e79f1",
+      "bytes": 8731,
+      "sha256": "9f3194c33b5c576b36927ab8d9fb0d5cd349c62e4b53986211572e689761ea63"
+    },
+    {
+      "file": "supabase/migrations/20261214175000_authenticated_telemetry_freshness.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1e5104c45840c8e3f1fa7f85a95485e8457c3243",
+      "bytes": 3769,
+      "sha256": "7ee3c78134fca479b636af438282c396d5f2b8a5957ddc1b90f1e94308ca94a3"
+    },
+    {
+      "file": "supabase/migrations/20261214224341_originating_authority_binding.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5d90220c7aa0da922cc01463aedfa2b0b20f3961",
+      "bytes": 7873,
+      "sha256": "efcb59cc351cdf7048a4d24bde225234a2fe9e3242c4b8a74e4f18796a09a627"
+    },
+    {
+      "file": "supabase/migrations/20261214225536_provider_dependency_reassessment.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a261961ac29c6353b9b1407dd4eb6c8f8d7ab9c7",
+      "bytes": 5733,
+      "sha256": "94aa8a0ea0355c71783c6b384a4f0e9a4bad22a4092b6a5b245192ded55c90f5"
+    },
+    {
+      "file": "supabase/migrations/20261214225620_governed_assignments.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d53a7882f13046bc0a1c9bb53f27570b3cf9f3f8",
+      "bytes": 47617,
+      "sha256": "a6b7314ebe15742122f8db750989a461eacba30efe85e40a8257f2184b4a377c"
+    },
+    {
+      "file": "supabase/migrations/20261214230130_temporal_activity_views.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9795793c2b08b75108fd835de1ccf8e6fca0824d",
+      "bytes": 3224,
+      "sha256": "7ddb9414703a939179ac996ef878dd6f1bb4ad6441de2ba5737dd16dee68f4bd"
+    },
+    {
+      "file": "supabase/migrations/20261214232218_independent_finality_attestations.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1a0817787c8cbb54d43b870d76425de78efb1358",
+      "bytes": 15044,
+      "sha256": "10db5b473e7f7617ffc7bd6877a565ea66f0c68c4fae43d49f7acfd16a1b5d52"
+    },
+    {
+      "file": "supabase/migrations/20261215002332_rc1_organization_review_invalidation.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a1c1c46b8c0e08386c033aa275197b2f02bc9273",
+      "bytes": 3496,
+      "sha256": "8a94b24bc7227bd97bbe200b1e09705c4eaa785e3d1359970931d4402df894b7"
+    },
+    {
+      "file": "supabase/migrations/20261215004015_rc1_audit_report_provenance.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c29aea3f7024789e3da04e1724d151788d2b7390",
+      "bytes": 5589,
+      "sha256": "1d08f061812f86c8723acb94eb95f8499d9b605d82ae3701823a985c67de3f1c"
+    },
+    {
+      "file": "supabase/migrations/20261215011629_rc1_incident_source_availability.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "138b4092f87c386f3b1491cf89dafe90d80df740",
+      "bytes": 3728,
+      "sha256": "2c9690dda5e2ba8d10f82f3e6aaae45ff8b049261b03d728fd44ac36d62bfb32"
+    },
+    {
+      "file": "supabase/migrations/20261215013319_rc1_coordinated_execution_fencing.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7395f0621f0bd8a8a435afaae72a7823e9f35340",
+      "bytes": 46721,
+      "sha256": "45c9e6404cfb1f6e14036dce36874721a3f472eacd05d7e70e2f0b35cde12ee2"
+    },
+    {
+      "file": "supabase/migrations/20261215014729_rc1_activity_coverage_boundaries.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b0661ba7903028634f02915002d53202147bc6e6",
+      "bytes": 3786,
+      "sha256": "97148be7d6ca547a3bb8800254be55e985274095488fca9e4998630b56792445"
+    },
+    {
+      "file": "supabase/migrations/20261215015927_rc1_conflicting_outcome_evidence.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cccddf3228e624a392333b92672bbb5462d41b15",
+      "bytes": 11943,
+      "sha256": "600fe845e0812c00dd676dd0374af5535b8830ae7d812dfb83efaba380b86820"
+    },
+    {
+      "file": "supabase/migrations/20261215031506_rc1_external_lifecycle_projection.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6ea2a007cdf7258dbeefeceb2776ccbae7e5147b",
+      "bytes": 17036,
+      "sha256": "9cc7a01fc3a44803bb8fcc85f4b5273eea2c6048263dbbf81581a798a1e5c643"
+    },
+    {
+      "file": "supabase/migrations/20261215031551_rc1_independent_observation_freshness.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "29e2b74d0b732eb49123412bb02eb93a878b165e",
+      "bytes": 22619,
+      "sha256": "8637cf63ed5649c34b339e467c943eedec285447d5a82fe665e1adba4dae6504"
+    },
+    {
+      "file": "supabase/migrations/20261215150350_os_runtime_operations.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "024409140aa93097f3abc6cec98353229713a053",
+      "bytes": 18859,
+      "sha256": "60c9312e842d789f8a8499c847d67af4a67fb5f1c98a6e12bd3cbac50ea7f8eb"
+    },
+    {
+      "file": "supabase/migrations/20261215150443_os_security_orchestration.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a2ee8365a1d241617dc2a834c5f68972664617ca",
+      "bytes": 18704,
+      "sha256": "7be752166fdff4d0d5d0e3b69fd9c6d20a3d16ceab2e44ed35993f60986d62d2"
+    },
+    {
+      "file": "supabase/migrations/20261215164841_b21_autonomous_onboarding.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1b40d9268c558c004a8ddf78d67e2ee16444c79b",
+      "bytes": 72392,
+      "sha256": "3c18942681793c07da73ad2aec9939d4dc119b830cc5e518d4b8ca4f80f6e611"
+    },
+    {
+      "file": "supabase/migrations/20261215164915_b26_governed_workforce_program.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5cd3a4d295011c1c8627a5bc3cb98942c51ae3cc",
+      "bytes": 64239,
+      "sha256": "205fcdd9c32be96e3b2a258d641d61729ff6ed04e75431d828bcdbc8336b71aa"
+    },
+    {
+      "file": "supabase/migrations/20261215165144_connector_lifecycle.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5048d0b023c1bf25a99b142a68d8eadae5a34d89",
+      "bytes": 47808,
+      "sha256": "be2488cce8df6371ea96812bf1d613ea1ff16c0e9a7d6ac517e504dfb3044ec6"
+    },
+    {
+      "file": "supabase/migrations/20261215165310_b34_conformance_recovery.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "459994ab5835297fa2a0f19bcf04d8fb282e3ae1",
+      "bytes": 56859,
+      "sha256": "ef99f9ee3683e8199703d53f1663f5ce51efc3b50c2a3123032a4a0fa1bb58fc"
+    },
+    {
+      "file": "supabase/migrations/20261215170130_b46_commercial_operations.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "14200fad5ab7c62dadb5b25836fa5ad4acae7d93",
+      "bytes": 39813,
+      "sha256": "99754ee2f970da10f5c6552ce0c0c604225cbdb14bf3ca12ed7f2a7a22532455"
+    },
+    {
+      "file": "supabase/migrations/20261215171852_connector_conformance_dispatch.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "74e9a1a974367c7d53380cbb258ef59fc9f0d9f6",
+      "bytes": 11947,
+      "sha256": "98d2e1e8ce38f1b062a9fba2d12950cf6ff51bae4c6cb2dc786521d09858833d"
+    },
+    {
+      "file": "supabase/migrations/20261215175916_b50_owner_restore_quarantine.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "51fcf19b31eab096d1de064657e194c3ddcd0237",
+      "bytes": 9671,
+      "sha256": "befa29d14492c96587bae24d68b926796c6fba4af07ec0782e9f9c23e3ed5abb"
+    },
+    {
+      "file": "supabase/migrations/20261216010233_b56_reviewed_provider_revocation.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f27bd779a1f92377116ce93ff3f0b2676a36aaa0",
+      "bytes": 28353,
+      "sha256": "f3e7f99edc4fbbcf92f151efbcd42713d1b114f491d4af77920ef32815f7b036"
+    },
+    {
+      "file": "supabase/migrations/20261216013859_b55_microsoft365_permission_inventory.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ba2be70d8e337170af44c6cbf929457f644af1e2",
+      "bytes": 12497,
+      "sha256": "4eef0227d9e683f6c78908e79b64cda2602fa5b042361976d65e327b8d29bc30"
+    },
+    {
+      "file": "supabase/migrations/20261216015412_b54_provider_reservation_deadline.sql",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "30f6b306232b5e17c7fef9669751890aa9ee453a",
+      "bytes": 2567,
+      "sha256": "7fcbef0393d9eee9780c8ac9e9633080204f4a67c1b3ada309997dbe1c8eb848"
+    }
+  ]
+}
